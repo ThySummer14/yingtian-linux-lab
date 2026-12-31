@@ -14,14 +14,24 @@ omarchy-hw-match-device-tree() { hw omarchy-hw-match-device-tree "$@"; }
 systemctl() { printf '%s\n' "$*" >> /out/service-requests.log; }
 setup="$OMARCHY_PATH/install/hardware/android/xiaomi-yingtian.sh"
 [[ $(hw omarchy-hw-platform) == aarch64-android ]]
-if [[ $PHASE == liveold || $PHASE == livenew ]]; then
+if [[ $PHASE == liveold || $PHASE == livenew || $PHASE == isolated ]]; then
     # No deferred hardware pass may precede this invocation.
     [[ ! -f /etc/udev/rules.d/90-loa-touchscreen.rules ]]
     if systemd-detect-virt --chroot -q; then exit 1; fi
     export OMARCHY_IMAGE_DEFERRED_HARDWARE=0 OMARCHY_INSTALL_USER=nobody
+    if [[ $PHASE == isolated ]]; then
+        # In this guest only, allocate the targeted group to a separate test
+        # identity instead of the desktop user. No host account is involved.
+        useradd --system -M -U --shell /usr/bin/nologin labreader
+        OMARCHY_INSTALL_USER=labreader
+    fi
     source "$setup"
     udevadm verify /etc/udev/rules.d/90-loa-touchscreen.rules
-    [[ " $(id -Gn nobody) " == *" omarchy-touch "* ]]
+    [[ " $(id -Gn "$OMARCHY_INSTALL_USER") " == *" omarchy-touch "* ]]
+    if [[ $PHASE == isolated ]]; then
+        [[ " $(id -Gn nobody) " != *" omarchy-touch "* ]]
+        [[ " $(id -Gn labreader) " != *" input "* ]]
+    fi
     [[ " $(id -Gn nobody) " != *" input "* ]]
     if grep -q '^start ' /out/service-requests.log; then exit 1; fi
     exit 0

@@ -8,6 +8,7 @@ The JSON files are measurements from disposable ARM64 guests. They contain synth
 | [touch.json](touch.json) | `baseline`, `devices` and `refresh` correspond to the Android branch, #26041 and #26044. Read `actions` as step, visible workspace and workspace containing the test terminal. |
 | [live.json](live.json) | Compare `liveold` and `livenew` under `stages → registered → users → existing`, then look at `after-change`. The earlier version needs the extra device event. |
 | [bridge.json](bridge.json) | A visible surface and four counts are the outer positive control. The two inner desktops both accepted clients without presenting the color. |
+| [isolated.json](isolated.json) | The dedicated reader gets the only direct read grant. The desktop receives four kinds of actions. The final swipe happens after EOF and leaves both workspace numbers unchanged. |
 | [plugin.json](plugin.json) | Both `unbound` and `plugin` load Hyprgrass. Only the second registers gestures. A shutdown status of 139 is a failure. |
 
 ## Additional regression check

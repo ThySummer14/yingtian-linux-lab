@@ -68,13 +68,20 @@ def touch(read, phase):
                   skipped_or_failed=any("# SKIP" in line or line.startswith("not ok") for line in test))
     if phase != "baseline":
         for number, info in [("26041", LOCK["candidate"]), ("26044", REFRESH)]:
-            if number == "26044" and phase not in ("refresh", "livenew"):
+            if number == "26044" and phase not in ("refresh", "livenew", "isolated"):
                 continue
             result["verified_" + number] = sorted(read(number + ".log").splitlines()) == sorted(
                 name + ": OK" for name in info["files"])
         if not live:
             result["rotations"] = json.loads(read("rotations.json"))
-    if live:
+    if phase == "isolated":
+        lines = read("dispatch.log").splitlines()
+        result["channel"] = {
+            "reader_ready": "reader-ready" in read("reader.log").splitlines(),
+            "dispatcher_ready": lines[0] == "dispatcher-ready",
+            "codes": lines[1:-1], "eof": lines[-1] == "eof",
+        }
+    if live or phase == "isolated":
         calls = read("service-requests.log").splitlines()
         result["first_boot_started"] = any(cmd.startswith("start ") for cmd in calls)
     return result
@@ -103,7 +110,7 @@ def summarize(folder, project):
     }
     if project == "firstboot":
         report["kernel_delta"] = json.loads((lab / "kernel-delta.json").read_text())
-    if project in ("touch", "live"):
+    if project in ("touch", "live", "isolated"):
         report["refresh"] = REFRESH["commit"]
         report["candidate"] = LOCK["candidate"]["commit"]
     path = folder / (project + ".json")

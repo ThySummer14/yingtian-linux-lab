@@ -87,9 +87,11 @@ def check_stage(record, stage, phase):
         rights = ["omarchy-touch", "0o640"] if active and name == "panel" else ["input", "0o660"]
         same(stage + " " + name, record["nodes"][name], [0, *rights, *tags])
     roles = {"control"} if stage == "before" else {"control", "existing", "prior-groups" if live else "provisioned"}
+    if phase == "isolated" and stage != "before":
+        roles = {"reader", "control", "existing"}
     same(stage + " accounts", set(record["users"]), roles)
     for role, row in record["users"].items():
-        allowed = active and role in ("existing", "provisioned")
+        allowed = active and (role == "reader" if phase == "isolated" else role in ("existing", "provisioned"))
         label = stage + " " + role
         same(label + " writable filter", row["default_list"], False)
         same(label + " read filter", row["read_list"], allowed)
@@ -104,7 +106,7 @@ def check_stage(record, stage, phase):
             same(label + " " + name, access, ["read"] if allowed and name == "panel" else [])
 
 
-def check_desktop(record, gestures, plugin=False):
+def check_desktop(record, gestures, plugin=False, isolated=False):
     same("Hyprland", record["hyprland"], "0.57.2")
     same("Hyprland build", record["hyprland_commit"], "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947")
     same("config errors", record["config_errors"], False)
@@ -116,6 +118,8 @@ def check_desktop(record, gestures, plugin=False):
         same("Hyprland exit", record["exit"], 0)
     initial = ["start 1 1", "single 1 1", "pair 1 1"]
     final = ["move 2 2", "switch 1 2"] if gestures else ["move 1 1", "switch 1 1"]
+    if isolated:
+        final.append("stopped 1 2")
     same("workspace and window", record["actions"], initial + final)
     if gestures:
         sequence = [(t, k, v) for t in range(4) for k, v in EXPECT.items()]
@@ -129,13 +133,19 @@ def check_desktop(record, gestures, plugin=False):
 
 def check_touch(record, phase):
     live = phase in ("liveold", "livenew")
-    refreshed = phase in ("refresh", "livenew")
+    refreshed = phase in ("refresh", "livenew", "isolated")
     stages = {"before", "after-change", "hotplug"}
     if live:
         same("live install left first-boot services alone", record["first_boot_started"], False)
         stages.add("registered")
     else:
-        check_desktop(record, phase != "baseline")
+        check_desktop(record, phase != "baseline", isolated=phase == "isolated")
+    if phase == "isolated":
+        same("reader codes", record["channel"], {
+            "reader_ready": True, "dispatcher_ready": True, "eof": True,
+            "codes": ["3", "2"] + ["1", "4", "3", "2"] * 4,
+        })
+        same("live reader fixture", record["first_boot_started"], False)
     if phase != "baseline":
         same("four changed files", record["verified_26041"], True)
     if refreshed:
@@ -180,10 +190,12 @@ def check_report(report, project):
     elif project == "bridge":
         same("Wayland guest", set(cases), {"bridge"})
         check_bridge(cases["bridge"])
-    elif project in ("touch", "live"):
+    elif project in ("touch", "live", "isolated"):
         same("Omarchy candidate", report["candidate"], LOCK["candidate"]["commit"])
         same("Omarchy refresh", report["refresh"], REFRESH["commit"])
         phases = {"liveold", "livenew"} if project == "live" else {"baseline", "devices", "refresh"}
+        if project == "isolated":
+            phases = {"isolated"}
         same(project + " guests", set(cases), phases)
         for phase, guest in cases.items():
             check_touch(guest, phase)
@@ -197,7 +209,7 @@ def main():
     args = parser.parse_args()
     check_sources()
     print("PASS  pinned source snapshots and patch match their hashes")
-    for name in ("firstboot", "touch", "live", "bridge", "plugin"):
+    for name in ("firstboot", "touch", "live", "bridge", "isolated", "plugin"):
         path = args.folder / (name + ".json")
         if name == "plugin" and not path.exists() and args.folder != ROOT / "evidence":
             print("SKIP  optional Hyprgrass experiment absent")

@@ -1,5 +1,5 @@
 """Feed synthetic input to a private ARM Linux guest. Never run on the host."""
-from contextlib import ExitStack
+from contextlib import ExitStack, nullcontext
 import grp
 import json
 import os
@@ -12,8 +12,9 @@ from inputs import check_guest, create, ev, run, UInput, AbsInfo
 check_guest()
 plugin = os.environ["PHASE"] in ("plugin", "unbound")
 phase = os.environ["PHASE"]
+isolated = phase == "isolated"
 live = phase in ("liveold", "livenew")
-patched = live or phase in ("devices", "refresh")
+patched = isolated or live or phase in ("devices", "refresh")
 out = Path("/out")
 records = {}
 touch_name = "Xiaomi_Touch_Input_0"
@@ -67,16 +68,19 @@ def inspect(tag, devices):
     rows = {}
     records[tag] = {"nodes": info, "users": rows}
     roles = ["control"] if tag == "before" else ["control", "existing", "prior-groups" if live else "provisioned"]
+    if isolated and tag != "before":
+        roles = ["control", "existing", "reader"]
     for user in roles:
         args = {"control": ["--reuid=observer", "--regid=observer", "--init-groups"],
                 "prior-groups": ["--reuid=nobody", "--regid=nobody", "--groups=render,video"],
+                "reader": ["--reuid=labreader", "--regid=labreader", "--init-groups"],
                 "existing": ["--reuid=nobody", "--regid=nobody", "--init-groups"],
                 "provisioned": ["--reuid=futureowner", "--regid=futureowner", "--init-groups"]}[user]
         result = subprocess.run(["setpriv", *args, "--no-new-privs", "python3",
                                  "/lab/guest/probe.py", json.dumps(paths)], text=True,
                                 stdout=subprocess.PIPE, timeout=20, check=True)
         r = rows[user] = json.loads(result.stdout)
-        allow = expected and user in ("existing", "provisioned")
+        allow = expected and (user == "reader" if isolated else user in ("existing", "provisioned"))
         if live and user in ("existing", "prior-groups"):
             summary = json.loads(run("setpriv", *args, "--no-new-privs", "python3",
                                      "/lab/guest/session_check.py", "--local"))
@@ -125,7 +129,7 @@ def swipe(touch, count, step, orientation=0):
 
 if not plugin:
     run("useradd", "-M", "-U", "-G", "render,video", "observer")
-    if live:
+    if live or isolated:
         run("usermod", "-aG", "render,video", "nobody")
     with ExitStack() as stack:
         initial = fixture(stack)
@@ -149,12 +153,16 @@ if live:
     raise SystemExit(0)
 with create(0x0050, "touch") as screen:
     run("udevadm", "settle", "--timeout=10")
-    seat = subprocess.Popen(["seatd", "-u", "nobody"], env=dict(os.environ, SEATD_VTBOUND="0"),
+    seat_args = ["-g", "seat"] if isolated else ["-u", "nobody"]
+    seat = subprocess.Popen(["seatd", *seat_args], env=dict(os.environ, SEATD_VTBOUND="0"),
                             stdout=(out/"seat.log").open("w"), stderr=subprocess.STDOUT)
     try:
         runtime = Path(os.environ["XDG_RUNTIME_DIR"])
         env = dict(os.environ, SCREEN_NODE=screen.device.path)
         groups = "render,video,omarchy-touch" if patched else "render,video"
+        if isolated:
+            from split_test import channel
+            groups = "render,video,seat"
         with subprocess.Popen(["setpriv", "--reuid=65534", "--regid=65534", "--groups=" + groups,
                                "--no-new-privs", "dbus-run-session", "--", "bash",
                                "/lab/guest/desktop.sh"], env=env) as desktop:
@@ -166,7 +174,7 @@ with create(0x0050, "touch") as screen:
                     tasks.extend((f"t{t}-" + name, n, step, t) for name,n,step in
                                  (("three-left",3,-1), ("four-right",4,1),
                                   ("four-left",4,-1), ("three-right",3,1)))
-            for label, count, step, t in tasks:
+            def send(label, count, step, t):
                 start = time.monotonic()
                 while not (runtime / label).exists():
                     if desktop.poll() is not None:
@@ -175,10 +183,16 @@ with create(0x0050, "touch") as screen:
                         desktop.terminate()
                         raise RuntimeError("timeout before " + label)
                     time.sleep(.025)
-                if label.startswith("t"):
+                if label.startswith("t") or label == "stopped":
                     state.write_text(json.dumps({"display_transform": t}))
                 swipe(screen, count, step, t)
                 (runtime / (label + ".done")).touch()
+            scope = channel(env, desktop) if isolated else nullcontext()
+            with scope:
+                for task in tasks:
+                    send(*task)
+            if isolated:
+                send("stopped", 3, -1, 0)
             assert desktop.wait(timeout=30) == 0
     finally:
         seat.terminate()

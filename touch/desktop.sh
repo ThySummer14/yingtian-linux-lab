@@ -45,7 +45,12 @@ for _ in {1..70}; do
     sleep .1
 done
 [[ -n $wid ]] || { cat /out/foot.log; hyprctl -j clients; exit 1; }
-if [[ $PHASE == plugin || $PHASE == unbound ]]; then
+if [[ $PHASE == isolated ]]; then
+    [[ ! -r $SCREEN_NODE && ! -w $SCREEN_NODE ]]
+    touch "$XDG_RUNTIME_DIR/split-request"
+    for _ in {1..150}; do [[ -f "$XDG_RUNTIME_DIR/split-ready" ]] && break; sleep .05; done
+    [[ -f $XDG_RUNTIME_DIR/split-ready ]]
+elif [[ $PHASE == plugin || $PHASE == unbound ]]; then
     [[ ! -e /usr/lib/loa/touch-gestures.py && ! -r $SCREEN_NODE && ! -w $SCREEN_NODE ]]
     [[ " $(id -Gn) " != *" omarchy-touch "* && " $(id -Gn) " != *" input "* ]]
     python3 - "$SCREEN_NODE" <<'PYTHON'
@@ -96,14 +101,21 @@ for task in single pair move switch; do
     if [[ -n ${helper:-} ]]; then kill -0 "$helper" || { cat /out/helper.log; exit 1; }; fi
     state "$task"
 done
-if [[ $PHASE == devices || $PHASE == refresh || $PHASE == plugin ]]; then
+if [[ $PHASE != baseline && $PHASE != unbound ]]; then
     printf '%s\n' 'start 1 1' 'single 1 1' 'pair 1 1' 'move 2 2' 'switch 1 2' >/out/expected.txt
 else
     printf '%s\n' 'start 1 1' 'single 1 1' 'pair 1 1' 'move 1 1' 'switch 1 1' >/out/expected.txt
 fi
 diff -u /out/expected.txt /out/actions.txt
-if [[ $PHASE == devices || $PHASE == refresh || $PHASE == plugin ]]; then
+if [[ $PHASE != baseline && $PHASE != unbound ]]; then
     python3 /lab/guest/rotate.py "$wid"
+fi
+if [[ $PHASE == isolated ]]; then
+    touch "$XDG_RUNTIME_DIR/stopped"
+    for _ in {1..150}; do [[ -f $XDG_RUNTIME_DIR/stopped.done ]] && break; sleep .05; done
+    [[ -f $XDG_RUNTIME_DIR/stopped.done ]]
+    state stopped
+    [[ $current == 1 && $window == 2 ]]
 fi
 # A successful swipe does not prove that the compositor can shut down.
 if [[ -n ${helper:-} ]]; then

@@ -94,3 +94,18 @@ class FalsificationTests(unittest.TestCase):
         alter(report)
         with self.assertRaises(AssertionError):
             check_report(report, "firstboot")
+
+    def test_isolated_owner_has_no_panel_access(self):
+        def grant(r):
+            r["isolated"]["stages"]["hotplug"]["users"]["existing"]["access"]["panel"] = ["read"]
+        self.reject("isolated", grant)
+
+    def test_unknown_or_extra_gesture_is_rejected(self):
+        def append(r):
+            r["isolated"]["channel"]["codes"].append("5")
+        self.reject("isolated", append)
+
+    def test_disconnected_reader_stops_dispatch(self):
+        def change(r):
+            r["isolated"]["actions"][-1] = "stopped 2 2"
+        self.reject("isolated", change)

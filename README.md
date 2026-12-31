@@ -39,6 +39,10 @@ The key test is [live setup](evidence/live.json). Running a deferred install fir
 
 The [touch experiment](evidence/touch.json) checks an existing owner, a provisioned owner, a separate account and ten look-alike devices. **Read-only access still exposes raw coordinates to background processes with the group.** The match is based on device properties and cannot prove physical identity. An [upstream automated review](https://github.com/omacom/omarchy/pull/26044#discussion_r5107702060) also flags potential interference with touch input. Our probes test ordinary read and write opens. They do not establish limits on every [device control operation](https://man7.org/linux/man-pages/man2/ioctl.2.html). This is an open risk assessment, with no retail vulnerability established.
 
+## Can the desktop user keep raw panel access disabled?
+
+In the [isolated reader experiment](docs/isolated.md), one unprivileged process reads a synthetic touchscreen and sends only four permitted action codes to a separate desktop process. The ordinary account cannot open the panel directly. All **16/16** horizontal gestures still work. Stopping the reader also stops dispatch, and the desktop exits normally. [The measurements](evidence/isolated.json) cover this test session only. A real deployment still needs lock, session switching and wake-up handling. This is a lab response to the [upstream review](https://github.com/omacom/omarchy/pull/26044#issuecomment-8250302055).
+
 ## Other findings
 
 | Question | Measured outcome |

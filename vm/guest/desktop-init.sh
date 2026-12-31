@@ -6,7 +6,7 @@ grep -qw 'yingtian_lab=1' /proc/cmdline
 [[ $(cat /sys/block/vda/serial) == lab-arch && $(cat /sys/block/vdb/serial) == lab-input ]]
 [[ $(cat /sys/block/vdc/serial) == lab-home && $(cat /sys/block/vdd/serial) == lab-output ]]
 [[ $(stat -f -c %T /) == tmpfs ]]
-grep -Eq ' phase=(baseline|devices|refresh|liveold|livenew|bridge|plugin|unbound)( |$)' /proc/cmdline
+grep -Eq ' phase=(baseline|devices|refresh|liveold|livenew|isolated|bridge|plugin|unbound)( |$)' /proc/cmdline
 mkdir -p /out
 finish_trial() {
     trap - EXIT
@@ -56,7 +56,7 @@ apply_change() {
 }
 case $phase in
     devices|liveold) apply_change 26041 ;;
-    refresh|livenew) apply_change 26041; apply_change 26044 ;;
+    refresh|livenew|isolated) apply_change 26041; apply_change 26044 ;;
 esac
 if [[ $phase == plugin || $phase == unbound ]]; then
     plain bash /lab/guest/build.sh >/out/build.log 2>&1 || { tail -18 /out/build.log; exit 1; }

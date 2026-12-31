@@ -1,0 +1,570 @@
+{
+  "project": "isolated",
+  "target": "aarch64 virt",
+  "base": "854aa42cf152c425b29e6eb726f00012027e9c99",
+  "phases": {
+    "isolated": {
+      "hyprland": "0.57.2",
+      "hyprland_commit": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947",
+      "config_errors": false,
+      "exit": 0,
+      "actions": [
+        "start 1 1",
+        "single 1 1",
+        "pair 1 1",
+        "move 2 2",
+        "switch 1 2",
+        "stopped 1 2"
+      ],
+      "stages": {
+        "before": {
+          "nodes": {
+            "panel": [
+              0,
+              "input",
+              "0o660",
+              "touchscreen"
+            ],
+            "near-product": [
+              0,
+              "input",
+              "0o660",
+              "touchscreen"
+            ],
+            "same-id-usb": [
+              0,
+              "input",
+              "0o660",
+              "touchscreen"
+            ],
+            "wrong-name": [
+              0,
+              "input",
+              "0o660",
+              "touchscreen"
+            ],
+            "wrong-vendor": [
+              0,
+              "input",
+              "0o660",
+              "touchscreen"
+            ],
+            "keyboard": [
+              0,
+              "input",
+              "0o660",
+              "keyboard"
+            ],
+            "hybrid": [
+              0,
+              "input",
+              "0o660",
+              "keyboard",
+              "touchscreen"
+            ],
+            "combined-pen": [
+              0,
+              "input",
+              "0o660",
+              "tablet"
+            ],
+            "pen-dead": [
+              0,
+              "input",
+              "0o660",
+              "tablet"
+            ],
+            "pen-deaf": [
+              0,
+              "input",
+              "0o660",
+              "tablet"
+            ],
+            "pen-deab": [
+              0,
+              "input",
+              "0o660",
+              "tablet"
+            ]
+          },
+          "users": {
+            "control": {
+              "access": {
+                "panel": [],
+                "near-product": [],
+                "same-id-usb": [],
+                "wrong-name": [],
+                "wrong-vendor": [],
+                "keyboard": [],
+                "hybrid": [],
+                "combined-pen": [],
+                "pen-dead": [],
+                "pen-deaf": [],
+                "pen-deab": []
+              },
+              "default_list": false,
+              "read_list": false,
+              "trackers": []
+            }
+          }
+        },
+        "after-change": {
+          "nodes": {
+            "panel": [
+              0,
+              "omarchy-touch",
+              "0o640",
+              "touchscreen"
+            ],
+            "near-product": [
+              0,
+              "input",
+              "0o660",
+              "touchscreen"
+            ],
+            "same-id-usb": [
+              0,
+              "input",
+              "0o660",
+              "touchscreen"
+            ],
+            "wrong-name": [
+              0,
+              "input",
+              "0o660",
+              "touchscreen"
+            ],
+            "wrong-vendor": [
+              0,
+              "input",
+              "0o660",
+              "touchscreen"
+            ],
+            "keyboard": [
+              0,
+              "input",
+              "0o660",
+              "keyboard"
+            ],
+            "hybrid": [
+              0,
+              "input",
+              "0o660",
+              "keyboard",
+              "touchscreen"
+            ],
+            "combined-pen": [
+              0,
+              "input",
+              "0o660",
+              "tablet"
+            ],
+            "pen-dead": [
+              0,
+              "input",
+              "0o660",
+              "tablet"
+            ],
+            "pen-deaf": [
+              0,
+              "input",
+              "0o660",
+              "tablet"
+            ],
+            "pen-deab": [
+              0,
+              "input",
+              "0o660",
+              "tablet"
+            ]
+          },
+          "users": {
+            "control": {
+              "access": {
+                "panel": [],
+                "near-product": [],
+                "same-id-usb": [],
+                "wrong-name": [],
+                "wrong-vendor": [],
+                "keyboard": [],
+                "hybrid": [],
+                "combined-pen": [],
+                "pen-dead": [],
+                "pen-deaf": [],
+                "pen-deab": []
+              },
+              "default_list": false,
+              "read_list": false,
+              "trackers": []
+            },
+            "existing": {
+              "access": {
+                "panel": [],
+                "near-product": [],
+                "same-id-usb": [],
+                "wrong-name": [],
+                "wrong-vendor": [],
+                "keyboard": [],
+                "hybrid": [],
+                "combined-pen": [],
+                "pen-dead": [],
+                "pen-deaf": [],
+                "pen-deab": []
+              },
+              "default_list": false,
+              "read_list": false,
+              "trackers": []
+            },
+            "reader": {
+              "access": {
+                "panel": [
+                  "read"
+                ],
+                "near-product": [],
+                "same-id-usb": [],
+                "wrong-name": [],
+                "wrong-vendor": [],
+                "keyboard": [],
+                "hybrid": [],
+                "combined-pen": [],
+                "pen-dead": [],
+                "pen-deaf": [],
+                "pen-deab": []
+              },
+              "default_list": false,
+              "read_list": true,
+              "trackers": [
+                "panel"
+              ]
+            }
+          }
+        },
+        "hotplug": {
+          "nodes": {
+            "panel": [
+              0,
+              "omarchy-touch",
+              "0o640",
+              "touchscreen"
+            ],
+            "near-product": [
+              0,
+              "input",
+              "0o660",
+              "touchscreen"
+            ],
+            "same-id-usb": [
+              0,
+              "input",
+              "0o660",
+              "touchscreen"
+            ],
+            "wrong-name": [
+              0,
+              "input",
+              "0o660",
+              "touchscreen"
+            ],
+            "wrong-vendor": [
+              0,
+              "input",
+              "0o660",
+              "touchscreen"
+            ],
+            "keyboard": [
+              0,
+              "input",
+              "0o660",
+              "keyboard"
+            ],
+            "hybrid": [
+              0,
+              "input",
+              "0o660",
+              "keyboard",
+              "touchscreen"
+            ],
+            "combined-pen": [
+              0,
+              "input",
+              "0o660",
+              "tablet"
+            ],
+            "pen-dead": [
+              0,
+              "input",
+              "0o660",
+              "tablet"
+            ],
+            "pen-deaf": [
+              0,
+              "input",
+              "0o660",
+              "tablet"
+            ],
+            "pen-deab": [
+              0,
+              "input",
+              "0o660",
+              "tablet"
+            ]
+          },
+          "users": {
+            "control": {
+              "access": {
+                "panel": [],
+                "near-product": [],
+                "same-id-usb": [],
+                "wrong-name": [],
+                "wrong-vendor": [],
+                "keyboard": [],
+                "hybrid": [],
+                "combined-pen": [],
+                "pen-dead": [],
+                "pen-deaf": [],
+                "pen-deab": []
+              },
+              "default_list": false,
+              "read_list": false,
+              "trackers": []
+            },
+            "existing": {
+              "access": {
+                "panel": [],
+                "near-product": [],
+                "same-id-usb": [],
+                "wrong-name": [],
+                "wrong-vendor": [],
+                "keyboard": [],
+                "hybrid": [],
+                "combined-pen": [],
+                "pen-dead": [],
+                "pen-deaf": [],
+                "pen-deab": []
+              },
+              "default_list": false,
+              "read_list": false,
+              "trackers": []
+            },
+            "reader": {
+              "access": {
+                "panel": [
+                  "read"
+                ],
+                "near-product": [],
+                "same-id-usb": [],
+                "wrong-name": [],
+                "wrong-vendor": [],
+                "keyboard": [],
+                "hybrid": [],
+                "combined-pen": [],
+                "pen-dead": [],
+                "pen-deaf": [],
+                "pen-deab": []
+              },
+              "default_list": false,
+              "read_list": true,
+              "trackers": [
+                "panel"
+              ]
+            }
+          }
+        }
+      },
+      "tablet_tests": 20,
+      "skipped_or_failed": false,
+      "verified_26041": true,
+      "verified_26044": true,
+      "rotations": [
+        {
+          "transform": 0,
+          "swipe": "three-left",
+          "desktop": 2,
+          "window": 2,
+          "expected": [
+            2,
+            2
+          ]
+        },
+        {
+          "transform": 0,
+          "swipe": "four-right",
+          "desktop": 1,
+          "window": 1,
+          "expected": [
+            1,
+            1
+          ]
+        },
+        {
+          "transform": 0,
+          "swipe": "four-left",
+          "desktop": 2,
+          "window": 2,
+          "expected": [
+            2,
+            2
+          ]
+        },
+        {
+          "transform": 0,
+          "swipe": "three-right",
+          "desktop": 1,
+          "window": 2,
+          "expected": [
+            1,
+            2
+          ]
+        },
+        {
+          "transform": 1,
+          "swipe": "three-left",
+          "desktop": 2,
+          "window": 2,
+          "expected": [
+            2,
+            2
+          ]
+        },
+        {
+          "transform": 1,
+          "swipe": "four-right",
+          "desktop": 1,
+          "window": 1,
+          "expected": [
+            1,
+            1
+          ]
+        },
+        {
+          "transform": 1,
+          "swipe": "four-left",
+          "desktop": 2,
+          "window": 2,
+          "expected": [
+            2,
+            2
+          ]
+        },
+        {
+          "transform": 1,
+          "swipe": "three-right",
+          "desktop": 1,
+          "window": 2,
+          "expected": [
+            1,
+            2
+          ]
+        },
+        {
+          "transform": 2,
+          "swipe": "three-left",
+          "desktop": 2,
+          "window": 2,
+          "expected": [
+            2,
+            2
+          ]
+        },
+        {
+          "transform": 2,
+          "swipe": "four-right",
+          "desktop": 1,
+          "window": 1,
+          "expected": [
+            1,
+            1
+          ]
+        },
+        {
+          "transform": 2,
+          "swipe": "four-left",
+          "desktop": 2,
+          "window": 2,
+          "expected": [
+            2,
+            2
+          ]
+        },
+        {
+          "transform": 2,
+          "swipe": "three-right",
+          "desktop": 1,
+          "window": 2,
+          "expected": [
+            1,
+            2
+          ]
+        },
+        {
+          "transform": 3,
+          "swipe": "three-left",
+          "desktop": 2,
+          "window": 2,
+          "expected": [
+            2,
+            2
+          ]
+        },
+        {
+          "transform": 3,
+          "swipe": "four-right",
+          "desktop": 1,
+          "window": 1,
+          "expected": [
+            1,
+            1
+          ]
+        },
+        {
+          "transform": 3,
+          "swipe": "four-left",
+          "desktop": 2,
+          "window": 2,
+          "expected": [
+            2,
+            2
+          ]
+        },
+        {
+          "transform": 3,
+          "swipe": "three-right",
+          "desktop": 1,
+          "window": 2,
+          "expected": [
+            1,
+            2
+          ]
+        }
+      ],
+      "channel": {
+        "reader_ready": true,
+        "dispatcher_ready": true,
+        "codes": [
+          "3",
+          "2",
+          "1",
+          "4",
+          "3",
+          "2",
+          "1",
+          "4",
+          "3",
+          "2",
+          "1",
+          "4",
+          "3",
+          "2",
+          "1",
+          "4",
+          "3",
+          "2"
+        ],
+        "eof": true
+      },
+      "first_boot_started": false
+    }
+  },
+  "refresh": "cd2e3d7e39f04cfad82155fa186d61144ae9f937",
+  "candidate": "439286f53e524efd14ce5a84a89a3145840cecb6"
+}
