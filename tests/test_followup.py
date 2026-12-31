@@ -155,6 +155,52 @@ class FollowupTests(unittest.TestCase):
         self.reject("ota-hardening", lambda r: r["patched"]["lpmap"].update(
             backup_geometry_fallback_worked=False))
 
+    # xnulinux-618
+    def test_xnulinux_fki_iface_must_pass_20(self):
+        self.reject("xnulinux-618", lambda r: r["fki_va48_runtime"].update(iface_pass=19))
+
+    def test_xnulinux_fki_hostcall_must_pass_9(self):
+        self.reject("xnulinux-618", lambda r: r["fki_va48_runtime"].update(hostcall_pass=8))
+
+    def test_xnulinux_va39_must_reject_window_l1_with_eopnotsupp(self):
+        self.reject("xnulinux-618", lambda r: r["va39_negative_control"].update(fki_window_l1_errno=0))
+
+    def test_xnulinux_va39_must_show_lazy_arch_init(self):
+        self.reject("xnulinux-618", lambda r: r["va39_negative_control"].update(insmod_fki_rc=1))
+
+    def test_xnulinux_xnu_ko_kotest_must_pass_85(self):
+        self.reject("xnulinux-618", lambda r: r["xnu_ko_618"].update(kotest_passed_cases=84))
+
+    def test_xnulinux_xnu_ko_must_have_zero_oops(self):
+        self.reject("xnulinux-618", lambda r: r["xnu_ko_618"].update(oops_or_bug_count=1))
+
+    def test_xnulinux_smmu_must_have_zero_unguarded_el2_calls(self):
+        self.reject("xnulinux-618", lambda r: r["micode_nvhe_audit"].update(
+            xring_smmuv3_unguarded_el2_calls=1))
+
+    # unified-virgl
+    def test_unified_virgl_patches_must_apply_cleanly(self):
+        self.reject("unified-virgl", lambda r: r["patch_matrix"].update(rebased_opcode39_rc=1))
+
+    def test_unified_virgl_0002_must_fail_on_07a5bc398d_baseline(self):
+        self.reject("unified-virgl", lambda r: r["patch_matrix"].update(
+            **{"0002_on_07a5bc398d_rc": 0}))
+
+    def test_unified_virgl_must_export_import_blob(self):
+        self.reject("unified-virgl", lambda r: r["installed_artifacts"].update(
+            libvirglrenderer_exports_import_blob=False))
+
+    def test_unified_virgl_xnudrmd_test_must_pass(self):
+        self.reject("unified-virgl", lambda r: r["xnudrmd_test_virgl"].update(test_virgl_rc=1))
+
+    def test_unified_virgl_hyprland_must_boot_without_cmdid_error(self):
+        self.reject("unified-virgl", lambda r: r["hyprland_opcode39"]["attempts"]["venus_exact_sw_env"].update(
+            vtest_command_id_error=True))
+
+    def test_unified_virgl_hyprland_must_match_export_hashes(self):
+        self.reject("unified-virgl", lambda r: r["hyprland_opcode39"].update(
+            installed_sha256_match_export=False))
+
 
 class PatchAndCollectorHygieneTests(unittest.TestCase):
     def test_patch_file_counts_and_disjoint_sets(self):
@@ -170,6 +216,12 @@ class PatchAndCollectorHygieneTests(unittest.TestCase):
             for pattern in (r"/Users/", r"\b192\.168\.", r"\b10\.0\.", r"([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}"):
                 self.assertIsNone(re.search(pattern, text), f"{key}: {pattern}")
         self.assertEqual(file_sets["sleep-wake"] & file_sets["peripherals"], set())
+        vu = FOLLOWUP["virglrenderer_unified"]
+        vu_text = (ROOT / vu["patch_path"]).read_text()
+        vu_targets = re.findall(r"^diff --git i/(\S+) w/(\S+)$", vu_text, re.MULTILINE)
+        self.assertEqual(len(vu_targets), vu["file_count"])
+        for pattern in (r"/Users/", r"\b192\.168\.", r"\b10\.0\.", r"([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}"):
+            self.assertIsNone(re.search(pattern, vu_text), f"virglrenderer_unified: {pattern}")
 
     def test_collector_syntax_and_cli_contract(self):
         script = ROOT / FOLLOWUP["collector"]["path"]

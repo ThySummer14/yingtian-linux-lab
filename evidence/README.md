@@ -21,6 +21,8 @@ Run `python3 verify.py --followup` to validate these four normalized reports and
 | [peripherals.json](peripherals.json) | Compare `unpatched` and `patched` across `loa-mtk-uart`, `bt-bridge`, `usb-gadget`, `autorotate`, OSK supervisor/toggle, Wi-Fi power-save dispatcher and `import-vendor.sh` `ro,noload`. |
 | [venus-repro.json](venus-repro.json) | Records the `wsi_deep` probes, reproducible `virglrenderer-android` build (`size_delta_bytes=0`), and Hyprland-on-Venus with stock `1.3.0-2` vs opcode-`39` server. |
 | [ota-hardening.json](ota-hardening.json) | Compares dirty-journal `ext4` mounts, same-kernel and new-kernel HyperOS slot swaps, idempotent repeat boot and `loa-lpmap.py` bounds/backup fallbacks. |
+| [xnulinux-618.json](xnulinux-618.json) | Records zero-patch `fki.ko` (`20/20` + `9/9`) and `xnu.ko` (`kotest` `85/85`) builds on ARM64 Linux `6.18.71`, the `VA_BITS_39` negative control (`fki_window_l1 -> -95`), and `MiCode` `xring_smmu_o3`/`dpu_smmu` EL1 `nvhe` audit counts. |
+| [unified-virgl.json](unified-virgl.json) | Records the reproducible `virglrenderer` `7b0f9d6ad3a8` + `0001` + `0002` + rebased opcode-`39` build, `xnudrmd` `test-virgl`, and Hyprland `0.57.2` parity using the same exported binaries. |
 
 ## Additional regression check
 

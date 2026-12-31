@@ -69,8 +69,10 @@ python3 -m unittest discover -s tests
 | 外设服务审计与修复 | [proposed-peripheral-service-fixes.patch](third_party/omarchy/proposed-peripheral-service-fixes.patch)（10 文件） | [peripherals.json](evidence/peripherals.json) | 修复 `wmtWifi` 普通文件竞态、`bt-bridge` EOF 死循环（`407,274 -> 1` 次 `select`）与背压丢包（`0 -> 259` B）、`usb-gadget` 持久化、`autorotate` UID 发现、OSK 重试、Wi-Fi dispatcher 与 `ro,noload` |
 | `virglrenderer-android` 复编与 Opcode `39` | [followup.zh-CN.md](docs/followup.zh-CN.md) | [venus-repro.json](evidence/venus-repro.json) | 公开 NDK r28c 交叉编译产物与官方大小零字节差（`2,854,936` B）；补上 opcode `39` 后消除 `VTEST_CLIENT_ERROR_COMMAND_ID`（`booted=true`），CPU 代理仍受阻于 `drmPrimeFDToHandle` / `create_blob` |
 | `liblp` / 脏日志 `ext4` / OTA 加固 | [proposed-ota-hardening-fixes.patch](third_party/omarchy/proposed-ota-hardening-fixes.patch)（2 文件） | [ota-hardening.json](evidence/ota-hardening.json) | 脏 `ext4 -o ro` 失败（`32`）vs `-o ro,noload`（`0`）；清除过期 `.ko`、按清单刷新厂商固件并保留 Arch 文件；补齐 `md_slots` 越界校验及备份元数据/几何头回退 |
+| 原生 macOS `xnulinux` `6.18.71` 与 `VA_BITS_39` | [native-macos-and-subsystems.zh-CN.md](docs/native-macos-and-subsystems.zh-CN.md) | [xnulinux-618.json](evidence/xnulinux-618.json) | `fki.ko`（`20/20` + `9/9`）与 `xnu.ko`（`kotest` `85/85`、无镜像 `-ENOENT` 零 Oops）零补丁通过；`VA_BITS_39` 静默加载但 `fki_window_l1()` 返回 `-95`；`xring_smmuv3.c` 未保护 EL2 调用为 `0` |
+| 统一版 `virglrenderer`（`7b0f9d6ad3a8`） | [virglrenderer-7b0f9d6a-linux-opcode39.patch](third_party/virglrenderer/virglrenderer-7b0f9d6a-linux-opcode39.patch)（4 文件） | [unified-virgl.json](evidence/unified-virgl.json) | `0001` + `0002` + rebase 版 opcode `39` 可复现构建（`process` worker）；同一套二进制通过 `xnudrmd` `test-virgl`（`rc=0`）且与 Hyprland `0.57.2` opcode-`39` 行为一致 |
 
-完整分析见[后续实验说明](docs/followup.zh-CN.md)；零售真机测试见[验收手册](docs/retail-runbook.zh-CN.md)与只读采集脚本 [scripts/yingtian-collect-summary.sh](scripts/yingtian-collect-summary.sh)。
+完整分析见[后续实验说明](docs/followup.zh-CN.md)与[原生 macOS 与子系统审计](docs/native-macos-and-subsystems.zh-CN.md)；零售真机测试见[验收手册](docs/retail-runbook.zh-CN.md)与只读采集脚本 [scripts/yingtian-collect-summary.sh](scripts/yingtian-collect-summary.sh)。
 
 ## 另外三项结果
 

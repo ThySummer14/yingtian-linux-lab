@@ -15,7 +15,7 @@ REFRESH = json.loads((ROOT / "third_party/omarchy/refresh.json").read_text())
 FOLLOWUP = json.loads((ROOT / "third_party/omarchy/followup.json").read_text())
 DESKTOP_REPORTS = ("firstboot", "touch", "live", "bridge", "isolated", "session", "plugin")
 MOBILE_REPORTS = ("graphics", "power", "resume", "combined", "wsi")
-FOLLOWUP_REPORTS = ("sleep-ab", "peripherals", "venus-repro", "ota-hardening")
+FOLLOWUP_REPORTS = ("sleep-ab", "peripherals", "venus-repro", "ota-hardening", "xnulinux-618", "unified-virgl")
 TAGS = {
     "panel": ["touchscreen"], "near-product": ["touchscreen"], "same-id-usb": ["touchscreen"],
     "wrong-name": ["touchscreen"], "wrong-vendor": ["touchscreen"], "keyboard": ["keyboard"],
@@ -54,6 +54,10 @@ def check_sources():
     collector_data = (ROOT / collector["path"]).read_bytes()
     same("collector bytes", len(collector_data), collector["bytes"])
     same("collector sha256", hashlib.sha256(collector_data).hexdigest(), collector["sha256"])
+    vu = FOLLOWUP["virglrenderer_unified"]
+    vu_data = (ROOT / vu["patch_path"]).read_bytes()
+    same("unified virglrenderer opcode39 bytes", len(vu_data), vu["bytes"])
+    same("unified virglrenderer opcode39 sha256", hashlib.sha256(vu_data).hexdigest(), vu["sha256"])
 
 
 def check_kernel_delta(delta):
