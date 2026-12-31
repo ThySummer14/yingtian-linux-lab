@@ -201,6 +201,38 @@ class FollowupTests(unittest.TestCase):
         self.reject("unified-virgl", lambda r: r["hyprland_opcode39"].update(
             installed_sha256_match_export=False))
 
+    # puredarwin-el1
+    def test_puredarwin_no_pan_control_must_reproduce_pcb533(self):
+        self.reject("puredarwin-el1", lambda r: r["va48_no_pan_control"].update(
+            pan_disabled_panic_pcb533=False))
+
+    def test_puredarwin_pan_cpus1_must_have_zero_panics(self):
+        self.reject("puredarwin-el1", lambda r: r["va48_with_pan_smp"]["cpus_1"].update(
+            pan_panic_count=1))
+
+    def test_puredarwin_pan_cpus2_must_bring_cpu1_online(self):
+        self.reject("puredarwin-el1", lambda r: r["va48_with_pan_smp"]["cpus_2"].update(
+            cpu1_online=False))
+
+    def test_puredarwin_pan_cpus2_must_ack_stop_on_both_cpus(self):
+        self.reject("puredarwin-el1", lambda r: r["va48_with_pan_smp"]["cpus_2"].update(
+            stop_ack_count=1))
+
+    def test_puredarwin_va39_real_xnu_must_fail_with_minus95(self):
+        self.reject("puredarwin-el1", lambda r: r["va39_real_xnu_negative"].update(errno=0))
+
+    def test_puredarwin_virgl_rlimit_4096_must_capture_1362_limit(self):
+        self.reject("puredarwin-el1", lambda r: r["virgl_devmem_and_hosted_tools"].update(
+            rlimit_4096_failed_allocation=1500))
+
+    def test_puredarwin_virgl_rlimit_16384_must_pass_15(self):
+        self.reject("puredarwin-el1", lambda r: r["virgl_devmem_and_hosted_tools"].update(
+            rlimit_16384_tests_passed=14))
+
+    def test_puredarwin_pkvm_display_must_record_missing_guard(self):
+        self.reject("puredarwin-el1", lambda r: r["micode_pkvm_4module_audit"].update(
+            xring_pkvm_display_nvhe_guard=True))
+
 
 class PatchAndCollectorHygieneTests(unittest.TestCase):
     def test_patch_file_counts_and_disjoint_sets(self):

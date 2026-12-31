@@ -727,6 +727,118 @@ def _unified_virgl():
     }
 
 
+def _puredarwin_el1():
+    return {
+        "xnulinux_commit": "e1aacf6ce3018139ac3457b0e540056818fd3af1",
+        "xnulinux_release": "v2026.12.8",
+        "micode_commit": "b0fd01e5735d1c276e360a7b68480d9f4309d43c",
+        "phases": {
+            "kc_free_release": {
+                "apple_kc_kit_sha256": "e83df8016600e07ad8b874409b992e335a8f5950833ecff4717d7b938a28cc1c",
+                "kc_free_bytes": 74399744,
+                "kc_free_sha256": "08d0cddd03d817c8b139163e5bc9a09300e70e7162a0378d3e740f7b0593a1b1",
+                "archive_entry_count": 85,
+                "apple_proprietary_binaries": False,
+            },
+            "va48_no_pan_control": {
+                "archive_bytes": 40960,
+                "archive_sha256": "d3662c67b091125188efcee38fab8815ecde8ba12c1efbca4bcc00d767e454ce",
+                "uname_r": "6.18.71-yingtian-lab-fki",
+                "darwin_kernel_version": "Darwin Kernel Version 25.5.0",
+                "fki_line_count": 334,
+                "waiting_on_iomedia_hfs": True,
+                "pan_disabled_panic_pcb533": True,
+                "linux_oops_count": 0,
+                "rmmod_xnu_rc": 0,
+                "rmmod_fki_rc": 0,
+                "io_errors_vd": 0,
+            },
+            "va48_with_pan_smp": {
+                "build_archive_bytes": 9768960,
+                "build_archive_sha256": "adf3ca4ea9ec1183c5fa855c0f3d05715b9d9b7244bd7d6a7ed07a31ecd70fe2",
+                "image_sha256": "d90d5c738934a92d33398d12026ded7122d82cf98228c3b3b75e1f1df9eb2ed5",
+                "fki_ko_sha256": "ff351ec61d70f1b9912546abdeceaba550b26166eb565c9b10b5291f168162ba",
+                "xnu_ko_sha256": "b679e9cb1ef5c446c11ed9244403974a4c0210fccb58fb39f2d29cc7eae13efb",
+                "modpost_missing_symvers_warnings": 0,
+                "runtime_archive_bytes": 51200,
+                "runtime_archive_sha256": "e62263a4dc87188ba9013a0183cb980c851f5fde5105bc2465ab1793f1816264",
+                "uname_r": "6.18.71-yingtian-lab-fki-pan",
+                "arm64_pan": True,
+                "cpus_1": {
+                    "waiting_dwell_s": 5.52,
+                    "alive_before_stop": True,
+                    "switches_final": 1008,
+                    "pan_panic_count": 0,
+                    "xnu_panic_count": 0,
+                    "stopped_by_host_seen": True,
+                    "insmod_rc": 0,
+                    "rmmod_xnu_rc": 0,
+                },
+                "cpus_2": {
+                    "cpu1_online": True,
+                    "waiting_dwell_s": 5.72,
+                    "alive_before_stop": True,
+                    "switches_final": 1086,
+                    "pan_panic_count": 0,
+                    "xnu_panic_count": 0,
+                    "stop_ack_count": 2,
+                    "insmod_rc": 0,
+                    "rmmod_xnu_rc": 0,
+                },
+                "linux_oops_count": 0,
+                "rmmod_fki_rc": 0,
+                "io_errors_vd": 0,
+            },
+            "va39_real_xnu_negative": {
+                "build_archive_sha256": "163b9627065e0b0ce6d5db815235aacd8a66cc0c35dacaf69202cd084b16cc3f",
+                "xnu_ko_sha256": "3550cf594f265936e4a9717f79cb915dd215313a56401b806db312730bde3ba1",
+                "runtime_archive_sha256": "66dac58a8bbb04db4da09492288fda683e352979a56d7815e9f059cfa9d75faf",
+                "uname_r": "6.18.71-yingtian-lab-fki-va39",
+                "insmod_xnu_rc": 1,
+                "errno": -95,
+                "darwin_banner_seen": False,
+                "linux_oops_count": 0,
+                "rmmod_fki_rc": 0,
+                "io_errors_vd": 0,
+            },
+            "virgl_devmem_and_hosted_tools": {
+                "icd_filename": "lvp_icd.json",
+                "device_name": "llvmpipe (LLVM 23.1.7, 128 bits)",
+                "rlimit_4096_archive_sha256": "7ca59fad100585a4e0ed04070ab9300d3c6fb5f06201323146aded6ed7b49389",
+                "rlimit_4096_test_virgl_rc": 2,
+                "rlimit_4096_failed_allocation": 1362,
+                "rlimit_16384_archive_sha256": "0a89c1c5931a13ecf8bc0421d8e57e23ec4c9c1f7dfdbcd39ea74b0ed02ea5cb",
+                "rlimit_16384_test_virgl_rc": 0,
+                "rlimit_16384_tests_passed": 15,
+                "device_memory_dmabuf_ok": True,
+                "more_blobs_ok": True,
+                "hosted_tools": {
+                    "xnu_vt_rc": 0,
+                    "xnu_vt_bytes": 80168,
+                    "xnu_vt_sha256": "61aa4cf043345aba9387af7ddb70cf45ce6adf3e2938c21f0e61d47afc39898c",
+                    "xnu_sound_play_rc": 0,
+                    "xnu_sound_play_bytes": 71280,
+                    "xnu_sound_play_sha256": "825607dc0d8f83997980f92ac22984889f5f639df9ec51e9fd2546c1524af255",
+                    "xnu_usb_rc": 0,
+                    "xnu_usb_bytes": 72992,
+                    "xnu_usb_sha256": "8e59d876ce8dcb838ac1dd87341355c9c4d6836aab9a1888d21c6460db160390",
+                },
+                "io_errors_vd": 0,
+            },
+            "micode_pkvm_4module_audit": {
+                "xring_pkvm_smmu_nvhe_guard": True,
+                "xring_smmu_o3_unguarded_el2_calls": 0,
+                "pkvm_console_nvhe_guard": False,
+                "pkvm_lib_nvhe_guard": False,
+                "xring_pkvm_display_nvhe_guard": False,
+                "dpu_build_ddk_hardcodes_veu_smmu": True,
+                "dpu_build_ddk_hard_depends_pkvm_display": True,
+                "dpu_sec_drm_and_tui_el2_calls": 0,
+            },
+        },
+    }
+
+
 def check_followup(report, project):
     builders = {
         "sleep-ab": _sleep_ab,
@@ -735,6 +847,7 @@ def check_followup(report, project):
         "ota-hardening": _ota_hardening,
         "xnulinux-618": _xnulinux_618,
         "unified-virgl": _unified_virgl,
+        "puredarwin-el1": _puredarwin_el1,
     }
     if project not in builders:
         raise ValueError(project)

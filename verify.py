@@ -15,7 +15,10 @@ REFRESH = json.loads((ROOT / "third_party/omarchy/refresh.json").read_text())
 FOLLOWUP = json.loads((ROOT / "third_party/omarchy/followup.json").read_text())
 DESKTOP_REPORTS = ("firstboot", "touch", "live", "bridge", "isolated", "session", "plugin")
 MOBILE_REPORTS = ("graphics", "power", "resume", "combined", "wsi")
-FOLLOWUP_REPORTS = ("sleep-ab", "peripherals", "venus-repro", "ota-hardening", "xnulinux-618", "unified-virgl")
+FOLLOWUP_REPORTS = (
+    "sleep-ab", "peripherals", "venus-repro", "ota-hardening",
+    "xnulinux-618", "unified-virgl", "puredarwin-el1",
+)
 TAGS = {
     "panel": ["touchscreen"], "near-product": ["touchscreen"], "same-id-usb": ["touchscreen"],
     "wrong-name": ["touchscreen"], "wrong-vendor": ["touchscreen"], "keyboard": ["keyboard"],

@@ -23,6 +23,7 @@ Run `python3 verify.py --followup` to validate these four normalized reports and
 | [ota-hardening.json](ota-hardening.json) | Compares dirty-journal `ext4` mounts, same-kernel and new-kernel HyperOS slot swaps, idempotent repeat boot and `loa-lpmap.py` bounds/backup fallbacks. |
 | [xnulinux-618.json](xnulinux-618.json) | Records zero-patch `fki.ko` (`20/20` + `9/9`) and `xnu.ko` (`kotest` `85/85`) builds on ARM64 Linux `6.18.71`, the `VA_BITS_39` negative control (`fki_window_l1 -> -95`), and `MiCode` `xring_smmu_o3`/`dpu_smmu` EL1 `nvhe` audit counts. |
 | [unified-virgl.json](unified-virgl.json) | Records the reproducible `virglrenderer` `7b0f9d6ad3a8` + `0001` + `0002` + rebased opcode-`39` build, `xnudrmd` `test-virgl`, and Hyprland `0.57.2` parity using the same exported binaries. |
+| [puredarwin-el1.json](puredarwin-el1.json) | Records the open-source PureDarwin `kc-free.bin` EL1 boot, `CONFIG_ARM64_PAN` A/B (`pcb.c:533` eliminated), `cpus=2` SMP with `stop_run=1`, real `xnu.ko` `VA_BITS_39` rejection (`-95`), `test-virgl` `15/15` (`lvp_icd.json` + `RLIMIT_NOFILE=16384`), 3 hosted tool builds, and the 4-module `MiCode` pKVM audit. |
 
 ## Additional regression check
 

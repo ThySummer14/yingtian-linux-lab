@@ -64,3 +64,22 @@ CPU-proxy limitations (`drmPrimeFDToHandle` / `create_blob` under `llvmpipe`, no
 - Verify whether XRING O3 ATF/TZ permits EL1 direct SMMUv3 MMIO writes when `CONFIG_XRING_PKVM_SMMU=n`.
 - Full XNU kernel collection boot (intentionally out of scope here; requires user-supplied OS assets).
 - Bare-metal `UniXNU` remains far higher effort than `xnulinux` because it must reimplement O3 UEFI, DPU, UFS, Mali v15 AM/AW0 (`IRQAW` `0xB6`), and Darwin `arm64e` PanVK v15.
+
+---
+
+## 5. Open-Source PureDarwin `kc-free.bin` EL1 Boot, `CONFIG_ARM64_PAN` A/B & SMP (`cpus=2`)
+
+Evidence: [puredarwin-el1.json](../evidence/puredarwin-el1.json) (using only `AFK-surf/xnulinux` release `v2026.12.8` `apple-kc-kit.tar.gz`, SHA-256 `e83df801...cc1c`, `kc-free.bin` `74,399,744` B, **zero Apple proprietary binaries**).
+
+| Case | Kernel Config | Verified Outcome |
+| --- | --- | --- |
+| `va48_no_pan_control` (`cpus=1`) | `6.18.71-yingtian-lab-fki` (`# CONFIG_ARM64_PAN is not set`) | Boots `Darwin Kernel Version 25.5.0`, `corecrypto` (Mbed TLS), `PureDarwin AMFI`, `XnuDrm`, `XnuShm`, `nfs`, `XnuChan`, `XnuEthernet`, `XnuCPU` to `Waiting on IOMedia Apple_HFS`, then panics at `2.32s` (`switches=116`): `context switch with PAN disabled @pcb.c:533` (`0` Linux Oops, clean `rmmod`). |
+| **`va48_with_pan_smp` (`cpus=1`)** | `6.18.71-yingtian-lab-fki-pan` (`CONFIG_ARM64_PAN=y`) | Sustains **`5.52s`** past `Waiting on` (`switches=1008`), **`0` XNU panic**, `echo 1 > stop_run` acked (`rc=0`), clean `rmmod xnu` + `rmmod fki`. |
+| **`va48_with_pan_smp` (`cpus=2` SMP)** | `6.18.71-yingtian-lab-fki-pan` (`CONFIG_ARM64_PAN=y`) | Brings **`cpu 1 online`** (`XnuCPU: CPU 0` + `CPU 1`), sustains **`5.72s`** past `Waiting on` (`switches=1086`), **`0` XNU panic**, **both CPUs** ack `stop_run=1`, clean `rmmod xnu` + `rmmod fki`. |
+| `va39_real_xnu_negative` (`cpus=1`) | `6.18.71-yingtian-lab-fki-va39` (`PGTABLE_LEVELS=3`) | Real `xnu.ko` + `kc-free.bin` rejected at `fki_window_l1()` (`-95` `-EOPNOTSUPP`, `darwin_banner_seen: false`, `0` Linux Oops). |
+
+Additional findings captured in [puredarwin-el1.json](../evidence/puredarwin-el1.json):
+- **Live `test-virgl` `15/15` with `lavapipe`**: Arch `vulkan-swrast` installs `/usr/share/vulkan/icd.d/lvp_icd.json` (not `lvp_icd.aarch64.json`). With `rlim_max=4096`, `more blobs than 1024 descriptors` hits `dma_buf_size -1` at allocation `1362` (`1362 × 3 = 4086` FDs); raising `RLIMIT_NOFILE` hard limit to `16384` passes **`15/15` (`rc=0`)**, including live `/dmabuf:` `device memory`. Deploy `xnudrmd` with `LimitNOFILE=16384` or higher.
+- **Hosted Linux tools**: `xnu-vt` (`80,168` B), `xnu-sound-play` (`71,280` B) and `xnu-usb` (`72,992` B) all build cleanly (`rc=0`).
+- **Complete 4-module `MiCode` pKVM audit**: `pkvm_console`, `pkvm_lib`, and `xring_pkvm_display` lack `is_protected_kvm_enabled()` guards; `dpu/BUILD.ddk:201,230` hardcodes `-DCONFIG_DPU_VEU_SMMU_ENABLE` and hard-depends on `xring_pkvm_display`, while `dpu_sec_drm.c` and `dpu_tui.c` contain `0` EL2/HVC calls.
+- **Remaining limits**: no HFS+ root disk (`pd.img`) was attached (stops at `Waiting on IOMedia Apple_HFS`), and retail `yingtian` hardware remains untested.

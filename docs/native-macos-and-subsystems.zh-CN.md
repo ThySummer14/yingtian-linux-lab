@@ -60,3 +60,22 @@ CPU `llvmpipe` 代理下既有的 `drmPrimeFDToHandle` / `create_blob` 限制与
 - 核实玄戒 O3 ATF/TZ 在 `CONFIG_XRING_PKVM_SMMU=n` 下是否允许 EL1 直接读写 SMMUv3 寄存器。
 - 完整 XNU 内核集合启动不在本仓库范围内（需用户自备合法系统镜像）。
 - 裸机 `UniXNU` 需重写 O3 UEFI、DPU、UFS、Mali v15 AM/AW0（`IRQAW` `0xB6`）与 Darwin `arm64e` PanVK v15，工程投入显著高于 `xnulinux`。
+
+---
+
+## 5. 纯开源 PureDarwin `kc-free.bin` EL1 原生启动、`CONFIG_ARM64_PAN` A/B 与双核 SMP
+
+数据凭证：[puredarwin-el1.json](../evidence/puredarwin-el1.json)（仅使用 `AFK-surf/xnulinux` `v2026.12.8` `apple-kc-kit.tar.gz`，SHA-256 `e83df801...cc1c`，`kc-free.bin` `74,399,744` B，**零 Apple 专有文件**）。
+
+| 对照用例 | 内核配置 | 实测结果 |
+| --- | --- | --- |
+| `va48_no_pan_control`（`cpus=1`） | `6.18.71-yingtian-lab-fki`（`# CONFIG_ARM64_PAN is not set`） | 启动 `Darwin Kernel Version 25.5.0`、`corecrypto`、`PureDarwin AMFI`、`XnuDrm`/`Shm`/`Chan`/`Ethernet`/`CPU` 至 `Waiting on IOMedia Apple_HFS`，`2.32s`（`switches=116`）触发 `pcb.c:533`（`0` Linux Oops，正常卸载）。 |
+| **`va48_with_pan_smp`（`cpus=1`）** | `6.18.71-yingtian-lab-fki-pan`（`CONFIG_ARM64_PAN=y`） | 在 `Waiting on` 后持续存活 **`5.52s`**（`switches=1008`），**`0` `XNU panic`**，`stop_run=1` 优雅停机，`rmmod xnu`/`fki` 均 `rc=0`。 |
+| **`va48_with_pan_smp`（`cpus=2` SMP）** | `6.18.71-yingtian-lab-fki-pan`（`CONFIG_ARM64_PAN=y`） | **`cpu 1 online`**（`XnuCPU` CPU 0 + CPU 1），持续存活 **`5.72s`**（`switches=1086`），**`0` `XNU panic`**，**双核均响应 `stop_run=1`**，`rmmod xnu`/`fki` 均 `rc=0`。 |
+| `va39_real_xnu_negative`（`cpus=1`） | `6.18.71-yingtian-lab-fki-va39`（`PGTABLE_LEVELS=3`） | 真实 `xnu.ko` + `kc-free.bin` 在 `fki_window_l1()` 精确返回 `-95`（`-EOPNOTSUPP`），`darwin_banner_seen=false`，`0` Linux Oops。 |
+
+同批补充核验结果：
+- **`test-virgl` 真实 `lavapipe` `15/15` 全绿**：Arch `vulkan-swrast` ICD 文件名为 `/usr/share/vulkan/icd.d/lvp_icd.json`；默认 `rlim_max=4096` 时 `more blobs` 在第 `1362` 次分配触顶 `dma_buf_size -1`（`1362 × 3 = 4086` FDs），提至 `16384` 后 **`15/15` `rc=0`**（建议 `xnudrmd` 单元设 `LimitNOFILE=16384`）。
+- **宿主工具**：`xnu-vt`（`80,168` B）、`xnu-sound-play`（`71,280` B）、`xnu-usb`（`72,992` B）全部 `rc=0`。
+- **完整 4 模块 pKVM 审计**：`pkvm_console`、`pkvm_lib` 与 `xring_pkvm_display` 均无 `is_protected_kvm_enabled()` 保护；`dpu/BUILD.ddk:201,230` 硬编码 `-DCONFIG_DPU_VEU_SMMU_ENABLE` 并硬依赖 `xring_pkvm_display`，`dpu_sec_drm.c` / `dpu_tui.c` 为 `0` EL2/HVC 调用。
+- **边界**：尚未挂载 HFS+ 根盘（`pd.img`），也未在零售 `yingtian` 真机验证。
