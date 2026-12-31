@@ -19,32 +19,73 @@ cleanup_test() {
   done
 }
 trap cleanup_test EXIT
-Hyprland --config "$HOME/.config/hypr/hyprland.lua" > /out/hypr.log 2>&1 &
+results=/out
+if [[ $PHASE == session ]]; then
+    results="$XDG_RUNTIME_DIR/checks"
+    mkdir "$results"
+fi
+Hyprland --config "$HOME/.config/hypr/hyprland.lua" > "$results"/hypr.log 2>&1 &
 wm=$!
 for _ in {1..120}; do
-    kill -0 "$wm" || { tail -12 /out/hypr.log; exit 1; }
+    kill -0 "$wm" || { tail -12 "$results"/hypr.log; exit 1; }
     sock=$(find "$XDG_RUNTIME_DIR" -maxdepth 1 -name 'wayland-*' -type s -print -quit)
     [[ -n "$sock" ]] && break
     sleep .1
 done
-[[ -n ${sock:-} ]] || { tail -12 /out/hypr.log; exit 1; }
+[[ -n ${sock:-} ]] || { tail -12 "$results"/hypr.log; exit 1; }
 export WAYLAND_DISPLAY=${sock##*/}
 sleep .6
-hyprctl -j instances > /out/instances.json
+hyprctl -j instances > "$results"/instances.json
 export HYPRLAND_INSTANCE_SIGNATURE
-HYPRLAND_INSTANCE_SIGNATURE=$(jq -er '.[0].instance' /out/instances.json)
-hyprctl configerrors >/out/configerrors.txt
-if grep -q '[^[:space:]]' /out/configerrors.txt; then cat /out/configerrors.txt; exit 1; fi
-hyprctl -j devices > /out/hypr-devices.json
-hyprctl -j version > /out/version.json
-foot --title=TouchDemo /usr/bin/sleep 90 > /out/foot.log 2>&1 &
+HYPRLAND_INSTANCE_SIGNATURE=$(jq -er '.[0].instance' "$results"/instances.json)
+hyprctl configerrors >"$results"/configerrors.txt
+if grep -q '[^[:space:]]' "$results"/configerrors.txt; then cat "$results"/configerrors.txt; exit 1; fi
+hyprctl -j devices > "$results"/hypr-devices.json
+hyprctl -j version > "$results"/version.json
+foot --title=TouchDemo /usr/bin/sleep 90 > "$results"/foot.log 2>&1 &
 client=$!
 for _ in {1..70}; do
     wid=$(hyprctl -j clients | jq -r --argjson pid "$client" '.[] | select(.pid == $pid) | .address')
     [[ -n $wid ]] && break
     sleep .1
 done
-[[ -n $wid ]] || { cat /out/foot.log; hyprctl -j clients; exit 1; }
+[[ -n $wid ]] || { cat "$results"/foot.log; hyprctl -j clients; exit 1; }
+finish_desktop() {
+    # A successful swipe does not prove that the compositor can shut down.
+    if [[ -n ${helper:-} ]]; then
+        kill "$helper"
+        wait "$helper" || [[ $? == 143 ]]
+        unset helper
+    fi
+    hyprctl dispatch 'hl.dsp.exit()' > "$results"/exit-command.txt
+    for _ in {1..80}; do
+        kill -0 "$wm" 2>/dev/null || break
+        sleep .05
+    done
+    if kill -0 "$wm" 2>/dev/null; then echo "Timed out closing the compositor"; exit 1; fi
+    status=0
+    wait "$wm" || status=$?
+    unset wm
+    echo "$status" >"$results"/exit-status.txt
+    echo "Hyprland exit=$status"
+    # Save a nonzero plugin exit for the host to report after running both controls.
+    # A completed measurement here is separate from the process exit under test.
+    if [[ $PHASE != plugin && $PHASE != unbound ]]; then [[ $status == 0 ]]; fi
+}
+
+if [[ $PHASE == session ]]; then
+    [[ ! -r $SCREEN_NODE && ! -w $SCREEN_NODE ]]
+    printf '%s\n' "$WAYLAND_DISPLAY" "$wid" >"$results/desktop"
+    touch "$results/ready"
+    for _ in {1..1500}; do
+        kill -0 "$wm" "$client"
+        [[ -f $results/done ]] && break
+        sleep .05
+    done
+    [[ -f $results/done ]]
+    finish_desktop
+    exit 0
+fi
 if [[ $PHASE == isolated ]]; then
     [[ ! -r $SCREEN_NODE && ! -w $SCREEN_NODE ]]
     touch "$XDG_RUNTIME_DIR/split-request"
@@ -117,23 +158,4 @@ if [[ $PHASE == isolated ]]; then
     state stopped
     [[ $current == 1 && $window == 2 ]]
 fi
-# A successful swipe does not prove that the compositor can shut down.
-if [[ -n ${helper:-} ]]; then
-    kill "$helper"
-    wait "$helper" || [[ $? == 143 ]]
-    unset helper
-fi
-hyprctl dispatch 'hl.dsp.exit()' > /out/exit-command.txt
-for _ in {1..80}; do
-    kill -0 "$wm" 2>/dev/null || break
-    sleep .05
-done
-if kill -0 "$wm" 2>/dev/null; then echo "Timed out closing the compositor"; exit 1; fi
-status=0
-wait "$wm" || status=$?
-unset wm
-echo "$status" >/out/exit-status.txt
-echo "Hyprland exit=$status"
-# Save a nonzero plugin exit for the host to report after running both controls.
-# A completed measurement here is separate from the process exit under test.
-if [[ $PHASE != plugin && $PHASE != unbound ]]; then [[ $status == 0 ]]; fi
+finish_desktop

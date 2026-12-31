@@ -22,13 +22,13 @@ python3 vm/experiment.py core
 
 The first command prepares a Debian bootstrap kernel and a minimal Arch Linux ARM root archive from [pinned inputs](../vm/inputs.lock.json). No Linux filesystem is extracted onto the host. The next two commands compile [Linux 6.18.71](../kernel/inputs.json) inside the bootstrap guest. Each build uses a newly created, zero-checked 5 GiB scratch disk. The target is the generic QEMU virt machine.
 
-The final command runs nine separate guests. It prints a directory under `.work/results/run-…`. To recheck that specific folder, pass its printed path to `python3 verify.py`. For example, replace `RUN_DIRECTORY` in the following command.
+The final command runs ten separate guests. It prints a directory under `.work/results/run-…`. To recheck that specific folder, pass its printed path to `python3 verify.py`. For example, replace `RUN_DIRECTORY` in the following command.
 
 ```sh
 python3 verify.py RUN_DIRECTORY
 ```
 
-Individual comparisons can be repeated with `python3 vm/experiment.py firstboot`, `touch`, `live`, `bridge` or `isolated`. Each validates its own measurements. To regenerate one JSON file from its existing raw result, use `python3 vm/report.py RUN_DIRECTORY live`, substituting the desired comparison name. Use `python3 verify.py` without a path for the repository's saved set.
+Individual comparisons can be repeated with `python3 vm/experiment.py firstboot`, `touch`, `live`, `bridge`, `isolated` or `session`. Each validates its own measurements. To regenerate one JSON file from its existing raw result, use `python3 vm/report.py RUN_DIRECTORY live`, substituting the desired comparison name. Use `python3 verify.py` without a path for the repository's saved set.
 
 ## What the core run checks
 
@@ -74,6 +74,10 @@ The same test runs behind another Hyprland, once without extra groups and once w
 
 The [isolated experiment](isolated.md) uses the follow-up sources with a dedicated test identity for the raw reader. The session dispatcher has no direct panel access. The guest checks the four-code pipe, real workspace changes in every rotation and a final swipe after shutdown of the reader.
 
+### 6. Lock and account handoff
+
+The [session experiment](lifecycle.md) adds a controlled Wayland lock client, two successive desktop accounts and a guard for fingers held across reader startup. The guest uses its own Wayland scanner and compiler with the bundled [lock notification protocol](../third_party/hyprland-protocols/hyprland-lock-notify-v1.xml). It records 27 samples and seven independent channels. No host session or authentication service is involved.
+
 ## Optional Hyprgrass comparison
 
 ```sh
@@ -85,7 +89,7 @@ Run this after the kernel builds. It adds the [pinned sources and build tools](.
 
 **Known failure.** The plugin command returns nonzero after saving both measurements. We observed Hyprland exit status 139 on a normal exit request with the plugin loaded, including without the [four gesture bindings](../plugin/bind.lua). Both controls deny direct access to the panel for the session probe, and the evdev helper is absent. With bindings, all 16 swipe outcomes were correct. The crash's cause and relevance to hardware are unknown. A compositor plugin runs in the trusted compositor process. Its privileges differ from those of a separate helper.
 
-`python3 vm/experiment.py all` runs the nine core guests followed by these two optional guests and propagates the shutdown failure. `verify.py` checks archived evidence and prints the failure explicitly. A zero exit from the verifier indicates consistent records. The plugin shutdown remains a separate failure.
+`python3 vm/experiment.py all` runs the ten core guests followed by these two optional guests and propagates the shutdown failure. `verify.py` checks archived evidence and prints the failure explicitly. A zero exit from the verifier indicates consistent records. The plugin shutdown remains a separate failure.
 
 ## If a run stops
 

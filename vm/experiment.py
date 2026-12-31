@@ -12,13 +12,15 @@ from run import acceleration, blank_file, boot
 ROOT = HERE.parent
 PHASES = {"firstboot": ("novt", "vt"), "touch": ("baseline", "devices", "refresh"),
           "live": ("liveold", "livenew"), "bridge": ("bridge",), "isolated": ("isolated",),
-          "plugin": ("unbound", "plugin")}
+          "session": ("session",), "plugin": ("unbound", "plugin")}
 SCRIPTS = {
     "firstboot": ("start.sh", "result.sh", "marker.sh", "seat.c"),
     "plugin": ("build.sh", "bind.lua"),
     "bridge": ("window.c", "bridge.py"),
     "live": ("install.sh", "devices.py", "probe.py"),
     "isolated": ("install.sh", "devices.py", "probe.py", "desktop.sh", "rotate.py", "channel.py", "split_test.py"),
+    "session": ("install.sh", "devices.py", "probe.py", "desktop.sh", "channel.py", "split_test.py",
+                "session_trial.py", "contacts.py", "lock_fixture.c"),
     "touch": ("install.sh", "devices.py", "probe.py", "desktop.sh", "rotate.py"),
 }
 
@@ -40,7 +42,7 @@ def pack(folder, project):
             add(HERE / "guest/desktop-init.sh", "guest/start.sh")
             add(ROOT / "touch/inputs.py", "guest/inputs.py")
         for fname in SCRIPTS[project]:
-            add(ROOT / ("touch" if project in ("live", "isolated") else project) / fname, "guest/" + fname)
+            add(ROOT / ("touch" if project in ("live", "isolated", "session") else project) / fname, "guest/" + fname)
         add(WORK / "src/omarchy.tar.gz", "omarchy.tar.gz", LOCK["omarchy"]["sha256"])
         group, dst = ("login", "packages") if project == "firstboot" else ("edge", "desktop")
         for name, digest in LOCK[group].items():
@@ -56,7 +58,11 @@ def pack(folder, project):
                 add(ROOT / "touch" / name, "guest/" + name)
         if project == "live":
             add(ROOT / "session_check.py", "guest/session_check.py")
-        if project in ("touch", "live", "isolated"):
+        if project == "session":
+            protocols = ROOT / "third_party/hyprland-protocols"
+            lock = json.loads((protocols / "source.json").read_text())
+            add(protocols / "hyprland-lock-notify-v1.xml", "guest/lock-notify.xml", lock["sha256"])
+        if project in ("touch", "live", "isolated", "session"):
             if REFRESH["parent"] != LOCK["candidate"]["commit"]:
                 raise ValueError("Expected the original contribution as the parent")
             for pr, change in [("26041", LOCK["candidate"]), ("26044", REFRESH)]:
@@ -94,7 +100,8 @@ def experiment(folder, project, accel):
         config = (image_dir / "virt.generated.config").read_text().splitlines()
         if ("CONFIG_VT=y" in config) != (phase == "vt"):
             raise ValueError("Unexpected VT setting for " + phase)
-        boot(lab, phase, accel, 300, image_dir=image_dir, output_mib=16, panel=project in ("touch", "plugin", "isolated"))
+        boot(lab, phase, accel, 300, image_dir=image_dir, output_mib=16,
+             panel=project in ("touch", "plugin", "isolated", "session"))
     manifest = {"inputs": sources, "artifacts": images}
     (lab / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
     (lab / "input.tar").unlink()
@@ -110,7 +117,7 @@ def main():
     folder = Path(tempfile.mkdtemp(prefix="run-", dir=results))
     print("Run directory", folder, flush=True)
     from report import summarize
-    projects = {"core": ["firstboot", "touch", "live", "bridge", "isolated"], "all": list(PHASES)}.get(args.case, [args.case])
+    projects = {"core": [p for p in PHASES if p != "plugin"], "all": list(PHASES)}.get(args.case, [args.case])
     for project in projects:
         experiment(folder, project, accel)
         summarize(folder, project)

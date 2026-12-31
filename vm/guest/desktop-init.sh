@@ -6,7 +6,7 @@ grep -qw 'yingtian_lab=1' /proc/cmdline
 [[ $(cat /sys/block/vda/serial) == lab-arch && $(cat /sys/block/vdb/serial) == lab-input ]]
 [[ $(cat /sys/block/vdc/serial) == lab-home && $(cat /sys/block/vdd/serial) == lab-output ]]
 [[ $(stat -f -c %T /) == tmpfs ]]
-grep -Eq ' phase=(baseline|devices|refresh|liveold|livenew|isolated|bridge|plugin|unbound)( |$)' /proc/cmdline
+grep -Eq ' phase=(baseline|devices|refresh|liveold|livenew|isolated|session|bridge|plugin|unbound)( |$)' /proc/cmdline
 mkdir -p /out
 finish_trial() {
     trap - EXIT
@@ -56,7 +56,7 @@ apply_change() {
 }
 case $phase in
     devices|liveold) apply_change 26041 ;;
-    refresh|livenew|isolated) apply_change 26041; apply_change 26044 ;;
+    refresh|livenew|isolated|session) apply_change 26041; apply_change 26044 ;;
 esac
 if [[ $phase == plugin || $phase == unbound ]]; then
     plain bash /lab/guest/build.sh >/out/build.log 2>&1 || { tail -18 /out/build.log; exit 1; }
@@ -72,6 +72,15 @@ systemd-hwdb update --usr
 /usr/lib/systemd/systemd-udevd --daemon
 udevadm trigger --action=add || :
 udevadm settle -t 5
+if [[ $phase == session ]]; then
+    xml=/usr/share/wayland-protocols/staging/ext-session-lock/ext-session-lock-v1.xml
+    wayland-scanner client-header "$xml" /run/ext-session-lock.h
+    wayland-scanner private-code "$xml" /run/ext-session-lock.c
+    wayland-scanner client-header /lab/guest/lock-notify.xml /run/lock-notify.h
+    wayland-scanner private-code /lab/guest/lock-notify.xml /run/lock-notify.c
+    gcc -O2 -Wall -Werror -I/run /lab/guest/lock_fixture.c /run/ext-session-lock.c /run/lock-notify.c \
+        -lwayland-client -o /run/lock-fixture
+fi
 if [[ $phase == bridge ]]; then
     xml=/usr/share/wayland-protocols/stable/xdg-shell/xdg-shell.xml
     wayland-scanner client-header "$xml" /run/xdg-shell.h

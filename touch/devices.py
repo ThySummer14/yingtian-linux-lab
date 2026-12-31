@@ -12,7 +12,7 @@ from inputs import check_guest, create, ev, run, UInput, AbsInfo
 check_guest()
 plugin = os.environ["PHASE"] in ("plugin", "unbound")
 phase = os.environ["PHASE"]
-isolated = phase == "isolated"
+isolated = phase in ("isolated", "session")
 live = phase in ("liveold", "livenew")
 patched = isolated or live or phase in ("devices", "refresh")
 out = Path("/out")
@@ -100,7 +100,7 @@ def inspect(tag, devices):
             assert (row["group"], row["mode"]) == ("input", "0o660"), row
 
 
-def swipe(touch, count, step, orientation=0):
+def press(touch, count):
     touch.write(ev.EV_KEY, ev.BTN_TOUCH, 1)
     for i in range(count):
         for code, value in ((ev.ABS_MT_SLOT, i), (ev.ABS_MT_TRACKING_ID, 80+i),
@@ -109,6 +109,9 @@ def swipe(touch, count, step, orientation=0):
             touch.write(ev.EV_ABS, code, value)
     touch.syn()
     time.sleep(.12)
+
+
+def slide_and_lift(touch, count, step, orientation=0):
     for frame in range(1, 6):
         for i in range(count):
             touch.write(ev.EV_ABS, ev.ABS_MT_SLOT, i)
@@ -125,6 +128,11 @@ def swipe(touch, count, step, orientation=0):
         touch.write(ev.EV_ABS, ev.ABS_MT_TRACKING_ID, -1)
     touch.syn()
     time.sleep(.45)
+
+
+def swipe(touch, count, step, orientation=0):
+    press(touch, count)
+    slide_and_lift(touch, count, step, orientation)
 
 
 if not plugin:
@@ -159,6 +167,10 @@ with create(0x0050, "touch") as screen:
     try:
         runtime = Path(os.environ["XDG_RUNTIME_DIR"])
         env = dict(os.environ, SCREEN_NODE=screen.device.path)
+        if phase == "session":
+            from session_trial import exercise
+            exercise(env, screen, press, slide_and_lift, swipe)
+            raise SystemExit(0)
         groups = "render,video,omarchy-touch" if patched else "render,video"
         if isolated:
             from split_test import channel

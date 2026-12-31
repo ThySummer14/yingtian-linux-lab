@@ -109,3 +109,41 @@ class FalsificationTests(unittest.TestCase):
         def change(r):
             r["isolated"]["actions"][-1] = "stopped 2 2"
         self.reject("isolated", change)
+
+    def test_starting_while_locked_needs_the_initial_notification(self):
+        self.reject("session", lambda r: r["session"]["observers"]["during-lock"].pop(0))
+
+    def test_hidden_reader_is_a_failure_even_if_the_window_does_not_move(self):
+        def keep_reading(r):
+            next(m for m in r["session"]["checks"] if m["step"] == "locked-three")["reader"] = True
+        self.reject("session", keep_reading)
+
+    def test_inactive_channel_must_release_the_panel(self):
+        def keep_open(r):
+            next(m for m in r["session"]["checks"] if m["step"] == "external-locked")["panel_fds"] = 1
+        self.reject("session", keep_open)
+
+    def test_control_must_actually_move_the_workspace(self):
+        def no_control(r):
+            next(m for m in r["session"]["checks"] if m["step"] == "continued-control")["focus"] = 1
+        self.reject("session", no_control)
+
+    def test_lock_or_eof_must_wake_the_reader(self):
+        for name in ("notify", "handoff", "clear"):
+            def manual_stop(r):
+                channel = next(c for c in r["session"]["channels"] if c["name"] == name)
+                channel["reader"].remove("watch-ended")
+            with self.subTest(name=name):
+                self.reject("session", manual_stop)
+
+    def test_reusing_previous_pipe_is_a_failure(self):
+        self.reject("session", lambda r: r["session"]["distinct"].update(pipe=6))
+
+    def test_old_contact_cannot_be_dispatched_to_new_identity(self):
+        def stale(r):
+            channel = next(c for c in r["session"]["channels"] if c["name"] == "handoff")
+            channel["dispatch"].insert(2, "3")
+        self.reject("session", stale)
+
+    def test_missing_ipc_cannot_be_reported_as_a_successful_start(self):
+        self.reject("session", lambda r: r["session"]["missing_ipc"].update(admitted=True))

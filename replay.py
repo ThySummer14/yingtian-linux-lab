@@ -9,6 +9,8 @@ import selectors
 import struct
 from types import SimpleNamespace
 
+from touch.contacts import fresh_tracker
+
 SOURCES = Path(__file__).resolve().parent / "third_party/omarchy"
 SHA = {
     "before": "e33fc9aceb7b074088bedbbf4c3d0bb0fa8064d14c278dd2c78dc8ac80dac836",
@@ -126,6 +128,63 @@ def swipe(transform, fingers, direction="left", distance=40000):
         yield frame + [event(CODES.SYN_REPORT, kind=CODES.EV_SYN)]
 
 
+def snapshot(fingers):
+    """Emulate a complete type-B slot snapshot in the pinned helper's buffer."""
+    def copy_slots(fd, request, buf, mutate):
+        require(fd == -1 and len(buf) == 44 and mutate, "Expected ten simulated slots")
+        axis, = struct.unpack_from("I", buf)
+        values = {
+            CODES.ABS_MT_TRACKING_ID: [80 + i if i < fingers else -1 for i in range(10)],
+            CODES.ABS_MT_POSITION_X: [55000 + 31000 * i for i in range(10)],
+            CODES.ABS_MT_POSITION_Y: [175000] * 10,
+        }
+        struct.pack_into("10i", buf, 4, *values[axis])
+    return copy_slots
+
+
+def replay_restart():
+    """Compare a continued swipe with a new one on exactly the same frames."""
+    panel = Panel(True)
+    panel.fd = -1
+    api = load("after", panel)
+    calls, states = [], []
+    guarded = fresh_tracker(api["TouchTracker"], states.append)
+    now = 1.0
+    api.update(time=SimpleNamespace(monotonic=lambda: now),
+               dispatch_gesture=lambda *gesture: calls.append(gesture))
+
+    def feed(tracker, frames):
+        nonlocal now
+        for frame in frames:
+            now += .08
+            panel.frames = frame
+            tracker.process_events()
+
+    cases = 0
+    for turn in range(4):
+        api["read_display_transform"] = lambda: turn
+        for count in (3, 4):
+            api["fcntl"].ioctl = snapshot(count)
+            for direction in ("left", "right"):
+                want = [(count, direction)]
+                full = list(swipe(turn, count, direction))
+                # The first move arrives without a new contact-down event.
+                small = list(swipe(turn, count, direction, 5000))[1]
+                continued = [small, *full[1:]]
+                calls.clear()
+                states.clear()
+                feed(api["TouchTracker"](panel), continued)
+                require(calls == want, ("missing positive control", turn, count, direction))
+                calls.clear()
+                tracker = guarded(panel)
+                feed(tracker, continued)
+                require(not calls and states == ["waiting", "released"], (calls, states))
+                feed(tracker, full)
+                require(calls == want, ("lost first fresh gesture", turn, count, direction))
+                cases += 1
+    return cases
+
+
 def replay():
     matrix = {}
     for revision in ("before", "after"):
@@ -172,4 +231,5 @@ if __name__ == "__main__":
     for scenario, count in result["trackers"].items():
         print(f"{scenario:<20} {count} tracker(s)")
     print(f'PASS  {len(result["swipes"])} dispatches and {len(result["suppressed"])} no-action cases')
+    print(f"PASS  {replay_restart()} restart comparisons with a held swipe and the next fresh gesture")
     print("Offline replay, synthetic frames. Nothing was sent to a desktop.")

@@ -18,7 +18,7 @@ python3 verify.py
 python3 -m unittest discover -s tests
 ```
 
-- `replay.py` runs selected functions from two pinned gesture helpers with synthetic frames. Expect **16 dispatches and 16 no-action cases**. Only the patched helper discovers a read-only device.
+- `replay.py` runs selected functions from two pinned gesture helpers with synthetic frames. Expect **16 dispatches, 16 no-action cases and 16 restart comparisons**. Only the patched helper discovers a read-only device.
 - `verify.py` checks the saved VM measurements, including a known Hyprgrass shutdown failure. It does not boot a VM. The tests alter copies of the reports to make sure a missing control or a wrong result is caught.
 - [Run the VM experiments](docs/vm.md) to generate new evidence on a supported ARM64 host.
 
@@ -43,6 +43,10 @@ The [touch experiment](evidence/touch.json) checks an existing owner, a provisio
 
 In the [isolated reader experiment](docs/isolated.md), one unprivileged process reads a synthetic touchscreen and sends only four permitted action codes to a separate desktop process. The ordinary account cannot open the panel directly. All **16/16** horizontal gestures still work. Stopping the reader also stops dispatch, and the desktop exits normally. [The measurements](evidence/isolated.json) cover this test session only. A real deployment still needs lock, session switching and wake-up handling. This is a lab response to the [upstream review](https://github.com/omacom/omarchy/pull/26044#issuecomment-8250302055).
 
+## If three fingers are already down, should a restart switch workspaces?
+
+In the [session experiment](docs/lifecycle.md), continuing a swipe after reader startup changed workspace 1 to 2. Waiting for all old touches to lift suppressed the motion and preserved the next fresh gesture. The test also covers a planned lock, a second lock triggered separately, a lost observer and two successive accounts. [The report](evidence/session.json) records open panel descriptors and both workspace numbers at 27 checkpoints. A listener can react to a completed lock. A trusted pre-lock signal is still needed to stop before the transition.
+
 ## Other findings
 
 | Question | Measured outcome |
@@ -58,3 +62,5 @@ Already have a Linux session on the tablet? The optional [read-only session chec
 ## Provenance
 
 Bundled Omarchy material retains its [original license](third_party/omarchy/LICENSE). [Fixture provenance](third_party/omarchy/README.md) lists exact revisions. The large downloads, local test logs and VM disks stay in `.work/` and are excluded from Git.
+
+The [Hyprland lock notification XML](third_party/hyprland-protocols/hyprland-lock-notify-v1.xml) retains its BSD 3-Clause notice. Its [source revision and digest](third_party/hyprland-protocols/source.json) are pinned separately.

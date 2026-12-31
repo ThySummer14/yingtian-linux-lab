@@ -1,0 +1,842 @@
+{
+  "project": "session",
+  "target": "aarch64 virt",
+  "base": "854aa42cf152c425b29e6eb726f00012027e9c99",
+  "phases": {
+    "session": {
+      "protocol": [
+        "locked+frame",
+        "release-roundtrip",
+        "locked+frame",
+        "release-roundtrip"
+      ],
+      "observers": {
+        "early": [
+          "subscribed",
+          "locked",
+          "unlocked",
+          "locked",
+          "unlocked"
+        ],
+        "during-lock": [
+          "locked",
+          "subscribed",
+          "unlocked",
+          "locked",
+          "unlocked"
+        ],
+        "second": [
+          "subscribed",
+          "closed"
+        ],
+        "reconnected": [
+          "subscribed",
+          "display-closed"
+        ]
+      },
+      "desktops": [
+        {
+          "user": "nobody",
+          "runtime_isolated": true,
+          "hyprland": "0.57.2",
+          "hyprland_commit": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947",
+          "config_errors": false,
+          "exit": 0
+        },
+        {
+          "user": "observer",
+          "runtime_isolated": true,
+          "hyprland": "0.57.2",
+          "hyprland_commit": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947",
+          "config_errors": false,
+          "exit": 0
+        }
+      ],
+      "checks": [
+        {
+          "step": "control-before",
+          "user": "nobody",
+          "probe": 1,
+          "lock_flag": false,
+          "reader": false,
+          "panel_fds": 0,
+          "focus": 1,
+          "window": 1
+        },
+        {
+          "step": "continued-control",
+          "user": "nobody",
+          "probe": 1,
+          "lock_flag": false,
+          "reader": true,
+          "panel_fds": 1,
+          "focus": 2,
+          "window": 1
+        },
+        {
+          "step": "return-control",
+          "user": "nobody",
+          "probe": 1,
+          "lock_flag": false,
+          "reader": true,
+          "panel_fds": 1,
+          "focus": 1,
+          "window": 1
+        },
+        {
+          "step": "guard-before",
+          "user": "nobody",
+          "probe": 1,
+          "lock_flag": false,
+          "reader": false,
+          "panel_fds": 0,
+          "focus": 1,
+          "window": 1
+        },
+        {
+          "step": "continued-guard",
+          "user": "nobody",
+          "probe": 1,
+          "lock_flag": false,
+          "reader": true,
+          "panel_fds": 1,
+          "focus": 1,
+          "window": 1
+        },
+        {
+          "step": "fresh-move",
+          "user": "nobody",
+          "probe": 1,
+          "lock_flag": false,
+          "reader": true,
+          "panel_fds": 1,
+          "focus": 2,
+          "window": 2
+        },
+        {
+          "step": "locked",
+          "user": "nobody",
+          "probe": 0,
+          "lock_flag": true,
+          "reader": false,
+          "panel_fds": 0,
+          "focus": 2,
+          "window": 2
+        },
+        {
+          "step": "locked-three",
+          "user": "nobody",
+          "probe": 0,
+          "lock_flag": true,
+          "reader": false,
+          "panel_fds": 0,
+          "focus": 2,
+          "window": 2
+        },
+        {
+          "step": "locked-four",
+          "user": "nobody",
+          "probe": 0,
+          "lock_flag": true,
+          "reader": false,
+          "panel_fds": 0,
+          "focus": 2,
+          "window": 2
+        },
+        {
+          "step": "before-release",
+          "user": "nobody",
+          "probe": 0,
+          "lock_flag": true,
+          "reader": false,
+          "panel_fds": 0,
+          "focus": 2,
+          "window": 2
+        },
+        {
+          "step": "resume-before",
+          "user": "nobody",
+          "probe": 1,
+          "lock_flag": false,
+          "reader": false,
+          "panel_fds": 0,
+          "focus": 2,
+          "window": 2
+        },
+        {
+          "step": "continued-unlock",
+          "user": "nobody",
+          "probe": 1,
+          "lock_flag": false,
+          "reader": true,
+          "panel_fds": 1,
+          "focus": 2,
+          "window": 2
+        },
+        {
+          "step": "fresh-switch",
+          "user": "nobody",
+          "probe": 1,
+          "lock_flag": false,
+          "reader": true,
+          "panel_fds": 1,
+          "focus": 1,
+          "window": 2
+        },
+        {
+          "step": "notify-before",
+          "user": "nobody",
+          "probe": 1,
+          "lock_flag": false,
+          "reader": false,
+          "panel_fds": 0,
+          "focus": 1,
+          "window": 2
+        },
+        {
+          "step": "before-external-lock",
+          "user": "nobody",
+          "probe": 1,
+          "lock_flag": false,
+          "reader": true,
+          "panel_fds": 1,
+          "focus": 2,
+          "window": 2
+        },
+        {
+          "step": "external-locked",
+          "user": "nobody",
+          "probe": 0,
+          "lock_flag": true,
+          "reader": false,
+          "panel_fds": 0,
+          "focus": 2,
+          "window": 2
+        },
+        {
+          "step": "external-swipe",
+          "user": "nobody",
+          "probe": 0,
+          "lock_flag": true,
+          "reader": false,
+          "panel_fds": 0,
+          "focus": 2,
+          "window": 2
+        },
+        {
+          "step": "external-before-release",
+          "user": "nobody",
+          "probe": 0,
+          "lock_flag": true,
+          "reader": false,
+          "panel_fds": 0,
+          "focus": 2,
+          "window": 2
+        },
+        {
+          "step": "signout-before",
+          "user": "nobody",
+          "probe": 1,
+          "lock_flag": false,
+          "reader": false,
+          "panel_fds": 0,
+          "focus": 2,
+          "window": 2
+        },
+        {
+          "step": "handoff-before",
+          "user": "observer",
+          "probe": 1,
+          "lock_flag": false,
+          "reader": false,
+          "panel_fds": 0,
+          "focus": 1,
+          "window": 1
+        },
+        {
+          "step": "continued-handoff",
+          "user": "observer",
+          "probe": 1,
+          "lock_flag": false,
+          "reader": true,
+          "panel_fds": 1,
+          "focus": 1,
+          "window": 1
+        },
+        {
+          "step": "fresh-second",
+          "user": "observer",
+          "probe": 1,
+          "lock_flag": false,
+          "reader": true,
+          "panel_fds": 1,
+          "focus": 2,
+          "window": 2
+        },
+        {
+          "step": "return-second",
+          "user": "observer",
+          "probe": 1,
+          "lock_flag": false,
+          "reader": true,
+          "panel_fds": 1,
+          "focus": 1,
+          "window": 1
+        },
+        {
+          "step": "no-reader",
+          "user": "observer",
+          "probe": 1,
+          "lock_flag": false,
+          "reader": false,
+          "panel_fds": 0,
+          "focus": 1,
+          "window": 1
+        },
+        {
+          "step": "clear-before",
+          "user": "observer",
+          "probe": 1,
+          "lock_flag": false,
+          "reader": false,
+          "panel_fds": 0,
+          "focus": 1,
+          "window": 1
+        },
+        {
+          "step": "clean-start",
+          "user": "observer",
+          "probe": 1,
+          "lock_flag": false,
+          "reader": true,
+          "panel_fds": 1,
+          "focus": 2,
+          "window": 1
+        },
+        {
+          "step": "clean-return",
+          "user": "observer",
+          "probe": 1,
+          "lock_flag": false,
+          "reader": true,
+          "panel_fds": 1,
+          "focus": 1,
+          "window": 1
+        }
+      ],
+      "channels": [
+        {
+          "name": "control",
+          "mode": "control",
+          "user": "nobody",
+          "reader": [
+            "reader-ready"
+          ],
+          "dispatch": [
+            "account=nobody",
+            "dispatcher-ready",
+            "1",
+            "2",
+            "eof"
+          ],
+          "exits": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "guard",
+          "mode": "fresh",
+          "user": "nobody",
+          "reader": [
+            "waiting",
+            "reader-ready",
+            "released"
+          ],
+          "dispatch": [
+            "account=nobody",
+            "dispatcher-ready",
+            "3",
+            "eof"
+          ],
+          "exits": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "resume",
+          "mode": "fresh",
+          "user": "nobody",
+          "reader": [
+            "waiting",
+            "reader-ready",
+            "released"
+          ],
+          "dispatch": [
+            "account=nobody",
+            "dispatcher-ready",
+            "2",
+            "eof"
+          ],
+          "exits": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "notify",
+          "mode": "fresh",
+          "user": "nobody",
+          "reader": [
+            "clear",
+            "reader-ready",
+            "watch-ended"
+          ],
+          "dispatch": [
+            "account=nobody",
+            "dispatcher-ready",
+            "1",
+            "eof"
+          ],
+          "exits": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "signout",
+          "mode": "fresh",
+          "user": "nobody",
+          "reader": [
+            "clear",
+            "reader-ready"
+          ],
+          "dispatch": [
+            "account=nobody",
+            "dispatcher-ready",
+            "eof"
+          ],
+          "exits": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "handoff",
+          "mode": "fresh",
+          "user": "observer",
+          "reader": [
+            "waiting",
+            "reader-ready",
+            "released",
+            "watch-ended"
+          ],
+          "dispatch": [
+            "account=observer",
+            "dispatcher-ready",
+            "3",
+            "4",
+            "eof"
+          ],
+          "exits": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "clear",
+          "mode": "fresh",
+          "user": "observer",
+          "reader": [
+            "clear",
+            "reader-ready",
+            "watch-ended"
+          ],
+          "dispatch": [
+            "account=observer",
+            "dispatcher-ready",
+            "1",
+            "2",
+            "eof"
+          ],
+          "exits": [
+            0,
+            0
+          ]
+        }
+      ],
+      "missing_ipc": {
+        "probe": 2,
+        "admitted": false
+      },
+      "distinct": {
+        "pipe": 7,
+        "reader": 7,
+        "receiver": 7
+      },
+      "stages": {
+        "before": {
+          "nodes": {
+            "panel": [
+              0,
+              "input",
+              "0o660",
+              "touchscreen"
+            ],
+            "near-product": [
+              0,
+              "input",
+              "0o660",
+              "touchscreen"
+            ],
+            "same-id-usb": [
+              0,
+              "input",
+              "0o660",
+              "touchscreen"
+            ],
+            "wrong-name": [
+              0,
+              "input",
+              "0o660",
+              "touchscreen"
+            ],
+            "wrong-vendor": [
+              0,
+              "input",
+              "0o660",
+              "touchscreen"
+            ],
+            "keyboard": [
+              0,
+              "input",
+              "0o660",
+              "keyboard"
+            ],
+            "hybrid": [
+              0,
+              "input",
+              "0o660",
+              "keyboard",
+              "touchscreen"
+            ],
+            "combined-pen": [
+              0,
+              "input",
+              "0o660",
+              "tablet"
+            ],
+            "pen-dead": [
+              0,
+              "input",
+              "0o660",
+              "tablet"
+            ],
+            "pen-deaf": [
+              0,
+              "input",
+              "0o660",
+              "tablet"
+            ],
+            "pen-deab": [
+              0,
+              "input",
+              "0o660",
+              "tablet"
+            ]
+          },
+          "users": {
+            "control": {
+              "access": {
+                "panel": [],
+                "near-product": [],
+                "same-id-usb": [],
+                "wrong-name": [],
+                "wrong-vendor": [],
+                "keyboard": [],
+                "hybrid": [],
+                "combined-pen": [],
+                "pen-dead": [],
+                "pen-deaf": [],
+                "pen-deab": []
+              },
+              "default_list": false,
+              "read_list": false,
+              "trackers": []
+            }
+          }
+        },
+        "after-change": {
+          "nodes": {
+            "panel": [
+              0,
+              "omarchy-touch",
+              "0o640",
+              "touchscreen"
+            ],
+            "near-product": [
+              0,
+              "input",
+              "0o660",
+              "touchscreen"
+            ],
+            "same-id-usb": [
+              0,
+              "input",
+              "0o660",
+              "touchscreen"
+            ],
+            "wrong-name": [
+              0,
+              "input",
+              "0o660",
+              "touchscreen"
+            ],
+            "wrong-vendor": [
+              0,
+              "input",
+              "0o660",
+              "touchscreen"
+            ],
+            "keyboard": [
+              0,
+              "input",
+              "0o660",
+              "keyboard"
+            ],
+            "hybrid": [
+              0,
+              "input",
+              "0o660",
+              "keyboard",
+              "touchscreen"
+            ],
+            "combined-pen": [
+              0,
+              "input",
+              "0o660",
+              "tablet"
+            ],
+            "pen-dead": [
+              0,
+              "input",
+              "0o660",
+              "tablet"
+            ],
+            "pen-deaf": [
+              0,
+              "input",
+              "0o660",
+              "tablet"
+            ],
+            "pen-deab": [
+              0,
+              "input",
+              "0o660",
+              "tablet"
+            ]
+          },
+          "users": {
+            "control": {
+              "access": {
+                "panel": [],
+                "near-product": [],
+                "same-id-usb": [],
+                "wrong-name": [],
+                "wrong-vendor": [],
+                "keyboard": [],
+                "hybrid": [],
+                "combined-pen": [],
+                "pen-dead": [],
+                "pen-deaf": [],
+                "pen-deab": []
+              },
+              "default_list": false,
+              "read_list": false,
+              "trackers": []
+            },
+            "existing": {
+              "access": {
+                "panel": [],
+                "near-product": [],
+                "same-id-usb": [],
+                "wrong-name": [],
+                "wrong-vendor": [],
+                "keyboard": [],
+                "hybrid": [],
+                "combined-pen": [],
+                "pen-dead": [],
+                "pen-deaf": [],
+                "pen-deab": []
+              },
+              "default_list": false,
+              "read_list": false,
+              "trackers": []
+            },
+            "reader": {
+              "access": {
+                "panel": [
+                  "read"
+                ],
+                "near-product": [],
+                "same-id-usb": [],
+                "wrong-name": [],
+                "wrong-vendor": [],
+                "keyboard": [],
+                "hybrid": [],
+                "combined-pen": [],
+                "pen-dead": [],
+                "pen-deaf": [],
+                "pen-deab": []
+              },
+              "default_list": false,
+              "read_list": true,
+              "trackers": [
+                "panel"
+              ]
+            }
+          }
+        },
+        "hotplug": {
+          "nodes": {
+            "panel": [
+              0,
+              "omarchy-touch",
+              "0o640",
+              "touchscreen"
+            ],
+            "near-product": [
+              0,
+              "input",
+              "0o660",
+              "touchscreen"
+            ],
+            "same-id-usb": [
+              0,
+              "input",
+              "0o660",
+              "touchscreen"
+            ],
+            "wrong-name": [
+              0,
+              "input",
+              "0o660",
+              "touchscreen"
+            ],
+            "wrong-vendor": [
+              0,
+              "input",
+              "0o660",
+              "touchscreen"
+            ],
+            "keyboard": [
+              0,
+              "input",
+              "0o660",
+              "keyboard"
+            ],
+            "hybrid": [
+              0,
+              "input",
+              "0o660",
+              "keyboard",
+              "touchscreen"
+            ],
+            "combined-pen": [
+              0,
+              "input",
+              "0o660",
+              "tablet"
+            ],
+            "pen-dead": [
+              0,
+              "input",
+              "0o660",
+              "tablet"
+            ],
+            "pen-deaf": [
+              0,
+              "input",
+              "0o660",
+              "tablet"
+            ],
+            "pen-deab": [
+              0,
+              "input",
+              "0o660",
+              "tablet"
+            ]
+          },
+          "users": {
+            "control": {
+              "access": {
+                "panel": [],
+                "near-product": [],
+                "same-id-usb": [],
+                "wrong-name": [],
+                "wrong-vendor": [],
+                "keyboard": [],
+                "hybrid": [],
+                "combined-pen": [],
+                "pen-dead": [],
+                "pen-deaf": [],
+                "pen-deab": []
+              },
+              "default_list": false,
+              "read_list": false,
+              "trackers": []
+            },
+            "existing": {
+              "access": {
+                "panel": [],
+                "near-product": [],
+                "same-id-usb": [],
+                "wrong-name": [],
+                "wrong-vendor": [],
+                "keyboard": [],
+                "hybrid": [],
+                "combined-pen": [],
+                "pen-dead": [],
+                "pen-deaf": [],
+                "pen-deab": []
+              },
+              "default_list": false,
+              "read_list": false,
+              "trackers": []
+            },
+            "reader": {
+              "access": {
+                "panel": [
+                  "read"
+                ],
+                "near-product": [],
+                "same-id-usb": [],
+                "wrong-name": [],
+                "wrong-vendor": [],
+                "keyboard": [],
+                "hybrid": [],
+                "combined-pen": [],
+                "pen-dead": [],
+                "pen-deaf": [],
+                "pen-deab": []
+              },
+              "default_list": false,
+              "read_list": true,
+              "trackers": [
+                "panel"
+              ]
+            }
+          }
+        }
+      },
+      "tablet_tests": 20,
+      "skipped_or_failed": false,
+      "verified_26041": true,
+      "verified_26044": true,
+      "first_boot_started": false
+    }
+  },
+  "refresh": "cd2e3d7e39f04cfad82155fa186d61144ae9f937",
+  "candidate": "439286f53e524efd14ce5a84a89a3145840cecb6"
+}

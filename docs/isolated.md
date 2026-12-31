@@ -25,14 +25,18 @@ The recorded stream starts with `3, 2` for the initial move and switch, then rep
 
 ## What remains unresolved
 
+The [next experiment](lifecycle.md) adds two lock cycles and two successive desktop identities under test supervision. It also tests a reader restart with fingers already down.
+
 The test checks direct device access and message contents. It is not a complete privilege boundary or session manager. The compositor test harness uses a separate seat-enabled process context. We did not audit indirect access through the compositor or other processes. The dedicated reader is trusted and can access raw touches. The fixture starts it for one test session, with no support for user switching, locks, suspend, a panel disconnect during a gesture, or crash recovery. A real implementation would have to tie the reader's lifetime to the active unlocked session and define how it stops and restarts safely.
 
 The run covers horizontal workspace actions only. It does not test vertical menu gestures, a production service unit, installer migration or the physical Xiaomi device. The existing PRs are unchanged by the experiment.
 
 ## 中文摘要
 
+[后续实验](lifecycle.md#中文摘要)另外测试了两次锁屏和两个先后启动的账号，还检查了手指按在屏幕上时重启手势程序的表现。
+
 这个实验回应了上游对触屏权限范围的担心。在虚拟机里，专用账号单独读取模拟触屏。普通账号下的接收程序只能收到四种固定动作，不接收原始坐标、设备句柄或命令。原来的 Omarchy 代码负责识别手势和执行桌面操作。
 
 一指、两指没有触发动作。四个方向共 16 次三指和四指操作符合预期。停止读取进程后，接收程序正常退出，再滑一次没有切换工作区。实际打开设备的检查中，普通账号和对照账号都读不到面板。
 
-这里只验证了指定设备的直接读取和动作传递。读取程序本身依然能看到原始坐标，需要信任它。尚未验证用户切换、锁屏、休眠唤醒、运行中重新连接面板，或桌面其他接口的权限边界。实验没有修改上游 PR，也没有提供实机安装脚本。
+这一组只验证了指定设备的直接读取和动作传递。读取程序本身依然能看到原始坐标，需要信任它。休眠唤醒、运行中重新连接面板以及桌面其他接口的权限边界尚未验证。实验没有修改上游 PR，也没有提供实机安装脚本。

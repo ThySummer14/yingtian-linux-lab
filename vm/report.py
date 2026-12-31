@@ -63,16 +63,19 @@ def touch(read, phase):
         stages[stage] = {"nodes": meta, "users": users}
     test = read("tablet.log").splitlines()
     live = phase in ("liveold", "livenew")
-    result = {} if live else desktop(read)
+    if phase == "session":
+        result = json.loads(read("session.json"))
+    else:
+        result = {} if live else desktop(read)
     result.update(stages=stages, tablet_tests=sum(line.startswith("ok - ") for line in test),
                   skipped_or_failed=any("# SKIP" in line or line.startswith("not ok") for line in test))
     if phase != "baseline":
         for number, info in [("26041", LOCK["candidate"]), ("26044", REFRESH)]:
-            if number == "26044" and phase not in ("refresh", "livenew", "isolated"):
+            if number == "26044" and phase not in ("refresh", "livenew", "isolated", "session"):
                 continue
             result["verified_" + number] = sorted(read(number + ".log").splitlines()) == sorted(
                 name + ": OK" for name in info["files"])
-        if not live:
+        if not live and phase != "session":
             result["rotations"] = json.loads(read("rotations.json"))
     if phase == "isolated":
         lines = read("dispatch.log").splitlines()
@@ -81,7 +84,7 @@ def touch(read, phase):
             "dispatcher_ready": lines[0] == "dispatcher-ready",
             "codes": lines[1:-1], "eof": lines[-1] == "eof",
         }
-    if live or phase == "isolated":
+    if live or phase in ("isolated", "session"):
         calls = read("service-requests.log").splitlines()
         result["first_boot_started"] = any(cmd.startswith("start ") for cmd in calls)
     return result
@@ -110,7 +113,7 @@ def summarize(folder, project):
     }
     if project == "firstboot":
         report["kernel_delta"] = json.loads((lab / "kernel-delta.json").read_text())
-    if project in ("touch", "live", "isolated"):
+    if project in ("touch", "live", "isolated", "session"):
         report["refresh"] = REFRESH["commit"]
         report["candidate"] = LOCK["candidate"]["commit"]
     path = folder / (project + ".json")

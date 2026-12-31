@@ -25,6 +25,10 @@ def same(label, actual, expected):
 
 
 def check_sources():
+    protocols = ROOT / "third_party/hyprland-protocols"
+    notify = protocols / "hyprland-lock-notify-v1.xml"
+    same("lock notification protocol", hashlib.sha256(notify.read_bytes()).hexdigest(),
+         json.loads((protocols / "source.json").read_text())["sha256"])
     folder = ROOT / "third_party/omarchy"
     patch = (folder / "26041.patch").read_bytes()
     same("patch", hashlib.sha256(patch).hexdigest(), LOCK["candidate"]["patch_sha256"])
@@ -87,11 +91,12 @@ def check_stage(record, stage, phase):
         rights = ["omarchy-touch", "0o640"] if active and name == "panel" else ["input", "0o660"]
         same(stage + " " + name, record["nodes"][name], [0, *rights, *tags])
     roles = {"control"} if stage == "before" else {"control", "existing", "prior-groups" if live else "provisioned"}
-    if phase == "isolated" and stage != "before":
+    if phase in ("isolated", "session") and stage != "before":
         roles = {"reader", "control", "existing"}
     same(stage + " accounts", set(record["users"]), roles)
     for role, row in record["users"].items():
-        allowed = active and (role == "reader" if phase == "isolated" else role in ("existing", "provisioned"))
+        allowed = active and (role == "reader" if phase in ("isolated", "session")
+                              else role in ("existing", "provisioned"))
         label = stage + " " + role
         same(label + " writable filter", row["default_list"], False)
         same(label + " read filter", row["read_list"], allowed)
@@ -106,7 +111,7 @@ def check_stage(record, stage, phase):
             same(label + " " + name, access, ["read"] if allowed and name == "panel" else [])
 
 
-def check_desktop(record, gestures, plugin=False, isolated=False):
+def check_compositor(record, plugin=False):
     same("Hyprland", record["hyprland"], "0.57.2")
     same("Hyprland build", record["hyprland_commit"], "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947")
     same("config errors", record["config_errors"], False)
@@ -116,6 +121,10 @@ def check_desktop(record, gestures, plugin=False, isolated=False):
             raise AssertionError(f"Unexpected plugin shutdown status {record['exit']}")
     else:
         same("Hyprland exit", record["exit"], 0)
+
+
+def check_desktop(record, gestures, plugin=False, isolated=False):
+    check_compositor(record, plugin)
     initial = ["start 1 1", "single 1 1", "pair 1 1"]
     final = ["move 2 2", "switch 1 2"] if gestures else ["move 1 1", "switch 1 1"]
     if isolated:
@@ -131,13 +140,84 @@ def check_desktop(record, gestures, plugin=False, isolated=False):
             same(f"transform {t} {key}", [turn["desktop"], turn["window"]], expected)
 
 
+def check_session(record):
+    same("live install", record["first_boot_started"], False)
+    same("lock protocol", record["protocol"], ["locked+frame", "release-roundtrip"] * 2)
+    same("notification timing", record["observers"], {
+        "early": ["subscribed", "locked", "unlocked", "locked", "unlocked"],
+        "during-lock": ["locked", "subscribed", "unlocked", "locked", "unlocked"],
+        "second": ["subscribed", "closed"],
+        "reconnected": ["subscribed", "display-closed"],
+    })
+    same("no compositor IPC", record["missing_ipc"], {"probe": 2, "admitted": False})
+    same("new session resources", record["distinct"], {"reader": 7, "receiver": 7, "pipe": 7})
+    same("desktop identities", [d["user"] for d in record["desktops"]], ["nobody", "observer"])
+    for d in record["desktops"]:
+        check_compositor(d)
+        same("cross-user runtime denied", d["runtime_isolated"], True)
+
+    channels = []
+    for name, user, codes in (("control", "nobody", "12"), ("guard", "nobody", "3"),
+                              ("resume", "nobody", "2"), ("notify", "nobody", "1"),
+                              ("signout", "nobody", ""), ("handoff", "observer", "34"),
+                              ("clear", "observer", "12")):
+        reader = ["waiting", "reader-ready", "released"]
+        if name == "control":
+            reader = ["reader-ready"]
+        elif name in ("clear", "notify", "signout"):
+            reader = ["clear", "reader-ready"]
+        if name in ("notify", "handoff", "clear"):
+            reader.append("watch-ended")
+        channels.append(dict(name=name, user=user, mode="control" if name == "control" else "fresh",
+                             reader=reader, exits=[0, 0],
+                             dispatch=["account=" + user, "dispatcher-ready", *codes, "eof"]))
+    same("lifecycle actions and shutdown", record["channels"], channels)
+
+    # Every step checks both the active workspace and the terminal's workspace.
+    expected = []
+    def expect(user, step, focus, window, reader=False, locked=False):
+        expected.append(dict(user=user, step=step, focus=focus, window=window,
+                             reader=reader, panel_fds=int(reader), lock_flag=locked, probe=0 if locked else 1))
+    expect("nobody", "control-before", 1, 1)
+    expect("nobody", "continued-control", 2, 1, True)
+    expect("nobody", "return-control", 1, 1, True)
+    expect("nobody", "guard-before", 1, 1)
+    expect("nobody", "continued-guard", 1, 1, True)
+    expect("nobody", "fresh-move", 2, 2, True)
+    for step in ("locked", "locked-three", "locked-four", "before-release"):
+        expect("nobody", step, 2, 2, locked=True)
+    expect("nobody", "resume-before", 2, 2)
+    expect("nobody", "continued-unlock", 2, 2, True)
+    expect("nobody", "fresh-switch", 1, 2, True)
+    expect("nobody", "notify-before", 1, 2)
+    expect("nobody", "before-external-lock", 2, 2, True)
+    for step in ("external-locked", "external-swipe", "external-before-release"):
+        expect("nobody", step, 2, 2, locked=True)
+    expect("nobody", "signout-before", 2, 2)
+    expect("observer", "handoff-before", 1, 1)
+    expect("observer", "continued-handoff", 1, 1, True)
+    expect("observer", "fresh-second", 2, 2, True)
+    expect("observer", "return-second", 1, 1, True)
+    expect("observer", "no-reader", 1, 1)
+    expect("observer", "clear-before", 1, 1)
+    expect("observer", "clean-start", 2, 1, True)
+    expect("observer", "clean-return", 1, 1, True)
+    same("session sequence", len(record["checks"]), len(expected))
+    for measurement, wanted in zip(record["checks"], expected):
+        same("measurement columns", set(measurement), set(wanted))
+        for key, value in wanted.items():
+            same(wanted["step"] + " " + key, measurement[key], value)
+
+
 def check_touch(record, phase):
     live = phase in ("liveold", "livenew")
-    refreshed = phase in ("refresh", "livenew", "isolated")
+    refreshed = phase in ("refresh", "livenew", "isolated", "session")
     stages = {"before", "after-change", "hotplug"}
     if live:
         same("live install left first-boot services alone", record["first_boot_started"], False)
         stages.add("registered")
+    elif phase == "session":
+        check_session(record)
     else:
         check_desktop(record, phase != "baseline", isolated=phase == "isolated")
     if phase == "isolated":
@@ -190,12 +270,12 @@ def check_report(report, project):
     elif project == "bridge":
         same("Wayland guest", set(cases), {"bridge"})
         check_bridge(cases["bridge"])
-    elif project in ("touch", "live", "isolated"):
+    elif project in ("touch", "live", "isolated", "session"):
         same("Omarchy candidate", report["candidate"], LOCK["candidate"]["commit"])
         same("Omarchy refresh", report["refresh"], REFRESH["commit"])
         phases = {"liveold", "livenew"} if project == "live" else {"baseline", "devices", "refresh"}
-        if project == "isolated":
-            phases = {"isolated"}
+        if project in ("isolated", "session"):
+            phases = {project}
         same(project + " guests", set(cases), phases)
         for phase, guest in cases.items():
             check_touch(guest, phase)
@@ -209,7 +289,7 @@ def main():
     args = parser.parse_args()
     check_sources()
     print("PASS  pinned source snapshots and patch match their hashes")
-    for name in ("firstboot", "touch", "live", "bridge", "isolated", "plugin"):
+    for name in ("firstboot", "touch", "live", "bridge", "isolated", "session", "plugin"):
         path = args.folder / (name + ".json")
         if name == "plugin" and not path.exists() and args.folder != ROOT / "evidence":
             print("SKIP  optional Hyprgrass experiment absent")
