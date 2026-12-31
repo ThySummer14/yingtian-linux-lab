@@ -1,0 +1,56 @@
+# Yingtian Linux Lab
+
+[中文说明](README.zh-CN.md) · [Rebuild the guests](docs/vm.md) · [Source notes](docs/references.md) · [Measurements](evidence/)
+
+**Can a normal user tap a window yet lose three-finger gestures?** Yes, in this ARM64 guest. The compositor can send touch events to a window even when a separate gesture service cannot open the touch device. Here you can replay that distinction and test two proposed fixes.
+
+This is an independent lab for the Xiaomi Pad 9 Pro Max (`yingtian`) work in [Omarchy #22206](https://github.com/omacom/omarchy/pull/22206). The hardware here is QEMU `virt` with a synthetic panel. **Retail hardware remains untested.** This repository provides no firmware, bootable tablet image, installer or unlock method.
+
+## Try it offline
+
+On Linux or macOS with Python 3.9 or later, use a normal account. The quick checks use the standard library and bundled source snapshots. They do not read your input devices or send desktop commands.
+
+```sh
+git clone https://github.com/ThySummer14/yingtian-linux-lab.git
+cd yingtian-linux-lab
+python3 replay.py
+python3 verify.py
+python3 -m unittest discover -s tests
+```
+
+- `replay.py` runs selected functions from two pinned gesture helpers with synthetic frames. Expect **16 dispatches and 16 no-action cases**. Only the patched helper discovers a read-only device.
+- `verify.py` checks the saved VM measurements, including a known Hyprgrass shutdown failure. It does not boot a VM. The tests alter copies of the reports to make sure a missing control or a wrong result is caught.
+- [Run the VM experiments](docs/vm.md) to generate new evidence on a supported ARM64 host.
+
+## What changed upstream
+
+[PR #26041](https://github.com/omacom/omarchy/pull/26041) added targeted read access and changed evdev discovery. The project bot [continued it](https://github.com/omacom/omarchy/pull/26041#issuecomment-8249550853) in [#26044](https://github.com/omacom/omarchy/pull/26044) with an additional refresh for already registered input devices. [The follow-up commit](https://github.com/omacom/omarchy/commit/cd2e3d7e39f04cfad82155fa186d61144ae9f937) has the original contribution as its direct parent. The lab compares the three immutable revisions independently of PR status.
+
+| ARM64 guest observation | [Base](https://github.com/omacom/omarchy/commit/854aa42cf152c425b29e6eb726f00012027e9c99) | [Original change](https://github.com/ThySummer14/omarchy/commit/439286f53e524efd14ce5a84a89a3145840cecb6) | [Follow-up](https://github.com/omacom/omarchy/commit/cd2e3d7e39f04cfad82155fa186d61144ae9f937) |
+| --- | --- | --- | --- |
+| Focused tablet checks passed | 18 | 19 | 20 |
+| Gesture trackers after a device event | 0 | 1 | 1 |
+| Four fingers move a terminal, three switch back | Neither action | Both | Both |
+| Horizontal swipes across four display transforms | Rotation sweep skipped | 16/16 | 16/16 |
+| Existing owner with fresh groups, panel already present, live setup only | Separate control omitted | Cannot read | Read only |
+| Normal compositor exit status | 0 | 0 | 0 |
+
+The key test is [live setup](evidence/live.json). Running a deferred install first also refreshes input devices and hides the difference. A fresh guest for each revision keeps the panel present and compares access **before** a second event. Processes that retain their old groups cannot read the panel in either run.
+
+The [touch experiment](evidence/touch.json) checks an existing owner, a provisioned owner, a separate account and ten look-alike devices. **Read-only access still exposes raw coordinates to background processes with the group.** The match is based on device properties and cannot prove physical identity. An [upstream automated review](https://github.com/omacom/omarchy/pull/26044#discussion_r5107702060) also flags potential interference with touch input. Our probes test ordinary read and write opens. They do not establish limits on every [device control operation](https://man7.org/linux/man-pages/man2/ioctl.2.html). This is an open risk assessment, with no retail vulnerability established.
+
+## Other findings
+
+| Question | Measured outcome |
+| --- | --- |
+| [Does first boot need a VT?](evidence/firstboot.json) | With the tested tty1 settings and no virtual terminal, systemd stopped the pending unit at `208/STDIN`. greetd exited with 0 without reaching the marker. Both markers ran with VT support. |
+| [Will a nested desktop work?](evidence/bridge.json) | An ordinary Wayland surface displayed the test color and received 1–4 simultaneous contacts. A second Hyprland accepted a connection, but its test color never appeared on the outer display. |
+| [Can a compositor plugin handle the gestures?](evidence/plugin.json) | Hyprgrass handled 16/16 without the evdev helper. Hyprland exited with **139** in both plugin runs, including the one without bindings. This remains a failed experiment. |
+
+The results concern startup and input in a controlled environment. Panel drivers, XRING graphics, real orientation sensors, suspend, power consumption, drawing quality and the retail boot path need hardware. See [methods and limitations](docs/vm.md) and [how other open-source projects informed the tests](docs/references.md).
+
+Already have a Linux session on the tablet? The optional [read-only session check](docs/session.md) reports matching device counts without opening input event devices.
+
+## Provenance
+
+Bundled Omarchy material retains its [original license](third_party/omarchy/LICENSE). [Fixture provenance](third_party/omarchy/README.md) lists exact revisions. The large downloads, local test logs and VM disks stay in `.work/` and are excluded from Git.

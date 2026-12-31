@@ -1,0 +1,13 @@
+{
+  "version": "6.18.71",
+  "source": "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.71.tar.xz",
+  "sha256": "d11c81147c62c5e79497a5b21c53e157cc76ffca768b677f52d8433664896536",
+  "packages": {
+    "core/bison-3.8.2-8-aarch64.pkg.tar.xz": "a53f8b72c6d58715a822754311ab20dd4fc8468183bb3ab459cf564503dbbe8c",
+    "core/flex-2.7.20-1-aarch64.pkg.tar.xz": "d34d0fc866f342532fe230b29351bc75073cba8ca9e460c51fa4e5a1d10543e0",
+    "core/m4-1.4.21-2-aarch64.pkg.tar.xz": "9bb3f7d0c943311c4e0423e4b723a7f4d62b1bd1b955e4b2b95c83fb01434028",
+    "extra/cpio-2.15-3-aarch64.pkg.tar.xz": "596b6371550dce4a855b5c14396d291b26848f3493d76dcb3298a83e780a90e0",
+    "extra/dtc-1:1.8.1-1-aarch64.pkg.tar.xz": "c60faaee0f149ef74fc9feb9aba5cc564d971e021c5bff523568ae0fb257a319",
+    "extra/libyaml-0.2.5-3-aarch64.pkg.tar.xz": "f96d25c8898b27d3364034336630363bcf48eb968c90d5d5c240e4b237ae153b"
+  }
+}

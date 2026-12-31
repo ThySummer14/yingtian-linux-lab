@@ -1,0 +1,4 @@
+* text=auto eol=lf
+third_party/omarchy/*.patch -text whitespace=-blank-at-eol
+third_party/omarchy/*.py.txt -text
+third_party/omarchy/LICENSE -text

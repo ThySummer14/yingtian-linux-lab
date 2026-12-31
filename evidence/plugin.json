@@ -1,0 +1,209 @@
+{
+  "project": "plugin",
+  "target": "aarch64 virt",
+  "base": "854aa42cf152c425b29e6eb726f00012027e9c99",
+  "phases": {
+    "unbound": {
+      "hyprland": "0.57.2",
+      "hyprland_commit": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947",
+      "config_errors": false,
+      "exit": 139,
+      "actions": [
+        "start 1 1",
+        "single 1 1",
+        "pair 1 1",
+        "move 1 1",
+        "switch 1 1"
+      ],
+      "modules": {
+        "hyprgrass": "v0.8.2"
+      },
+      "controls": {
+        "panel_access": "denied",
+        "helper": "absent"
+      }
+    },
+    "plugin": {
+      "hyprland": "0.57.2",
+      "hyprland_commit": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947",
+      "config_errors": false,
+      "exit": 139,
+      "actions": [
+        "start 1 1",
+        "single 1 1",
+        "pair 1 1",
+        "move 2 2",
+        "switch 1 2"
+      ],
+      "modules": {
+        "hyprgrass": "v0.8.2"
+      },
+      "controls": {
+        "panel_access": "denied",
+        "helper": "absent"
+      },
+      "rotations": [
+        {
+          "transform": 0,
+          "swipe": "three-left",
+          "desktop": 2,
+          "window": 2,
+          "expected": [
+            2,
+            2
+          ]
+        },
+        {
+          "transform": 0,
+          "swipe": "four-right",
+          "desktop": 1,
+          "window": 1,
+          "expected": [
+            1,
+            1
+          ]
+        },
+        {
+          "transform": 0,
+          "swipe": "four-left",
+          "desktop": 2,
+          "window": 2,
+          "expected": [
+            2,
+            2
+          ]
+        },
+        {
+          "transform": 0,
+          "swipe": "three-right",
+          "desktop": 1,
+          "window": 2,
+          "expected": [
+            1,
+            2
+          ]
+        },
+        {
+          "transform": 1,
+          "swipe": "three-left",
+          "desktop": 2,
+          "window": 2,
+          "expected": [
+            2,
+            2
+          ]
+        },
+        {
+          "transform": 1,
+          "swipe": "four-right",
+          "desktop": 1,
+          "window": 1,
+          "expected": [
+            1,
+            1
+          ]
+        },
+        {
+          "transform": 1,
+          "swipe": "four-left",
+          "desktop": 2,
+          "window": 2,
+          "expected": [
+            2,
+            2
+          ]
+        },
+        {
+          "transform": 1,
+          "swipe": "three-right",
+          "desktop": 1,
+          "window": 2,
+          "expected": [
+            1,
+            2
+          ]
+        },
+        {
+          "transform": 2,
+          "swipe": "three-left",
+          "desktop": 2,
+          "window": 2,
+          "expected": [
+            2,
+            2
+          ]
+        },
+        {
+          "transform": 2,
+          "swipe": "four-right",
+          "desktop": 1,
+          "window": 1,
+          "expected": [
+            1,
+            1
+          ]
+        },
+        {
+          "transform": 2,
+          "swipe": "four-left",
+          "desktop": 2,
+          "window": 2,
+          "expected": [
+            2,
+            2
+          ]
+        },
+        {
+          "transform": 2,
+          "swipe": "three-right",
+          "desktop": 1,
+          "window": 2,
+          "expected": [
+            1,
+            2
+          ]
+        },
+        {
+          "transform": 3,
+          "swipe": "three-left",
+          "desktop": 2,
+          "window": 2,
+          "expected": [
+            2,
+            2
+          ]
+        },
+        {
+          "transform": 3,
+          "swipe": "four-right",
+          "desktop": 1,
+          "window": 1,
+          "expected": [
+            1,
+            1
+          ]
+        },
+        {
+          "transform": 3,
+          "swipe": "four-left",
+          "desktop": 2,
+          "window": 2,
+          "expected": [
+            2,
+            2
+          ]
+        },
+        {
+          "transform": 3,
+          "swipe": "three-right",
+          "desktop": 1,
+          "window": 2,
+          "expected": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  }
+}

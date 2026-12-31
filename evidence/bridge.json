@@ -1,0 +1,42 @@
+{
+  "project": "bridge",
+  "target": "aarch64 virt",
+  "base": "854aa42cf152c425b29e6eb726f00012027e9c99",
+  "phases": {
+    "bridge": {
+      "tty1": false,
+      "no_extra_groups": true,
+      "raw_input": false,
+      "seat": false,
+      "empty": false,
+      "visible": true,
+      "touch": true,
+      "dmabuf": true,
+      "submitted": true,
+      "cancelled": 0,
+      "contacts": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "cleared": true,
+      "isolated": {
+        "connected": true,
+        "submitted": true,
+        "visible": false,
+        "wl_touch": false,
+        "contacts": [],
+        "allocation_denied": true
+      },
+      "render": {
+        "connected": true,
+        "submitted": true,
+        "visible": false,
+        "wl_touch": false,
+        "contacts": [],
+        "allocation_denied": true
+      }
+    }
+  }
+}

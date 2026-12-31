@@ -1,0 +1,10 @@
+{
+  "repo": "omacom/omarchy",
+  "commit": "cd2e3d7e39f04cfad82155fa186d61144ae9f937",
+  "parent": "439286f53e524efd14ce5a84a89a3145840cecb6",
+  "patch_sha256": "7571f5ec0a87a04785f74f5d77921b4da0ee39fdf4207b7dc17e9a689b69524e",
+  "files": {
+    "install/hardware/android/xiaomi-yingtian.sh": "d190a2f6f27f41d9c71756eefd38fe62a441c5d7edbb8ba75c22c1309b04013f",
+    "test/shell.d/android-tablet-services-test.sh": "ef1135e1e6233c595d465f234e33fb5f856601c1d5ad37e91d5adb1d3fb46e5d"
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "project": "firstboot",
+  "target": "aarch64 virt",
+  "base": "854aa42cf152c425b29e6eb726f00012027e9c99",
+  "phases": {
+    "novt": {
+      "kernel": "6.18.71-yingtian-lab-novt",
+      "tty1": "no",
+      "owner": {
+        "plain": {
+          "ActiveState": "inactive",
+          "SubState": "dead",
+          "ConditionResult": "no",
+          "Result": "success",
+          "ExecMainStatus": "0",
+          "StandardInput": "tty",
+          "StandardOutput": "tty",
+          "TTYPath": "/dev/tty1",
+          "Reached": "no"
+        },
+        "pending": {
+          "ActiveState": "failed",
+          "SubState": "failed",
+          "ConditionResult": "yes",
+          "Result": "exit-code",
+          "ExecMainStatus": "208",
+          "StandardInput": "tty",
+          "StandardOutput": "tty",
+          "TTYPath": "/dev/tty1",
+          "Reached": "no"
+        },
+        "wipe": {
+          "ActiveState": "inactive",
+          "SubState": "dead",
+          "ConditionResult": "no",
+          "Result": "success",
+          "ExecMainStatus": "0",
+          "StandardInput": "tty",
+          "StandardOutput": "tty",
+          "TTYPath": "/dev/tty1",
+          "Reached": "no"
+        }
+      },
+      "greetd": {
+        "reset": {
+          "status": "0",
+          "reached": "no",
+          "tty_missing": true,
+          "vt1": true
+        },
+        "existing": {
+          "status": "0",
+          "reached": "no",
+          "tty_missing": true,
+          "vt1": true
+        }
+      },
+      "seat": {
+        "socket": "root:seat 770",
+        "unit": "disabled",
+        "video": {
+          "connected": "no",
+          "status": "2"
+        },
+        "member": {
+          "connected": "yes",
+          "enabled": "yes",
+          "status": "0"
+        }
+      }
+    },
+    "vt": {
+      "kernel": "6.18.71-yingtian-lab-virt",
+      "tty1": "yes",
+      "owner": {
+        "plain": {
+          "ActiveState": "inactive",
+          "SubState": "dead",
+          "ConditionResult": "no",
+          "Result": "success",
+          "ExecMainStatus": "0",
+          "StandardInput": "tty",
+          "StandardOutput": "tty",
+          "TTYPath": "/dev/tty1",
+          "Reached": "no"
+        },
+        "pending": {
+          "ActiveState": "active",
+          "SubState": "exited",
+          "ConditionResult": "yes",
+          "Result": "success",
+          "ExecMainStatus": "0",
+          "StandardInput": "tty",
+          "StandardOutput": "tty",
+          "TTYPath": "/dev/tty1",
+          "Reached": "yes"
+        },
+        "wipe": {
+          "ActiveState": "inactive",
+          "SubState": "dead",
+          "ConditionResult": "no",
+          "Result": "success",
+          "ExecMainStatus": "0",
+          "StandardInput": "tty",
+          "StandardOutput": "tty",
+          "TTYPath": "/dev/tty1",
+          "Reached": "no"
+        }
+      },
+      "greetd": {
+        "reset": {
+          "status": "124",
+          "identity": "greeter",
+          "terminal": "/dev/tty1",
+          "reached": "yes",
+          "tty_missing": false,
+          "vt1": true
+        },
+        "existing": {
+          "status": "124",
+          "identity": "greeter",
+          "terminal": "/dev/tty1",
+          "reached": "yes",
+          "tty_missing": false,
+          "vt1": true
+        }
+      },
+      "seat": {
+        "socket": "root:seat 770",
+        "unit": "disabled",
+        "video": {
+          "connected": "no",
+          "status": "2"
+        },
+        "member": {
+          "connected": "yes",
+          "enabled": "yes",
+          "status": "0"
+        }
+      }
+    }
+  },
+  "kernel_delta": {
+    "CONFIG_CONSOLE_TRANSLATIONS": [
+      "y",
+      null
+    ],
+    "CONFIG_DUMMY_CONSOLE": [
+      "y",
+      null
+    ],
+    "CONFIG_DUMMY_CONSOLE_COLUMNS": [
+      "80",
+      null
+    ],
+    "CONFIG_DUMMY_CONSOLE_ROWS": [
+      "25",
+      null
+    ],
+    "CONFIG_FONT_8x16": [
+      "y",
+      null
+    ],
+    "CONFIG_FONT_8x8": [
+      "y",
+      null
+    ],
+    "CONFIG_FONT_SUPPORT": [
+      "y",
+      null
+    ],
+    "CONFIG_FRAMEBUFFER_CONSOLE": [
+      "y",
+      null
+    ],
+    "CONFIG_FRAMEBUFFER_CONSOLE_DETECT_PRIMARY": [
+      "y",
+      null
+    ],
+    "CONFIG_LOCALVERSION": [
+      "\"-yingtian-lab-virt\"",
+      "\"-yingtian-lab-novt\""
+    ],
+    "CONFIG_VT": [
+      "y",
+      null
+    ],
+    "CONFIG_VT_CONSOLE": [
+      "y",
+      null
+    ],
+    "CONFIG_VT_HW_CONSOLE_BINDING": [
+      "y",
+      null
+    ]
+  }
+}

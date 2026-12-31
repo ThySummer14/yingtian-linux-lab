@@ -1,0 +1,156 @@
+diff --git a/default/android/xiaomi-yingtian/etc/udev/rules.d/90-loa-touchscreen.rules b/default/android/xiaomi-yingtian/etc/udev/rules.d/90-loa-touchscreen.rules
+index 63776d0..521c1b7 100644
+--- a/default/android/xiaomi-yingtian/etc/udev/rules.d/90-loa-touchscreen.rules
++++ b/default/android/xiaomi-yingtian/etc/udev/rules.d/90-loa-touchscreen.rules
+@@ -3,3 +3,8 @@
+ # Hyprland owns orientation transforms via input.touchdevice.transform and input.tablet.transform
+ # so double-rotation is avoided and loa-autorotate can rotate display, touch, and stylus together.
+ ACTION=="add|change", KERNEL=="event*", ATTRS{name}=="Xiaomi_Touch_Input_0", ENV{LIBINPUT_CALIBRATION_MATRIX}=""
++
++# The owner's processes can read raw touches on this panel, even without an active seat.
++ACTION=="add|change", SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_TOUCHSCREEN}=="1", \
++  ENV{ID_INPUT_KEYBOARD}!="1", ENV{ID_INPUT_TABLET}!="1", ATTRS{name}=="Xiaomi_Touch_Input_0", \
++  ATTRS{modalias}=="input:b0000v06C2p0050*", GROUP="omarchy-touch", MODE="0640"
+diff --git a/default/android/xiaomi-yingtian/usr/lib/loa/touch-gestures.py b/default/android/xiaomi-yingtian/usr/lib/loa/touch-gestures.py
+index 7b4bac5..e63b440 100755
+--- a/default/android/xiaomi-yingtian/usr/lib/loa/touch-gestures.py
++++ b/default/android/xiaomi-yingtian/usr/lib/loa/touch-gestures.py
+@@ -394,11 +394,11 @@ def sync_touch_devices(
+     sel: selectors.DefaultSelector, trackers: dict[int, TouchTracker]
+ ) -> None:
+     open_paths = {t.dev.path for t in trackers.values()}
+-    for path in sorted(evdev.list_devices()):
++    for path in sorted(evdev.list_devices(writable=False)):
+         if path in open_paths:
+             continue
+         try:
+-            dev = evdev.InputDevice(path)
++            dev = evdev.InputDevice(path, readonly=True)
+         except OSError:
+             continue
+         if dev.name != TARGET_DEVICE_NAME:
+diff --git a/install/hardware/android/xiaomi-yingtian.sh b/install/hardware/android/xiaomi-yingtian.sh
+index 6db55dd..fb8cf53 100644
+--- a/install/hardware/android/xiaomi-yingtian.sh
++++ b/install/hardware/android/xiaomi-yingtian.sh
+@@ -3,6 +3,17 @@
+ # wake, sensorhub 4-way auto-rotation, ktz8866b backlight restore, and 8-speaker
+ # ADSP + 2ch PDM0 UCM2 audio profiles.
+ if omarchy-hw-aarch64-android && omarchy-hw-match-device-tree "xiaomi,xring_o3-q81a-pad"; then
++  # Give the gesture helper access to the touchscreen without joining the input group.
++  groupadd -rf omarchy-touch || return
++  if [[ -n ${OMARCHY_INSTALL_USER:-} ]]; then
++    usermod -aG omarchy-touch "$OMARCHY_INSTALL_USER" || return
++  else
++    mkdir -p /var/lib/omarchy/provisioning || return
++    if ! grep -qxF omarchy-touch /var/lib/omarchy/provisioning/groups 2>/dev/null; then
++      echo omarchy-touch >>/var/lib/omarchy/provisioning/groups || return
++    fi
++  fi
++
+   src="$OMARCHY_PATH/default/android/xiaomi-yingtian"
+   while IFS= read -r -d '' file; do
+     rel=${file#"$src/"}
+diff --git a/test/shell.d/android-tablet-services-test.sh b/test/shell.d/android-tablet-services-test.sh
+index 73211c6..d2be3cc 100644
+--- a/test/shell.d/android-tablet-services-test.sh
++++ b/test/shell.d/android-tablet-services-test.sh
+@@ -57,7 +57,9 @@ PY
+ pass "Android tablet services stop while idle"
+ 
+ python3 - "$ROOT/default/android/xiaomi-yingtian/usr/lib/loa/touch-gestures.py" <<'PY'
++import os
+ import runpy
++import selectors
+ import sys
+ from types import SimpleNamespace
+ 
+@@ -66,8 +68,28 @@ codes = SimpleNamespace(
+     ABS_MT_SLOT=47, ABS_MT_POSITION_X=53, ABS_MT_POSITION_Y=54,
+     ABS_MT_TRACKING_ID=57, BTN_TOUCH=330,
+ )
+-sys.modules["evdev"] = SimpleNamespace(InputDevice=object, ecodes=codes)
+-tracker_class = runpy.run_path(sys.argv[1])["TouchTracker"]
++
++# python-evdev normally omits devices the caller cannot write.
++reader, writer = os.pipe()
++
++def open_device(path, readonly=False):
++    assert readonly, "gesture helper requested write access"
++    return SimpleNamespace(name="Xiaomi_Touch_Input_0", path=path, fd=reader,
++                           absinfo=lambda code: None, close=lambda: os.close(reader))
++
++sys.modules["evdev"] = SimpleNamespace(
++    InputDevice=open_device, ecodes=codes,
++    list_devices=lambda writable=True: [] if writable else ["/dev/input/event0"],
++)
++gestures = runpy.run_path(sys.argv[1])
++with selectors.DefaultSelector() as sel:
++    trackers = {}
++    gestures["sync_touch_devices"](sel, trackers)
++    assert reader in trackers, "read-only touchscreen was skipped"
++    gestures["close_tracker"](sel, trackers, reader)
++os.close(writer)
++
++tracker_class = gestures["TouchTracker"]
+ 
+ def event(event_type, code, value=0):
+     return SimpleNamespace(type=event_type, code=code, value=value)
+@@ -184,9 +206,15 @@ trap 'rm -rf -- "$test_tmp"' EXIT
+ (
+   export OMARCHY_PATH="$test_tmp"
+   export OMARCHY_IMAGE_DEFERRED_HARDWARE=1
+-  mkdir -p "$OMARCHY_PATH/default/android/xiaomi-yingtian"
++  export OMARCHY_INSTALL_USER=""
++  mkdir -p "$OMARCHY_PATH/default/android/xiaomi-yingtian" "$test_tmp/provisioning"
++  echo video >"$test_tmp/provisioning/groups"
++  sed "s|/var/lib/omarchy/provisioning|$test_tmp/provisioning|g" \
++    "$ROOT/install/hardware/android/xiaomi-yingtian.sh" >"$test_tmp/yingtian.sh"
+   omarchy-hw-aarch64-android() { return 0; }
+   omarchy-hw-match-device-tree() { return 0; }
++  groupadd() { created_group=$*; }
++  usermod() { membership=$*; }
+   systemd-hwdb() {
+     [[ ${hwdb_fails:-0} == "0" ]] || return 2
+     touch "$test_tmp/hwdb-updated"
+@@ -215,25 +243,37 @@ trap 'rm -rf -- "$test_tmp"' EXIT
+     fi
+   }
+ 
+-  source "$ROOT/install/hardware/android/xiaomi-yingtian.sh"
++  source "$test_tmp/yingtian.sh"
+   [[ -f $test_tmp/yingtian-started ]] || fail "Yingtian services did not start during deferred hardware setup"
+   pass "Yingtian first boot refreshes existing input devices before starting its services"
+ 
+   rm "$test_tmp/input-refreshed" "$test_tmp/yingtian-started"
+   trigger_times_out=1
+-  source "$ROOT/install/hardware/android/xiaomi-yingtian.sh"
++  source "$test_tmp/yingtian.sh"
+   [[ -f $test_tmp/yingtian-started && ! -e $test_tmp/input-refreshed ]] ||
+     fail "Yingtian services did not proceed after the input refresh timed out"
+   pass "Yingtian services start even when the input refresh times out"
+ 
++  [[ ${created_group:-} == "-rf omarchy-touch" && -z ${membership:-} &&
++     $(<"$test_tmp/provisioning/groups") == $'video\nomarchy-touch' ]] ||
++    fail "Yingtian setup did not queue just the touchscreen group once for the future owner"
++
+   rm "$test_tmp/rules-reloaded" "$test_tmp/yingtian-started"
+   hwdb_fails=1
+-  if source "$ROOT/install/hardware/android/xiaomi-yingtian.sh"; then
++  if source "$test_tmp/yingtian.sh"; then
+     fail "Yingtian setup succeeded after hwdb compilation failed"
+   fi
+   [[ ! -e $test_tmp/rules-reloaded && ! -e $test_tmp/yingtian-started ]] ||
+     fail "Yingtian setup continued after hwdb compilation failed"
+   pass "Yingtian hardware setup fails for retry when hwdb compilation fails"
++
++  hwdb_fails=0
++  OMARCHY_INSTALL_USER=alice
++  OMARCHY_IMAGE_DEFERRED_HARDWARE=0
++  source "$test_tmp/yingtian.sh"
++  [[ ${membership:-} == "-aG omarchy-touch alice" ]] ||
++    fail "Yingtian setup did not add the existing owner to the touchscreen group"
++  pass "Yingtian grants the touchscreen group to both new and existing owners"
+ )
+ 
+ importer="$test_tmp/import-vendor.sh"

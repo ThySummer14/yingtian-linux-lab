@@ -1,0 +1,40 @@
+#!/busybox sh
+# Only PID 1 in the disposable QEMU guest can run this.
+[ "$$" = 1 ] && [ -x /busybox ] || exit 80
+set -e
+/busybox mkdir -p /bin /proc /sys /dev /newroot
+/busybox --install -s /bin
+export PATH=/bin
+trap 'echo LAB_EARLY_FAILURE; poweroff -f' EXIT
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+grep -qw 'yingtian_lab=1' /proc/cmdline
+echo "LAB_BOOT $(uname -smr)"
+for driver in @DRIVERS@; do
+    insmod "/$driver.ko"
+done
+for i in $(seq 1 60); do
+    [ -e /sys/block/vdd/serial ] && break
+    sleep 0.1
+done
+for dev in vda vdb vdc vdd; do
+    printf 'LAB_DISK %s ' "$dev"
+    echo "$(cat "/sys/block/$dev/serial")"
+done
+[ "$(cat /sys/block/vda/serial)" = 'lab-arch' ]
+[ "$(cat /sys/block/vdb/serial)" = 'lab-input' ]
+[ "$(cat /sys/block/vdc/serial)" = 'lab-home' ]
+[ "$(cat /sys/block/vdd/serial)" = 'lab-output' ]
+mount -t tmpfs -o size=75% tmpfs /newroot
+cd /newroot
+echo LAB_UNPACK
+/busybox tar -xpf /dev/vda
+mkdir -p lab dev proc sys tmp run
+/busybox tar -xpf /dev/vdb -C lab
+cp /busybox /newroot/lab/busybox
+mount --move /dev /newroot/dev
+mount --move /sys /newroot/sys
+mount --move /proc /newroot/proc
+export PATH=/usr/bin:/bin
+exec /busybox switch_root /newroot /usr/bin/bash /lab/guest/start.sh

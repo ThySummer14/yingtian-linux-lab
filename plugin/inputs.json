@@ -1,0 +1,15 @@
+{
+  "commits": {
+    "horriblename/hyprgrass": "50e166017adc294c0c780c123022deebe99a4b05",
+    "WayfireWM/wf-touch": "8974eb0f6a65464b63dd03b842795cb441fb6403"
+  },
+  "sources": {
+    "hyprgrass.tar.gz": "871a76837086568072351c36664b5a8fb547a3c462c4cdf494a8e1db00a7bf26",
+    "wf-touch.tar.gz": "09061c8a4d3d964e8dcfd1a7b97f7dc43d0fc30743b0993585439c6923ce422f"
+  },
+  "packages": {
+    "extra/meson-1.13.1-1-any.pkg.tar.xz": "9e54becc412ccfaecc38967814051309dcebade4f743f386905116986fbc246c",
+    "extra/ninja-1.13.2-3-aarch64.pkg.tar.xz": "4455a6c92fb38e8d5d0172176bb19d9ee6e9f2c6acae9aced5d65752fdd47290",
+    "extra/glm-1.0.3-1-aarch64.pkg.tar.xz": "ecc7b5a595ea05952bfb4a208fdc65ca2ff9db763abada0e3b1422f2719e33b6"
+  }
+}
