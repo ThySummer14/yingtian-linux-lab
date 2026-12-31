@@ -1,6 +1,6 @@
 # Yingtian Linux Lab
 
-[中文说明](README.zh-CN.md) · [Graphics and wake-up](docs/gpu-power.md) · [Rebuild the guests](docs/vm.md) · [Source notes](docs/references.md) · [Measurements](evidence/)
+[中文说明](README.zh-CN.md) · [Graphics and wake-up](docs/gpu-power.md) · [Follow-up fixes](docs/followup.md) · [Retail runbook](docs/retail-runbook.md) · [Rebuild the guests](docs/vm.md) · [Source notes](docs/references.md) · [Measurements](evidence/)
 
 **Can a normal user tap a window yet lose three-finger gestures?** Yes, in this ARM64 guest. The compositor can send touch events to a window even when a separate gesture service cannot open the touch device. Here you can replay that distinction and test two proposed fixes.
 
@@ -52,6 +52,19 @@ In the [isolated reader experiment](docs/isolated.md), one unprivileged process 
 ## If three fingers are already down, should a restart switch workspaces?
 
 In the [session experiment](docs/lifecycle.md), continuing a swipe after reader startup changed workspace 1 to 2. Waiting for all old touches to lift suppressed the motion and preserved the next fresh gesture. The test also covers a planned lock, a second lock triggered separately, a lost observer and two successive accounts. [The report](evidence/session.json) records open panel descriptors and both workspace numbers at 27 checkpoints. A listener can react to a completed lock. A trusted pre-lock signal is still needed to stop before the transition.
+
+## Follow-up fixes, Venus reproducibility and OTA hardening
+
+Four additional ARM64 guest suites (CPU `llvmpipe`, no retail hardware) isolate downstream defects against `854aa42cf152` and validate three modular, zero-conflict patches bundled under [third_party/omarchy/](third_party/omarchy/README.md#proposed-follow-up-patches). Run `python3 verify.py --followup` offline to check all four reports and patch digests.
+
+| Area | Patch / Tool | Evidence | Key A/B result |
+| --- | --- | --- | --- |
+| Sleep ordering, `SW_LID`, Venus gate | [proposed-sleep-wake-fixes.patch](third_party/omarchy/proposed-sleep-wake-fixes.patch) (6 files) | [sleep-ab.json](evidence/sleep-ab.json) | Frozen `power-profile.sh` stall (`3.07s`/`8.11s`) eliminated; `2049->2048` nudge restores simulated `hw_reg=2048`; DPMS-`Off` retries 3x with warning; `loa-venus` waits for delayed socket (`0.935s`) |
+| Peripheral services audit | [proposed-peripheral-service-fixes.patch](third_party/omarchy/proposed-peripheral-service-fixes.patch) (10 files) | [peripherals.json](evidence/peripherals.json) | Fixes `wmtWifi` regular-file race, `bt-bridge` EOF spin (`407,274 -> 1` `select`) and pipe drop (`0 -> 259` B), `usb-gadget` persistence, `autorotate` UID discovery, OSK retry, Wi-Fi dispatcher and `ro,noload` |
+| `virglrenderer-android` & opcode `39` | [followup.md](docs/followup.md) | [venus-repro.json](evidence/venus-repro.json) | Public NDK r28c cross-build matches official binary size (`2,854,936` B, `size_delta_bytes=0`); opcode `39` clears `VTEST_CLIENT_ERROR_COMMAND_ID` (`booted=true`), leaving CPU-proxy `drmPrimeFDToHandle` / `create_blob` limits |
+| `liblp` / dirty-`ext4` / OTA hardening | [proposed-ota-hardening-fixes.patch](third_party/omarchy/proposed-ota-hardening-fixes.patch) (2 files) | [ota-hardening.json](evidence/ota-hardening.json) | Dirty `ext4 -o ro` fails (`32`) vs `-o ro,noload` (`0`); prunes stale `.ko` and refreshes manifest-tracked firmware while preserving Arch files; enforces `md_slots` bounds and backup metadata/geometry fallback |
+
+See [followup.md](docs/followup.md) for the full breakdown and [retail-runbook.md](docs/retail-runbook.md) with [scripts/yingtian-collect-summary.sh](scripts/yingtian-collect-summary.sh) for read-only retail validation.
 
 ## Other findings
 

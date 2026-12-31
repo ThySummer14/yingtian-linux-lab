@@ -1,0 +1,150 @@
+{
+  "project": "venus-repro",
+  "target": "aarch64 virt",
+  "base": "854aa42cf152c425b29e6eb726f00012027e9c99",
+  "omarchy_pkgs_commit": "80a2e27da5f64311fdc5c251ab5d399f621395a2",
+  "phases": {
+    "wsi_deep": {
+      "vulkan": {
+        "deviceType": "PHYSICAL_DEVICE_TYPE_CPU",
+        "deviceName": "Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits))",
+        "driverName": "venus"
+      },
+      "probes": {
+        "stock_lvp_vk_wsi": {
+          "exit": 0,
+          "present_rc": 0,
+          "wl_error": 0,
+          "wl_error2": 0
+        },
+        "stock_arch_venus_vk_wsi": {
+          "exit": 20,
+          "present_rc": 0,
+          "wl_error": 0,
+          "wl_error2": 22
+        },
+        "omarchy_venus_vk_wsi": {
+          "exit": 20,
+          "present_rc": 0,
+          "wl_error": 0,
+          "wl_error2": 22
+        },
+        "stock_arch_zink_default": {
+          "exit": -9
+        },
+        "omarchy_zink_default": {
+          "exit": -6
+        },
+        "omarchy_zink_sw_control": {
+          "exit": 0
+        }
+      },
+      "server_alive_end": true
+    },
+    "virgl_repro": {
+      "virglrenderer_android": {
+        "size_bytes": 2854936,
+        "official_size_bytes": 2854936,
+        "size_delta_bytes": 0,
+        "byte_identical": false,
+        "built_sha256": "83214faaf1c305502a61fa3e42b2032a4fbfb479253578f1491cab09bda8e156",
+        "official_sha256": "ab2be5354c4b18e6072211468ae9c1f1a726d02d7cb7ec3b16c27719f283f7b",
+        "interpreter": "/system/bin/bootstrap/linker64",
+        "same_interpreter": true,
+        "dt_needed": [
+          "liblog.so",
+          "libdl.so",
+          "libc.so"
+        ],
+        "same_dt_needed": true,
+        "has_glibc_dep": false,
+        "pt_load_align_max": 16384,
+        "same_pt_load_align_max": true,
+        "built_clang": "23.1.7",
+        "official_clang": "23.1.5",
+        "has_viruaisor_str": true,
+        "has_import_blob_str": true,
+        "has_vcmd_cmd_err_str": true
+      },
+      "virglrenderer_linux_opcode39": {
+        "size_bytes": 149384,
+        "sha256": "3a3d5db25e623402b47c7c0ae33a6c8f23a23f5a3d1b7558260964e9c2451f54",
+        "interpreter": "/lib/ld-linux-aarch64.so.1",
+        "has_glibc_dep": true,
+        "help_has_venus": true,
+        "has_import_blob_str": true
+      }
+    },
+    "compositor_unpatched": {
+      "server": "linux-virglrenderer-1.3.0-2",
+      "booted": false,
+      "exit_code": 134,
+      "vtest_command_id_error": true,
+      "drm_prime_error": true,
+      "init_mgpu_count": 0,
+      "drm0_retry_booted": false,
+      "drm0_retry_exit": 134
+    },
+    "compositor_opcode39": {
+      "server": "linux-virglrenderer-07a5bc398d-opcode39",
+      "attempts": {
+        "venus_exact_sw_env": {
+          "booted": true,
+          "vtest_command_id_error": false,
+          "import_blob_error": false,
+          "create_blob_error": false,
+          "drm_prime_error": true,
+          "init_mgpu_count": 0,
+          "grim_ok": false,
+          "grim_bytes": 0
+        },
+        "venus_exact_sw_env_card0": {
+          "booted": true,
+          "vtest_command_id_error": false,
+          "import_blob_error": false,
+          "create_blob_error": false,
+          "drm_prime_error": true,
+          "init_mgpu_count": 0,
+          "grim_ok": false,
+          "grim_bytes": 0
+        },
+        "venus_no_sw_override": {
+          "booted": false,
+          "exit_code": 134,
+          "vtest_command_id_error": false,
+          "import_blob_error": false,
+          "create_blob_error": false,
+          "drm_prime_error": false,
+          "init_mgpu_count": 0
+        }
+      },
+      "wsi_probes_on_llvmpipe_hypr": {
+        "omarchy_venus_pure_vk": {
+          "exit": 20,
+          "vtest_command_id_error": false,
+          "import_blob_error": false,
+          "create_blob_error": false
+        },
+        "omarchy_zink_default": {
+          "exit": -6,
+          "vtest_command_id_error": false,
+          "import_blob_error": false,
+          "create_blob_error": true
+        },
+        "omarchy_zink_norp": {
+          "exit": -6,
+          "vtest_command_id_error": false,
+          "import_blob_error": false,
+          "create_blob_error": true
+        },
+        "omarchy_zink_sw_control": {
+          "exit": 0,
+          "vtest_command_id_error": false,
+          "import_blob_error": false,
+          "create_blob_error": false
+        }
+      },
+      "server_alive_end": true
+    }
+  }
+}

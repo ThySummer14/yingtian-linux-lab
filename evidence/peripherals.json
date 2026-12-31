@@ -1,0 +1,167 @@
+{
+  "project": "peripherals",
+  "target": "aarch64 virt",
+  "base": "854aa42cf152c425b29e6eb726f00012027e9c99",
+  "patches": [
+    "proposed-sleep-wake-fixes.patch",
+    "proposed-peripheral-service-fixes.patch"
+  ],
+  "phases": {
+    "unpatched": {
+      "mtk_uart_boot_race": {
+        "uart_started_before_modules_done": true,
+        "wmt_regular_seen_by_modules": true,
+        "wmtWifi_exists_after_race": true,
+        "wmtWifi_became_regular_file": true,
+        "wmtWifi_regular_content": "1",
+        "char_device_missing_logged": false
+      },
+      "bt_bridge_eof_and_backpressure": {
+        "eof_spin": {
+          "exited_on_eof": false,
+          "exit_code": 0,
+          "spin_loop_detected": true,
+          "stderr_has_eof": false
+        },
+        "backpressure": {
+          "exit_code": 0,
+          "filler_bytes": 180224,
+          "received_len": 0,
+          "received_exact": false,
+          "write_err_logged": true
+        },
+        "sigterm_during_wait": {
+          "exited_within_1s": true,
+          "exit_code": -15
+        }
+      },
+      "usb_gadget_persistence_and_pmic_udev": {
+        "installer_enables_usb_gadget": false,
+        "installer_starts_usb_gadget": false,
+        "installer_reloads_udev": false,
+        "installer_triggers_i2c_udev": false,
+        "enable_systemctl_calls": [
+          "start loa-usb-gadget.service"
+        ],
+        "enable_calls_systemctl_enable": false,
+        "enable_order_start_before_enable": false,
+        "condition_without_flag": [
+          "ActiveState=inactive",
+          "SubState=dead",
+          "ConditionResult=no"
+        ]
+      },
+      "autorotate_uid1001_and_frozen": {
+        "user_1000_exists": false,
+        "initial_transform": 0,
+        "final_transform": 0,
+        "hypr_connected": false,
+        "state_display_transform": 1,
+        "unfrozen_apply_ok": false,
+        "frozen_apply_returned": false,
+        "on_hypr_event_kept_sock_on_eagain": false
+      },
+      "osk_sticky_and_toggle_race": {
+        "supervisor_start_attempts": 1,
+        "supervisor_osk_active": false,
+        "supervisor_exit_code": 0,
+        "toggle_exit_code": 0,
+        "toggle_set_visible_calls": 1,
+        "toggle_set_visible_succeeded": false
+      },
+      "wifi_post_sleep_ps_and_touch_replug": {
+        "iw_ps_calls_during_post": [],
+        "dispatcher_exists": false,
+        "iw_ps_calls_on_nm_up": [],
+        "touch_replug_dispatched": true,
+        "touch_gestures_exit_code": 0,
+        "import_vendor_ext4_noload": false
+      }
+    },
+    "patched": {
+      "patch_status": [
+        "SLEEP_APPLIED_OK",
+        "PERIPH_APPLIED_OK",
+        "TESTS_OK"
+      ],
+      "tablet_test_lines": 29,
+      "mtk_uart_boot_race": {
+        "uart_started_before_modules_done": false,
+        "wmt_regular_seen_by_modules": false,
+        "wmtWifi_exists_after_race": false,
+        "wmtWifi_became_regular_file": false,
+        "wmtWifi_regular_content": null,
+        "char_device_missing_logged": true,
+        "valid_chardev_subtest": {
+          "start_succeeded": true,
+          "wrote_1": true
+        }
+      },
+      "bt_bridge_eof_and_backpressure": {
+        "eof_spin": {
+          "exited_on_eof": true,
+          "exit_code": 1,
+          "spin_loop_detected": false,
+          "select_calls": 1,
+          "stderr_has_eof": true
+        },
+        "backpressure": {
+          "exit_code": 0,
+          "filler_bytes": 180224,
+          "received_len": 259,
+          "received_exact": true,
+          "write_err_logged": false
+        },
+        "sigterm_during_wait": {
+          "exited_within_1s": true,
+          "exit_code": 0
+        }
+      },
+      "usb_gadget_persistence_and_pmic_udev": {
+        "installer_enables_usb_gadget": true,
+        "installer_starts_usb_gadget": false,
+        "installer_reloads_udev": true,
+        "installer_triggers_i2c_udev": true,
+        "enable_systemctl_calls": [
+          "start loa-usb-gadget.service",
+          "enable loa-usb-gadget.service"
+        ],
+        "enable_calls_systemctl_enable": true,
+        "enable_order_start_before_enable": true,
+        "condition_without_flag": [
+          "ActiveState=inactive",
+          "SubState=dead",
+          "ConditionResult=no"
+        ]
+      },
+      "autorotate_uid1001_and_frozen": {
+        "user_1000_exists": false,
+        "initial_transform": 0,
+        "final_transform": 1,
+        "hypr_connected": true,
+        "state_display_transform": 1,
+        "unfrozen_apply_ok": true,
+        "frozen_apply_returned": false,
+        "on_hypr_event_kept_sock_on_eagain": true
+      },
+      "osk_sticky_and_toggle_race": {
+        "supervisor_start_attempts": 2,
+        "supervisor_osk_active": true,
+        "supervisor_exit_code": 0,
+        "toggle_exit_code": 0,
+        "toggle_set_visible_calls": 4,
+        "toggle_set_visible_succeeded": true
+      },
+      "wifi_post_sleep_ps_and_touch_replug": {
+        "iw_ps_calls_during_post": [],
+        "dispatcher_exists": true,
+        "iw_ps_calls_on_nm_up": [
+          "dev wlan0 set power_save off"
+        ],
+        "touch_replug_dispatched": true,
+        "touch_gestures_exit_code": 0,
+        "import_vendor_ext4_noload": true
+      }
+    }
+  }
+}

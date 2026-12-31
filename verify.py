@@ -5,14 +5,17 @@ import json
 from pathlib import Path
 
 import replay
+from followup.checks import check_followup
 from mobile.checks import check_mobile
 
 ROOT = Path(__file__).resolve().parent
 LOCK = json.loads((ROOT / "vm/inputs.lock.json").read_text())
 VERSION = json.loads((ROOT / "kernel/inputs.json").read_text())["version"]
 REFRESH = json.loads((ROOT / "third_party/omarchy/refresh.json").read_text())
+FOLLOWUP = json.loads((ROOT / "third_party/omarchy/followup.json").read_text())
 DESKTOP_REPORTS = ("firstboot", "touch", "live", "bridge", "isolated", "session", "plugin")
 MOBILE_REPORTS = ("graphics", "power", "resume", "combined", "wsi")
+FOLLOWUP_REPORTS = ("sleep-ab", "peripherals", "venus-repro", "ota-hardening")
 TAGS = {
     "panel": ["touchscreen"], "near-product": ["touchscreen"], "same-id-usb": ["touchscreen"],
     "wrong-name": ["touchscreen"], "wrong-vendor": ["touchscreen"], "keyboard": ["keyboard"],
@@ -42,6 +45,15 @@ def check_sources():
     same("candidate helper", replay.SHA["after"], LOCK["candidate"]["files"][name])
     for key, digest in replay.SHA.items():
         same(key, hashlib.sha256((folder / (key + ".py.txt")).read_bytes()).hexdigest(), digest)
+    same("follow-up base", FOLLOWUP["base"], LOCK["omarchy"]["commit"])
+    for key, meta in FOLLOWUP["patches"].items():
+        data = (folder / meta["file"]).read_bytes()
+        same(key + " patch bytes", len(data), meta["bytes"])
+        same(key + " patch sha256", hashlib.sha256(data).hexdigest(), meta["sha256"])
+    collector = FOLLOWUP["collector"]
+    collector_data = (ROOT / collector["path"]).read_bytes()
+    same("collector bytes", len(collector_data), collector["bytes"])
+    same("collector sha256", hashlib.sha256(collector_data).hexdigest(), collector["sha256"])
 
 
 def check_kernel_delta(delta):
@@ -257,6 +269,8 @@ def check_bridge(row):
 def check_report(report, project):
     if project in MOBILE_REPORTS:
         return check_mobile(report, project)
+    if project in FOLLOWUP_REPORTS:
+        return check_followup(report, project)
     same("experiment", report["project"], project)
     same("machine", report["target"], "aarch64 virt")
     same("Omarchy base", report["base"], LOCK["omarchy"]["commit"])
@@ -292,13 +306,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", nargs="?", type=Path, default=ROOT / "evidence")
     parser.add_argument("--mobile", action="store_true", help="check only the GPU and suspend suite")
+    parser.add_argument("--followup", action="store_true",
+                        help="check only the follow-up A/B, reproducibility and OTA suite")
     args = parser.parse_args()
+    if args.mobile and args.followup:
+        parser.error("--mobile and --followup are mutually exclusive")
     check_sources()
     print("PASS  pinned source snapshots and patch match their hashes")
     saved = args.folder.resolve() == ROOT / "evidence"
-    reports = MOBILE_REPORTS if args.mobile else DESKTOP_REPORTS
-    if saved and not args.mobile:
-        reports += MOBILE_REPORTS
+    if args.mobile:
+        reports = MOBILE_REPORTS
+    elif args.followup:
+        reports = FOLLOWUP_REPORTS
+    else:
+        reports = DESKTOP_REPORTS
+        if saved:
+            reports += MOBILE_REPORTS + FOLLOWUP_REPORTS
     for name in reports:
         path = args.folder / (name + ".json")
         if name in ("plugin", "wsi") and not path.exists() and not saved:
@@ -308,6 +331,9 @@ def main():
         check_report(report, name)
         if name == "wsi":
             print("KNOWN FAILURE  default Venus window on the CPU proxy, Arch timeout and Omarchy SIGABRT")
+            continue
+        if name == "venus-repro":
+            print("PASS  venus-repro measurements match (opcode-39 fixed COMMAND_ID; CPU-proxy drmPrimeFDToHandle/create_blob limits remain)")
             continue
         if name == "plugin":
             exits = {key: row["exit"] for key, row in report["phases"].items()}

@@ -23,6 +23,8 @@ For a single intended panel, the targeted permission model predicts `matched=1`,
 
 If you already have a disposable installation, compare an existing session and a fresh login without reconnecting the panel between observations. A change in the number of matches suggests a different question from a change in readability. If you try gestures, use an empty desktop and a harmless terminal. Check one and two fingers first, then four to move the terminal and three to return. Avoid entering passwords during any gesture test. Record the exact software revision and whether the display actually changed. Keep personal logs, screenshots, raw input, device identifiers and account information private.
 
+For full GPU, `s2idle`, backlight, external display and standby checks on a retail tablet beyond touch permissions, see the [retail test runbook](retail-runbook.md) and [scripts/yingtian-collect-summary.sh](../scripts/yingtian-collect-summary.sh).
+
 ## 在已有的 Linux 会话里核对
 
 只在你有权测试、已经进入 Linux 桌面的环境里，用普通账号执行上面的命令。无需 root。脚本不刷机、不修改权限、不打开触屏事件设备，也不会上传数据。在 Mac 里执行无法替平板检测。

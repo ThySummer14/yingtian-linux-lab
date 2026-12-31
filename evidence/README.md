@@ -11,6 +11,17 @@ The JSON files are measurements from disposable ARM64 guests. They contain synth
 | [isolated.json](isolated.json) | The dedicated reader gets the only direct read grant. The desktop receives four kinds of actions. The final swipe happens after EOF and leaves both workspace numbers unchanged. |
 | [plugin.json](plugin.json) | Both `unbound` and `plugin` load Hyprgrass. Only the second registers gestures. A shutdown status of 139 is a failure. |
 
+## Follow-up A/B, reproducibility and OTA reports
+
+Run `python3 verify.py --followup` to validate these four normalized reports and the pinned digests in [followup.json](../third_party/omarchy/followup.json). See [docs/followup.md](../docs/followup.md) for context and limits.
+
+| File | What to compare |
+| --- | --- |
+| [sleep-ab.json](sleep-ab.json) | Compare `unpatched` and `patched` for frozen `power-profile.sh` stalls, simulated KTZ8866B `hw_register_final`, DPMS-`Off` retries, `6.5s` delayed switch timeouts and `thp-wake.sh` warnings, plus `sw_lid`, `venus_crash` and `verify_kit`. |
+| [peripherals.json](peripherals.json) | Compare `unpatched` and `patched` across `loa-mtk-uart`, `bt-bridge`, `usb-gadget`, `autorotate`, OSK supervisor/toggle, Wi-Fi power-save dispatcher and `import-vendor.sh` `ro,noload`. |
+| [venus-repro.json](venus-repro.json) | Records the `wsi_deep` probes, reproducible `virglrenderer-android` build (`size_delta_bytes=0`), and Hyprland-on-Venus with stock `1.3.0-2` vs opcode-`39` server. |
+| [ota-hardening.json](ota-hardening.json) | Compares dirty-journal `ext4` mounts, same-kernel and new-kernel HyperOS slot swaps, idempotent repeat boot and `loa-lpmap.py` bounds/backup fallbacks. |
+
 ## Additional regression check
 
 Separately from the compact VM harness, an expanded ARM64 guest with Quickshell and a Debian 6.12.117 bootstrap kernel ran Omarchy's [test/all](https://github.com/omacom/omarchy/blob/854aa42cf152c425b29e6eb726f00012027e9c99/test/all) on all three revisions. This is a historical cross-check. The compact harness reruns the focused tablet suite and the experiments above.

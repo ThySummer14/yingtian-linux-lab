@@ -1,0 +1,445 @@
+diff --git a/default/android/core/usr/lib/loa/import-vendor.sh b/default/android/core/usr/lib/loa/import-vendor.sh
+index 9b8a6fe..9b27f46 100755
+--- a/default/android/core/usr/lib/loa/import-vendor.sh
++++ b/default/android/core/usr/lib/loa/import-vendor.sh
+@@ -85,7 +85,7 @@ python3 /usr/lib/loa/loa-lpmap.py "$SUPER" "$SLOT" vendor vendor_dlkm system_dlk
+   mkdir -p "/android/$base"
+   if ! mountpoint -q "/android/$base"; then
+     mount -t erofs -o ro "/dev/mapper/$dm" "/android/$base" 2>/dev/null \
+-      || mount -t ext4 -o ro "/dev/mapper/$dm" "/android/$base"
++      || mount -t ext4 -o ro,noload "/dev/mapper/$dm" "/android/$base"
+   fi
+ done
+ 
+diff --git a/default/android/xiaomi-yingtian/usr/lib/loa/autorotate.py b/default/android/xiaomi-yingtian/usr/lib/loa/autorotate.py
+index da97d88..5c9b819 100755
+--- a/default/android/xiaomi-yingtian/usr/lib/loa/autorotate.py
++++ b/default/android/xiaomi-yingtian/usr/lib/loa/autorotate.py
+@@ -68,25 +68,55 @@ def read_tablet_mode_fd(fd: int) -> bool:
+     return bool(bits & (1 << SW_TABLET_MODE))
+ 
+ 
+-def find_hypr_sig() -> str:
+-    hypr_dir = os.path.join(HYPR_RUNTIME_DIR, "hypr")
++def find_hypr_runtime_and_sig() -> tuple[str, str]:
++    def pick(hypr_dir: str) -> str:
++        try:
++            entries = sorted(
++                (e for e in os.listdir(hypr_dir) if os.path.exists(os.path.join(hypr_dir, e, ".socket.sock"))),
++                key=lambda e: os.path.getmtime(os.path.join(hypr_dir, e, ".socket.sock")),
++                reverse=True,
++            )
++            return entries[0] if entries else ""
++        except OSError:
++            return ""
++
++    sig = pick(os.path.join(HYPR_RUNTIME_DIR, "hypr"))
++    if sig:
++        return HYPR_RUNTIME_DIR, sig
+     try:
+-        entries = sorted(
+-            (e for e in os.listdir(hypr_dir) if os.path.exists(os.path.join(hypr_dir, e, ".socket.sock"))),
+-            key=lambda e: os.path.getmtime(os.path.join(hypr_dir, e, ".socket.sock")),
++        matches = sorted(
++            glob.glob("/run/user/*/hypr/*/.socket.sock"),
++            key=os.path.getmtime,
+             reverse=True,
+         )
+-        return entries[0] if entries else ""
++        if matches:
++            sig_dir = os.path.dirname(matches[0])
++            hypr_dir = os.path.dirname(sig_dir)
++            return os.path.dirname(hypr_dir), os.path.basename(sig_dir)
+     except OSError:
+-        return ""
++        pass
++    return "", ""
++
++
++def find_hypr_sig() -> str:
++    _, sig = find_hypr_runtime_and_sig()
++    return sig
++
++
++def is_user_slice_frozen() -> bool:
++    try:
++        with open("/sys/fs/cgroup/user.slice/cgroup.freeze", "r", encoding="utf-8") as fh:
++            return fh.read().strip() == "1"
++    except OSError:
++        return False
+ 
+ 
+ def hypr_env() -> dict | None:
+-    sig = find_hypr_sig()
++    runtime_dir, sig = find_hypr_runtime_and_sig()
+     if not sig:
+         return None
+     env = os.environ.copy()
+-    env["XDG_RUNTIME_DIR"] = HYPR_RUNTIME_DIR
++    env["XDG_RUNTIME_DIR"] = runtime_dir
+     env["HYPRLAND_INSTANCE_SIGNATURE"] = sig
+     return env
+ 
+@@ -104,6 +134,8 @@ def get_dsi1_monitor_params(env: dict) -> dict | None:
+ 
+ 
+ def apply_hypr_orientation(display_transform: int) -> bool:
++    if is_user_slice_frozen():
++        return False
+     env = hypr_env()
+     if not env:
+         return False
+@@ -439,10 +471,10 @@ class AutoRotateDaemon:
+     def try_connect_hypr_events(self):
+         if self.hypr_sock is not None:
+             return
+-        sig = find_hypr_sig()
++        runtime_dir, sig = find_hypr_runtime_and_sig()
+         if not sig:
+             return
+-        sock_path = os.path.join(HYPR_RUNTIME_DIR, "hypr", sig, ".socket2.sock")
++        sock_path = os.path.join(runtime_dir, "hypr", sig, ".socket2.sock")
+         if not os.path.exists(sock_path):
+             return
+         try:
+@@ -476,6 +508,8 @@ class AutoRotateDaemon:
+     def on_hypr_event(self, sock):
+         try:
+             data = sock.recv(4096)
++        except BlockingIOError:
++            return
+         except OSError:
+             data = b""
+         if not data:
+diff --git a/default/android/xiaomi-yingtian/usr/lib/loa/osk-supervisor.py b/default/android/xiaomi-yingtian/usr/lib/loa/osk-supervisor.py
+index ace07a8..7c58119 100755
+--- a/default/android/xiaomi-yingtian/usr/lib/loa/osk-supervisor.py
++++ b/default/android/xiaomi-yingtian/usr/lib/loa/osk-supervisor.py
+@@ -15,6 +15,7 @@ import signal
+ import struct
+ import subprocess
+ import sys
++import time
+ 
+ RUN_DIR = "/run/loa-autorotate"
+ STATE_FILENAME = "state.json"
+@@ -100,15 +101,16 @@ def want_osk() -> bool:
+         return (not kb) or tm
+ 
+ 
+-def enter_tablet_osk() -> None:
++def enter_tablet_osk() -> bool:
+     if unit_is_active(FCITX_UNIT):
+         run_cmd(["systemctl", "--user", "stop", FCITX_UNIT])
+     run_cmd(["gsettings", "set", A11Y_SCHEMA, A11Y_KEY, "true"])
+     if not unit_is_active(OSK_UNIT):
+         run_cmd(["systemctl", "--user", "start", OSK_UNIT])
++    return unit_is_active(OSK_UNIT)
+ 
+ 
+-def exit_tablet_osk() -> None:
++def exit_tablet_osk() -> bool:
+     if unit_is_active(OSK_UNIT):
+         run_cmd(
+             [
+@@ -129,6 +131,7 @@ def exit_tablet_osk() -> None:
+         run_cmd(["systemctl", "--user", "stop", OSK_UNIT])
+     if not unit_is_active(FCITX_UNIT):
+         run_cmd(["systemctl", "--user", "start", FCITX_UNIT])
++    return unit_is_active(FCITX_UNIT)
+ 
+ 
+ class InotifyWatcher:
+@@ -222,26 +225,44 @@ def main() -> int:
+     sel.register(wake_read, selectors.EVENT_READ)
+ 
+     current_osk: bool | None = None
++    retry_at: float | None = None
++    retry_count = 0
++    max_retries = 15
++    retry_interval = 2.0
+ 
+     def reconcile(force: bool = False) -> None:
+-        nonlocal current_osk
++        nonlocal current_osk, retry_at, retry_count
+         desired = want_osk()
+         if not force and desired == current_osk:
++            retry_at = None
++            retry_count = 0
+             return
+         if desired:
+-            enter_tablet_osk()
++            ok = enter_tablet_osk()
+         else:
+-            exit_tablet_osk()
+-        current_osk = desired
++            ok = exit_tablet_osk()
++        if ok is not False:
++            current_osk = desired
++            retry_at = None
++            retry_count = 0
++        elif retry_count < max_retries:
++            retry_count += 1
++            retry_at = time.monotonic() + retry_interval
++        else:
++            retry_at = None
+ 
+     try:
+         reconcile(force=True)
+         while running:
+-            sel.select()
++            timeout = None if retry_at is None else max(0.05, retry_at - time.monotonic())
++            sel.select(timeout=timeout)
+             if not running:
+                 break
+             if watcher.drain_relevant():
++                retry_count = 0
+                 reconcile()
++            elif retry_at is not None and time.monotonic() >= retry_at:
++                reconcile(force=True)
+     finally:
+         signal.set_wakeup_fd(previous_wakeup)
+         sel.close()
+diff --git a/default/android/xiaomi-yingtian/usr/lib/loa/touch-gestures.py b/default/android/xiaomi-yingtian/usr/lib/loa/touch-gestures.py
+index 7b4bac5..bbe1bbb 100755
+--- a/default/android/xiaomi-yingtian/usr/lib/loa/touch-gestures.py
++++ b/default/android/xiaomi-yingtian/usr/lib/loa/touch-gestures.py
+@@ -469,6 +469,11 @@ def main() -> int:
+                             break
+                         if b"SUBSYSTEM=input" in raw:
+                             need_rescan = True
++                elif key.data == "signal":
++                    try:
++                        os.read(wake_read, 64)
++                    except BlockingIOError:
++                        pass
+                 else:
+                     tracker: TouchTracker = key.data
+                     try:
+diff --git a/default/android/xiaomi-yingtian/usr/local/bin/omarchy-osk-toggle b/default/android/xiaomi-yingtian/usr/local/bin/omarchy-osk-toggle
+index 29d1675..9a22d93 100755
+--- a/default/android/xiaomi-yingtian/usr/local/bin/omarchy-osk-toggle
++++ b/default/android/xiaomi-yingtian/usr/local/bin/omarchy-osk-toggle
+@@ -17,5 +17,10 @@ else
+   if ! systemctl --user is-active --quiet mobi.phosh.OSK.service; then
+     systemctl --user start mobi.phosh.OSK.service >/dev/null 2>&1 || true
+   fi
+-  busctl --user call sm.puri.OSK0 /sm/puri/OSK0 sm.puri.OSK0 SetVisible b true >/dev/null 2>&1 || true
++  for _ in $(seq 1 20); do
++    if busctl --user call sm.puri.OSK0 /sm/puri/OSK0 sm.puri.OSK0 SetVisible b true >/dev/null 2>&1; then
++      break
++    fi
++    sleep 0.1
++  done
+ fi
+diff --git a/default/android/xring-o3/etc/NetworkManager/dispatcher.d/90-xring-wifi-powersave b/default/android/xring-o3/etc/NetworkManager/dispatcher.d/90-xring-wifi-powersave
+new file mode 100755
+index 0000000..9c83464
+--- /dev/null
++++ b/default/android/xring-o3/etc/NetworkManager/dispatcher.d/90-xring-wifi-powersave
+@@ -0,0 +1,8 @@
++#!/bin/bash
++# Re-apply active XRING O3 power profile Wi-Fi power_save once wlan0 finishes
++# connecting (including after s2idle resume, when xring-sleep.sh post ran while
++# wlan0 was still disconnected).
++[[ ${1:-} == "wlan0" && ${2:-} == "up" ]] || exit 0
++if [[ -x /usr/lib/loa/power-profile.sh ]]; then
++  /usr/lib/loa/power-profile.sh apply >/dev/null 2>&1 || true
++fi
+diff --git a/default/android/xring-o3/etc/systemd/system/loa-mtk-uart.service b/default/android/xring-o3/etc/systemd/system/loa-mtk-uart.service
+index 23c9a06..7cd0814 100644
+--- a/default/android/xring-o3/etc/systemd/system/loa-mtk-uart.service
++++ b/default/android/xring-o3/etc/systemd/system/loa-mtk-uart.service
+@@ -1,12 +1,13 @@
+ [Unit]
+ Description=MediaTek MT6653 UART + Wi-Fi 7 bring-up
+-After=loa-vendor-import.service
++After=loa-vendor-import.service loa-modules.service
++Requires=loa-vendor-import.service
+ 
+ [Service]
+ Type=simple
+ Environment=LD_LIBRARY_PATH=/android/vendor/lib64:/android/system/system/lib64:/android/system/system/lib64/bootstrap
+ ExecStart=/android/system/system/bin/bootstrap/linker64 /android/vendor/bin/uart_launcher -f 3 -p /dev/ttyXR0
+-ExecStartPost=/usr/bin/sh -c 'sleep 2; printf 1 > /dev/wmtWifi'
++ExecStartPost=/usr/bin/bash -c 'for _ in {1..20}; do [[ -c /dev/wmtWifi ]] && break; sleep 0.2; done; if [[ ! -c /dev/wmtWifi ]]; then echo "loa-mtk-uart: /dev/wmtWifi char device missing" >&2; exit 1; fi; sleep 2; printf 1 > /dev/wmtWifi'
+ Restart=on-failure
+ RestartSec=2
+ StandardOutput=journal
+diff --git a/default/android/xring-o3/usr/lib/loa/bt-bridge.py b/default/android/xring-o3/usr/lib/loa/bt-bridge.py
+index d357096..ff9cf26 100755
+--- a/default/android/xring-o3/usr/lib/loa/bt-bridge.py
++++ b/default/android/xring-o3/usr/lib/loa/bt-bridge.py
+@@ -55,12 +55,48 @@ def h4_packet_len(buf):
+         return -1
+ 
+ 
++def write_all(fd, data, is_running, timeout=2.0):
++    view = memoryview(data)
++    written = 0
++    deadline = time.monotonic() + timeout
++    while written < len(view):
++        if not is_running():
++            return False
++        try:
++            n = os.write(fd, view[written:])
++        except (BlockingIOError, InterruptedError):
++            if time.monotonic() >= deadline:
++                return False
++            time.sleep(0.001)
++            continue
++        except OSError:
++            return False
++        if n <= 0:
++            return False
++        written += n
++    return True
++
++
+ def main():
++    running = True
++    exit_code = 0
++
++    def stop(*_):
++        nonlocal running
++        running = False
++
++    signal.signal(signal.SIGTERM, stop)
++    signal.signal(signal.SIGINT, stop)
++
+     # Wait for /dev/stpbt
+     for _ in range(50):
++        if not running:
++            return 0
+         if os.path.exists("/dev/stpbt"):
+             break
+         time.sleep(0.2)
++    if not running:
++        return 0
+ 
+     print("loa-bt-bridge: opening /dev/stpbt...", flush=True)
+     stp_fd = os.open("/dev/stpbt", os.O_RDWR | os.O_NOCTTY)
+@@ -81,13 +117,6 @@ def main():
+     sel.register(master_fd, selectors.EVENT_READ, "pty")
+     sel.register(stp_fd, selectors.EVENT_READ, "stp")
+ 
+-    running = True
+-    def stop(*_):
+-        nonlocal running
+-        running = False
+-    signal.signal(signal.SIGTERM, stop)
+-    signal.signal(signal.SIGINT, stop)
+-
+     tx_buf = bytearray()
+ 
+     try:
+@@ -99,11 +128,18 @@ def main():
+                         chunk = os.read(master_fd, 4096)
+                     except BlockingIOError:
+                         continue
++                    except OSError as e:
++                        print(f"loa-bt-bridge: read pty err: {e}", file=sys.stderr, flush=True)
++                        exit_code = 1
++                        running = False
++                        break
+                     if not chunk:
++                        print("loa-bt-bridge: pty EOF", file=sys.stderr, flush=True)
++                        exit_code = 1
+                         running = False
+                         break
+                     tx_buf.extend(chunk)
+-                    while tx_buf:
++                    while tx_buf and running:
+                         plen = h4_packet_len(tx_buf)
+                         if plen is None:
+                             break
+@@ -115,31 +151,41 @@ def main():
+                             break
+                         pkt = bytes(tx_buf[:plen])
+                         del tx_buf[:plen]
+-                        try:
+-                            os.write(stp_fd, pkt)
+-                        except OSError as e:
+-                            print(f"loa-bt-bridge: write stpbt err: {e}", flush=True)
++                        if not write_all(stp_fd, pkt, lambda: running):
++                            if running:
++                                print("loa-bt-bridge: write stpbt failed or timed out", file=sys.stderr, flush=True)
++                                exit_code = 1
++                                running = False
++                            break
+                 elif key.data == "stp":
+                     try:
+                         pkt = os.read(stp_fd, 4096)
+                     except BlockingIOError:
+                         continue
++                    except OSError as e:
++                        print(f"loa-bt-bridge: read stpbt err: {e}", file=sys.stderr, flush=True)
++                        exit_code = 1
++                        running = False
++                        break
+                     if not pkt:
+-                        continue
+-                    view = memoryview(pkt)
+-                    written = 0
+-                    while written < len(view):
+-                        try:
+-                            n = os.write(master_fd, view[written:])
+-                            written += n
+-                        except BlockingIOError:
+-                            time.sleep(0.001)
++                        print("loa-bt-bridge: /dev/stpbt EOF", file=sys.stderr, flush=True)
++                        exit_code = 1
++                        running = False
++                        break
++                    if not write_all(master_fd, pkt, lambda: running):
++                        if running:
++                            print("loa-bt-bridge: write pty failed or timed out", file=sys.stderr, flush=True)
++                            exit_code = 1
++                            running = False
++                        break
+     finally:
+         sel.close()
+         os.close(slave_fd)
+         os.close(master_fd)
+         os.close(stp_fd)
+ 
++    return exit_code
++
+ 
+ if __name__ == "__main__":
+-    main()
++    sys.exit(main())
+diff --git a/default/android/xring-o3/usr/lib/loa/usb-gadget.sh b/default/android/xring-o3/usr/lib/loa/usb-gadget.sh
+index 1179f24..759b549 100755
+--- a/default/android/xring-o3/usr/lib/loa/usb-gadget.sh
++++ b/default/android/xring-o3/usr/lib/loa/usb-gadget.sh
+@@ -140,6 +140,7 @@ case "${1:-start}" in
+       fi
+       exit 1
+     fi
++    systemctl enable loa-usb-gadget.service >/dev/null 2>&1 || true
+     ;;
+   disable)
+     rm -f "$FLAG" || exit 1
+diff --git a/install/hardware/android/xring-o3.sh b/install/hardware/android/xring-o3.sh
+index 5c32756..cc04b28 100644
+--- a/install/hardware/android/xring-o3.sh
++++ b/install/hardware/android/xring-o3.sh
+@@ -21,7 +21,7 @@ if omarchy-hw-aarch64-android && omarchy-hw-match-device-tree "xiaomi,xring_o3-q
+     loa-power-sleep.service
+     loa-bt-bridge.service
+   )
+-  systemctl enable "${xring_units[@]}" 2>/dev/null || true
++  systemctl enable "${xring_units[@]}" loa-usb-gadget.service 2>/dev/null || true
+ 
+   if [[ -n ${OMARCHY_INSTALL_USER:-} ]]; then
+     usermod -aG video "$OMARCHY_INSTALL_USER"
+@@ -31,6 +31,8 @@ if omarchy-hw-aarch64-android && omarchy-hw-match-device-tree "xiaomi,xring_o3-q
+   fi
+ 
+   if [[ ${OMARCHY_IMAGE_DEFERRED_HARDWARE:-} == "1" ]]; then
++    udevadm control --reload-rules 2>/dev/null || true
++    timeout 15s udevadm trigger --action=change --subsystem-match=i2c --settle 2>/dev/null || true
+     systemctl start --no-block "${xring_units[@]}" || true
+   fi
+ fi

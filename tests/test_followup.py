@@ -1,0 +1,182 @@
+"""Reject misleading follow-up A/B, reproducibility, peripheral and OTA reports."""
+import json
+import os
+import re
+import subprocess
+import unittest
+
+from verify import FOLLOWUP, FOLLOWUP_REPORTS, ROOT, check_report, check_sources
+
+
+def read(name):
+    return json.loads((ROOT / "evidence" / (name + ".json")).read_text())
+
+
+class FollowupTests(unittest.TestCase):
+    def reject(self, project, mutate):
+        result = read(project)
+        check_report(result, project)
+        mutate(result["phases"])
+        with self.assertRaises(AssertionError):
+            check_report(result, project)
+
+    def test_sources_and_complete_reports(self):
+        check_sources()
+        for name in FOLLOWUP_REPORTS:
+            with self.subTest(name=name):
+                check_report(read(name), name)
+
+    # sleep-ab
+    def test_sleep_unpatched_must_reproduce_backlight_bug(self):
+        self.reject("sleep-ab", lambda r: r["unpatched"]["cycles"]["without_backlight_watch"].update(
+            backlight_black_screen_bug=False))
+
+    def test_sleep_patched_must_restore_hw_register(self):
+        self.reject("sleep-ab", lambda r: r["patched"]["cycles"]["without_backlight_watch"].update(
+            hw_register_final=0))
+
+    def test_sleep_unpatched_must_show_frozen_profile_stall(self):
+        self.reject("sleep-ab", lambda r: r["unpatched"]["cycles"]["without_backlight_watch"].update(
+            profile_stalled_while_frozen=False))
+
+    def test_sleep_patched_must_retry_dpms_on(self):
+        self.reject("sleep-ab", lambda r: r["patched"]["stuck_dpms_off"].update(dpms_on_calls=1))
+
+    def test_sleep_patched_must_warn_on_stuck_dpms_off(self):
+        self.reject("sleep-ab", lambda r: r["patched"]["stuck_dpms_off"].update(
+            emitted_warning_on_stuck_off=False))
+
+    def test_sleep_patched_must_extend_watcher_timeout(self):
+        self.reject("sleep-ab", lambda r: r["patched"]["late_switch_6_5s"].update(timeout_arg=5))
+
+    def test_sleep_patched_must_warn_when_touch_input_missing(self):
+        self.reject("sleep-ab", lambda r: r["patched"]["missing_touch_input"].update(warning=False))
+
+    def test_sw_lid_must_wake_via_rtc(self):
+        self.reject("sleep-ab", lambda r: r["sw_lid"]["cycle"].update(rtc_woke_guest=False))
+
+    def test_venus_crash_must_fail_old_window_frame(self):
+        self.reject("sleep-ab", lambda r: r["venus_crash"]["during_s2idle"].update(
+            old_frame1_visible=True))
+
+    def test_verify_kit_must_wait_for_delayed_socket(self):
+        self.reject("sleep-ab", lambda r: r["verify_kit"]["venus_service"].update(
+            waited_for_delayed_socket=False))
+
+    def test_verify_kit_collector_must_redact_ipv4(self):
+        self.reject("sleep-ab", lambda r: r["verify_kit"]["collector"].update(raw_ipv4_found=True))
+
+    # peripherals
+    def test_mtk_uart_unpatched_must_create_regular_file(self):
+        self.reject("peripherals", lambda r: r["unpatched"]["mtk_uart_boot_race"].update(
+            wmtWifi_became_regular_file=False))
+
+    def test_mtk_uart_patched_must_not_create_regular_file(self):
+        self.reject("peripherals", lambda r: r["patched"]["mtk_uart_boot_race"].update(
+            wmtWifi_became_regular_file=True))
+
+    def test_bt_bridge_patched_must_exit_on_eof(self):
+        self.reject("peripherals", lambda r: r["patched"]["bt_bridge_eof_and_backpressure"]["eof_spin"].update(
+            exited_on_eof=False))
+
+    def test_bt_bridge_patched_must_preserve_backpressure_bytes(self):
+        self.reject("peripherals", lambda r: r["patched"]["bt_bridge_eof_and_backpressure"]["backpressure"].update(
+            received_len=0))
+
+    def test_usb_gadget_must_start_before_enable(self):
+        self.reject("peripherals", lambda r: r["patched"]["usb_gadget_persistence_and_pmic_udev"].update(
+            enable_order_start_before_enable=False))
+
+    def test_autorotate_patched_must_apply_transform(self):
+        self.reject("peripherals", lambda r: r["patched"]["autorotate_uid1001_and_frozen"].update(
+            final_transform=0))
+
+    def test_osk_toggle_patched_must_succeed(self):
+        self.reject("peripherals", lambda r: r["patched"]["osk_sticky_and_toggle_race"].update(
+            toggle_set_visible_succeeded=False))
+
+    def test_wifi_dispatcher_must_disable_power_save(self):
+        self.reject("peripherals", lambda r: r["patched"]["wifi_post_sleep_ps_and_touch_replug"].update(
+            iw_ps_calls_on_nm_up=[]))
+
+    def test_peripherals_tablet_suite_count(self):
+        self.reject("peripherals", lambda r: r["patched"].update(tablet_test_lines=28))
+
+    # venus-repro
+    def test_virgl_android_size_delta_must_be_zero(self):
+        self.reject("venus-repro", lambda r: r["virgl_repro"]["virglrenderer_android"].update(
+            size_delta_bytes=16))
+
+    def test_virgl_android_must_have_no_glibc_dep(self):
+        self.reject("venus-repro", lambda r: r["virgl_repro"]["virglrenderer_android"].update(
+            has_glibc_dep=True))
+
+    def test_unpatched_compositor_must_hit_command_id_error(self):
+        self.reject("venus-repro", lambda r: r["compositor_unpatched"].update(
+            vtest_command_id_error=False))
+
+    def test_opcode39_compositor_must_boot(self):
+        self.reject("venus-repro", lambda r: r["compositor_opcode39"]["attempts"]["venus_exact_sw_env"].update(
+            booted=False))
+
+    def test_opcode39_compositor_still_hits_drm_prime_error(self):
+        self.reject("venus-repro", lambda r: r["compositor_opcode39"]["attempts"]["venus_exact_sw_env"].update(
+            drm_prime_error=False))
+
+    def test_wsi_deep_pure_vulkan_must_keep_wl_error2(self):
+        self.reject("venus-repro", lambda r: r["wsi_deep"]["probes"]["omarchy_venus_vk_wsi"].update(
+            wl_error2=0))
+
+    # ota-hardening
+    def test_dirty_ext4_unpatched_must_fail_mount(self):
+        self.reject("ota-hardening", lambda r: r["unpatched"]["dirty_journal_vendor_b"].update(
+            unpatched_exit_code=0))
+
+    def test_ota_same_kernel_must_prune_removed_module(self):
+        self.reject("ota-hardening", lambda r: r["patched"]["ota_same_kernel_slot_b"].update(
+            removed_ko_pruned=False))
+
+    def test_ota_new_kernel_must_preserve_arch_firmware(self):
+        self.reject("ota-hardening", lambda r: r["patched"]["ota_new_kernel_slot_b"].update(
+            arch_owned_preserved=False))
+
+    def test_ota_repeat_boot_must_skip_idempotently(self):
+        self.reject("ota-hardening", lambda r: r["patched"]["idempotent_repeat"].update(
+            idempotent_skip=False))
+
+    def test_lpmap_must_enforce_slot_bounds(self):
+        self.reject("ota-hardening", lambda r: r["patched"]["lpmap"].update(slot_bounds_enforced=False))
+
+    def test_lpmap_must_fallback_to_backup_metadata(self):
+        self.reject("ota-hardening", lambda r: r["patched"]["lpmap"].update(
+            backup_metadata_fallback_worked=False))
+
+    def test_lpmap_must_fallback_to_backup_geometry(self):
+        self.reject("ota-hardening", lambda r: r["patched"]["lpmap"].update(
+            backup_geometry_fallback_worked=False))
+
+
+class PatchAndCollectorHygieneTests(unittest.TestCase):
+    def test_patch_file_counts_and_disjoint_sets(self):
+        folder = ROOT / "third_party/omarchy"
+        file_sets = {}
+        for key, meta in FOLLOWUP["patches"].items():
+            text = (folder / meta["file"]).read_text()
+            targets = re.findall(r"^diff --git a/(\S+) b/(\S+)$", text, re.MULTILINE)
+            paths = {dst for _, dst in targets}
+            self.assertEqual(len(targets), meta["file_count"], key)
+            self.assertEqual(len(paths), meta["file_count"], key)
+            file_sets[key] = paths
+            for pattern in (r"/Users/", r"\b192\.168\.", r"\b10\.0\.", r"([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}"):
+                self.assertIsNone(re.search(pattern, text), f"{key}: {pattern}")
+        self.assertEqual(file_sets["sleep-wake"] & file_sets["peripherals"], set())
+
+    def test_collector_syntax_and_cli_contract(self):
+        script = ROOT / FOLLOWUP["collector"]["path"]
+        self.assertTrue(os.access(script, os.X_OK))
+        self.assertEqual(subprocess.run(["bash", "-n", str(script)]).returncode, 0)
+        help_run = subprocess.run([str(script), "--help"], capture_output=True, text=True)
+        self.assertEqual(help_run.returncode, 0)
+        self.assertIn("--phase", help_run.stdout)
+        bad_run = subprocess.run([str(script), "--phase", "invalid"], capture_output=True, text=True)
+        self.assertEqual(bad_run.returncode, 2)

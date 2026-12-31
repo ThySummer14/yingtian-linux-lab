@@ -1,0 +1,104 @@
+{
+  "project": "ota-hardening",
+  "target": "aarch64 virt",
+  "base": "854aa42cf152c425b29e6eb726f00012027e9c99",
+  "patches": [
+    "proposed-sleep-wake-fixes.patch",
+    "proposed-peripheral-service-fixes.patch",
+    "proposed-ota-hardening-fixes.patch"
+  ],
+  "phases": {
+    "unpatched": {
+      "cold_boot_slot_a": {
+        "exit_code": 0,
+        "nvdata_blockdev_getro": "1",
+        "nvdata_wifi_present": true,
+        "imported_test_mod": "KO_V1",
+        "imported_sys_mod": "SYS_V1",
+        "ignored_16k_excluded": true,
+        "imported_wifi_fw": "FW_V1",
+        "marker": "6.18.21-k1"
+      },
+      "dirty_journal_vendor_b": {
+        "unpatched_exit_code": 32,
+        "unpatched_vendor_b_mounted": false,
+        "noload_exit_code": 0,
+        "noload_vendor_b_mounted": true
+      },
+      "ota_same_kernel_slot_b": {
+        "android_vendor_dlkm_ko": "KO_V2",
+        "imported_k1_ko": "KO_V1",
+        "ota_same_kernel_stale_ko": true
+      },
+      "ota_new_kernel_slot_b": {
+        "exit_code": 0,
+        "android_vendor_fw": "FW_V2",
+        "imported_k2_ko": "KO_V2",
+        "imported_wifi_fw_after_k2": "FW_V1",
+        "marker": "6.18.22-k2",
+        "ota_new_kernel_stale_firmware": true
+      },
+      "lpmap": {
+        "oob_md_slots_1_rc": 0,
+        "missing_slot_bounds_check": true,
+        "corrupt_primary_with_valid_backup_rc": 1,
+        "lacks_backup_metadata_fallback": true
+      }
+    },
+    "patched": {
+      "patch_status": [
+        "SLEEP_APPLIED_OK",
+        "PERIPH_APPLIED_OK",
+        "OTA_APPLIED_OK",
+        "TESTS_OK"
+      ],
+      "tablet_test_lines": 29,
+      "cold_boot_slot_a": {
+        "exit_code": 0,
+        "wifi_fw": "FW_V1",
+        "arch_owned_fw": "ARCH_ORIG",
+        "marker": "6.18.21-k1",
+        "meta_starts_with_a": true,
+        "manifest": [
+          "odm.bin",
+          "wifi.bin"
+        ],
+        "manifest_has_wifi_only": true
+      },
+      "dirty_journal_vendor_b": {
+        "exit_code": 0,
+        "vendor_b_mounted": true
+      },
+      "ota_same_kernel_slot_b": {
+        "imported_k1_ko": "KO_V2",
+        "removed_ko_pruned": true,
+        "imported_wifi_fw": "FW_V2",
+        "arch_owned_fw": "ARCH_ORIG",
+        "ota_same_kernel_stale_ko": false,
+        "ota_same_kernel_stale_fw": false,
+        "arch_owned_preserved": true
+      },
+      "ota_new_kernel_slot_b": {
+        "exit_code": 0,
+        "imported_k2_ko": "KO_V2",
+        "imported_wifi_fw": "FW_V2",
+        "arch_owned_fw": "ARCH_ORIG",
+        "marker": "6.18.22-k2",
+        "ota_new_kernel_stale_firmware": false,
+        "arch_owned_preserved": true
+      },
+      "idempotent_repeat": {
+        "exit_code": 0,
+        "idempotent_skip": true
+      },
+      "lpmap": {
+        "oob_md_slots_1_rc": 1,
+        "slot_bounds_enforced": true,
+        "backup_meta_rc": 0,
+        "backup_metadata_fallback_worked": true,
+        "backup_geom_rc": 0,
+        "backup_geometry_fallback_worked": true
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "repo": "omacom/omarchy",
+  "base": "854aa42cf152c425b29e6eb726f00012027e9c99",
+  "collector": {
+    "path": "scripts/yingtian-collect-summary.sh",
+    "bytes": 8938,
+    "sha256": "c69d5bf2e758b65ce2dbca06d961c41cdd9d5f7c4be6b00d0cf75ce3bed90651"
+  },
+  "patches": {
+    "sleep-wake": {
+      "file": "proposed-sleep-wake-fixes.patch",
+      "bytes": 7130,
+      "sha256": "b3c9f6d131f012d4a7115c7d34d4d0162bc0bd5d4fe571920a5330a0d1561563",
+      "file_count": 6,
+      "tablet_test_lines": 29
+    },
+    "peripherals": {
+      "file": "proposed-peripheral-service-fixes.patch",
+      "bytes": 17037,
+      "sha256": "d86f20183dd0ae9475eece8873de66f6db6f2a8a0f975ecef768fb3b1d2a72a4",
+      "file_count": 10,
+      "tablet_test_lines": 29
+    },
+    "ota-hardening": {
+      "file": "proposed-ota-hardening-fixes.patch",
+      "bytes": 6959,
+      "sha256": "93f6d0e81d3fc4dcd7b1d1fc15864b11a53ee66b5dfa9381df8e48e5324a0463",
+      "file_count": 2,
+      "tablet_test_lines": 29
+    }
+  }
+}

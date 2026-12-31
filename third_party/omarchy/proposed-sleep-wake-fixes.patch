@@ -1,0 +1,180 @@
+diff --git a/default/android/xring-o3/usr/lib/loa/power-profile.sh b/default/android/xring-o3/usr/lib/loa/power-profile.sh
+--- a/default/android/xring-o3/usr/lib/loa/power-profile.sh
++++ b/default/android/xring-o3/usr/lib/loa/power-profile.sh
+@@ -90,12 +90,25 @@
+ 
+ set_dsi_refresh() {
+   local target_hz="$1" runtime=/run/user/1000 sig="" d account
++  # Avoid blocking systemd-suspend post hooks on a frozen compositor or off panel.
++  if [[ -r /sys/fs/cgroup/user.slice/cgroup.freeze ]] && \
++     [[ $(</sys/fs/cgroup/user.slice/cgroup.freeze) == "1" ]]; then
++    return 0
++  fi
++  if [[ -r /sys/class/drm/card0-DSI-1/dpms ]] && \
++     [[ $(</sys/class/drm/card0-DSI-1/dpms) != "On" ]]; then
++    return 0
++  fi
+   for d in "$runtime"/hypr/*; do
+     [[ -S $d/.socket.sock ]] && { sig="${d##*/}"; break; }
+   done
+   [[ -n $sig ]] || return 0
++  local uid gid
+   account=$(getent passwd "${runtime##*/}") || return 0
+-  runuser -u "${account%%:*}" -- env XDG_RUNTIME_DIR="$runtime" HYPRLAND_INSTANCE_SIGNATURE="$sig" \
++  IFS=: read -r _ _ uid gid _ <<< "$account"
++  # Drop privileges directly without opening a transient pam_systemd session.
++  setpriv --reuid="$uid" --regid="$gid" --clear-groups --no-new-privs \
++    env XDG_RUNTIME_DIR="$runtime" HYPRLAND_INSTANCE_SIGNATURE="$sig" \
+     python3 - "$target_hz" <<'PY' >/dev/null 2>&1 || true
+ import json, subprocess, sys
+ target = int(sys.argv[1])
+diff --git a/default/android/xiaomi-yingtian/usr/lib/systemd/system-sleep/loa-sleep.sh b/default/android/xiaomi-yingtian/usr/lib/systemd/system-sleep/loa-sleep.sh
+--- a/default/android/xiaomi-yingtian/usr/lib/systemd/system-sleep/loa-sleep.sh
++++ b/default/android/xiaomi-yingtian/usr/lib/systemd/system-sleep/loa-sleep.sh
+@@ -38,9 +38,7 @@
+       fi
+     fi
+     rm -f "$BL_STATE"
+-    if [[ -x /usr/lib/loa/power-profile.sh ]]; then
+-      /usr/lib/loa/power-profile.sh apply || true
+-    fi
++    # XRING O3 power-profile reapply is handled by xring-sleep.sh and post-DPMS recovery.
+     ;;
+ esac
+ 
+diff --git a/default/android/xring-o3/usr/lib/loa/power-sleep.py b/default/android/xring-o3/usr/lib/loa/power-sleep.py
+--- a/default/android/xring-o3/usr/lib/loa/power-sleep.py
++++ b/default/android/xring-o3/usr/lib/loa/power-sleep.py
+@@ -16,6 +16,10 @@
+ 
+ DPMS_PATH = "/sys/class/drm/card0-DSI-1/dpms"
+ USER_SLICE_FREEZE_PATH = "/sys/fs/cgroup/user.slice/cgroup.freeze"
++BL_PATH = "/sys/class/backlight/panel0-backlight/brightness"
++MAX_PATH = "/sys/class/backlight/panel0-backlight/max_brightness"
++THP_WAKE = "/usr/lib/loa/thp-wake.sh"
++POWER_PROFILE = "/usr/lib/loa/power-profile.sh"
+ 
+ 
+ def read_dpms() -> str:
+@@ -32,6 +36,38 @@
+             return fh.read().strip() == "1"
+     except OSError:
+         return False
++
++
++def nudge_backlight() -> None:
++    try:
++        with open(BL_PATH, "r", encoding="utf-8") as fh:
++            cur = int(fh.read().strip())
++        if cur <= 0:
++            return
++        with open(MAX_PATH, "r", encoding="utf-8") as fh:
++            max_v = int(fh.read().strip())
++        nudge = cur - 1 if cur >= max_v else cur + 1
++        with open(BL_PATH, "w", encoding="utf-8") as fh:
++            fh.write(f"{nudge}\n")
++        with open(BL_PATH, "w", encoding="utf-8") as fh:
++            fh.write(f"{cur}\n")
++    except (OSError, ValueError):
++        pass
++
++
++def post_dpms_on_recovery() -> None:
++    time.sleep(0.05)
++    nudge_backlight()
++    if os.access(THP_WAKE, os.X_OK):
++        try:
++            subprocess.run([THP_WAKE], timeout=12, check=False)
++        except (OSError, subprocess.SubprocessError):
++            pass
++    if os.access(POWER_PROFILE, os.X_OK):
++        try:
++            subprocess.run([POWER_PROFILE, "apply"], timeout=6, check=False)
++        except (OSError, subprocess.SubprocessError):
++            pass
+ 
+ 
+ def set_hypr_dpms(action: str) -> None:
+@@ -150,7 +186,24 @@
+             self.preparing = False
+             self._stop_enforce_timer()
+             if read_dpms() != "On":
+-                set_hypr_dpms("on")
++                for _ in range(3):
++                    if not is_user_slice_frozen():
++                        set_hypr_dpms("on")
++                    deadline = time.monotonic() + 0.6
++                    while time.monotonic() < deadline:
++                        if read_dpms() == "On":
++                            break
++                        time.sleep(0.05)
++                    if read_dpms() == "On":
++                        break
++            if read_dpms() == "On":
++                post_dpms_on_recovery()
++            else:
++                print(
++                    f"loa-power-sleep: warning: DPMS remained '{read_dpms()}' after resume",
++                    file=sys.stderr,
++                    flush=True,
++                )
+             self.acquire()
+ 
+ 
+diff --git a/default/android/xiaomi-yingtian/usr/lib/loa/thp-wake.sh b/default/android/xiaomi-yingtian/usr/lib/loa/thp-wake.sh
+--- a/default/android/xiaomi-yingtian/usr/lib/loa/thp-wake.sh
++++ b/default/android/xiaomi-yingtian/usr/lib/loa/thp-wake.sh
+@@ -18,15 +18,22 @@
+ }
+ 
+ # Bounded wait (up to 10s, 0.2s step) for tp_debug switch_state and THP input device.
++touch_ready=0
+ for _ in $(seq 1 50); do
+-  if [[ -w $SWITCH_STATE ]] && has_touch_input; then
+-    break
++  if has_touch_input; then
++    touch_ready=1
++    if [[ -w $SWITCH_STATE ]]; then
++      break
++    fi
+   fi
+   sleep 0.2
+ done
+ 
+ if [[ -w $SWITCH_STATE ]]; then
+   printf 'tp-suspend-off\n' > "$SWITCH_STATE"
++  if (( ! touch_ready )); then
++    echo "thp-wake: warning: Xiaomi_Touch_Input_0 not detected after timeout; wrote tp-suspend-off" >&2
++  fi
+ else
+   echo "thp-wake: timed out waiting for writable $SWITCH_STATE" >&2
+ fi
+diff --git a/default/android/xiaomi-yingtian/usr/lib/loa/backlight-watch.py b/default/android/xiaomi-yingtian/usr/lib/loa/backlight-watch.py
+--- a/default/android/xiaomi-yingtian/usr/lib/loa/backlight-watch.py
++++ b/default/android/xiaomi-yingtian/usr/lib/loa/backlight-watch.py
+@@ -38,7 +38,7 @@
+ def invoke_thp_wake():
+     if os.access(THP_WAKE, os.X_OK):
+         try:
+-            subprocess.run([THP_WAKE], timeout=5, check=False)
++            subprocess.run([THP_WAKE], timeout=12, check=False)
+         except (OSError, subprocess.SubprocessError):
+             pass
+ 
+diff --git a/default/android/xring-o3/etc/systemd/system/loa-venus.service b/default/android/xring-o3/etc/systemd/system/loa-venus.service
+--- a/default/android/xring-o3/etc/systemd/system/loa-venus.service
++++ b/default/android/xring-o3/etc/systemd/system/loa-venus.service
+@@ -2,10 +2,13 @@
+ Description=Mali-G2-Ultra-NX Venus Vulkan server (Bionic virgl_test_server)
+ After=loa-vendor-import.service loa-modules.service
+ Requires=loa-vendor-import.service
++Before=loa-desktop.service
+ 
+ [Service]
+ Type=simple
++ExecStartPre=/usr/bin/rm -f /run/venus/vtest.sock
+ ExecStart=/usr/lib/loa/venus-server.sh
++ExecStartPost=/usr/bin/bash -c 'for _ in {1..50}; do [[ -S /run/venus/vtest.sock ]] && exit 0; sleep 0.1; done; echo "loa-venus: timed out waiting for /run/venus/vtest.sock" >&2; exit 1'
+ Restart=on-failure
+ RestartSec=2
+ StandardOutput=journal

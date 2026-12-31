@@ -1,6 +1,6 @@
 # 小米平板 9 Pro Max 的 Linux 复现实验
 
-[English](README.md) · [图形和休眠唤醒](docs/gpu-power.zh-CN.md) · [虚拟机复现步骤](docs/vm.md) · [开源项目对照](docs/references.md) · [实验数据](evidence/)
+[English](README.md) · [图形和休眠唤醒](docs/gpu-power.zh-CN.md) · [后续补丁对照](docs/followup.zh-CN.md) · [真机验收手册](docs/retail-runbook.zh-CN.md) · [虚拟机复现步骤](docs/vm.md) · [开源项目对照](docs/references.md) · [实验数据](evidence/)
 
 **为什么手指能点开窗口，三指滑动却没反应？** 我们在 ARM64 虚拟机里复现了这种情况。桌面可以把点按传给窗口。Omarchy 的独立手势程序还要自己打开触屏设备，普通账号可能没有这项权限。
 
@@ -58,6 +58,19 @@ python3 -m unittest discover -s tests
 在[锁屏与账号切换实验](docs/lifecycle.md#中文摘要)的对照组里，三根手指按住屏幕，启动手势程序，再接着往左滑，桌面从 1 切到了 2。实验程序先等手指全部抬起，同样操作留在桌面 1，下一次完整滑动仍然有效。
 
 我们在虚拟机里锁住了两次测试桌面，还先后启动了两个不同账号的桌面。[27 个检查点](evidence/session.json)记录了读取程序是否仍开着触屏、当前桌面和窗口位置。按计划锁屏时可以先停读，其他程序突然发起锁屏时，收到通知再停止会有时间差。实验没有覆盖这段间隔里的输入、真实登录验证或平板休眠唤醒。
+
+## 后续补丁对照、Venus 复现与 OTA 加固
+
+我们又在同一套 ARM64 虚拟机（CPU `llvmpipe`，无零售真机）补齐了四组 A/B 与复现实验，并将三批互不冲突的补丁收入 [third_party/omarchy/](third_party/omarchy/README.md#proposed-follow-up-patches)。断网运行 `python3 verify.py --followup` 即可核对四份报告与全部 SHA-256。
+
+| 方向 | 补丁 / 文档 | 数据摘要 | 关键 A/B 结论 |
+| --- | --- | --- | --- |
+| 休眠时序、`SW_LID` 与 Venus 门控 | [proposed-sleep-wake-fixes.patch](third_party/omarchy/proposed-sleep-wake-fixes.patch)（6 文件） | [sleep-ab.json](evidence/sleep-ab.json) | 消除冻结期 `power-profile.sh` 卡顿（`3.07s`/`8.11s`）；`2049->2048` 轻推恢复模拟 `hw_reg=2048`；DPMS 卡 `Off` 重试 3 次并告警；`loa-venus` 等待延迟 socket 就绪（`0.935s`） |
+| 外设服务审计与修复 | [proposed-peripheral-service-fixes.patch](third_party/omarchy/proposed-peripheral-service-fixes.patch)（10 文件） | [peripherals.json](evidence/peripherals.json) | 修复 `wmtWifi` 普通文件竞态、`bt-bridge` EOF 死循环（`407,274 -> 1` 次 `select`）与背压丢包（`0 -> 259` B）、`usb-gadget` 持久化、`autorotate` UID 发现、OSK 重试、Wi-Fi dispatcher 与 `ro,noload` |
+| `virglrenderer-android` 复编与 Opcode `39` | [followup.zh-CN.md](docs/followup.zh-CN.md) | [venus-repro.json](evidence/venus-repro.json) | 公开 NDK r28c 交叉编译产物与官方大小零字节差（`2,854,936` B）；补上 opcode `39` 后消除 `VTEST_CLIENT_ERROR_COMMAND_ID`（`booted=true`），CPU 代理仍受阻于 `drmPrimeFDToHandle` / `create_blob` |
+| `liblp` / 脏日志 `ext4` / OTA 加固 | [proposed-ota-hardening-fixes.patch](third_party/omarchy/proposed-ota-hardening-fixes.patch)（2 文件） | [ota-hardening.json](evidence/ota-hardening.json) | 脏 `ext4 -o ro` 失败（`32`）vs `-o ro,noload`（`0`）；清除过期 `.ko`、按清单刷新厂商固件并保留 Arch 文件；补齐 `md_slots` 越界校验及备份元数据/几何头回退 |
+
+完整分析见[后续实验说明](docs/followup.zh-CN.md)；零售真机测试见[验收手册](docs/retail-runbook.zh-CN.md)与只读采集脚本 [scripts/yingtian-collect-summary.sh](scripts/yingtian-collect-summary.sh)。
 
 ## 另外三项结果
 

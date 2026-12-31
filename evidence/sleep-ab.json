@@ -1,0 +1,278 @@
+{
+  "project": "sleep-ab",
+  "target": "aarch64 virt",
+  "base": "854aa42cf152c425b29e6eb726f00012027e9c99",
+  "patch": "proposed-sleep-wake-fixes.patch",
+  "phases": {
+    "unpatched": {
+      "systemd": "263",
+      "can_suspend": "yes",
+      "awake": {
+        "continued": true,
+        "suspend_delta": 0
+      },
+      "cycles": {
+        "without_backlight_watch": {
+          "state": "s2idle",
+          "alarm_seconds": 5,
+          "success": 1,
+          "failures": 0,
+          "rtc_interrupt": 1,
+          "rtc_woke_guest": true,
+          "heartbeat_paused": true,
+          "heartbeat_resumed": true,
+          "service": "success",
+          "delay_reacquired": true,
+          "profile_calls_while_frozen": 2,
+          "profile_stalled_while_frozen": true,
+          "sysfs_final": 2048,
+          "hw_register_final": 0,
+          "backlight_black_screen_bug": true,
+          "window_fb_visible": true,
+          "window_tap": [
+            "down",
+            "up"
+          ]
+        },
+        "with_backlight_watch": {
+          "state": "s2idle",
+          "alarm_seconds": 5,
+          "success": 1,
+          "failures": 0,
+          "rtc_interrupt": 1,
+          "rtc_woke_guest": true,
+          "heartbeat_paused": true,
+          "heartbeat_resumed": true,
+          "service": "success",
+          "delay_reacquired": true,
+          "profile_calls_while_frozen": 2,
+          "profile_stalled_while_frozen": true,
+          "sysfs_final": 2048,
+          "hw_register_final": 2048,
+          "backlight_black_screen_bug": false,
+          "window_fb_visible": true,
+          "window_tap": [
+            "down",
+            "up"
+          ]
+        }
+      },
+      "stuck_dpms_off": {
+        "dpms_after_pre": "Off",
+        "dpms_after_post": "Off",
+        "dpms_on_calls": 1,
+        "inhibitor_acquired_count": 2,
+        "inhibitor_reacquired_while_dpms_off": true,
+        "emitted_warning_on_stuck_off": false
+      },
+      "late_switch_6_5s": {
+        "timeout_arg": 5,
+        "watcher_timed_out": true
+      },
+      "missing_touch_input": {
+        "exit": 0,
+        "touch": [
+          "tp-suspend-off"
+        ],
+        "warning": false
+      }
+    },
+    "patched": {
+      "patch_status": [
+        "APPLIED_OK",
+        "TESTS_OK"
+      ],
+      "tablet_test_lines": 29,
+      "systemd": "263",
+      "can_suspend": "yes",
+      "awake": {
+        "continued": true,
+        "suspend_delta": 0
+      },
+      "cycles": {
+        "without_backlight_watch": {
+          "state": "s2idle",
+          "alarm_seconds": 5,
+          "success": 1,
+          "failures": 0,
+          "rtc_interrupt": 1,
+          "rtc_woke_guest": true,
+          "heartbeat_paused": true,
+          "heartbeat_resumed": true,
+          "service": "success",
+          "delay_reacquired": true,
+          "profile_calls_while_frozen": 1,
+          "profile_calls_after_dpms_on": 1,
+          "profile_stalled_while_frozen": false,
+          "sysfs_final": 2048,
+          "hw_register_final": 2048,
+          "backlight_black_screen_bug": false,
+          "backlight_nudge_writes": [
+            2049,
+            2048
+          ],
+          "window_fb_visible": true,
+          "window_tap": [
+            "down",
+            "up"
+          ]
+        },
+        "with_backlight_watch": {
+          "state": "s2idle",
+          "alarm_seconds": 5,
+          "success": 1,
+          "failures": 0,
+          "rtc_interrupt": 1,
+          "rtc_woke_guest": true,
+          "heartbeat_paused": true,
+          "heartbeat_resumed": true,
+          "service": "success",
+          "delay_reacquired": true,
+          "profile_calls_while_frozen": 1,
+          "profile_calls_after_dpms_on": 1,
+          "profile_stalled_while_frozen": false,
+          "sysfs_final": 2048,
+          "hw_register_final": 2048,
+          "backlight_black_screen_bug": false,
+          "window_fb_visible": true,
+          "window_tap": [
+            "down",
+            "up"
+          ]
+        }
+      },
+      "stuck_dpms_off": {
+        "dpms_after_pre": "Off",
+        "dpms_after_post": "Off",
+        "dpms_on_calls": 3,
+        "inhibitor_acquired_count": 2,
+        "emitted_warning_on_stuck_off": true
+      },
+      "late_switch_6_5s": {
+        "timeout_arg": 12,
+        "exit": 0,
+        "touch": [
+          "tp-suspend-off"
+        ]
+      },
+      "missing_touch_input": {
+        "exit": 0,
+        "touch": [
+          "tp-suspend-off"
+        ],
+        "warning": true
+      }
+    },
+    "sw_lid": {
+      "default_udev_tagged_hall": true,
+      "logind_watching_hall": true,
+      "autorotate_pre": {
+        "initial_mode": "keyboard-locked",
+        "initial_transform": 0,
+        "tablet_mode": "auto",
+        "bridge_running": true,
+        "display_transform": 1,
+        "input_transform": 0,
+        "hypr_transform": 1
+      },
+      "cycle": {
+        "trigger": "SW_LID=1",
+        "state": "s2idle",
+        "alarm_seconds": 5,
+        "success": 1,
+        "failures": 0,
+        "rtc_interrupt": 1,
+        "rtc_woke_guest": true,
+        "heartbeat_paused": true,
+        "heartbeat_resumed": true,
+        "frame0_visible": true,
+        "frame0_tap": [
+          "down",
+          "up"
+        ],
+        "frame1_visible": true,
+        "frame1_tap": [
+          "down",
+          "up"
+        ],
+        "window_exit": 0
+      },
+      "autorotate_post": {
+        "alive_after_s2idle": true,
+        "post_wake_transform": 0,
+        "hypr_transform": 0,
+        "relocked_mode": "keyboard-locked",
+        "bridge_running_after_relock": false
+      }
+    },
+    "venus_crash": {
+      "during_awake": {
+        "old_frame0_visible": true,
+        "server_kill_exit": -9,
+        "old_alive_after_restart": false,
+        "old_exit": -6,
+        "old_frame1_visible": false,
+        "hyprland_alive": true,
+        "restarted_server_alive": true,
+        "new_window_visible": [
+          true,
+          true
+        ],
+        "new_window_exit": 0
+      },
+      "during_s2idle": {
+        "sleep_success": 1,
+        "rtc_woke_guest": true,
+        "old_frame0_visible": true,
+        "server_kill_exit": -9,
+        "old_alive_after_unlock": false,
+        "old_exit": -13,
+        "old_frame1_visible": false,
+        "restarted_server_alive": true,
+        "new_window_visible": [
+          true,
+          true
+        ],
+        "new_window_taps": [
+          [
+            "down",
+            "up"
+          ],
+          [
+            "down",
+            "up"
+          ]
+        ],
+        "new_window_exit": 0
+      }
+    },
+    "verify_kit": {
+      "patch_status": [
+        "APPLIED_OK",
+        "TESTS_OK"
+      ],
+      "tablet_test_lines": 29,
+      "venus_service": {
+        "before_desktop": true,
+        "exec_start_pre_rm": true,
+        "exec_start_post_wait": true,
+        "stale_file_removed": true,
+        "waited_for_delayed_socket": true,
+        "socket_ready_on_start_return": true,
+        "active_state": "active",
+        "sub_state": "running",
+        "n_restarts": 0
+      },
+      "collector": {
+        "exit_code": 0,
+        "stderr_empty": true,
+        "schema": "yingtian-collect-summary/v1",
+        "venus_socket_exists": true,
+        "venus_socket_is_socket": true,
+        "venus_socket_mode": "0o770",
+        "raw_ipv4_found": false,
+        "raw_mac_found": false
+      }
+    }
+  }
+}

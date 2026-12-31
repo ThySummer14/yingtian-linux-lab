@@ -48,3 +48,11 @@ The project [continued #26041 in #26044](https://github.com/omacom/omarchy/pull/
 | [QEMU PCIe power capability](https://github.com/qemu/qemu/blob/v11.2.0/hw/virtio/virtio-pci.c#L2294-L2297) and [Linux virtio PCI suspend](https://github.com/torvalds/linux/blob/v6.18/drivers/virtio/virtio_pci_common.c#L625-L650) | Test the effect of the virtual display's reset behavior before attributing a blank frame to the panel driver. |
 
 [Measurements and limits](gpu-power.md) · [中文实验记录](gpu-power.zh-CN.md)
+
+## Follow-up build reproducibility, PanVK and Android `liblp`
+
+- [`omacom/omarchy-pkgs`](https://github.com/omacom/omarchy-pkgs/blob/80a2e27da5f64311fdc5c251ab5d399f621395a2/pkgbuilds/virglrenderer-android/PKGBUILD) (`80a2e27da5f64311fdc5c251ab5d399f621395a2`) pins `virglrenderer` `07a5bc398d` and `venus-protocol` `ca19b6358d` alongside `virglrenderer-0001-android-venus-vtest-dmabuf.patch` (`VCMD_RESOURCE_IMPORT_BLOB` opcode `39`) and `android-ndk-r28c`. Only the five Linux-compatible vtest hunks were extracted for the glibc opcode-`39` diagnostic server.
+- [Community PanVK v15 (`freefrank/mali-g2-panvk`)](https://github.com/freefrank/mali-g2-panvk) explores talking directly to `/dev/mali0` kbase `r56p0` without Bionic vtest IPC. It remains preview-grade and unvalidated as the sole Hyprland system driver; upstream Mesa PanVK does not support Valhall v15 (`mali_kbase`) in this snapshot.
+- Omarchy's [`loa-lpmap.py`](https://github.com/omacom/omarchy/blob/854aa42cf152c425b29e6eb726f00012027e9c99/default/android/core/usr/lib/loa/loa-lpmap.py) and [`import-vendor.sh`](https://github.com/omacom/omarchy/blob/854aa42cf152c425b29e6eb726f00012027e9c99/default/android/core/usr/lib/loa/import-vendor.sh) define the `liblp` geometry/metadata parsing and `vendor`/`odm` import paths tested in [ota-hardening.json](../evidence/ota-hardening.json). Primary/backup geometry (`4096` / `8192`) and backup metadata offsets follow Android's `liblp` format.
+
+[Follow-up results](followup.md) · [中文说明](followup.zh-CN.md) · [Retail runbook](retail-runbook.md)
