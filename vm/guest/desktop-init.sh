@@ -6,13 +6,17 @@ grep -qw 'yingtian_lab=1' /proc/cmdline
 [[ $(cat /sys/block/vda/serial) == lab-arch && $(cat /sys/block/vdb/serial) == lab-input ]]
 [[ $(cat /sys/block/vdc/serial) == lab-home && $(cat /sys/block/vdd/serial) == lab-output ]]
 [[ $(stat -f -c %T /) == tmpfs ]]
-grep -Eq ' phase=(baseline|devices|refresh|liveold|livenew|isolated|session|bridge|plugin|unbound)( |$)' /proc/cmdline
+grep -Eq ' phase=(baseline|devices|refresh|liveold|livenew|isolated|session|resume|bridge|plugin|unbound)( |$)' /proc/cmdline
 mkdir -p /out
 finish_trial() {
     trap - EXIT
     set +e
     echo "guest return=$1 line=$2"
-    tar -C /out -cf - . | dd of=/dev/vdd bs=64K status=none
+    if [[ -f /lab/guest/write-report.sh ]]; then
+        bash /lab/guest/write-report.sh
+    else
+        tar -C /out -cf - . | dd of=/dev/vdd bs=64K status=none
+    fi
     rc=$?
     sync
     if [[ $1 == 0 && $rc == 0 ]]; then echo LAB_SUCCESS; else echo LAB_FAILURE; fi
@@ -37,6 +41,9 @@ for package in /lab/desktop/*.pkg.tar.zst /lab/tools/*.pkg.tar.xz; do
     [[ -f $package ]] || continue
     bsdtar -xf "$package" -C / --exclude='.PKGINFO' --exclude='.BUILDINFO' --exclude='.MTREE' --exclude='.INSTALL'
 done
+if [[ $phase == resume ]]; then
+    for pkg in /lab/mobile/arch_*/*.pkg.tar.xz; do bsdtar -xf "$pkg" -C / usr; done
+fi
 ldconfig
 dbus-uuidgen --ensure=/run/machine-id
 ln -sfn /run/machine-id /var/lib/dbus/machine-id
@@ -56,7 +63,7 @@ apply_change() {
 }
 case $phase in
     devices|liveold) apply_change 26041 ;;
-    refresh|livenew|isolated|session) apply_change 26041; apply_change 26044 ;;
+    refresh|livenew|isolated|session|resume) apply_change 26041; apply_change 26044 ;;
 esac
 if [[ $phase == plugin || $phase == unbound ]]; then
     plain bash /lab/guest/build.sh >/out/build.log 2>&1 || { tail -18 /out/build.log; exit 1; }
@@ -69,10 +76,7 @@ elif [[ $phase != bridge ]]; then
     ! grep -q '# SKIP' /out/tablet.log || exit 1
 fi
 systemd-hwdb update --usr
-/usr/lib/systemd/systemd-udevd --daemon
-udevadm trigger --action=add || :
-udevadm settle -t 5
-if [[ $phase == session ]]; then
+if [[ $phase == session || $phase == resume ]]; then
     xml=/usr/share/wayland-protocols/staging/ext-session-lock/ext-session-lock-v1.xml
     wayland-scanner client-header "$xml" /run/ext-session-lock.h
     wayland-scanner private-code "$xml" /run/ext-session-lock.c
@@ -81,6 +85,15 @@ if [[ $phase == session ]]; then
     gcc -O2 -Wall -Werror -I/run /lab/guest/lock_fixture.c /run/ext-session-lock.c /run/lock-notify.c \
         -lwayland-client -o /run/lock-fixture
 fi
+if [[ $phase == resume && -f /lab/guest/combined.py ]]; then
+    cd /
+    ln -s "$OMARCHY_PATH" /source
+    source /lab/guest/sleep-init.sh
+    exit 1
+fi
+/usr/lib/systemd/systemd-udevd --daemon
+udevadm trigger --action=add || :
+udevadm settle -t 5
 if [[ $phase == bridge ]]; then
     xml=/usr/share/wayland-protocols/stable/xdg-shell/xdg-shell.xml
     wayland-scanner client-header "$xml" /run/xdg-shell.h

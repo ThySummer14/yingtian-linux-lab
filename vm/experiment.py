@@ -1,5 +1,6 @@
 """Run controlled comparisons in separate, networkless ARM64 guests."""
 import argparse
+from contextlib import contextmanager
 import io
 import json
 from pathlib import Path
@@ -25,7 +26,8 @@ SCRIPTS = {
 }
 
 
-def pack(folder, project):
+@contextmanager
+def guest_archive(folder):
     hashes = {}
     with tarfile.open(folder / "input.tar", "w", format=tarfile.GNU_FORMAT) as bundle:
         def add(source, name, digest=None):
@@ -37,6 +39,11 @@ def pack(folder, project):
             hashes[name] = actual
             bundle.add(source, arcname=name, recursive=False)
 
+        yield bundle, add, hashes
+
+
+def pack(folder, project, extra=None):
+    with guest_archive(folder) as (bundle, add, hashes):
         add(HERE / "guest/init", "guest/init")
         if project != "firstboot":
             add(HERE / "guest/desktop-init.sh", "guest/start.sh")
@@ -72,6 +79,8 @@ def pack(folder, project):
                 entry = tarfile.TarInfo(pr + ".sha256")
                 entry.size = len(data)
                 bundle.addfile(entry, io.BytesIO(data))
+        if extra:
+            extra(add)
     return hashes
 
 

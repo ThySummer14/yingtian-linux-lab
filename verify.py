@@ -5,11 +5,14 @@ import json
 from pathlib import Path
 
 import replay
+from mobile.checks import check_mobile
 
 ROOT = Path(__file__).resolve().parent
 LOCK = json.loads((ROOT / "vm/inputs.lock.json").read_text())
 VERSION = json.loads((ROOT / "kernel/inputs.json").read_text())["version"]
 REFRESH = json.loads((ROOT / "third_party/omarchy/refresh.json").read_text())
+DESKTOP_REPORTS = ("firstboot", "touch", "live", "bridge", "isolated", "session", "plugin")
+MOBILE_REPORTS = ("graphics", "power", "resume", "combined", "wsi")
 TAGS = {
     "panel": ["touchscreen"], "near-product": ["touchscreen"], "same-id-usb": ["touchscreen"],
     "wrong-name": ["touchscreen"], "wrong-vendor": ["touchscreen"], "keyboard": ["keyboard"],
@@ -252,6 +255,8 @@ def check_bridge(row):
 
 
 def check_report(report, project):
+    if project in MOBILE_REPORTS:
+        return check_mobile(report, project)
     same("experiment", report["project"], project)
     same("machine", report["target"], "aarch64 virt")
     same("Omarchy base", report["base"], LOCK["omarchy"]["commit"])
@@ -286,23 +291,31 @@ def check_report(report, project):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", nargs="?", type=Path, default=ROOT / "evidence")
+    parser.add_argument("--mobile", action="store_true", help="check only the GPU and suspend suite")
     args = parser.parse_args()
     check_sources()
     print("PASS  pinned source snapshots and patch match their hashes")
-    for name in ("firstboot", "touch", "live", "bridge", "isolated", "session", "plugin"):
+    saved = args.folder.resolve() == ROOT / "evidence"
+    reports = MOBILE_REPORTS if args.mobile else DESKTOP_REPORTS
+    if saved and not args.mobile:
+        reports += MOBILE_REPORTS
+    for name in reports:
         path = args.folder / (name + ".json")
-        if name == "plugin" and not path.exists() and args.folder != ROOT / "evidence":
-            print("SKIP  optional Hyprgrass experiment absent")
+        if name in ("plugin", "wsi") and not path.exists() and not saved:
+            print("SKIP  optional", name, "experiment absent")
             continue
         report = json.loads(path.read_text())
         check_report(report, name)
+        if name == "wsi":
+            print("KNOWN FAILURE  default Venus window on the CPU proxy, Arch timeout and Omarchy SIGABRT")
+            continue
         if name == "plugin":
             exits = {key: row["exit"] for key, row in report["phases"].items()}
             if any(exits.values()):
                 print("KNOWN FAILURE  plugin gestures matched but Hyprland exited abnormally", exits)
                 continue
         print("PASS ", name, "measurements match the expected controls")
-    print("Checked existing reports only. Use vm/experiment.py to produce new ones.")
+    print("Checked saved reports only. The VM runners are vm/experiment.py and mobile/trial.py.")
 
 
 if __name__ == "__main__":

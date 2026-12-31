@@ -9,7 +9,7 @@ The host runs Python and QEMU. Every guest starts with a fresh RAM-backed root, 
 - Tested with ARM64 macOS, HVF, QEMU 11.2.0 and Python 3.9.6. The launcher can select KVM on an ARM64 Linux host with access to `/dev/kvm`. That host path has not been validated here. For x86 or Windows hosts, use [the offline checks](../README.md#try-it-offline) on Linux or macOS instead.
 - Put `python3` (3.9+), `curl`, `bsdtar` and `qemu-system-aarch64` on `PATH`. No host Python packages are required. The VM has four vCPUs and 5,632 MiB of RAM. Allow roughly 12 GiB of free disk space for a fresh run and some headroom beyond the guest memory.
 - The pinned downloads total about 1 GiB. Run one VM at a time. Leave `.work/` private and use a clean checkout. The launcher also recognizes an existing local QEMU runtime under `.work/tools/runtime/`. No emulator is bundled.
-- Do **not** execute `vm/guest/*`, `firstboot/*`, `bridge/*`, `touch/*`, `kernel/*.sh` or `plugin/*` directly on a host. The scripts make temporary guest-only changes. The boot path checks the lab command line and virtual disk serials.
+- Guest payloads in `vm/guest`, `firstboot`, `bridge`, `touch`, `kernel/*.sh`, `plugin` and `mobile` make temporary guest-only changes. Use the host launchers below. The boot path checks the lab command line and virtual disk serials.
 
 ## Run the core comparison
 
@@ -77,6 +77,10 @@ The [isolated experiment](isolated.md) uses the follow-up sources with a dedicat
 ### 6. Lock and account handoff
 
 The [session experiment](lifecycle.md) adds a controlled Wayland lock client, two successive desktop accounts and a guard for fingers held across reader startup. The guest uses its own Wayland scanner and compiler with the bundled [lock notification protocol](../third_party/hyprland-protocols/hyprland-lock-notify-v1.xml). It records 27 samples and seven independent channels. No host session or authentication service is involved.
+
+## GPU and suspend suite
+
+[Rebuild the graphics and sleep experiments](gpu-power.md#run-the-comparison) with the same bootstrap image, two additional no-VT kernels and nine [supplementary packages](../mobile/inputs.json). The host launcher is `mobile/trial.py`. This suite uses a separate results directory. The default run boots five guests and the optional window comparison adds two more.
 
 ## Optional Hyprgrass comparison
 

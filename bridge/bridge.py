@@ -10,7 +10,7 @@ import time
 
 from PIL import Image
 
-from inputs import check_guest, create, ev, run
+from inputs import check_guest, create, run, tap
 
 check_guest()
 assert not Path("/dev/tty1").exists()
@@ -56,23 +56,6 @@ def wait_for(pred, proc, seconds=8):
             return found
         time.sleep(.05)
     return None
-
-
-def tap(panel, count):
-    panel.write(ev.EV_KEY, ev.BTN_TOUCH, 1)
-    for i in range(count):
-        for code, value in [(ev.ABS_MT_SLOT, i), (ev.ABS_MT_TRACKING_ID, count * 10 + i),
-                            (ev.ABS_MT_POSITION_X, 102000 + 7500 * i),
-                            (ev.ABS_MT_POSITION_Y, 170400)]:
-            panel.write(ev.EV_ABS, code, value)
-    panel.syn()
-    time.sleep(.13)
-    for i in range(count):
-        panel.write(ev.EV_ABS, ev.ABS_MT_SLOT, i)
-        panel.write(ev.EV_ABS, ev.ABS_MT_TRACKING_ID, -1)
-    panel.write(ev.EV_KEY, ev.BTN_TOUCH, 0)
-    panel.syn()
-    time.sleep(.28)
 
 
 def display_socket(exclude=None):

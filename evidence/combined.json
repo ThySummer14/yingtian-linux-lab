@@ -1,0 +1,222 @@
+{
+  "project": "combined",
+  "target": "aarch64 virt",
+  "base": "854aa42cf152c425b29e6eb726f00012027e9c99",
+  "phases": {
+    "combined": {
+      "systemd": "263",
+      "can_suspend": "yes",
+      "awake": {
+        "continued": true,
+        "suspend_delta": 0
+      },
+      "lid_policy": {
+        "HandleLidSwitch": "suspend",
+        "HandleLidSwitchExternalPower": "suspend",
+        "HandleLidSwitchDocked": "ignore"
+      },
+      "desktops": [
+        {
+          "user": "nobody",
+          "runtime_isolated": true,
+          "hyprland": "0.57.2",
+          "hyprland_commit": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947",
+          "config_errors": false,
+          "exit": 0
+        }
+      ],
+      "observers": {
+        "combined": [
+          "subscribed",
+          "locked",
+          "unlocked",
+          "locked",
+          "unlocked"
+        ]
+      },
+      "protocol": [
+        "locked+frame",
+        "release-roundtrip",
+        "locked+frame",
+        "release-roundtrip"
+      ],
+      "checks": [
+        {
+          "step": "locked",
+          "user": "nobody",
+          "probe": 0,
+          "lock_flag": true,
+          "reader": false,
+          "panel_fds": 0,
+          "focus": 1,
+          "window": 1
+        },
+        {
+          "step": "before-release",
+          "user": "nobody",
+          "probe": 0,
+          "lock_flag": true,
+          "reader": false,
+          "panel_fds": 0,
+          "focus": 1,
+          "window": 1
+        },
+        {
+          "step": "locked",
+          "user": "nobody",
+          "probe": 0,
+          "lock_flag": true,
+          "reader": false,
+          "panel_fds": 0,
+          "focus": 1,
+          "window": 1
+        },
+        {
+          "step": "before-release",
+          "user": "nobody",
+          "probe": 0,
+          "lock_flag": true,
+          "reader": false,
+          "panel_fds": 0,
+          "focus": 1,
+          "window": 1
+        }
+      ],
+      "cycles": {
+        "mid": {
+          "state": "s2idle",
+          "alarm_seconds": 5,
+          "success": 1,
+          "failures": 0,
+          "rtc_interrupt": 1,
+          "rtc_woke_guest": true,
+          "heartbeat_paused": true,
+          "heartbeat_resumed": true,
+          "service": "success",
+          "delay_reacquired": true,
+          "display": [
+            "Off",
+            "On"
+          ],
+          "radio": [
+            "pre suspend 1 Off 0",
+            "post suspend 1 Off 0"
+          ],
+          "panel": [
+            "pre suspend 1 Off 0",
+            "post suspend 1 Off 0"
+          ],
+          "frozen": [
+            "1",
+            "1"
+          ],
+          "wifi": [
+            "disconnect"
+          ],
+          "profile": [
+            "apply",
+            "apply"
+          ],
+          "touch": [
+            "tp-suspend-en",
+            "tp-suspend-off"
+          ],
+          "timeout": false,
+          "saved": 2048,
+          "restored": 2048,
+          "snapshot_removed": true
+        },
+        "max": {
+          "state": "s2idle",
+          "alarm_seconds": 5,
+          "success": 1,
+          "failures": 0,
+          "rtc_interrupt": 1,
+          "rtc_woke_guest": true,
+          "heartbeat_paused": true,
+          "heartbeat_resumed": true,
+          "service": "success",
+          "delay_reacquired": true,
+          "display": [
+            "Off",
+            "On"
+          ],
+          "radio": [
+            "pre suspend 1 Off 0",
+            "post suspend 1 Off 0"
+          ],
+          "panel": [
+            "pre suspend 1 Off 0",
+            "post suspend 1 Off 0"
+          ],
+          "frozen": [
+            "1",
+            "1"
+          ],
+          "wifi": [
+            "disconnect"
+          ],
+          "profile": [
+            "apply",
+            "apply"
+          ],
+          "touch": [
+            "tp-suspend-en",
+            "tp-suspend-off"
+          ],
+          "timeout": false,
+          "saved": 4095,
+          "restored": 4095,
+          "snapshot_removed": true
+        }
+      },
+      "vulkan": {
+        "deviceType": "PHYSICAL_DEVICE_TYPE_CPU",
+        "deviceName": "Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits))",
+        "driverName": "venus"
+      },
+      "panel_readable": false,
+      "connector": "Virtual-1",
+      "window": {
+        "swaps": [
+          0,
+          1,
+          2
+        ],
+        "visible": [
+          true,
+          true,
+          true
+        ],
+        "renderer": "zink Vulkan 1.4(Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits)) (MESA_LLVMPIPE))",
+        "version": "OpenGL ES 3.2 Mesa 26.3.1",
+        "taps": [
+          [
+            "down",
+            "up"
+          ],
+          [
+            "down",
+            "up"
+          ],
+          [
+            "down",
+            "up"
+          ]
+        ],
+        "exit": 0,
+        "attach_error": false,
+        "blob_error": false
+      },
+      "signals": [
+        "true",
+        "false",
+        "true",
+        "false"
+      ]
+    }
+  },
+  "candidate": "439286f53e524efd14ce5a84a89a3145840cecb6",
+  "refresh": "cd2e3d7e39f04cfad82155fa186d61144ae9f937",
+  "gpu_no_reset": true
+}

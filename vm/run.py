@@ -38,7 +38,7 @@ def blank_file(path, mib):
         f.truncate(mib * 1024 * 1024)
 
 
-def boot(run, phase, accel, timeout, image_dir=VM, output_mib=32, panel=False):
+def boot(run, phase, accel, timeout, image_dir=VM, output_mib=32, panel=False, gpu_no_reset=None):
     args, env = emulator()
     width, height = (3408, 2272) if panel else (1440, 960)
     args += ["-no-user-config", "-nodefaults", "-no-reboot", "-display", "none",
@@ -57,7 +57,12 @@ def boot(run, phase, accel, timeout, image_dir=VM, output_mib=32, panel=False):
         file = str(path).replace(",", ",,")
         args += ["-drive", f"if=none,file={file},format=raw,id=d{i},readonly={'on' if i < 2 else 'off'}",
                  "-device", f"virtio-blk-pci,drive=d{i},serial=lab-{name}"]
-    args += ["-device", "virtio-rng-pci", "-device", f"virtio-gpu-pci,xres={width},yres={height}",
+    gpu = f"virtio-gpu-pci,xres={width},yres={height}"
+    if gpu_no_reset is not None:
+        # Use the same PCIe topology on both sides of the suspend control.
+        args += ["-device", "pcie-root-port,id=labgpu,chassis=1,slot=1"]
+        gpu += ",bus=labgpu,x-pcie-pm-no-soft-reset=" + ("on" if gpu_no_reset else "off")
+    args += ["-device", "virtio-rng-pci", "-device", gpu,
              "-device", "virtio-keyboard-pci", "-device", "virtio-tablet-pci"]
     stamp = time.monotonic()
     log = run / (phase + ".log")

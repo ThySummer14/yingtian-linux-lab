@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 import subprocess
+import time
 
 from evdev import AbsInfo, UInput, ecodes as ev
 
@@ -32,3 +33,20 @@ def create(product, kind, bus=0, index=0):
         name = f"Xiaomi_Touch_Stylus_Input_0_{index}"
     return UInput({ev.EV_ABS: axes, ev.EV_KEY: keys}, name=name, vendor=0x06C2,
                   product=product, bustype=bus, version=1, input_props=[ev.INPUT_PROP_DIRECT])
+
+
+def tap(panel, count):
+    panel.write(ev.EV_KEY, ev.BTN_TOUCH, 1)
+    for i in range(count):
+        for code, value in [(ev.ABS_MT_SLOT, i), (ev.ABS_MT_TRACKING_ID, count * 10 + i),
+                            (ev.ABS_MT_POSITION_X, 102000 + 7500 * i),
+                            (ev.ABS_MT_POSITION_Y, 170400)]:
+            panel.write(ev.EV_ABS, code, value)
+    panel.syn()
+    time.sleep(.13)
+    for i in range(count):
+        panel.write(ev.EV_ABS, ev.ABS_MT_SLOT, i)
+        panel.write(ev.EV_ABS, ev.ABS_MT_TRACKING_ID, -1)
+    panel.write(ev.EV_KEY, ev.BTN_TOUCH, 0)
+    panel.syn()
+    time.sleep(.28)

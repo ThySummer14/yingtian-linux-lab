@@ -1,0 +1,404 @@
+{
+  "project": "resume",
+  "target": "aarch64 virt",
+  "base": "854aa42cf152c425b29e6eb726f00012027e9c99",
+  "phases": {
+    "resume": {
+      "protocol": [
+        "locked+frame",
+        "release-roundtrip",
+        "locked+frame",
+        "release-roundtrip"
+      ],
+      "observers": {
+        "resume": [
+          "subscribed",
+          "locked",
+          "unlocked",
+          "locked",
+          "unlocked"
+        ]
+      },
+      "desktops": [
+        {
+          "user": "nobody",
+          "runtime_isolated": true,
+          "hyprland": "0.57.2",
+          "hyprland_commit": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947",
+          "config_errors": false,
+          "exit": 0
+        }
+      ],
+      "checks": [
+        {
+          "step": "initial-before",
+          "user": "nobody",
+          "probe": 1,
+          "lock_flag": false,
+          "reader": false,
+          "panel_fds": 0,
+          "focus": 1,
+          "window": 1
+        },
+        {
+          "step": "initial-move",
+          "user": "nobody",
+          "probe": 1,
+          "lock_flag": false,
+          "reader": true,
+          "panel_fds": 1,
+          "focus": 2,
+          "window": 2
+        },
+        {
+          "step": "locked",
+          "user": "nobody",
+          "probe": 0,
+          "lock_flag": true,
+          "reader": false,
+          "panel_fds": 0,
+          "focus": 2,
+          "window": 2
+        },
+        {
+          "step": "wake-held",
+          "user": "nobody",
+          "probe": 0,
+          "lock_flag": true,
+          "reader": false,
+          "panel_fds": 0,
+          "focus": 2,
+          "window": 2
+        },
+        {
+          "step": "before-release",
+          "user": "nobody",
+          "probe": 0,
+          "lock_flag": true,
+          "reader": false,
+          "panel_fds": 0,
+          "focus": 2,
+          "window": 2
+        },
+        {
+          "step": "held-before",
+          "user": "nobody",
+          "probe": 1,
+          "lock_flag": false,
+          "reader": false,
+          "panel_fds": 0,
+          "focus": 2,
+          "window": 2
+        },
+        {
+          "step": "ignore-old-swipe",
+          "user": "nobody",
+          "probe": 1,
+          "lock_flag": false,
+          "reader": true,
+          "panel_fds": 1,
+          "focus": 2,
+          "window": 2
+        },
+        {
+          "step": "first-fresh-switch",
+          "user": "nobody",
+          "probe": 1,
+          "lock_flag": false,
+          "reader": true,
+          "panel_fds": 1,
+          "focus": 1,
+          "window": 2
+        },
+        {
+          "step": "focus-return",
+          "user": "nobody",
+          "probe": 1,
+          "lock_flag": false,
+          "reader": true,
+          "panel_fds": 1,
+          "focus": 2,
+          "window": 2
+        },
+        {
+          "step": "window-return",
+          "user": "nobody",
+          "probe": 1,
+          "lock_flag": false,
+          "reader": true,
+          "panel_fds": 1,
+          "focus": 1,
+          "window": 1
+        },
+        {
+          "step": "locked",
+          "user": "nobody",
+          "probe": 0,
+          "lock_flag": true,
+          "reader": false,
+          "panel_fds": 0,
+          "focus": 1,
+          "window": 1
+        },
+        {
+          "step": "wake-locked-swipe",
+          "user": "nobody",
+          "probe": 0,
+          "lock_flag": true,
+          "reader": false,
+          "panel_fds": 0,
+          "focus": 1,
+          "window": 1
+        },
+        {
+          "step": "before-release",
+          "user": "nobody",
+          "probe": 0,
+          "lock_flag": true,
+          "reader": false,
+          "panel_fds": 0,
+          "focus": 1,
+          "window": 1
+        },
+        {
+          "step": "no-contacts-before",
+          "user": "nobody",
+          "probe": 1,
+          "lock_flag": false,
+          "reader": false,
+          "panel_fds": 0,
+          "focus": 1,
+          "window": 1
+        },
+        {
+          "step": "first-fresh-move",
+          "user": "nobody",
+          "probe": 1,
+          "lock_flag": false,
+          "reader": true,
+          "panel_fds": 1,
+          "focus": 2,
+          "window": 2
+        },
+        {
+          "step": "final-return",
+          "user": "nobody",
+          "probe": 1,
+          "lock_flag": false,
+          "reader": true,
+          "panel_fds": 1,
+          "focus": 1,
+          "window": 1
+        }
+      ],
+      "channels": [
+        {
+          "name": "initial",
+          "mode": "fresh",
+          "user": "nobody",
+          "reader": [
+            "clear",
+            "reader-ready"
+          ],
+          "dispatch": [
+            "account=nobody",
+            "dispatcher-ready",
+            "3",
+            "eof"
+          ],
+          "exits": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "held",
+          "mode": "fresh",
+          "user": "nobody",
+          "reader": [
+            "waiting",
+            "reader-ready",
+            "released"
+          ],
+          "dispatch": [
+            "account=nobody",
+            "dispatcher-ready",
+            "2",
+            "1",
+            "4",
+            "eof"
+          ],
+          "exits": [
+            0,
+            0
+          ]
+        },
+        {
+          "name": "no-contacts",
+          "mode": "fresh",
+          "user": "nobody",
+          "reader": [
+            "clear",
+            "reader-ready"
+          ],
+          "dispatch": [
+            "account=nobody",
+            "dispatcher-ready",
+            "3",
+            "4",
+            "eof"
+          ],
+          "exits": [
+            0,
+            0
+          ]
+        }
+      ],
+      "cycles": [
+        {
+          "state": "s2idle",
+          "alarm_seconds": 4,
+          "success": 1,
+          "failures": 0,
+          "rtc_interrupt": 1,
+          "rtc_woke_guest": true,
+          "heartbeat_paused": true,
+          "heartbeat_resumed": true,
+          "dpms": [
+            "off",
+            "on"
+          ]
+        },
+        {
+          "state": "s2idle",
+          "alarm_seconds": 4,
+          "success": 1,
+          "failures": 0,
+          "rtc_interrupt": 1,
+          "rtc_woke_guest": true,
+          "heartbeat_paused": true,
+          "heartbeat_resumed": true,
+          "dpms": [
+            "off",
+            "on"
+          ]
+        }
+      ],
+      "awake": {
+        "continued": true,
+        "suspend_delta": 0
+      },
+      "vulkan": {
+        "deviceType": "PHYSICAL_DEVICE_TYPE_CPU",
+        "deviceName": "Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits))",
+        "driverName": "venus"
+      },
+      "before": {
+        "direct": {
+          "swaps": [
+            0,
+            1
+          ],
+          "visible": [
+            true,
+            true
+          ],
+          "renderer": "llvmpipe (LLVM 23.1.7, 128 bits)",
+          "version": "OpenGL ES 3.2 Mesa 26.3.1",
+          "exit": 0
+        },
+        "venus": {
+          "swaps": [
+            0,
+            1
+          ],
+          "visible": [
+            true,
+            true
+          ],
+          "renderer": "zink Vulkan 1.4(Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits)) (MESA_LLVMPIPE))",
+          "version": "OpenGL ES 3.2 Mesa 26.3.1",
+          "exit": 0,
+          "attach_error": false,
+          "blob_error": false
+        }
+      },
+      "copied": [
+        {
+          "frame": 0,
+          "visible": true,
+          "exit": 0
+        },
+        {
+          "frame": 1,
+          "visible": true,
+          "exit": 0
+        },
+        {
+          "frame": 2,
+          "visible": true,
+          "exit": 0
+        }
+      ],
+      "graphics": {
+        "frames": [
+          [
+            0,
+            6144,
+            0
+          ],
+          [
+            1,
+            6144,
+            0
+          ],
+          [
+            2,
+            6144,
+            0
+          ]
+        ],
+        "renderer": "zink Vulkan 1.4(Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits)) (MESA_LLVMPIPE))",
+        "version": "OpenGL ES 3.2 Mesa 26.3.1"
+      },
+      "presentation": {
+        "direct": {
+          "swaps": [
+            0,
+            1
+          ],
+          "visible": [
+            true,
+            true
+          ],
+          "renderer": "llvmpipe (LLVM 23.1.7, 128 bits)",
+          "version": "OpenGL ES 3.2 Mesa 26.3.1",
+          "exit": 0
+        },
+        "venus": {
+          "swaps": [
+            0,
+            1
+          ],
+          "visible": [
+            true,
+            true
+          ],
+          "renderer": "zink Vulkan 1.4(Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits)) (MESA_LLVMPIPE))",
+          "version": "OpenGL ES 3.2 Mesa 26.3.1",
+          "exit": 0,
+          "attach_error": false,
+          "blob_error": false
+        }
+      },
+      "distinct": {
+        "pipe": 3,
+        "reader": 3,
+        "receiver": 3
+      }
+    }
+  },
+  "candidate": "439286f53e524efd14ce5a84a89a3145840cecb6",
+  "refresh": "cd2e3d7e39f04cfad82155fa186d61144ae9f937",
+  "gpu_no_reset": true
+}

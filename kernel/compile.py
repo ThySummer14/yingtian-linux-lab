@@ -30,7 +30,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fetch", action="store_true")
     parser.add_argument("--no-vt", action="store_true", help="build a separate kernel with CONFIG_VT=n")
+    parser.add_argument("--suspend", action="store_true", help="no-VT kernel with suspend-to-idle and an RTC alarm")
+    parser.add_argument("--udmabuf", action="store_true", help="use the suspend configuration plus CONFIG_UDMABUF")
     opts = parser.parse_args()
+    if opts.udmabuf:
+        opts.suspend = True
+    if opts.suspend:
+        opts.no_vt = True
     accel = acceleration()
     validate_artifacts(VM)
     cfg = json.loads((HERE / "inputs.json").read_text())
@@ -49,6 +55,11 @@ def main():
             fragment = (fragment.replace('CONFIG_VT=y', 'CONFIG_VT=n')
                         .replace('CONFIG_FRAMEBUFFER_CONSOLE=y', 'CONFIG_FRAMEBUFFER_CONSOLE=n')
                         .replace('-yingtian-lab-virt"', '-yingtian-lab-novt"'))
+        if opts.suspend:
+            fragment = fragment.replace('-yingtian-lab-novt"', '-yingtian-lab-suspend"')
+            fragment += "\n" + (HERE / "suspend.config").read_text()
+            if opts.udmabuf:
+                fragment += "\nCONFIG_UDMABUF=y\n"
         entry = tarfile.TarInfo("guest/virt.config")
         entry.size = len(fragment.encode())
         t.addfile(entry, io.BytesIO(fragment.encode()))
@@ -61,7 +72,10 @@ def main():
     boot(run, "compile", accel, 3600, image_dir=VM, output_mib=128)
     for own in ("home.img", "input.tar"):
         (run / own).unlink()
-    result = root / ("result-novt" if opts.no_vt else "result")
+    target = "result-novt" if opts.no_vt else "result"
+    if opts.suspend:
+        target = "result-udmabuf" if opts.udmabuf else "result-suspend"
+    result = root / target
     result.mkdir(exist_ok=True)
     with tarfile.open(run / "compile.tar") as tar:
         for name in ("Image", "virt.generated.config", "compile.log", "xring-direct-hits.txt"):
@@ -75,6 +89,10 @@ def main():
     final = (result / "virt.generated.config").read_text().splitlines()
     if ("CONFIG_VT=y" in final) == opts.no_vt:
         raise ValueError("Requested virtual terminal setting not honored")
+    if opts.suspend and not {"CONFIG_SUSPEND=y", "CONFIG_PM_SLEEP=y", "CONFIG_RTC_INTF_SYSFS=y"}.issubset(final):
+        raise ValueError("Missing suspend or RTC interface")
+    if opts.suspend and ("CONFIG_UDMABUF=y" in final) != opts.udmabuf:
+        raise ValueError("Unexpected buffer-sharing configuration")
     make_initrd(result)
     report = {key: sha256(result / key) for key in ("Image", "initramfs.gz", "virt.generated.config")}
     report.update(version=cfg["version"], compiler="GCC inside aarch64 virt", target="QEMU virt")

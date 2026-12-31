@@ -1,0 +1,17 @@
+{
+  "arch_graphics": {
+    "extra/virglrenderer-1.3.0-2-aarch64.pkg.tar.xz": "13eeb651b6ddafbd5d2a2eadf0505ac37d87d3e2329ad1eaadbf5a9098fe9646",
+    "extra/vulkan-headers-1:1.4.370.0-1-any.pkg.tar.xz": "4320f09355319879717d857e4bc861eaf6e51d5114ea0c16d15815d1c7cf7cf3",
+    "extra/vulkan-virtio-1:26.3.3-1-aarch64.pkg.tar.xz": "9fe417dc024cfef99710f3011e3bb767fcecf5678782324e6c5293f00c5291f4"
+  },
+  "omarchy": {
+    "mesa-venus-android-1:26.3.1-8-aarch64.pkg.tar.zst": "8443de072bb8e52439183864767d486a08d04f0a70632a72da4cccdbed680eec",
+    "vulkan-virtio-android-1:26.3.1-8-aarch64.pkg.tar.zst": "490191fc80ef54b06fd0a1de95a2abd31a4ad7ea9b4d8b5036f92ef7ec5df8f8",
+    "virglrenderer-android-1.3.0.r0.g07a5bc3-1-aarch64.pkg.tar.zst": "dc38d8a0d1fcbd3afd222fa99777d7d0a6185965f3d193b58088191fe0bb5d11"
+  },
+  "arch_power": {
+    "extra/gobject-introspection-runtime-1.86.0-2-aarch64.pkg.tar.xz": "fe0d6a936340bf8b6752d96f198f130ad0fdbc39521dd71257346f297a0287ae",
+    "extra/libgirepository-1.86.0-2-aarch64.pkg.tar.xz": "c9c9715f03a1b4bbbd9e03c203275f4571a4c8b6bd1e5307eafc02ebf1789fed",
+    "extra/python-gobject-3.58.2-1-aarch64.pkg.tar.xz": "f30499c9ec2eca057106af682340ba13f5acbaaaf315f725c2b8f6f32f8aaae3"
+  }
+}

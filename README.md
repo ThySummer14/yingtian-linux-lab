@@ -1,6 +1,6 @@
 # Yingtian Linux Lab
 
-[中文说明](README.zh-CN.md) · [Rebuild the guests](docs/vm.md) · [Source notes](docs/references.md) · [Measurements](evidence/)
+[中文说明](README.zh-CN.md) · [Graphics and wake-up](docs/gpu-power.md) · [Rebuild the guests](docs/vm.md) · [Source notes](docs/references.md) · [Measurements](evidence/)
 
 **Can a normal user tap a window yet lose three-finger gestures?** Yes, in this ARM64 guest. The compositor can send touch events to a window even when a separate gesture service cannot open the touch device. Here you can replay that distinction and test two proposed fixes.
 
@@ -19,8 +19,14 @@ python3 -m unittest discover -s tests
 ```
 
 - `replay.py` runs selected functions from two pinned gesture helpers with synthetic frames. Expect **16 dispatches, 16 no-action cases and 16 restart comparisons**. Only the patched helper discovers a read-only device.
-- `verify.py` checks the saved VM measurements, including a known Hyprgrass shutdown failure. It does not boot a VM. The tests alter copies of the reports to make sure a missing control or a wrong result is caught.
+- `verify.py` checks the saved VM measurements, including two known failures. It does not boot a VM. The tests alter copies of the reports to make sure a missing control or a wrong result is caught.
 - [Run the VM experiments](docs/vm.md) to generate new evidence on a supported ARM64 host.
+
+## Does a running window survive suspend?
+
+**Yes, with CPU rendering and software presentation in QEMU.** The [combined experiment](evidence/combined.json) keeps the same window open through two logind suspend cycles. Before sleep and after each unlock, the compositor shows the expected colors and the app gets one press and one release. The lock uses a test client and the wake source is a virtual alarm.
+
+[One window path failed](evidence/wsi.json) even before suspend. With both stock and Omarchy Mesa against a Linux software server, the first buffer failed to attach under the default presentation settings. Mesa's software path displayed both changing frames on either side of the failure. [See what was measured](docs/gpu-power.md), including a touch recovery script that can return success without an input device. **Mali acceleration, physical wake-up and battery life remain open.**
 
 ## What changed upstream
 
@@ -55,7 +61,7 @@ In the [session experiment](docs/lifecycle.md), continuing a swipe after reader 
 | [Will a nested desktop work?](evidence/bridge.json) | An ordinary Wayland surface displayed the test color and received 1–4 simultaneous contacts. A second Hyprland accepted a connection, but its test color never appeared on the outer display. |
 | [Can a compositor plugin handle the gestures?](evidence/plugin.json) | Hyprgrass handled 16/16 without the evdev helper. Hyprland exited with **139** in both plugin runs, including the one without bindings. This remains a failed experiment. |
 
-The results concern startup and input in a controlled environment. Panel drivers, XRING graphics, real orientation sensors, suspend, power consumption, drawing quality and the retail boot path need hardware. See [methods and limitations](docs/vm.md) and [how other open-source projects informed the tests](docs/references.md).
+Panel drivers, XRING graphics, real orientation sensors, tablet sleep, power consumption, drawing quality and the retail boot path need hardware. See [methods and limitations](docs/vm.md) and [how other open-source projects informed the tests](docs/references.md).
 
 Already have a Linux session on the tablet? The optional [read-only session check](docs/session.md) reports matching device counts without opening input event devices.
 

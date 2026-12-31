@@ -28,7 +28,7 @@ def decode(code):
 def guest():
     require(os.getuid() != 0 and Path("/lab/guest/channel.py").is_file()
             and "yingtian_lab=1" in Path("/proc/cmdline").read_text().split()
-            and {"phase=isolated", "phase=session"}.intersection(Path("/proc/cmdline").read_text().split())
+            and {"phase=isolated", "phase=session", "phase=resume"}.intersection(Path("/proc/cmdline").read_text().split())
             and Path("/sys/block/vdb/serial").read_text().strip() == "lab-input", "Lab guest only")
     node = Path(os.environ["SCREEN_NODE"])
     require(node.parent == Path("/dev/input") and node.is_char_device(), "Missing test panel")
@@ -125,7 +125,7 @@ def dispatch(node, api):
 
 if __name__ == "__main__":
     panel = guest()
-    if "phase=session" in Path("/proc/cmdline").read_text().split():
+    if {"phase=session", "phase=resume"}.intersection(Path("/proc/cmdline").read_text().split()):
         require(os.environ.get("CONTACTS") in {"fresh", "control"}, "Missing contacts mode")
         # Python -I excludes the script directory. Only add the read-only guest fixture.
         sys.path.insert(0, "/lab/guest")

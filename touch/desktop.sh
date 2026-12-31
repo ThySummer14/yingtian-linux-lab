@@ -20,7 +20,7 @@ cleanup_test() {
 }
 trap cleanup_test EXIT
 results=/out
-if [[ $PHASE == session ]]; then
+if [[ $PHASE == session || $PHASE == resume ]]; then
     results="$XDG_RUNTIME_DIR/checks"
     mkdir "$results"
 fi
@@ -73,7 +73,7 @@ finish_desktop() {
     if [[ $PHASE != plugin && $PHASE != unbound ]]; then [[ $status == 0 ]]; fi
 }
 
-if [[ $PHASE == session ]]; then
+if [[ $PHASE == session || $PHASE == resume ]]; then
     [[ ! -r $SCREEN_NODE && ! -w $SCREEN_NODE ]]
     printf '%s\n' "$WAYLAND_DISPLAY" "$wid" >"$results/desktop"
     touch "$results/ready"

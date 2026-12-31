@@ -1,0 +1,228 @@
+{
+  "project": "power",
+  "target": "aarch64 virt",
+  "base": "854aa42cf152c425b29e6eb726f00012027e9c99",
+  "phases": {
+    "power": {
+      "systemd": "263",
+      "can_suspend": "yes",
+      "awake": {
+        "continued": true,
+        "suspend_delta": 0
+      },
+      "lid_policy": {
+        "HandleLidSwitch": "suspend",
+        "HandleLidSwitchExternalPower": "suspend",
+        "HandleLidSwitchDocked": "ignore"
+      },
+      "cycles": {
+        "mid": {
+          "state": "s2idle",
+          "alarm_seconds": 5,
+          "success": 1,
+          "failures": 0,
+          "rtc_interrupt": 1,
+          "rtc_woke_guest": true,
+          "heartbeat_paused": true,
+          "heartbeat_resumed": true,
+          "service": "success",
+          "delay_reacquired": true,
+          "display": [
+            "Off",
+            "On"
+          ],
+          "radio": [
+            "pre suspend 1 Off 0",
+            "post suspend 1 Off 0"
+          ],
+          "panel": [
+            "pre suspend 1 Off 0",
+            "post suspend 1 Off 0"
+          ],
+          "frozen": [
+            "1",
+            "1"
+          ],
+          "wifi": [
+            "disconnect"
+          ],
+          "profile": [
+            "apply",
+            "apply"
+          ],
+          "touch": [
+            "tp-suspend-en",
+            "tp-suspend-off"
+          ],
+          "timeout": false,
+          "saved": 2048,
+          "restored": 2048,
+          "snapshot_removed": true
+        },
+        "max": {
+          "state": "s2idle",
+          "alarm_seconds": 5,
+          "success": 1,
+          "failures": 0,
+          "rtc_interrupt": 1,
+          "rtc_woke_guest": true,
+          "heartbeat_paused": true,
+          "heartbeat_resumed": true,
+          "service": "success",
+          "delay_reacquired": true,
+          "display": [
+            "Off",
+            "On"
+          ],
+          "radio": [
+            "pre suspend 1 Off 0",
+            "post suspend 1 Off 0"
+          ],
+          "panel": [
+            "pre suspend 1 Off 0",
+            "post suspend 1 Off 0"
+          ],
+          "frozen": [
+            "1",
+            "1"
+          ],
+          "wifi": [
+            "disconnect"
+          ],
+          "profile": [
+            "apply",
+            "apply"
+          ],
+          "touch": [
+            "tp-suspend-en",
+            "tp-suspend-off"
+          ],
+          "timeout": false,
+          "saved": 4095,
+          "restored": 4095,
+          "snapshot_removed": true
+        },
+        "absent": {
+          "state": "s2idle",
+          "alarm_seconds": 5,
+          "success": 1,
+          "failures": 0,
+          "rtc_interrupt": 1,
+          "rtc_woke_guest": true,
+          "heartbeat_paused": true,
+          "heartbeat_resumed": true,
+          "service": "success",
+          "delay_reacquired": true,
+          "display": [
+            "Off",
+            "On"
+          ],
+          "radio": [
+            "pre suspend 1 Off 0",
+            "post suspend 1 Off 0"
+          ],
+          "panel": [
+            "pre suspend 1 Off 0",
+            "post suspend 1 Off 0"
+          ],
+          "frozen": [
+            "1",
+            "1"
+          ],
+          "wifi": [
+            "disconnect"
+          ],
+          "profile": [
+            "apply",
+            "apply"
+          ],
+          "touch": [],
+          "timeout": true,
+          "saved": 1234,
+          "restored": 1234,
+          "snapshot_removed": true
+        }
+      },
+      "watcher": {
+        "failed": {
+          "writes": [],
+          "calls": [],
+          "touch": []
+        },
+        "dark": {
+          "writes": [],
+          "calls": [
+            {
+              "exit": 0
+            }
+          ],
+          "touch": [
+            "tp-suspend-off"
+          ]
+        },
+        "mid": {
+          "writes": [
+            2049,
+            2048
+          ],
+          "calls": [
+            {
+              "exit": 0
+            }
+          ],
+          "touch": [
+            "tp-suspend-off"
+          ]
+        },
+        "max": {
+          "writes": [
+            4094,
+            4095
+          ],
+          "calls": [
+            {
+              "exit": 0
+            }
+          ],
+          "touch": [
+            "tp-suspend-off"
+          ]
+        },
+        "late": {
+          "writes": [
+            2049,
+            2048
+          ],
+          "calls": [
+            {
+              "timeout": 5
+            }
+          ],
+          "still_waiting": true,
+          "post_exit": 0,
+          "post_touch": [
+            "tp-suspend-off"
+          ],
+          "delay_ms": 6500
+        }
+      },
+      "missing_input": {
+        "waited": true,
+        "input_present": false,
+        "touch": [
+          "tp-suspend-off"
+        ],
+        "exit": 0,
+        "warning": false
+      },
+      "signals": [
+        "true",
+        "false",
+        "true",
+        "false",
+        "true",
+        "false"
+      ]
+    }
+  }
+}

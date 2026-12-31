@@ -137,7 +137,8 @@ int main(int argc, char **argv) {
     if (!user || !runtime || getuid() == 0 ||
         !((getuid() == 65534 && !strcmp(runtime, "/run/lab")) ||
           (observing && !strcmp(user->pw_name, "observer") && !strcmp(runtime, "/run/observer"))) ||
-        !contains("/proc/cmdline", "phase=session") || !contains("/proc/cmdline", "yingtian_lab=1") ||
+        !(contains("/proc/cmdline", "phase=session") || contains("/proc/cmdline", "phase=resume")) ||
+        !contains("/proc/cmdline", "yingtian_lab=1") ||
         !contains("/sys/block/vda/serial", "lab-arch") || !contains("/sys/block/vdb/serial", "lab-input") ||
         access("/lab/guest/lock_fixture.c", R_OK) != 0) return 2;
     alarm(30);

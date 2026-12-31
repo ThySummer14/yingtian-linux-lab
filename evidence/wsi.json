@@ -1,0 +1,131 @@
+{
+  "project": "wsi",
+  "target": "aarch64 virt",
+  "base": "854aa42cf152c425b29e6eb726f00012027e9c99",
+  "phases": {
+    "arch": {
+      "desktops": [
+        {
+          "user": "nobody",
+          "runtime_isolated": true,
+          "hyprland": "0.57.2",
+          "hyprland_commit": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947",
+          "config_errors": false,
+          "exit": 0
+        }
+      ],
+      "vulkan": {
+        "deviceType": "PHYSICAL_DEVICE_TYPE_CPU",
+        "deviceName": "Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits))",
+        "driverName": "venus"
+      },
+      "software_before": {
+        "swaps": [
+          0,
+          1
+        ],
+        "visible": [
+          true,
+          true
+        ],
+        "renderer": "zink Vulkan 1.4(Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits)) (MESA_LLVMPIPE))",
+        "version": "OpenGL ES 3.2 Mesa 26.3.3-arch1.1",
+        "exit": 0,
+        "attach_error": false,
+        "blob_error": false
+      },
+      "default": {
+        "swaps": [
+          0
+        ],
+        "visible": [
+          false
+        ],
+        "renderer": "zink Vulkan 1.4(Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits)) (MESA_LLVMPIPE))",
+        "version": "OpenGL ES 3.2 Mesa 26.3.3-arch1.1",
+        "shutdown_timeout": true,
+        "exit": -9,
+        "attach_error": true,
+        "blob_error": true
+      },
+      "software_after": {
+        "swaps": [
+          0,
+          1
+        ],
+        "visible": [
+          true,
+          true
+        ],
+        "renderer": "zink Vulkan 1.4(Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits)) (MESA_LLVMPIPE))",
+        "version": "OpenGL ES 3.2 Mesa 26.3.3-arch1.1",
+        "exit": 0,
+        "attach_error": false,
+        "blob_error": false
+      }
+    },
+    "omarchy": {
+      "desktops": [
+        {
+          "user": "nobody",
+          "runtime_isolated": true,
+          "hyprland": "0.57.2",
+          "hyprland_commit": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947",
+          "config_errors": false,
+          "exit": 0
+        }
+      ],
+      "vulkan": {
+        "deviceType": "PHYSICAL_DEVICE_TYPE_CPU",
+        "deviceName": "Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits))",
+        "driverName": "venus"
+      },
+      "software_before": {
+        "swaps": [
+          0,
+          1
+        ],
+        "visible": [
+          true,
+          true
+        ],
+        "renderer": "zink Vulkan 1.4(Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits)) (MESA_LLVMPIPE))",
+        "version": "OpenGL ES 3.2 Mesa 26.3.1",
+        "exit": 0,
+        "attach_error": false,
+        "blob_error": false
+      },
+      "default": {
+        "swaps": [
+          0
+        ],
+        "visible": [
+          false
+        ],
+        "renderer": "zink Vulkan 1.4(Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits)) (MESA_LLVMPIPE))",
+        "version": "OpenGL ES 3.2 Mesa 26.3.1",
+        "exit": -6,
+        "attach_error": true,
+        "blob_error": true
+      },
+      "software_after": {
+        "swaps": [
+          0,
+          1
+        ],
+        "visible": [
+          true,
+          true
+        ],
+        "renderer": "zink Vulkan 1.4(Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits)) (MESA_LLVMPIPE))",
+        "version": "OpenGL ES 3.2 Mesa 26.3.1",
+        "exit": 0,
+        "attach_error": false,
+        "blob_error": false
+      }
+    }
+  },
+  "candidate": "439286f53e524efd14ce5a84a89a3145840cecb6",
+  "refresh": "cd2e3d7e39f04cfad82155fa186d61144ae9f937",
+  "gpu_no_reset": true
+}

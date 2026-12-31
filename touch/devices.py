@@ -12,7 +12,7 @@ from inputs import check_guest, create, ev, run, UInput, AbsInfo
 check_guest()
 plugin = os.environ["PHASE"] in ("plugin", "unbound")
 phase = os.environ["PHASE"]
-isolated = phase in ("isolated", "session")
+isolated = phase in ("isolated", "session", "resume")
 live = phase in ("liveold", "livenew")
 patched = isolated or live or phase in ("devices", "refresh")
 out = Path("/out")
@@ -167,8 +167,11 @@ with create(0x0050, "touch") as screen:
     try:
         runtime = Path(os.environ["XDG_RUNTIME_DIR"])
         env = dict(os.environ, SCREEN_NODE=screen.device.path)
-        if phase == "session":
-            from session_trial import exercise
+        if phase in ("session", "resume"):
+            if phase == "resume":
+                from resume import exercise
+            else:
+                from session_trial import exercise
             exercise(env, screen, press, slide_and_lift, swipe)
             raise SystemExit(0)
         groups = "render,video,omarchy-touch" if patched else "render,video"
