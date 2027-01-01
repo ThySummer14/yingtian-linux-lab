@@ -1,10 +1,22 @@
 # 小米平板 9 Pro Max 的 Linux 复现实验
 
-[English](README.md) · [iDroid 与 GPU](idroid/phase2/README.md) · [图形和休眠唤醒](docs/gpu-power.zh-CN.md) · [后续补丁对照](docs/followup.zh-CN.md) · [真机验收手册](docs/retail-runbook.zh-CN.md) · [虚拟机复现步骤](docs/vm.md) · [开源项目对照](docs/references.md) · [实验数据](evidence/)
+[English](README.md) · [多系统部署助手](deploy/README.zh-CN.md) · [iDroid 与 GPU](idroid/phase2/README.md) · [图形和休眠唤醒](docs/gpu-power.zh-CN.md) · [后续补丁对照](docs/followup.zh-CN.md) · [真机验收手册](docs/retail-runbook.zh-CN.md) · [虚拟机复现步骤](docs/vm.md) · [开源项目对照](docs/references.md) · [实验数据](evidence/)
 
 **为什么手指能点开窗口，三指滑动却没反应？** 我们在 ARM64 虚拟机里复现了这种情况。桌面可以把点按传给窗口。Omarchy 的独立手势程序还要自己打开触屏设备，普通账号可能没有这项权限。
 
 这个独立仓库跟踪 [Omarchy 的 Android 平台与 yingtian 适配](https://github.com/omacom/omarchy/pull/22206)。实验使用 QEMU 虚拟硬件和模拟触屏，**还没有在零售平板上验证**。仓库没有刷机包，也不会给电脑改权限。
+
+## 先试用多系统部署助手
+
+[Yingtian 的中文向导](deploy/README.zh-CN.md)可以在没有平板时预览 Linux、macOS 和 iPadOS 的准备步骤。拿到设备后，可以只读扫描、备份已导出的作品、核验安装文件，并在明确确认后首次安装指定安卓应用。工具保留 HyperOS，不会自动获取 root、刷入系统或切换桌面。
+
+在仓库根目录运行以下命令，打开新目录里的 `预览.html`。Mac 也可以双击 `启动.command`。
+
+```sh
+python3 -m deploy make-kit --dest Yingtian-0.1.0
+```
+
+[模拟器记录与复现方法](deploy/lab/README.md)区分了安卓应用自检、Linux 用户空间运行、离屏绘图和虚拟机休眠。这些测试尚未覆盖玄戒 O3 硬件。
 
 ## 保留安卓，还是优先研究合盖休眠？
 

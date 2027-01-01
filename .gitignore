@@ -16,3 +16,11 @@ __pycache__/
 *.pem
 .env*
 .DS_Store
+
+# Private deployment inputs, portable kits and guide output.
+*.apk
+*.ipsw
+*.pyz
+*.pkg.tar.*
+/Yingtian/
+/Yingtian-*/

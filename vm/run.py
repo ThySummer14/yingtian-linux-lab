@@ -38,7 +38,8 @@ def blank_file(path, mib):
         f.truncate(mib * 1024 * 1024)
 
 
-def boot(run, phase, accel, timeout, image_dir=VM, output_mib=32, panel=False, gpu_no_reset=None):
+def boot(run, phase, accel, timeout, image_dir=VM, output_mib=32, panel=False, gpu_no_reset=None,
+         *, packages=False):
     args, env = emulator()
     width, height = (3408, 2272) if panel else (1440, 960)
     args += ["-no-user-config", "-nodefaults", "-no-reboot", "-display", "none",
@@ -51,11 +52,13 @@ def boot(run, phase, accel, timeout, image_dir=VM, output_mib=32, panel=False, g
     blank_file(output, output_mib)
     disks = [("arch", VM / "arch.tar"), ("input", run / "input.tar"),
              ("home", run / "home.img"), ("output", output)]
+    if packages:
+        disks.append(("packages", run / "packages.tar"))
     for i, (name, path) in enumerate(disks):
         if not path.is_file() or path.is_symlink() or path.stat().st_size % 512:
             raise ValueError(path)
         file = str(path).replace(",", ",,")
-        args += ["-drive", f"if=none,file={file},format=raw,id=d{i},readonly={'on' if i < 2 else 'off'}",
+        args += ["-drive", f"if=none,file={file},format=raw,id=d{i},readonly={'off' if i in (2, 3) else 'on'}",
                  "-device", f"virtio-blk-pci,drive=d{i},serial=lab-{name}"]
     gpu = f"virtio-gpu-pci,xres={width},yres={height}"
     if gpu_no_reset is not None:

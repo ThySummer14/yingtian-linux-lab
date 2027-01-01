@@ -1,0 +1,36 @@
+{
+  "comparison_desktop_verified": true,
+  "terminal": {
+    "capabilities": 0,
+    "counter_delta": {
+      "fail": 0,
+      "success": 2
+    },
+    "initial_control": "none-recorded",
+    "no_tty": 2,
+    "power_changed": [],
+    "power_unknown": [
+      "ddr_min",
+      "gpu_max",
+      "gpu_min",
+      "gpu_policy",
+      "gpu_top",
+      "policy4",
+      "policy8",
+      "profile"
+    ],
+    "suspend": "recorded",
+    "uid": 65534,
+    "venus": {
+      "exit": 0,
+      "result": {
+        "available": [
+          4
+        ],
+        "requires": 4,
+        "state": "matched"
+      }
+    }
+  },
+  "track": "edge"
+}

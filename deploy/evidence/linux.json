@@ -1,0 +1,105 @@
+{
+  "base_inventory": {
+    "core": 0,
+    "extras": 9,
+    "platform": 0
+  },
+  "plan_sha256": "eb22d1d6142f5636a9577d6b1173c6630fc51ee3fd59d9e3eed7a0e9571f52bf",
+  "userspace": {
+    "graphics": {
+      "cpu": {
+        "exit": 0,
+        "result": {
+          "gles": {
+            "mismatches": [
+              0,
+              0,
+              0
+            ],
+            "pixels_per_frame": 6144,
+            "renderer": "software",
+            "state": "verified"
+          },
+          "venus": {
+            "available": [
+              4
+            ],
+            "requires": 3,
+            "state": "missing"
+          },
+          "vulkan": {
+            "adapters": [
+              "software"
+            ],
+            "state": "ok"
+          }
+        }
+      },
+      "unavailable": {
+        "exit": 3,
+        "result": {
+          "gles": {
+            "mismatches": [],
+            "pixels_per_frame": 6144,
+            "renderer": "unknown",
+            "state": "initialize"
+          },
+          "venus": {
+            "available": [
+              4
+            ],
+            "requires": 3,
+            "state": "missing"
+          },
+          "vulkan": {
+            "adapters": [],
+            "state": "failed"
+          }
+        }
+      }
+    },
+    "hooks_run": false,
+    "loader": "missing-3",
+    "metadata": 613,
+    "probes": {
+      "edit_run_stage": {
+        "exit": 0,
+        "output": true
+      },
+      "git": {
+        "exit": 0,
+        "output": true
+      },
+      "hyprland": {
+        "exit": 0,
+        "output": true
+      },
+      "nvim": {
+        "exit": 0,
+        "output": true
+      },
+      "python": {
+        "exit": 0,
+        "output": true
+      },
+      "shell": {
+        "exit": 0,
+        "output": true
+      },
+      "terminal": {
+        "exit": 0,
+        "output": true
+      },
+      "wifi_cli": {
+        "exit": 0,
+        "output": true
+      }
+    },
+    "verified": {
+      "core": 98,
+      "extra": 481,
+      "omarchy": 34
+    },
+    "with_usr": 610
+  }
+}

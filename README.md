@@ -1,10 +1,22 @@
 # Yingtian Linux Lab
 
-[中文说明](README.zh-CN.md) · [iDroid lab](idroid/README.en.md) · [Graphics and wake-up](docs/gpu-power.md) · [Follow-up fixes](docs/followup.md) · [Retail runbook](docs/retail-runbook.md) · [Rebuild the guests](docs/vm.md) · [Source notes](docs/references.md) · [Measurements](evidence/)
+[中文说明](README.zh-CN.md) · [Deployment assistant](deploy/README.md) · [iDroid lab](idroid/README.en.md) · [Graphics and wake-up](docs/gpu-power.md) · [Follow-up fixes](docs/followup.md) · [Retail runbook](docs/retail-runbook.md) · [Rebuild the guests](docs/vm.md) · [Source notes](docs/references.md) · [Measurements](evidence/)
 
 **Can a normal user tap a window yet lose three-finger gestures?** Yes, in this ARM64 guest. The compositor can send touch events to a window even when a separate gesture service cannot open the touch device. Here you can replay that distinction and test two proposed fixes.
 
-This is an independent lab for the Xiaomi Pad 9 Pro Max (`yingtian`) work in [Omarchy #22206](https://github.com/omacom/omarchy/pull/22206). The hardware here is QEMU `virt` with a synthetic panel. **Retail hardware remains untested.** This repository provides no firmware, bootable tablet image, installer or unlock method.
+This is an independent lab for the Xiaomi Pad 9 Pro Max (`yingtian`) work in [Omarchy #22206](https://github.com/omacom/omarchy/pull/22206). The hardware here is QEMU `virt` with a synthetic panel. **Retail hardware remains untested.** This repository provides no firmware, bootable tablet image, system installer or unlock method.
+
+## Try the deployment assistant
+
+[Prepare Linux, macOS or iPadOS](deploy/README.md) from a Mac or Linux computer. You can preview the workflow offline, scan a connected device, preserve exported artwork and check pinned software. With explicit confirmation the tool can perform a first installation of one of two Android applications. Full OS deployment and switching require separate work on the device.
+
+From the repository root, run the following command with Python 3.9+ and open `预览.html` in the new directory. On macOS, `启动.command` starts the Chinese terminal guide.
+
+```sh
+python3 -m deploy make-kit --dest Yingtian-0.1.0
+```
+
+The [emulator evidence and reproduction guide](deploy/lab/README.md) distinguish application checks, userspace tests, pixel readback and QEMU sleep observations from XRING hardware support.
 
 ## Switching from Android and closing the lid
 

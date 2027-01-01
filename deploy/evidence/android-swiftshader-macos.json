@@ -1,0 +1,53 @@
+{
+  "backup": {
+    "bytes": 2097159,
+    "changed_copy_blocked": true,
+    "files": 3,
+    "roundtrip": true
+  },
+  "device": {
+    "abi": "arm64-v8a",
+    "api": "37.2",
+    "page_bytes": 4096,
+    "ram_mib": 8192,
+    "renderer": "swiftshader",
+    "variant": "userdebug"
+  },
+  "packages": {
+    "idroid": {
+      "install": "verified",
+      "repeat_skipped": true,
+      "replace_refused": true,
+      "retail_gate": true,
+      "screen": "welcome-with-both-choices",
+      "sha256": "70450952af10d33b318b9e22bfb71b3aa67a6378235a6089bab0df44dbc9384d"
+    },
+    "switcher": {
+      "install": "verified",
+      "repeat_skipped": true,
+      "replace_refused": true,
+      "retail_gate": true,
+      "screen": "switch-refused",
+      "sha256": "5d307d29df051a50a3ce17b80d7ee79c6ec2211ff632177fdc73870d88b84cfe"
+    }
+  },
+  "portable_scan": true,
+  "preflight": {
+    "download": "13.7 GB",
+    "last_tap": "Start",
+    "selected": "macOS",
+    "space": "51.3 GB",
+    "status": "gpu-incomplete",
+    "version": "27.2.1"
+  },
+  "rescan": {
+    "after_install": [
+      "idroid",
+      "switcher"
+    ],
+    "battery": true,
+    "display": true,
+    "services": true,
+    "wifi_switch": true
+  }
+}

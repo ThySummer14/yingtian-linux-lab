@@ -1,0 +1,32 @@
+{
+  "idroid": {
+    "name": "iDroid-v0.15.1.apk",
+    "project": "tiann/iDroid",
+    "tag": "v0.15.1",
+    "asset": 978528192,
+    "size": 44699164,
+    "sha256": "70450952af10d33b318b9e22bfb71b3aa67a6378235a6089bab0df44dbc9384d",
+    "package": "dev.idroid.panel",
+    "version_code": 2379,
+    "certificate": "dbd0325a75485abfb049b96ae0d2526fc65a968a73f1deec6d1bc7631d055a79"
+  },
+  "switcher": {
+    "name": "OmarchySwitch.apk",
+    "project": "BoomJY/MiPad9_PM_Omarchy_InBLLock",
+    "tag": "v1.1.4",
+    "asset": 983041004,
+    "size": 12762,
+    "sha256": "5d307d29df051a50a3ce17b80d7ee79c6ec2211ff632177fdc73870d88b84cfe",
+    "package": "com.o3lab.switcher",
+    "version_code": 1,
+    "certificate": "5fcde8df92ffc837b04e6ca38998284d7095e738b64d94ad471b5bf172e0a9d0"
+  },
+  "linux": {
+    "name": "MiPad9_PM_Omarchy_InBLLock-v1.1.4.zip",
+    "project": "BoomJY/MiPad9_PM_Omarchy_InBLLock",
+    "tag": "v1.1.4",
+    "asset": 983041001,
+    "size": 24909742,
+    "sha256": "a2e33a4909dd6caa8872f78f4eaef6bc294dc57d02e88d95fd44e77a72b96136"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "alarm.db": {
+    "sha256": "b6b07e8ade4c16762a2e69a925027faf44a0734115eca9e79428bf9cd721720a",
+    "size": 62318,
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/archlinuxarm/aarch64/alarm/alarm.db"
+  },
+  "archlinuxarm-keyring-20240419-2-any.pkg.tar.xz": {
+    "sha256": "3cb36869edfe413672a6e932cc55d7f8386e1a9d3b38663cfb3bc6fe0d146e21",
+    "size": 5160,
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/archlinuxarm/aarch64/core/archlinuxarm-keyring-20240419-2-any.pkg.tar.xz"
+  },
+  "aur.db": {
+    "sha256": "62e6efe53c9230eaa6907bd1a75c38e8d27eaa07dca26bb86b3f61ffb77578c1",
+    "size": 11368,
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/archlinuxarm/aarch64/aur/aur.db"
+  },
+  "core.db": {
+    "sha256": "d53f12bc234aea1720780f71ef46a49ad05f0afcac1384ace763ac512d02cb37",
+    "size": 257803,
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/archlinuxarm/aarch64/core/core.db"
+  },
+  "extra.db": {
+    "sha256": "90cd3d1a1c7299632b6a4e6d66d8ae0df84ad4e3b9a9a20e7f26ae4741538280",
+    "size": 10854404,
+    "url": "https://mirrors.tuna.tsinghua.edu.cn/archlinuxarm/aarch64/extra/extra.db"
+  },
+  "herdr-0.9.5-1-aarch64.pkg.tar.zst.sig": {
+    "sha256": "60a7ec778b3d796987a0ad219bf1b1a81dde7d0900f39b7211740ed6eb418df3",
+    "size": 119,
+    "url": "https://pkgs.omarchy.cn/stable/aarch64/herdr-0.9.5-1-aarch64.pkg.tar.zst.sig"
+  },
+  "omarchy-chromium-bin-148.0.7778.96-22-aarch64.pkg.tar.zst.sig": {
+    "sha256": "e0149540a98192852518b4de79511b4a30efe1473b6f13e181ff4dd2e116e67f",
+    "size": 119,
+    "url": "https://pkgs.omarchy.cn/stable/aarch64/omarchy-chromium-bin-148.0.7778.96-22-aarch64.pkg.tar.zst.sig"
+  },
+  "omarchy-keyring-20261203-2-any.pkg.tar.zst": {
+    "sha256": "a931412ec90e676bba5c22d3a17435df47850e6e5664c23e24daec83446998ab",
+    "size": 5378,
+    "url": "https://pkgs.omarchy.org/stable/aarch64/omarchy-keyring-20261203-2-any.pkg.tar.zst"
+  },
+  "omarchy.db": {
+    "sha256": "1018fa8e3d97ff0a7af3614ca4901b4442ccd126a080895fcbb933d3bbbe5ff5",
+    "size": 147867,
+    "url": "https://pkgs.omarchy.org/stable/aarch64/omarchy.db"
+  },
+  "pinta-3.1.2-1-aarch64.pkg.tar.zst.sig": {
+    "sha256": "cd2c9006fbe1f5907202cfa48dd2a6138b3d1d1a86ff452573906bcd1a02961c",
+    "size": 119,
+    "url": "https://pkgs.omarchy.cn/stable/aarch64/pinta-3.1.2-1-aarch64.pkg.tar.zst.sig"
+  },
+  "ttf-jetbrains-mono-nerd-basic-3.5.1-2-any.pkg.tar.zst.sig": {
+    "sha256": "5d51cff8b077062ce4e220e28a67781ee771f5055a520f041bed6df8bce6e449",
+    "size": 119,
+    "url": "https://pkgs.omarchy.cn/stable/aarch64/ttf-jetbrains-mono-nerd-basic-3.5.1-2-any.pkg.tar.zst.sig"
+  }
+}

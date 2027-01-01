@@ -240,7 +240,7 @@ def run(folder, sources, track, fetch, index):
     return execute(folder, inputs, "shared")
 
 
-def desktop(folder, sources, track, fetch):
+def desktop(folder, sources, track, fetch, *, harness=None):
     folder.mkdir()
 
     def supplement(add):
@@ -258,7 +258,11 @@ def desktop(folder, sources, track, fetch):
         ):
             add(ROOT / "mobile" / name, "guest/" + name)
         add(ROOT / "mobile/combined.py", "guest/desktop_baseline.py")
-        add(HERE / "guest/hybrid.py", "guest/combined.py")
+        if harness is None:
+            add(HERE / "guest/hybrid.py", "guest/combined.py")
+        else:
+            add(HERE / "guest/hybrid.py", "guest/hybrid.py")
+            harness(add)
         add(HERE / "guest/route.py", "guest/route.py")
         add(HERE / "witness.py", "guest/witness.py")
         add(HERE / "guest/launch.py", "guest/launch.py")
