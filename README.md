@@ -6,6 +6,12 @@
 
 This is an independent lab for the Xiaomi Pad 9 Pro Max (`yingtian`) work in [Omarchy #22206](https://github.com/omacom/omarchy/pull/22206). The hardware here is QEMU `virt` with a synthetic panel. **Retail hardware remains untested.** This repository provides no firmware, bootable tablet image, installer or unlock method.
 
+## Switching from Android and closing the lid
+
+The [BoomJY v1.1.4 and Omarchy comparison](comparison/README.md) covers Android handoff, graphics startup, sleep, game exit, pen and touchpad input. In the ARM64 fixture the backlight went dark while the kernel stayed awake. A desktop launcher also returned success after its compositor aborted. The tests check the resulting system state and visible frames independently.
+
+Run `python3 comparison/verify.py` offline to check the [reports](comparison/results/). A separate [read-only tool](comparison/witness.py) can compare observations inside an existing tablet Linux session.
+
 ## Try it offline
 
 On Linux or macOS with Python 3.9 or later, use a normal account. The quick checks use the standard library and bundled source snapshots. They do not read your input devices or send desktop commands.

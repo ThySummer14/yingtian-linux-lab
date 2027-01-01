@@ -1,0 +1,28 @@
+{
+  "after_tap": {
+    "guidance": true,
+    "rejected": true,
+    "retry_visible": true
+  },
+  "android_shell": {
+    "numeric_priority": true,
+    "physical_match_visible": false,
+    "pref_priority": false,
+    "shell_uid": 2000,
+    "syntax_exit": 0
+  },
+  "apk_sha256": "5d307d29df051a50a3ce17b80d7ee79c6ec2211ff632177fdc73870d88b84cfe",
+  "device": {
+    "abi": "arm64-v8a",
+    "api": "37.2",
+    "page_bytes": 4096,
+    "renderer": "swiftshader",
+    "variant": "userdebug"
+  },
+  "first": {
+    "guidance": true,
+    "rejected": true,
+    "retry_visible": true
+  },
+  "package": "com.o3lab.switcher"
+}

@@ -1,0 +1,3357 @@
+{
+  "archive": {
+    "files": 177,
+    "guest_sources": {
+      "bindings.lua": "a0bc854443ecc0699b98f40436cc571aff4670c63dce2e10eec35fd12667c1be",
+      "build-rootfs-inner.sh": "1ab5d72627a7e75da7b146929ef01ca2f3bfcff0cbf3e4b530562fef9f399624",
+      "input.lua": "2900a149b4a4c190dca1f5adf066d243f8889d6dd8cf642b4cc76bbb60d8f9d0",
+      "loginctl": "c6d04c0af766126a9164142a839ba1cc32a99488688cf5b390735c717de58979",
+      "looknfeel.lua": "a71b1bafdbd7d4cb651fc4c6cd83fb77e76d935fe85a35fe0559fbe66925c26e",
+      "monitors.lua": "d8f605aa3217ca8dd8677ef5bcd8f42c8f86320a965be5626b14b260c97495e4",
+      "o3-aq-drm-shim.c": "b611d89689ef554e70dc19a99a42e75ceece66849b602ca7df65502f862cba87",
+      "o3-auto-brightness": "7d4509ae86b5f994c9d22f2de3704a2b18501ae0f5dafdf364be758ae2ca65d4",
+      "o3-drm-session": "874287e1debfa87f144370b9bd282e12d60d0846e2b725866da0e6ff2596695d",
+      "o3-exit": "dff5c8d44082526db4a67095dcb831380b62635431677b5d4b857f10e449c55e",
+      "o3-game-boost": "94ad13cba9082fa59ffa59182fb4f57156c995804f4acba5d856cc88049066e7",
+      "o3-hypr-launch": "d7b1ad3ec4eea65f5af71a50361952d933ae91c60ccf7893d06ff3987f100969",
+      "o3-lid-watch": "351f4cf3b87bd71d82779d779609e85bdf2a536458f95900dd622e4e38579644",
+      "o3-native": "2e8a846ec78291c4036ace7e2e835d19b8a405f212ce76126a2f54a5a8d3b636",
+      "o3-nopressure.c": "d9a6a82726adc9c228dfd5e981df9adf8672ad39b65b28792394e71a4d30a91c",
+      "o3-powerd": "e356d8e615b7252aaf2c74aff1611f3746b3480e3d008639947160704e68db6d",
+      "o3-screen-toggle": "78fa5ee7ed6e87adc88c244ede7442032aeff4d06b0af0cc04a7cc27b32a039d",
+      "o3-suspend": "ccdadaae6b3dfd37a55b92e9755ec16f243e15707ff157cf31bfa6c7626f2a2c",
+      "o3-venus.sh": "2d40cf7eee0f9df5a4ede94b26fc4a83a5a51c80d81e815377dedfb3fdc8db0e",
+      "o3_gaze_detect.c": "bf88b183f7e43346f8db274b38e6509fd02de7ce95294ecf07d58c4593bc8e31",
+      "o3_panvk_dxvk_compat.c": "990993b518440350e3ac37af6e7c6a4c292a81e7ffaec7c218213741a3f52aab",
+      "o3_pw_camera.c": "aa13a924b6a5a6b70f84b6c49bbdbba4658b50ffb5c54d01dcb42f324ae501ba",
+      "o3_sysvipc_shim.c": "7aca5a0ebe5de5a8c48a63f0035f41c3e8c57473023ad333ed165d6744861818",
+      "o3_vk_divisor_compat.c": "d672c66ec05727ff082530583646b68881ac0dee7c10e17d1713a574a2baeb33",
+      "o3_vkbd.c": "61e737189ce9b9c4cbf827aa88916432796f5919184ce02e3c84588a5a4111ab",
+      "omarchy-brightness-display": "f62009b1f0e05de3756d9ecdd23bda710eecbf92f78df7ec84ac3a436eacfc13",
+      "panvk-linux-steam": "5173b02ba50d8f63245c8411866183a8c1d011057bea279c2797607009b95a4a",
+      "panvk-run": "0736a4d7a2662ccef62bbffa51d9b3de3ff1175bf72f359603fe6138bb589b89",
+      "powerprofilesctl": "d977587862015a3ec9bf2b6c3d391e717e95ed6624708297bf25aa1df5fcb986",
+      "systemctl": "91049353446d51b4ce82518a2a76bbad95a416fea1510f8cd2e0a9bda84c8b1a",
+      "touch-gestures.py": "3c0f13aefe9ee68808d6e56c37a91cb4a3ce08d7b0a6ab20a0399e16fca2c8d3",
+      "venus-rt-run": "9fc476cc46e4541712e21c6be6a47b4cd3d9bf1bc9a2c24f62f865a1291e1e73",
+      "virtual-keyboard-unstable-v1.xml": "dfe2a0a3dcf7c87bade21d06894f2e3efca5d68b83784a378c241ea87c5b530d"
+    },
+    "helper_filenames": [],
+    "identical": 141,
+    "nested": {
+      "prebuilt/archives/o3-bt-venv.tar.gz": 1065,
+      "prebuilt/archives/panvk-g2-preview4.tar.gz": 1
+    },
+    "only_line_endings": [
+      ".gitattributes",
+      ".gitignore",
+      "LICENSE",
+      "LICENSE-COMMERCIAL.md",
+      "README.md",
+      "README_EN.md",
+      "android_switcher/src/AndroidManifest.xml",
+      "android_switcher/src/java/com/o3lab/switcher/MainActivity.java",
+      "android_switcher/src/res/drawable/ic_omarchy.xml",
+      "assets/media/omarchy-o3-xiaoO-intro-zh.srt",
+      "bridges/audio/o3_aaudio_sink.c",
+      "bridges/audio/o3_aidl_audio_sink.c",
+      "bridges/audio/o3_aidl_audio_source.c",
+      "bridges/bluetooth/o3_aidl_bt_bridge.c",
+      "bridges/bluetooth/org.bluez.conf",
+      "bridges/camera/cascades/haarcascade_eye.xml",
+      "bridges/camera/cascades/haarcascade_frontalface_default.xml",
+      "bridges/camera/o3_cam_bridge.c",
+      "bridges/camera/o3_gaze_detect.c",
+      "bridges/camera/o3_pw_camera.c",
+      "bridges/fingerprint/o3_aidl_fp_bridge.c",
+      "bridges/gaming/o3_panvk_dxvk_compat.c",
+      "bridges/gaming/o3_sysvipc_shim.c",
+      "bridges/gaming/o3_vk_divisor_compat.c",
+      "bridges/osk/o3_vkbd.c",
+      "bridges/osk/virtual-keyboard-unstable-v1.xml",
+      "bridges/osk/wvkbd-mobintl.patch",
+      "bridges/sensors/o3_sensor_bridge.c",
+      "docs/BRINGUP_SUMMARY.md",
+      "docs/HANDOFF_OMARCHY_AND_LLM.md",
+      "npu_engine/mtmd-subcontext.npu.cpp",
+      "npu_engine/mtmd-subcontext.npu.patch",
+      "npu_engine/o3_iova_probe.c",
+      "npu_engine/o3_npu_llm_fast.c",
+      "npu_engine/o3_npu_sidecar.c",
+      "npu_engine/o3_npu_vit_lfm.c"
+    ],
+    "references": [
+      "prebuilt/rootfs/usr/local/bin/o3-suspend"
+    ]
+  },
+  "boom": "aa31162033b2742ee28d9b587c0bdc806160958c",
+  "dhh": "854aa42cf152c425b29e6eb726f00012027e9c99",
+  "followup": "cd2e3d7e39f04cfad82155fa186d61144ae9f937",
+  "target": "QEMU aarch64 virt, CPU Vulkan",
+  "tracks": {
+    "edge": {
+      "desktop": {
+        "combined": {
+          "awake": {
+            "continued": true,
+            "suspend_delta": 0
+          },
+          "can_suspend": "yes",
+          "checks": [
+            {
+              "focus": 1,
+              "lock_flag": true,
+              "panel_fds": 0,
+              "probe": 0,
+              "reader": false,
+              "step": "locked",
+              "user": "nobody",
+              "window": 1
+            },
+            {
+              "focus": 1,
+              "lock_flag": true,
+              "panel_fds": 0,
+              "probe": 0,
+              "reader": false,
+              "step": "before-release",
+              "user": "nobody",
+              "window": 1
+            },
+            {
+              "focus": 1,
+              "lock_flag": true,
+              "panel_fds": 0,
+              "probe": 0,
+              "reader": false,
+              "step": "locked",
+              "user": "nobody",
+              "window": 1
+            },
+            {
+              "focus": 1,
+              "lock_flag": true,
+              "panel_fds": 0,
+              "probe": 0,
+              "reader": false,
+              "step": "before-release",
+              "user": "nobody",
+              "window": 1
+            }
+          ],
+          "connector": "Virtual-1",
+          "cycles": {
+            "max": {
+              "alarm_seconds": 5,
+              "delay_reacquired": true,
+              "display": [
+                "Off",
+                "On"
+              ],
+              "failures": 0,
+              "frozen": [
+                "1",
+                "1"
+              ],
+              "heartbeat_paused": true,
+              "heartbeat_resumed": true,
+              "panel": [
+                "pre suspend 1 Off 0",
+                "post suspend 1 Off 0"
+              ],
+              "profile": [
+                "apply",
+                "apply"
+              ],
+              "radio": [
+                "pre suspend 1 Off 0",
+                "post suspend 1 Off 0"
+              ],
+              "restored": 4095,
+              "rtc_interrupt": 1,
+              "rtc_woke_guest": true,
+              "saved": 4095,
+              "service": "success",
+              "snapshot_removed": true,
+              "state": "s2idle",
+              "success": 1,
+              "timeout": false,
+              "touch": [
+                "tp-suspend-en",
+                "tp-suspend-off"
+              ],
+              "wifi": [
+                "disconnect"
+              ]
+            },
+            "mid": {
+              "alarm_seconds": 5,
+              "delay_reacquired": true,
+              "display": [
+                "Off",
+                "On"
+              ],
+              "failures": 0,
+              "frozen": [
+                "1",
+                "1"
+              ],
+              "heartbeat_paused": true,
+              "heartbeat_resumed": true,
+              "panel": [
+                "pre suspend 1 Off 0",
+                "post suspend 1 Off 0"
+              ],
+              "profile": [
+                "apply",
+                "apply"
+              ],
+              "radio": [
+                "pre suspend 1 Off 0",
+                "post suspend 1 Off 0"
+              ],
+              "restored": 2048,
+              "rtc_interrupt": 1,
+              "rtc_woke_guest": true,
+              "saved": 2048,
+              "service": "success",
+              "snapshot_removed": true,
+              "state": "s2idle",
+              "success": 1,
+              "timeout": false,
+              "touch": [
+                "tp-suspend-en",
+                "tp-suspend-off"
+              ],
+              "wifi": [
+                "disconnect"
+              ]
+            }
+          },
+          "desktops": [
+            {
+              "config_errors": false,
+              "exit": 0,
+              "hyprland": "0.57.2",
+              "hyprland_commit": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947",
+              "runtime_isolated": true,
+              "user": "nobody"
+            }
+          ],
+          "lid_policy": {
+            "HandleLidSwitch": "suspend",
+            "HandleLidSwitchDocked": "ignore",
+            "HandleLidSwitchExternalPower": "suspend"
+          },
+          "observers": {
+            "combined": [
+              "subscribed",
+              "locked",
+              "unlocked",
+              "locked",
+              "unlocked"
+            ]
+          },
+          "panel_readable": false,
+          "protocol": [
+            "locked+frame",
+            "release-roundtrip",
+            "locked+frame",
+            "release-roundtrip"
+          ],
+          "signals": [
+            "true",
+            "false",
+            "true",
+            "false"
+          ],
+          "systemd": "263",
+          "vulkan": {
+            "deviceName": "Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits))",
+            "deviceType": "PHYSICAL_DEVICE_TYPE_CPU",
+            "driverName": "venus"
+          },
+          "window": {
+            "attach_error": false,
+            "blob_error": false,
+            "exit": 0,
+            "renderer": "zink Vulkan 1.4(Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits)) (MESA_LLVMPIPE))",
+            "swaps": [
+              0,
+              1,
+              2
+            ],
+            "taps": [
+              [
+                "down",
+                "up"
+              ],
+              [
+                "down",
+                "up"
+              ],
+              [
+                "down",
+                "up"
+              ]
+            ],
+            "version": "OpenGL ES 3.2 Mesa 26.3.1",
+            "visible": [
+              true,
+              true,
+              true
+            ]
+          }
+        },
+        "default": {
+          "attach_error": true,
+          "blob_error": true,
+          "exit": -6,
+          "renderer": "zink Vulkan 1.4(Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits)) (MESA_LLVMPIPE))",
+          "swaps": [
+            0
+          ],
+          "version": "OpenGL ES 3.2 Mesa 26.3.1",
+          "visible": [
+            false
+          ]
+        },
+        "launch": {
+          "local": {
+            "abort": false,
+            "capture_failed": false,
+            "captured": [
+              true,
+              true
+            ],
+            "client_exit": 0,
+            "config_errors": false,
+            "drm_import_error": false,
+            "exit": 0,
+            "keyboard_option_ignored": false,
+            "no_device": false,
+            "outputs": [
+              "Virtual-1"
+            ],
+            "query": true,
+            "socket": true,
+            "swaps": [
+              0,
+              1
+            ]
+          },
+          "release": {
+            "abort": true,
+            "drm_import_error": false,
+            "exit": 0,
+            "keyboard_option_ignored": false,
+            "no_device": true,
+            "query": false,
+            "socket": false
+          }
+        },
+        "local": {
+          "exit": 0,
+          "renderer": "llvmpipe (LLVM 23.1.7, 128 bits)",
+          "swaps": [
+            0,
+            1
+          ],
+          "version": "OpenGL ES 3.2 Mesa 26.3.1",
+          "visible": [
+            true,
+            true
+          ]
+        },
+        "witness": {
+          "counter_delta": {
+            "fail": 0,
+            "success": 2
+          },
+          "power_changed": [],
+          "power_unknown": [
+            "ddr_min",
+            "gpu_max",
+            "gpu_min",
+            "gpu_policy",
+            "gpu_top",
+            "policy4",
+            "policy8",
+            "profile"
+          ],
+          "suspend": "recorded"
+        }
+      },
+      "gpu": {
+        "android_server_interpreter": "/system/bin/bootstrap/linker64",
+        "boom": {
+          "default": {
+            "exit": 2,
+            "failed_init": true,
+            "no_physical_device": true,
+            "rendered": false
+          },
+          "disconnected": {
+            "exit": 2,
+            "failed_init": true,
+            "no_physical_device": true,
+            "rendered": false
+          },
+          "env": {
+            "AQ_NO_MODIFIERS": "1",
+            "GALLIUM_DRIVER": "zink",
+            "HYPRLAND_EGL_NO_MODIFIERS": "1",
+            "MESA_LOADER_DRIVER_OVERRIDE": "zink",
+            "VK_ICD_FILENAMES": "/usr/share/vulkan/icd.d/virtio_icd.aarch64.json",
+            "VN_PERF": "no_cmd_batching,no_async_present",
+            "VTEST_SOCKET_NAME": "/run/venus/vtest.sock",
+            "ZINK_DEBUG": "norp"
+          },
+          "fresh_client": {
+            "frames": [
+              [
+                0,
+                6144,
+                0
+              ],
+              [
+                1,
+                6144,
+                0
+              ],
+              [
+                2,
+                6144,
+                0
+              ]
+            ],
+            "renderer": "zink Vulkan 1.4(Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits)) (MESA_LLVMPIPE))",
+            "version": "OpenGL ES 3.2 Mesa 26.3.1"
+          },
+          "vulkan": {
+            "deviceName": "Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits))",
+            "deviceType": "PHYSICAL_DEVICE_TYPE_CPU",
+            "driverName": "venus"
+          },
+          "with_cpu": {
+            "frames": [
+              [
+                0,
+                6144,
+                0
+              ],
+              [
+                1,
+                6144,
+                0
+              ],
+              [
+                2,
+                6144,
+                0
+              ]
+            ],
+            "renderer": "zink Vulkan 1.4(Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits)) (MESA_LLVMPIPE))",
+            "version": "OpenGL ES 3.2 Mesa 26.3.1"
+          }
+        },
+        "dhh": {
+          "default": {
+            "exit": 2,
+            "failed_init": true,
+            "no_physical_device": true,
+            "rendered": false
+          },
+          "disconnected": {
+            "exit": 2,
+            "failed_init": true,
+            "no_physical_device": true,
+            "rendered": false
+          },
+          "env": {
+            "GALLIUM_DRIVER": "zink",
+            "MESA_LOADER_DRIVER_OVERRIDE": "zink",
+            "MESA_NO_ERROR": "1",
+            "VK_ICD_FILENAMES": "/usr/share/vulkan/icd.d/virtio_icd.aarch64.json",
+            "VN_PERF": "no_cmd_batching,no_async_present",
+            "VTEST_SOCKET_NAME": "/run/venus/vtest.sock",
+            "ZINK_DEBUG": "norp"
+          },
+          "fresh_client": {
+            "frames": [
+              [
+                0,
+                6144,
+                0
+              ],
+              [
+                1,
+                6144,
+                0
+              ],
+              [
+                2,
+                6144,
+                0
+              ]
+            ],
+            "renderer": "zink Vulkan 1.4(Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits)) (MESA_LLVMPIPE))",
+            "version": "OpenGL ES 3.2 Mesa 26.3.1"
+          },
+          "vulkan": {
+            "deviceName": "Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits))",
+            "deviceType": "PHYSICAL_DEVICE_TYPE_CPU",
+            "driverName": "venus"
+          },
+          "with_cpu": {
+            "frames": [
+              [
+                0,
+                6144,
+                0
+              ],
+              [
+                1,
+                6144,
+                0
+              ],
+              [
+                2,
+                6144,
+                0
+              ]
+            ],
+            "renderer": "zink Vulkan 1.4(Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits)) (MESA_LLVMPIPE))",
+            "version": "OpenGL ES 3.2 Mesa 26.3.1"
+          }
+        },
+        "linkage": {
+          "original": {
+            "driver_venus": true,
+            "missing_symbols": [],
+            "unresolved": [],
+            "vulkan_exit": 0
+          },
+          "requires": "libdisplay-info.so.4"
+        },
+        "login_with_socket": {
+          "GALLIUM_DRIVER": "zink",
+          "HYPRLAND_EGL_NO_MODIFIERS": "1",
+          "MESA_LOADER_DRIVER_OVERRIDE": "zink",
+          "VK_ICD_FILENAMES": "/usr/share/vulkan/icd.d/virtio_icd.aarch64.json",
+          "VN_PERF": "no_cmd_batching,no_async_present",
+          "VTEST_SOCKET_NAME": "/run/venus/vtest.sock",
+          "ZINK_DEBUG": "norp"
+        },
+        "login_without_socket": {},
+        "panvk_selection_only": {
+          "GALLIUM_DRIVER": "zink",
+          "MESA_LOADER_DRIVER_OVERRIDE": "zink",
+          "VK_DRIVER_FILES": "/usr/local/lib/panvk-g2/panfrost_g2_icd.aarch64.json",
+          "VK_ICD_FILENAMES": "/usr/local/lib/panvk-g2/panfrost_g2_icd.aarch64.json"
+        }
+      },
+      "mesa_inputs": [
+        "mesa-venus-android-1:26.3.1-8-aarch64.pkg.tar.zst",
+        "virglrenderer-android-1.3.0.r0.g07a5bc3-1-aarch64.pkg.tar.zst",
+        "vulkan-virtio-android-1:26.3.1-8-aarch64.pkg.tar.zst"
+      ]
+    },
+    "stable": {
+      "accessories": {
+        "activation": {
+          "generic_initial_index": {
+            "after_change": 1212,
+            "hotplug": 1212,
+            "lookup": true,
+            "udev_hint": [
+              true
+            ]
+          },
+          "indexed_at_start": {
+            "after_change": 1212,
+            "hotplug": 1212,
+            "lookup": true,
+            "udev_hint": [
+              true
+            ]
+          },
+          "no_initial_index": {
+            "after_change": 0,
+            "hotplug": 0,
+            "lookup": true,
+            "udev_hint": [
+              false
+            ]
+          }
+        },
+        "base": {
+          "pad": {
+            "high": {
+              "accepted": true,
+              "moved": false,
+              "pointer": true,
+              "pressure_resolution": 0,
+              "scrolled": false
+            },
+            "other": {
+              "accepted": true,
+              "moved": false,
+              "pointer": true,
+              "pressure_resolution": 0,
+              "scrolled": false
+            },
+            "scroll": {
+              "accepted": true,
+              "moved": false,
+              "pointer": true,
+              "pressure_resolution": 0,
+              "scrolled": false
+            },
+            "second_palm": {
+              "accepted": true,
+              "moved": false,
+              "pointer": true,
+              "pressure_resolution": 0,
+              "scrolled": false
+            },
+            "single": {
+              "accepted": true,
+              "moved": false,
+              "pointer": true,
+              "pressure_resolution": 0,
+              "scrolled": false
+            }
+          },
+          "pen": {
+            "deab": {
+              "accepted": false,
+              "down": false,
+              "hard": false,
+              "light": false,
+              "tablet": false,
+              "up": false,
+              "x_resolution": 0
+            },
+            "dead": {
+              "accepted": false,
+              "down": false,
+              "hard": false,
+              "light": false,
+              "tablet": false,
+              "up": false,
+              "x_resolution": 0
+            },
+            "dead_button": {
+              "accepted": false,
+              "down": false,
+              "hard": false,
+              "light": false,
+              "tablet": false,
+              "up": false,
+              "x_resolution": 0
+            },
+            "dead_button_scaled": {
+              "accepted": true,
+              "down": true,
+              "hard": true,
+              "light": true,
+              "tablet": true,
+              "up": true,
+              "x_resolution": 1212
+            },
+            "dead_scaled": {
+              "accepted": true,
+              "down": true,
+              "hard": true,
+              "light": true,
+              "tablet": true,
+              "up": true,
+              "x_resolution": 1212
+            },
+            "deaf": {
+              "accepted": false,
+              "down": false,
+              "hard": false,
+              "light": false,
+              "tablet": false,
+              "up": false,
+              "x_resolution": 0
+            }
+          }
+        },
+        "boom": {
+          "pad": {
+            "high": {
+              "accepted": true,
+              "moved": true,
+              "pointer": true,
+              "pressure_resolution": 1,
+              "scrolled": false
+            },
+            "other": {
+              "accepted": true,
+              "moved": false,
+              "pointer": true,
+              "pressure_resolution": 0,
+              "scrolled": false
+            },
+            "scroll": {
+              "accepted": true,
+              "moved": false,
+              "pointer": true,
+              "pressure_resolution": 1,
+              "scrolled": true
+            },
+            "second_palm": {
+              "accepted": true,
+              "moved": true,
+              "pointer": true,
+              "pressure_resolution": 1,
+              "scrolled": false
+            },
+            "single": {
+              "accepted": true,
+              "moved": true,
+              "pointer": true,
+              "pressure_resolution": 1,
+              "scrolled": false
+            }
+          },
+          "pen": {
+            "deab": {
+              "accepted": false,
+              "down": false,
+              "hard": false,
+              "light": false,
+              "tablet": false,
+              "up": false,
+              "x_resolution": 0
+            },
+            "dead": {
+              "accepted": false,
+              "down": false,
+              "hard": false,
+              "light": false,
+              "tablet": false,
+              "up": false,
+              "x_resolution": 0
+            },
+            "dead_button": {
+              "accepted": false,
+              "down": false,
+              "hard": false,
+              "light": false,
+              "tablet": false,
+              "up": false,
+              "x_resolution": 0
+            },
+            "dead_button_scaled": {
+              "accepted": true,
+              "down": true,
+              "hard": true,
+              "light": true,
+              "tablet": true,
+              "up": true,
+              "x_resolution": 1212
+            },
+            "dead_scaled": {
+              "accepted": true,
+              "down": true,
+              "hard": true,
+              "light": true,
+              "tablet": true,
+              "up": true,
+              "x_resolution": 1212
+            },
+            "deaf": {
+              "accepted": false,
+              "down": false,
+              "hard": false,
+              "light": false,
+              "tablet": false,
+              "up": false,
+              "x_resolution": 0
+            }
+          }
+        },
+        "combined": {
+          "pad": {
+            "high": {
+              "accepted": true,
+              "moved": true,
+              "pointer": true,
+              "pressure_resolution": 1,
+              "scrolled": false
+            },
+            "other": {
+              "accepted": true,
+              "moved": false,
+              "pointer": true,
+              "pressure_resolution": 0,
+              "scrolled": false
+            },
+            "scroll": {
+              "accepted": true,
+              "moved": false,
+              "pointer": true,
+              "pressure_resolution": 1,
+              "scrolled": true
+            },
+            "second_palm": {
+              "accepted": true,
+              "moved": false,
+              "pointer": true,
+              "pressure_resolution": 1,
+              "scrolled": true
+            },
+            "single": {
+              "accepted": true,
+              "moved": true,
+              "pointer": true,
+              "pressure_resolution": 1,
+              "scrolled": false
+            }
+          },
+          "pen": {
+            "deab": {
+              "accepted": true,
+              "down": true,
+              "hard": true,
+              "light": true,
+              "tablet": true,
+              "up": true,
+              "x_resolution": 1212
+            },
+            "dead": {
+              "accepted": true,
+              "down": true,
+              "hard": true,
+              "light": true,
+              "tablet": true,
+              "up": true,
+              "x_resolution": 1212
+            },
+            "dead_button": {
+              "accepted": true,
+              "down": true,
+              "hard": true,
+              "light": true,
+              "tablet": true,
+              "up": true,
+              "x_resolution": 1212
+            },
+            "dead_button_scaled": {
+              "accepted": true,
+              "down": true,
+              "hard": true,
+              "light": true,
+              "tablet": true,
+              "up": true,
+              "x_resolution": 1212
+            },
+            "dead_scaled": {
+              "accepted": true,
+              "down": true,
+              "hard": true,
+              "light": true,
+              "tablet": true,
+              "up": true,
+              "x_resolution": 1212
+            },
+            "deaf": {
+              "accepted": true,
+              "down": true,
+              "hard": true,
+              "light": true,
+              "tablet": true,
+              "up": true,
+              "x_resolution": 1212
+            }
+          }
+        },
+        "dhh": {
+          "pad": {
+            "high": {
+              "accepted": true,
+              "moved": true,
+              "pointer": true,
+              "pressure_resolution": 0,
+              "scrolled": false
+            },
+            "other": {
+              "accepted": true,
+              "moved": false,
+              "pointer": true,
+              "pressure_resolution": 0,
+              "scrolled": false
+            },
+            "scroll": {
+              "accepted": true,
+              "moved": false,
+              "pointer": true,
+              "pressure_resolution": 0,
+              "scrolled": true
+            },
+            "second_palm": {
+              "accepted": true,
+              "moved": false,
+              "pointer": true,
+              "pressure_resolution": 0,
+              "scrolled": true
+            },
+            "single": {
+              "accepted": true,
+              "moved": true,
+              "pointer": true,
+              "pressure_resolution": 0,
+              "scrolled": false
+            }
+          },
+          "pen": {
+            "deab": {
+              "accepted": true,
+              "down": true,
+              "hard": true,
+              "light": true,
+              "tablet": true,
+              "up": true,
+              "x_resolution": 1212
+            },
+            "dead": {
+              "accepted": true,
+              "down": true,
+              "hard": true,
+              "light": true,
+              "tablet": true,
+              "up": true,
+              "x_resolution": 1212
+            },
+            "dead_button": {
+              "accepted": true,
+              "down": true,
+              "hard": true,
+              "light": true,
+              "tablet": true,
+              "up": true,
+              "x_resolution": 1212
+            },
+            "dead_button_scaled": {
+              "accepted": true,
+              "down": true,
+              "hard": true,
+              "light": true,
+              "tablet": true,
+              "up": true,
+              "x_resolution": 1212
+            },
+            "dead_scaled": {
+              "accepted": true,
+              "down": true,
+              "hard": true,
+              "light": true,
+              "tablet": true,
+              "up": true,
+              "x_resolution": 1212
+            },
+            "deaf": {
+              "accepted": true,
+              "down": true,
+              "hard": true,
+              "light": true,
+              "tablet": true,
+              "up": true,
+              "x_resolution": 1212
+            }
+          }
+        }
+      },
+      "build_checks": {
+        "gcc": "16.1.1",
+        "syntax": {
+          "bash": [
+            "build-rootfs-inner.sh",
+            "loginctl",
+            "o3-drm-session",
+            "o3-exit",
+            "o3-game-boost",
+            "o3-hypr-launch",
+            "o3-native",
+            "o3-screen-toggle",
+            "o3-suspend",
+            "o3-venus.sh",
+            "omarchy-brightness-display",
+            "panvk-linux-steam",
+            "panvk-run",
+            "systemctl",
+            "venus-rt-run"
+          ],
+          "python": [
+            "o3-auto-brightness",
+            "o3-lid-watch",
+            "o3-powerd",
+            "powerprofilesctl",
+            "touch-gestures.py"
+          ]
+        },
+        "targets": {
+          "o3-aq-drm-shim": {
+            "libraries": [
+              "libc.so.6"
+            ],
+            "linked": "AArch64",
+            "warning_types": [],
+            "warnings": 0
+          },
+          "o3-nopressure": {
+            "libraries": [
+              "ld-linux-aarch64.so.1",
+              "libc.so.6"
+            ],
+            "linked": "AArch64",
+            "warning_types": [],
+            "warnings": 0
+          },
+          "o3_gaze_detect": {
+            "libraries": [
+              "ld-linux-aarch64.so.1",
+              "libc.so.6",
+              "libm.so.6"
+            ],
+            "linked": "AArch64",
+            "warning_types": [
+              "-Wformat-truncation=",
+              "-Wunused-function"
+            ],
+            "warnings": 5
+          },
+          "o3_panvk_dxvk_compat": {
+            "libraries": [
+              "ld-linux-aarch64.so.1",
+              "libc.so.6"
+            ],
+            "linked": "AArch64",
+            "warning_types": [],
+            "warnings": 0
+          },
+          "o3_pw_camera": {
+            "libraries": [
+              "ld-linux-aarch64.so.1",
+              "libc.so.6",
+              "libpipewire-0.3.so.0"
+            ],
+            "linked": "AArch64",
+            "warning_types": [],
+            "warnings": 0
+          },
+          "o3_sysvipc_shim": {
+            "libraries": [
+              "ld-linux-aarch64.so.1",
+              "libc.so.6"
+            ],
+            "linked": "AArch64",
+            "warning_types": [
+              "-Wstringop-truncation"
+            ],
+            "warnings": 4
+          },
+          "o3_vk_divisor_compat": {
+            "libraries": [
+              "ld-linux-aarch64.so.1",
+              "libc.so.6"
+            ],
+            "linked": "AArch64",
+            "warning_types": [],
+            "warnings": 0
+          },
+          "o3_vkbd": {
+            "libraries": [
+              "ld-linux-aarch64.so.1",
+              "libc.so.6",
+              "libwayland-client.so.0",
+              "libxkbcommon.so.0"
+            ],
+            "linked": "AArch64",
+            "warning_types": [],
+            "warnings": 0
+          }
+        }
+      },
+      "desktop": {
+        "combined": {
+          "awake": {
+            "continued": true,
+            "suspend_delta": 0
+          },
+          "can_suspend": "yes",
+          "checks": [
+            {
+              "focus": 1,
+              "lock_flag": true,
+              "panel_fds": 0,
+              "probe": 0,
+              "reader": false,
+              "step": "locked",
+              "user": "nobody",
+              "window": 1
+            },
+            {
+              "focus": 1,
+              "lock_flag": true,
+              "panel_fds": 0,
+              "probe": 0,
+              "reader": false,
+              "step": "before-release",
+              "user": "nobody",
+              "window": 1
+            },
+            {
+              "focus": 1,
+              "lock_flag": true,
+              "panel_fds": 0,
+              "probe": 0,
+              "reader": false,
+              "step": "locked",
+              "user": "nobody",
+              "window": 1
+            },
+            {
+              "focus": 1,
+              "lock_flag": true,
+              "panel_fds": 0,
+              "probe": 0,
+              "reader": false,
+              "step": "before-release",
+              "user": "nobody",
+              "window": 1
+            }
+          ],
+          "connector": "Virtual-1",
+          "cycles": {
+            "max": {
+              "alarm_seconds": 5,
+              "delay_reacquired": true,
+              "display": [
+                "Off",
+                "On"
+              ],
+              "failures": 0,
+              "frozen": [
+                "1",
+                "1"
+              ],
+              "heartbeat_paused": true,
+              "heartbeat_resumed": true,
+              "panel": [
+                "pre suspend 1 Off 0",
+                "post suspend 1 Off 0"
+              ],
+              "profile": [
+                "apply",
+                "apply"
+              ],
+              "radio": [
+                "pre suspend 1 Off 0",
+                "post suspend 1 Off 0"
+              ],
+              "restored": 4095,
+              "rtc_interrupt": 1,
+              "rtc_woke_guest": true,
+              "saved": 4095,
+              "service": "success",
+              "snapshot_removed": true,
+              "state": "s2idle",
+              "success": 1,
+              "timeout": false,
+              "touch": [
+                "tp-suspend-en",
+                "tp-suspend-off"
+              ],
+              "wifi": [
+                "disconnect"
+              ]
+            },
+            "mid": {
+              "alarm_seconds": 5,
+              "delay_reacquired": true,
+              "display": [
+                "Off",
+                "On"
+              ],
+              "failures": 0,
+              "frozen": [
+                "1",
+                "1"
+              ],
+              "heartbeat_paused": true,
+              "heartbeat_resumed": true,
+              "panel": [
+                "pre suspend 1 Off 0",
+                "post suspend 1 Off 0"
+              ],
+              "profile": [
+                "apply",
+                "apply"
+              ],
+              "radio": [
+                "pre suspend 1 Off 0",
+                "post suspend 1 Off 0"
+              ],
+              "restored": 2048,
+              "rtc_interrupt": 1,
+              "rtc_woke_guest": true,
+              "saved": 2048,
+              "service": "success",
+              "snapshot_removed": true,
+              "state": "s2idle",
+              "success": 1,
+              "timeout": false,
+              "touch": [
+                "tp-suspend-en",
+                "tp-suspend-off"
+              ],
+              "wifi": [
+                "disconnect"
+              ]
+            }
+          },
+          "desktops": [
+            {
+              "config_errors": false,
+              "exit": 0,
+              "hyprland": "0.57.2",
+              "hyprland_commit": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947",
+              "runtime_isolated": true,
+              "user": "nobody"
+            }
+          ],
+          "lid_policy": {
+            "HandleLidSwitch": "suspend",
+            "HandleLidSwitchDocked": "ignore",
+            "HandleLidSwitchExternalPower": "suspend"
+          },
+          "observers": {
+            "combined": [
+              "subscribed",
+              "locked",
+              "unlocked",
+              "locked",
+              "unlocked"
+            ]
+          },
+          "panel_readable": false,
+          "protocol": [
+            "locked+frame",
+            "release-roundtrip",
+            "locked+frame",
+            "release-roundtrip"
+          ],
+          "signals": [
+            "true",
+            "false",
+            "true",
+            "false"
+          ],
+          "systemd": "263",
+          "vulkan": {
+            "deviceName": "Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits))",
+            "deviceType": "PHYSICAL_DEVICE_TYPE_CPU",
+            "driverName": "venus"
+          },
+          "window": {
+            "attach_error": false,
+            "blob_error": false,
+            "exit": 0,
+            "renderer": "zink Vulkan 1.4(Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits)) (MESA_LLVMPIPE))",
+            "swaps": [
+              0,
+              1,
+              2
+            ],
+            "taps": [
+              [
+                "down",
+                "up"
+              ],
+              [
+                "down",
+                "up"
+              ],
+              [
+                "down",
+                "up"
+              ]
+            ],
+            "version": "OpenGL ES 3.2 Mesa 26.3.1",
+            "visible": [
+              true,
+              true,
+              true
+            ]
+          }
+        },
+        "default": {
+          "attach_error": true,
+          "blob_error": true,
+          "exit": -6,
+          "renderer": "zink Vulkan 1.4(Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits)) (MESA_LLVMPIPE))",
+          "swaps": [
+            0
+          ],
+          "version": "OpenGL ES 3.2 Mesa 26.3.1",
+          "visible": [
+            false
+          ]
+        },
+        "launch": {
+          "local": {
+            "abort": false,
+            "capture_failed": false,
+            "captured": [
+              true,
+              true
+            ],
+            "client_exit": 0,
+            "config_errors": false,
+            "drm_import_error": false,
+            "exit": 0,
+            "keyboard_option_ignored": false,
+            "no_device": false,
+            "outputs": [
+              "Virtual-1"
+            ],
+            "query": true,
+            "socket": true,
+            "swaps": [
+              0,
+              1
+            ]
+          },
+          "release": {
+            "abort": true,
+            "drm_import_error": false,
+            "exit": 0,
+            "keyboard_option_ignored": false,
+            "no_device": true,
+            "query": false,
+            "socket": false
+          },
+          "software": {
+            "abort": false,
+            "capture_failed": true,
+            "captured": [],
+            "client_exit": 0,
+            "config_errors": false,
+            "drm_import_error": true,
+            "exit": 0,
+            "keyboard_option_ignored": false,
+            "no_device": false,
+            "outputs": [
+              "Virtual-1"
+            ],
+            "query": true,
+            "socket": true,
+            "swaps": [
+              0
+            ]
+          },
+          "software_no_capture": {
+            "abort": false,
+            "drm_import_error": true,
+            "exit": null,
+            "keyboard_option_ignored": false,
+            "no_device": false,
+            "query": false,
+            "socket": false
+          }
+        },
+        "local": {
+          "exit": 0,
+          "renderer": "llvmpipe (LLVM 23.1.5, 128 bits)",
+          "swaps": [
+            0,
+            1
+          ],
+          "version": "OpenGL ES 3.2 Mesa 26.3.1",
+          "visible": [
+            true,
+            true
+          ]
+        },
+        "witness": {
+          "counter_delta": {
+            "fail": 0,
+            "success": 2
+          },
+          "power_changed": [],
+          "power_unknown": [
+            "ddr_min",
+            "gpu_max",
+            "gpu_min",
+            "gpu_policy",
+            "gpu_top",
+            "policy4",
+            "policy8",
+            "profile"
+          ],
+          "suspend": "recorded"
+        }
+      },
+      "gestures": {
+        "access": {
+          "none": {
+            "available": [],
+            "boom": [],
+            "dhh": [],
+            "followup": []
+          },
+          "panel_only": {
+            "available": [
+              "panel"
+            ],
+            "boom": [],
+            "dhh": [],
+            "followup": [
+              "read"
+            ]
+          },
+          "shared_input": {
+            "available": [
+              "keyboard",
+              "panel",
+              "pen"
+            ],
+            "boom": [
+              "read-write"
+            ],
+            "dhh": [
+              "read-write"
+            ],
+            "followup": [
+              "read"
+            ]
+          }
+        },
+        "calibrated_high": {
+          "boom": {
+            "full": 16,
+            "single_or_pair": 0,
+            "small": 0,
+            "units": 1212
+          },
+          "candidate": {
+            "full": 16,
+            "single_or_pair": 0,
+            "small": 0,
+            "units": 1212
+          },
+          "dhh": {
+            "full": 16,
+            "single_or_pair": 0,
+            "small": 0,
+            "units": 1212
+          },
+          "followup": {
+            "full": 16,
+            "single_or_pair": 0,
+            "small": 0,
+            "units": 1212
+          }
+        },
+        "calibrated_low": {
+          "boom": {
+            "full": 16,
+            "single_or_pair": 0,
+            "small": 0,
+            "units": 12
+          },
+          "candidate": {
+            "full": 16,
+            "single_or_pair": 0,
+            "small": 0,
+            "units": 12
+          },
+          "dhh": {
+            "full": 16,
+            "single_or_pair": 0,
+            "small": 0,
+            "units": 12
+          },
+          "followup": {
+            "full": 16,
+            "single_or_pair": 0,
+            "small": 0,
+            "units": 12
+          }
+        },
+        "missing_high": {
+          "boom": {
+            "full": 16,
+            "single_or_pair": 0,
+            "small": 16,
+            "units": 12
+          },
+          "candidate": {
+            "full": 16,
+            "single_or_pair": 0,
+            "small": 0,
+            "units": 1212
+          },
+          "dhh": {
+            "full": 16,
+            "single_or_pair": 0,
+            "small": 0,
+            "units": 1212
+          },
+          "followup": {
+            "full": 16,
+            "single_or_pair": 0,
+            "small": 0,
+            "units": 1212
+          }
+        },
+        "missing_low": {
+          "boom": {
+            "full": 16,
+            "single_or_pair": 0,
+            "small": 0,
+            "units": 12
+          },
+          "candidate": {
+            "full": 16,
+            "single_or_pair": 0,
+            "small": 0,
+            "units": 12
+          },
+          "dhh": {
+            "full": 0,
+            "single_or_pair": 0,
+            "small": 0,
+            "units": 1212
+          },
+          "followup": {
+            "full": 0,
+            "single_or_pair": 0,
+            "small": 0,
+            "units": 1212
+          }
+        }
+      },
+      "gpu": {
+        "android_server_interpreter": "/system/bin/bootstrap/linker64",
+        "boom": {
+          "default": {
+            "exit": 2,
+            "failed_init": true,
+            "no_physical_device": true,
+            "rendered": false
+          },
+          "disconnected": {
+            "exit": 2,
+            "failed_init": true,
+            "no_physical_device": true,
+            "rendered": false
+          },
+          "env": {
+            "AQ_NO_MODIFIERS": "1",
+            "GALLIUM_DRIVER": "zink",
+            "HYPRLAND_EGL_NO_MODIFIERS": "1",
+            "MESA_LOADER_DRIVER_OVERRIDE": "zink",
+            "VK_ICD_FILENAMES": "/usr/share/vulkan/icd.d/virtio_icd.aarch64.json",
+            "VN_PERF": "no_cmd_batching,no_async_present",
+            "VTEST_SOCKET_NAME": "/run/venus/vtest.sock",
+            "ZINK_DEBUG": "norp"
+          },
+          "fresh_client": {
+            "frames": [
+              [
+                0,
+                6144,
+                0
+              ],
+              [
+                1,
+                6144,
+                0
+              ],
+              [
+                2,
+                6144,
+                0
+              ]
+            ],
+            "renderer": "zink Vulkan 1.4(Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits)) (MESA_LLVMPIPE))",
+            "version": "OpenGL ES 3.2 Mesa 26.3.1"
+          },
+          "vulkan": {
+            "deviceName": "Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits))",
+            "deviceType": "PHYSICAL_DEVICE_TYPE_CPU",
+            "driverName": "venus"
+          },
+          "with_cpu": {
+            "frames": [
+              [
+                0,
+                6144,
+                0
+              ],
+              [
+                1,
+                6144,
+                0
+              ],
+              [
+                2,
+                6144,
+                0
+              ]
+            ],
+            "renderer": "zink Vulkan 1.4(Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits)) (MESA_LLVMPIPE))",
+            "version": "OpenGL ES 3.2 Mesa 26.3.1"
+          }
+        },
+        "dhh": {
+          "default": {
+            "exit": 2,
+            "failed_init": true,
+            "no_physical_device": true,
+            "rendered": false
+          },
+          "disconnected": {
+            "exit": 2,
+            "failed_init": true,
+            "no_physical_device": true,
+            "rendered": false
+          },
+          "env": {
+            "GALLIUM_DRIVER": "zink",
+            "MESA_LOADER_DRIVER_OVERRIDE": "zink",
+            "MESA_NO_ERROR": "1",
+            "VK_ICD_FILENAMES": "/usr/share/vulkan/icd.d/virtio_icd.aarch64.json",
+            "VN_PERF": "no_cmd_batching,no_async_present",
+            "VTEST_SOCKET_NAME": "/run/venus/vtest.sock",
+            "ZINK_DEBUG": "norp"
+          },
+          "fresh_client": {
+            "frames": [
+              [
+                0,
+                6144,
+                0
+              ],
+              [
+                1,
+                6144,
+                0
+              ],
+              [
+                2,
+                6144,
+                0
+              ]
+            ],
+            "renderer": "zink Vulkan 1.4(Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits)) (MESA_LLVMPIPE))",
+            "version": "OpenGL ES 3.2 Mesa 26.3.1"
+          },
+          "vulkan": {
+            "deviceName": "Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits))",
+            "deviceType": "PHYSICAL_DEVICE_TYPE_CPU",
+            "driverName": "venus"
+          },
+          "with_cpu": {
+            "frames": [
+              [
+                0,
+                6144,
+                0
+              ],
+              [
+                1,
+                6144,
+                0
+              ],
+              [
+                2,
+                6144,
+                0
+              ]
+            ],
+            "renderer": "zink Vulkan 1.4(Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits)) (MESA_LLVMPIPE))",
+            "version": "OpenGL ES 3.2 Mesa 26.3.1"
+          }
+        },
+        "linkage": {
+          "metadata": {
+            "link": [
+              "ACT Labs Ltd Lab Monitor 52x29 red=0.6396 rgb=0 pq=0 hlg=0 type1=0 warnings=0",
+              "ACT Labs Ltd Lab Monitor 52x29 red=0.6396 rgb=1 pq=1 hlg=1 type1=1 warnings=0"
+            ],
+            "v3": [
+              "ACT Labs Ltd Lab Monitor 52x29 red=0.6396 rgb=0 pq=0 hlg=0 type1=0 warnings=0",
+              "ACT Labs Ltd Lab Monitor 52x29 red=0.6396 rgb=1 pq=1 hlg=1 type1=1 warnings=0"
+            ],
+            "v4": [
+              "ACT Labs Ltd Lab Monitor 52x29 red=0.6396 rgb=0 pq=0 hlg=0 type1=0 warnings=0",
+              "ACT Labs Ltd Lab Monitor 52x29 red=0.6396 rgb=1 pq=1 hlg=1 type1=1 warnings=0"
+            ]
+          },
+          "native_v3": {
+            "driver_venus": true,
+            "missing_symbols": [],
+            "unresolved": [],
+            "vulkan_exit": 0
+          },
+          "native_v3_frames": {
+            "boom": {
+              "frames": [
+                [
+                  0,
+                  6144,
+                  0
+                ],
+                [
+                  1,
+                  6144,
+                  0
+                ],
+                [
+                  2,
+                  6144,
+                  0
+                ]
+              ],
+              "renderer": "zink Vulkan 1.4(Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits)) (MESA_LLVMPIPE))",
+              "version": "OpenGL ES 3.2 Mesa 26.3.1"
+            },
+            "dhh": {
+              "frames": [
+                [
+                  0,
+                  6144,
+                  0
+                ],
+                [
+                  1,
+                  6144,
+                  0
+                ],
+                [
+                  2,
+                  6144,
+                  0
+                ]
+              ],
+              "renderer": "zink Vulkan 1.4(Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits)) (MESA_LLVMPIPE))",
+              "version": "OpenGL ES 3.2 Mesa 26.3.1"
+            }
+          },
+          "original": {
+            "driver_venus": false,
+            "missing_symbols": [
+              "di_cta_data_block_get_colorimetry",
+              "di_cta_data_block_get_hdr_static_metadata",
+              "di_edid_cta_get_data_blocks",
+              "di_edid_ext_get_cta",
+              "di_edid_get_chromaticity_coords",
+              "di_edid_get_extensions",
+              "di_edid_get_screen_size",
+              "di_info_destroy",
+              "di_info_get_edid",
+              "di_info_get_failure_msg",
+              "di_info_get_make",
+              "di_info_get_model",
+              "di_info_parse_edid"
+            ],
+            "unresolved": [
+              "libdisplay-info.so.3"
+            ],
+            "vulkan_exit": 1
+          },
+          "project_link": {
+            "driver_venus": true,
+            "missing_symbols": [],
+            "unresolved": [],
+            "vulkan_exit": 0
+          },
+          "requires": "libdisplay-info.so.3"
+        },
+        "login_with_socket": {
+          "GALLIUM_DRIVER": "zink",
+          "HYPRLAND_EGL_NO_MODIFIERS": "1",
+          "MESA_LOADER_DRIVER_OVERRIDE": "zink",
+          "VK_ICD_FILENAMES": "/usr/share/vulkan/icd.d/virtio_icd.aarch64.json",
+          "VN_PERF": "no_cmd_batching,no_async_present",
+          "VTEST_SOCKET_NAME": "/run/venus/vtest.sock",
+          "ZINK_DEBUG": "norp"
+        },
+        "login_without_socket": {},
+        "panvk_selection_only": {
+          "GALLIUM_DRIVER": "zink",
+          "MESA_LOADER_DRIVER_OVERRIDE": "zink",
+          "VK_DRIVER_FILES": "/usr/local/lib/panvk-g2/panfrost_g2_icd.aarch64.json",
+          "VK_ICD_FILENAMES": "/usr/local/lib/panvk-g2/panfrost_g2_icd.aarch64.json"
+        }
+      },
+      "index": {
+        "helpers": [],
+        "packages": 541
+      },
+      "mesa_inputs": [
+        "mesa-venus-android-1:26.3.1-1-aarch64.pkg.tar.zst",
+        "virglrenderer-android-1.3.0.r0.g07a5bc3-1-aarch64.pkg.tar.zst",
+        "vulkan-virtio-android-1:26.3.1-1-aarch64.pkg.tar.zst"
+      ],
+      "network": {
+        "dhh": {
+          "absent": [
+            "profile apply"
+          ],
+          "busy": [
+            "dev wlan0 disconnect",
+            "0.05",
+            "0.05",
+            "0.05",
+            "0.05",
+            "0.05",
+            "0.05",
+            "0.05",
+            "0.05",
+            "0.05",
+            "0.05",
+            "0.05",
+            "0.05",
+            "0.05",
+            "0.05",
+            "0.05",
+            "0.05",
+            "0.05",
+            "0.05",
+            "0.05",
+            "0.05",
+            "0.35",
+            "profile apply"
+          ],
+          "down": [
+            "dev wlan0 disconnect",
+            "0.35",
+            "profile apply"
+          ]
+        },
+        "handoff": {
+          "clear": {
+            "changed_format": {
+              "exit": 0,
+              "ids_requested": [
+                100,
+                101,
+                102
+              ]
+            },
+            "empty": {
+              "exit": 0,
+              "ids_requested": [
+                100,
+                101,
+                102
+              ]
+            },
+            "mixed": {
+              "exit": 0,
+              "ids_requested": [
+                145,
+                146
+              ]
+            },
+            "one": {
+              "exit": 0,
+              "ids_requested": [
+                145
+              ]
+            },
+            "rejected": {
+              "exit": 0,
+              "ids_requested": [
+                145
+              ]
+            }
+          },
+          "clear_before_zygote": true,
+          "nm_connect_exit": {
+            "0": 0,
+            "1": 0
+          }
+        },
+        "rules": {
+          "candidate": {
+            "fresh": {
+              "add_attempts": 1,
+              "remaining": 0
+            },
+            "numeric": {
+              "add_attempts": 0,
+              "remaining": 0
+            },
+            "pref": {
+              "add_attempts": 0,
+              "remaining": 0
+            }
+          },
+          "release": {
+            "fresh": {
+              "add_attempts": 1,
+              "remaining": 0
+            },
+            "numeric": {
+              "add_attempts": 1,
+              "remaining": 0
+            },
+            "pref": {
+              "add_attempts": 0,
+              "remaining": 0
+            }
+          }
+        }
+      },
+      "packages": {
+        "omarchy-4.6.3-1-aarch64.pkg.tar.zst": {
+          "entries": 3407,
+          "helpers": [],
+          "input_rules": []
+        },
+        "omarchy-android-tools-0.1.0-1-aarch64.pkg.tar.zst": {
+          "entries": 12,
+          "helpers": [],
+          "input_rules": []
+        }
+      },
+      "power": {
+        "absent_sysfs": {
+          "cli_exit": 0,
+          "persisted": "performance",
+          "reported": "performance",
+          "writes": 0
+        },
+        "boom": {
+          "balanced": {
+            "gpu_max": 1248000000,
+            "gpu_min": 119370000,
+            "hispeed": [
+              1353600,
+              1824000,
+              1824000
+            ],
+            "policy": 0,
+            "poll_ms": 8,
+            "wifi_ps": "off"
+          },
+          "performance": {
+            "gpu_max": 1593600000,
+            "gpu_min": 854400000,
+            "hispeed": [
+              1641600,
+              2131200,
+              2371200
+            ],
+            "policy": 1,
+            "poll_ms": 5,
+            "wifi_ps": "off"
+          },
+          "power-saver": {
+            "gpu_max": 518400000,
+            "gpu_min": 119370000,
+            "hispeed": [
+              912000,
+              1142400,
+              1497600
+            ],
+            "policy": 0,
+            "poll_ms": 40,
+            "wifi_ps": "on"
+          }
+        },
+        "candidate": {
+          "cli_exit": 1,
+          "persisted": "balanced",
+          "reported": "balanced",
+          "restored": true
+        },
+        "dhh": {
+          "balanced": {
+            "ddr_max": 10667000000,
+            "ddr_min": 4200000000,
+            "geometry_kept": true,
+            "gpu_policy": 1,
+            "hispeed": [
+              1939200,
+              2544000,
+              3024000
+            ],
+            "l3": "powersave",
+            "refresh_request": 120,
+            "wifi_ps": "on"
+          },
+          "overrides": {
+            "already_at_rate": null,
+            "explicit_wifi": null,
+            "screen_off": null
+          },
+          "performance": {
+            "ddr_max": 10667000000,
+            "ddr_min": 10667000000,
+            "geometry_kept": true,
+            "gpu_policy": 1,
+            "hispeed": [
+              1939200,
+              2544000,
+              3024000
+            ],
+            "l3": "performance",
+            "refresh_request": 120,
+            "wifi_ps": "off"
+          },
+          "power-saver": {
+            "ddr_max": 10667000000,
+            "ddr_min": 4200000000,
+            "geometry_kept": true,
+            "gpu_policy": 0,
+            "hispeed": [
+              1209600,
+              1968000,
+              2371200
+            ],
+            "l3": "powersave",
+            "refresh_request": 60,
+            "wifi_ps": "on"
+          }
+        },
+        "early_light": {
+          "balanced": {
+            "after_open": {
+              "brightness": 780,
+              "gpu_max": 238740000,
+              "persisted": "balanced",
+              "saved": "balanced",
+              "screen_flag": "off",
+              "visible_profile": "power-saver"
+            },
+            "explicit_sync": {
+              "brightness": 780,
+              "gpu_max": 1248000000,
+              "persisted": "balanced",
+              "saved": null,
+              "screen_flag": "on",
+              "visible_profile": "balanced"
+            }
+          },
+          "performance": {
+            "after_open": {
+              "brightness": 780,
+              "gpu_max": 238740000,
+              "persisted": "performance",
+              "saved": "performance",
+              "screen_flag": "off",
+              "visible_profile": "power-saver"
+            },
+            "explicit_sync": {
+              "brightness": 780,
+              "gpu_max": 1593600000,
+              "persisted": "performance",
+              "saved": null,
+              "screen_flag": "on",
+              "visible_profile": "performance"
+            }
+          },
+          "power-saver": {
+            "after_open": {
+              "brightness": 780,
+              "gpu_max": 238740000,
+              "persisted": "power-saver",
+              "saved": "power-saver",
+              "screen_flag": "off",
+              "visible_profile": "power-saver"
+            },
+            "explicit_sync": {
+              "brightness": 780,
+              "gpu_max": 518400000,
+              "persisted": "power-saver",
+              "saved": null,
+              "screen_flag": "on",
+              "visible_profile": "power-saver"
+            }
+          }
+        },
+        "games": {
+          "foreground": {
+            "balanced": {
+              "0": {
+                "after": {
+                  "gpu_max": 1248000000,
+                  "gpu_min": 119370000,
+                  "gpu_policy": 0,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "before": {
+                  "gpu_max": 1248000000,
+                  "gpu_min": 119370000,
+                  "gpu_policy": 0,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "driver": "/usr/local/lib/panvk-g2/panfrost_g2_icd.aarch64.json",
+                "events": [
+                  "on",
+                  "launch",
+                  "off"
+                ],
+                "exit": 0,
+                "explicit_off": {
+                  "gpu_max": 1248000000,
+                  "gpu_min": 119370000,
+                  "gpu_policy": 0,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "reapplied": true,
+                "witness_changed": []
+              },
+              "7": {
+                "after": {
+                  "gpu_max": 1248000000,
+                  "gpu_min": 119370000,
+                  "gpu_policy": 0,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "before": {
+                  "gpu_max": 1248000000,
+                  "gpu_min": 119370000,
+                  "gpu_policy": 0,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "driver": "/usr/local/lib/panvk-g2/panfrost_g2_icd.aarch64.json",
+                "events": [
+                  "on",
+                  "launch",
+                  "off"
+                ],
+                "exit": 7,
+                "explicit_off": {
+                  "gpu_max": 1248000000,
+                  "gpu_min": 119370000,
+                  "gpu_policy": 0,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "reapplied": true,
+                "witness_changed": []
+              },
+              "signal": {
+                "after": {
+                  "gpu_max": 1248000000,
+                  "gpu_min": 119370000,
+                  "gpu_policy": 0,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "before": {
+                  "gpu_max": 1248000000,
+                  "gpu_min": 119370000,
+                  "gpu_policy": 0,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "driver": "/usr/local/lib/panvk-g2/panfrost_g2_icd.aarch64.json",
+                "events": [
+                  "on",
+                  "launch",
+                  "off"
+                ],
+                "exit": 143,
+                "explicit_off": {
+                  "gpu_max": 1248000000,
+                  "gpu_min": 119370000,
+                  "gpu_policy": 0,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "reapplied": true,
+                "witness_changed": []
+              }
+            },
+            "performance": {
+              "0": {
+                "after": {
+                  "gpu_max": 1593600000,
+                  "gpu_min": 854400000,
+                  "gpu_policy": 1,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "before": {
+                  "gpu_max": 1593600000,
+                  "gpu_min": 854400000,
+                  "gpu_policy": 1,
+                  "gpu_top": "performance",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "driver": "/usr/local/lib/panvk-g2/panfrost_g2_icd.aarch64.json",
+                "events": [
+                  "on",
+                  "launch",
+                  "off"
+                ],
+                "exit": 0,
+                "explicit_off": {
+                  "gpu_max": 1593600000,
+                  "gpu_min": 854400000,
+                  "gpu_policy": 1,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "reapplied": true,
+                "witness_changed": [
+                  "gpu_top"
+                ]
+              },
+              "7": {
+                "after": {
+                  "gpu_max": 1593600000,
+                  "gpu_min": 854400000,
+                  "gpu_policy": 1,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "before": {
+                  "gpu_max": 1593600000,
+                  "gpu_min": 854400000,
+                  "gpu_policy": 1,
+                  "gpu_top": "performance",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "driver": "/usr/local/lib/panvk-g2/panfrost_g2_icd.aarch64.json",
+                "events": [
+                  "on",
+                  "launch",
+                  "off"
+                ],
+                "exit": 7,
+                "explicit_off": {
+                  "gpu_max": 1593600000,
+                  "gpu_min": 854400000,
+                  "gpu_policy": 1,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "reapplied": true,
+                "witness_changed": [
+                  "gpu_top"
+                ]
+              },
+              "signal": {
+                "after": {
+                  "gpu_max": 1593600000,
+                  "gpu_min": 854400000,
+                  "gpu_policy": 1,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "before": {
+                  "gpu_max": 1593600000,
+                  "gpu_min": 854400000,
+                  "gpu_policy": 1,
+                  "gpu_top": "performance",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "driver": "/usr/local/lib/panvk-g2/panfrost_g2_icd.aarch64.json",
+                "events": [
+                  "on",
+                  "launch",
+                  "off"
+                ],
+                "exit": 143,
+                "explicit_off": {
+                  "gpu_max": 1593600000,
+                  "gpu_min": 854400000,
+                  "gpu_policy": 1,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "reapplied": true,
+                "witness_changed": [
+                  "gpu_top"
+                ]
+              }
+            },
+            "power-saver": {
+              "0": {
+                "after": {
+                  "gpu_max": 518400000,
+                  "gpu_min": 119370000,
+                  "gpu_policy": 0,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "before": {
+                  "gpu_max": 518400000,
+                  "gpu_min": 119370000,
+                  "gpu_policy": 0,
+                  "gpu_top": "powersave",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "driver": "/usr/local/lib/panvk-g2/panfrost_g2_icd.aarch64.json",
+                "events": [
+                  "on",
+                  "launch",
+                  "off"
+                ],
+                "exit": 0,
+                "explicit_off": {
+                  "gpu_max": 518400000,
+                  "gpu_min": 119370000,
+                  "gpu_policy": 0,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "reapplied": true,
+                "witness_changed": [
+                  "gpu_top"
+                ]
+              },
+              "7": {
+                "after": {
+                  "gpu_max": 518400000,
+                  "gpu_min": 119370000,
+                  "gpu_policy": 0,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "before": {
+                  "gpu_max": 518400000,
+                  "gpu_min": 119370000,
+                  "gpu_policy": 0,
+                  "gpu_top": "powersave",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "driver": "/usr/local/lib/panvk-g2/panfrost_g2_icd.aarch64.json",
+                "events": [
+                  "on",
+                  "launch",
+                  "off"
+                ],
+                "exit": 7,
+                "explicit_off": {
+                  "gpu_max": 518400000,
+                  "gpu_min": 119370000,
+                  "gpu_policy": 0,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "reapplied": true,
+                "witness_changed": [
+                  "gpu_top"
+                ]
+              },
+              "signal": {
+                "after": {
+                  "gpu_max": 518400000,
+                  "gpu_min": 119370000,
+                  "gpu_policy": 0,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "before": {
+                  "gpu_max": 518400000,
+                  "gpu_min": 119370000,
+                  "gpu_policy": 0,
+                  "gpu_top": "powersave",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "driver": "/usr/local/lib/panvk-g2/panfrost_g2_icd.aarch64.json",
+                "events": [
+                  "on",
+                  "launch",
+                  "off"
+                ],
+                "exit": 143,
+                "explicit_off": {
+                  "gpu_max": 518400000,
+                  "gpu_min": 119370000,
+                  "gpu_policy": 0,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "reapplied": true,
+                "witness_changed": [
+                  "gpu_top"
+                ]
+              }
+            }
+          },
+          "original": {
+            "balanced": {
+              "0": {
+                "after": {
+                  "gpu_max": 1593600000,
+                  "gpu_min": 854400000,
+                  "gpu_policy": 1,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "schedutil",
+                  "policy8": "schedutil"
+                },
+                "before": {
+                  "gpu_max": 1248000000,
+                  "gpu_min": 119370000,
+                  "gpu_policy": 0,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "driver": "/usr/local/lib/panvk-g2/panfrost_g2_icd.aarch64.json",
+                "events": [
+                  "on",
+                  "launch"
+                ],
+                "exit": 0,
+                "explicit_off": {
+                  "gpu_max": 1248000000,
+                  "gpu_min": 119370000,
+                  "gpu_policy": 0,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "reapplied": true,
+                "witness_changed": [
+                  "gpu_max",
+                  "gpu_min",
+                  "gpu_policy",
+                  "policy4",
+                  "policy8"
+                ]
+              },
+              "7": {
+                "after": {
+                  "gpu_max": 1593600000,
+                  "gpu_min": 854400000,
+                  "gpu_policy": 1,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "schedutil",
+                  "policy8": "schedutil"
+                },
+                "before": {
+                  "gpu_max": 1248000000,
+                  "gpu_min": 119370000,
+                  "gpu_policy": 0,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "driver": "/usr/local/lib/panvk-g2/panfrost_g2_icd.aarch64.json",
+                "events": [
+                  "on",
+                  "launch"
+                ],
+                "exit": 7,
+                "explicit_off": {
+                  "gpu_max": 1248000000,
+                  "gpu_min": 119370000,
+                  "gpu_policy": 0,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "reapplied": true,
+                "witness_changed": [
+                  "gpu_max",
+                  "gpu_min",
+                  "gpu_policy",
+                  "policy4",
+                  "policy8"
+                ]
+              },
+              "signal": {
+                "after": {
+                  "gpu_max": 1593600000,
+                  "gpu_min": 854400000,
+                  "gpu_policy": 1,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "schedutil",
+                  "policy8": "schedutil"
+                },
+                "before": {
+                  "gpu_max": 1248000000,
+                  "gpu_min": 119370000,
+                  "gpu_policy": 0,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "driver": "/usr/local/lib/panvk-g2/panfrost_g2_icd.aarch64.json",
+                "events": [
+                  "on",
+                  "launch"
+                ],
+                "exit": -15,
+                "explicit_off": {
+                  "gpu_max": 1248000000,
+                  "gpu_min": 119370000,
+                  "gpu_policy": 0,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "reapplied": true,
+                "witness_changed": [
+                  "gpu_max",
+                  "gpu_min",
+                  "gpu_policy",
+                  "policy4",
+                  "policy8"
+                ]
+              }
+            },
+            "performance": {
+              "0": {
+                "after": {
+                  "gpu_max": 1593600000,
+                  "gpu_min": 854400000,
+                  "gpu_policy": 1,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "schedutil",
+                  "policy8": "schedutil"
+                },
+                "before": {
+                  "gpu_max": 1593600000,
+                  "gpu_min": 854400000,
+                  "gpu_policy": 1,
+                  "gpu_top": "performance",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "driver": "/usr/local/lib/panvk-g2/panfrost_g2_icd.aarch64.json",
+                "events": [
+                  "on",
+                  "launch"
+                ],
+                "exit": 0,
+                "explicit_off": {
+                  "gpu_max": 1593600000,
+                  "gpu_min": 854400000,
+                  "gpu_policy": 1,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "reapplied": true,
+                "witness_changed": [
+                  "gpu_top",
+                  "policy4",
+                  "policy8"
+                ]
+              },
+              "7": {
+                "after": {
+                  "gpu_max": 1593600000,
+                  "gpu_min": 854400000,
+                  "gpu_policy": 1,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "schedutil",
+                  "policy8": "schedutil"
+                },
+                "before": {
+                  "gpu_max": 1593600000,
+                  "gpu_min": 854400000,
+                  "gpu_policy": 1,
+                  "gpu_top": "performance",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "driver": "/usr/local/lib/panvk-g2/panfrost_g2_icd.aarch64.json",
+                "events": [
+                  "on",
+                  "launch"
+                ],
+                "exit": 7,
+                "explicit_off": {
+                  "gpu_max": 1593600000,
+                  "gpu_min": 854400000,
+                  "gpu_policy": 1,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "reapplied": true,
+                "witness_changed": [
+                  "gpu_top",
+                  "policy4",
+                  "policy8"
+                ]
+              },
+              "signal": {
+                "after": {
+                  "gpu_max": 1593600000,
+                  "gpu_min": 854400000,
+                  "gpu_policy": 1,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "schedutil",
+                  "policy8": "schedutil"
+                },
+                "before": {
+                  "gpu_max": 1593600000,
+                  "gpu_min": 854400000,
+                  "gpu_policy": 1,
+                  "gpu_top": "performance",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "driver": "/usr/local/lib/panvk-g2/panfrost_g2_icd.aarch64.json",
+                "events": [
+                  "on",
+                  "launch"
+                ],
+                "exit": -15,
+                "explicit_off": {
+                  "gpu_max": 1593600000,
+                  "gpu_min": 854400000,
+                  "gpu_policy": 1,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "reapplied": true,
+                "witness_changed": [
+                  "gpu_top",
+                  "policy4",
+                  "policy8"
+                ]
+              }
+            },
+            "power-saver": {
+              "0": {
+                "after": {
+                  "gpu_max": 1593600000,
+                  "gpu_min": 854400000,
+                  "gpu_policy": 1,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "schedutil",
+                  "policy8": "schedutil"
+                },
+                "before": {
+                  "gpu_max": 518400000,
+                  "gpu_min": 119370000,
+                  "gpu_policy": 0,
+                  "gpu_top": "powersave",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "driver": "/usr/local/lib/panvk-g2/panfrost_g2_icd.aarch64.json",
+                "events": [
+                  "on",
+                  "launch"
+                ],
+                "exit": 0,
+                "explicit_off": {
+                  "gpu_max": 518400000,
+                  "gpu_min": 119370000,
+                  "gpu_policy": 0,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "reapplied": true,
+                "witness_changed": [
+                  "gpu_max",
+                  "gpu_min",
+                  "gpu_policy",
+                  "gpu_top",
+                  "policy4",
+                  "policy8"
+                ]
+              },
+              "7": {
+                "after": {
+                  "gpu_max": 1593600000,
+                  "gpu_min": 854400000,
+                  "gpu_policy": 1,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "schedutil",
+                  "policy8": "schedutil"
+                },
+                "before": {
+                  "gpu_max": 518400000,
+                  "gpu_min": 119370000,
+                  "gpu_policy": 0,
+                  "gpu_top": "powersave",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "driver": "/usr/local/lib/panvk-g2/panfrost_g2_icd.aarch64.json",
+                "events": [
+                  "on",
+                  "launch"
+                ],
+                "exit": 7,
+                "explicit_off": {
+                  "gpu_max": 518400000,
+                  "gpu_min": 119370000,
+                  "gpu_policy": 0,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "reapplied": true,
+                "witness_changed": [
+                  "gpu_max",
+                  "gpu_min",
+                  "gpu_policy",
+                  "gpu_top",
+                  "policy4",
+                  "policy8"
+                ]
+              },
+              "signal": {
+                "after": {
+                  "gpu_max": 1593600000,
+                  "gpu_min": 854400000,
+                  "gpu_policy": 1,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "schedutil",
+                  "policy8": "schedutil"
+                },
+                "before": {
+                  "gpu_max": 518400000,
+                  "gpu_min": 119370000,
+                  "gpu_policy": 0,
+                  "gpu_top": "powersave",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "driver": "/usr/local/lib/panvk-g2/panfrost_g2_icd.aarch64.json",
+                "events": [
+                  "on",
+                  "launch"
+                ],
+                "exit": -15,
+                "explicit_off": {
+                  "gpu_max": 518400000,
+                  "gpu_min": 119370000,
+                  "gpu_policy": 0,
+                  "gpu_top": "simple_ondemand",
+                  "policy4": "xres",
+                  "policy8": "xres"
+                },
+                "reapplied": true,
+                "witness_changed": [
+                  "gpu_max",
+                  "gpu_min",
+                  "gpu_policy",
+                  "gpu_top",
+                  "policy4",
+                  "policy8"
+                ]
+              }
+            }
+          },
+          "overlap": {
+            "foreground": {
+              "boost_held": false,
+              "events": [
+                "on",
+                "launch",
+                "on",
+                "launch",
+                "off",
+                "off"
+              ],
+              "restored": true,
+              "started_boosted": true
+            },
+            "original": {
+              "boost_held": true,
+              "events": [
+                "on",
+                "launch",
+                "on",
+                "launch"
+              ],
+              "restored": false,
+              "started_boosted": true
+            },
+            "owner": {
+              "boost_held": true,
+              "events": [
+                "on",
+                "launch",
+                "launch",
+                "off"
+              ],
+              "restored": true,
+              "started_boosted": true
+            }
+          },
+          "venus_missing": "/usr/local/lib/panvk-g2/panfrost_g2_icd.aarch64.json",
+          "venus_present": "/usr/share/vulkan/icd.d/virtio_icd.aarch64.json"
+        },
+        "hall": {
+          "balanced": {
+            "closed": {
+              "bounce_guard": 0,
+              "brightness": 0,
+              "gpu_max": 238740000,
+              "persisted": "balanced",
+              "saved": "balanced",
+              "visible_profile": "power-saver",
+              "wake_requested": 0
+            },
+            "opened": {
+              "brightness": 1840,
+              "gpu_max": 1248000000,
+              "persisted": "balanced",
+              "saved": null,
+              "visible_profile": "balanced"
+            }
+          },
+          "bounce": {
+            "brightness": 1840,
+            "gpu_max": 1593600000,
+            "persisted": "performance",
+            "saved": null,
+            "visible_profile": "performance"
+          },
+          "lid_suspend_delta": 0,
+          "lock_requests": 4,
+          "performance": {
+            "closed": {
+              "bounce_guard": 0,
+              "brightness": 0,
+              "gpu_max": 238740000,
+              "persisted": "performance",
+              "saved": "performance",
+              "visible_profile": "power-saver",
+              "wake_requested": 0
+            },
+            "opened": {
+              "brightness": 1840,
+              "gpu_max": 1593600000,
+              "persisted": "performance",
+              "saved": null,
+              "visible_profile": "performance"
+            }
+          },
+          "power-saver": {
+            "closed": {
+              "bounce_guard": 0,
+              "brightness": 0,
+              "gpu_max": 238740000,
+              "persisted": "power-saver",
+              "saved": "power-saver",
+              "visible_profile": "power-saver",
+              "wake_requested": 0
+            },
+            "opened": {
+              "brightness": 1840,
+              "gpu_max": 518400000,
+              "persisted": "power-saver",
+              "saved": null,
+              "visible_profile": "power-saver"
+            }
+          },
+          "previously_blank": {
+            "brightness": 0,
+            "gpu_max": 238740000,
+            "persisted": "performance",
+            "saved": "performance",
+            "visible_profile": "power-saver"
+          },
+          "witness": {
+            "counter_delta": {
+              "fail": 0,
+              "success": 0
+            },
+            "power_changed": [],
+            "power_unknown": [
+              "ddr_min",
+              "gpu_max",
+              "gpu_min",
+              "gpu_policy",
+              "gpu_top",
+              "policy4",
+              "policy8"
+            ],
+            "suspend": "none-recorded"
+          }
+        },
+        "reject_persisted_standby": 1,
+        "unwritable_cap": {
+          "exit": 0,
+          "gpu_max": 1248000000,
+          "gpu_min": 854400000,
+          "persisted": "performance",
+          "reported": "performance",
+          "writes": 35
+        },
+        "unwritable_state": {
+          "exit": 0,
+          "gpu_max": 1593600000,
+          "gpu_min": 854400000,
+          "persisted": "balanced",
+          "reported": "performance",
+          "writes": 36
+        }
+      },
+      "switching": {
+        "candidate": {
+          "busy": {
+            "brightness": 588,
+            "entered_with": null,
+            "exit42": false,
+            "not_running": [],
+            "requests": [
+              "ctl.stop zygote",
+              "ctl.stop zygote_secondary",
+              "ctl.stop surfaceflinger",
+              "ctl.stop vendor.hwcomposer-3",
+              "ctl.start surfaceflinger",
+              "ctl.start zygote"
+            ],
+            "restored_marker": true,
+            "watchdog_retried": false
+          },
+          "crash": {
+            "brightness": 588,
+            "entered_with": null,
+            "exit42": false,
+            "not_running": [],
+            "requests": [
+              "ctl.stop zygote",
+              "ctl.stop zygote_secondary",
+              "ctl.stop surfaceflinger",
+              "ctl.stop vendor.hwcomposer-3",
+              "ctl.start vendor.hwcomposer-3",
+              "ctl.start surfaceflinger",
+              "ctl.start zygote"
+            ],
+            "restored_marker": false,
+            "watchdog_retried": true
+          },
+          "gpu": {
+            "brightness": 588,
+            "entered_with": null,
+            "exit42": false,
+            "not_running": [],
+            "requests": [],
+            "restored_marker": false,
+            "watchdog_retried": false
+          },
+          "normal": {
+            "brightness": 588,
+            "entered_with": "stopped",
+            "exit42": false,
+            "not_running": [],
+            "requests": [
+              "ctl.stop zygote",
+              "ctl.stop zygote_secondary",
+              "ctl.stop surfaceflinger",
+              "ctl.stop vendor.hwcomposer-3",
+              "ctl.start vendor.hwcomposer-3",
+              "ctl.start surfaceflinger",
+              "ctl.start zygote"
+            ],
+            "restored_marker": true,
+            "watchdog_retried": false
+          },
+          "once-surfaceflinger": {
+            "brightness": 588,
+            "entered_with": "stopped",
+            "exit42": false,
+            "not_running": [],
+            "requests": [
+              "ctl.stop zygote",
+              "ctl.stop zygote_secondary",
+              "ctl.stop surfaceflinger",
+              "ctl.stop vendor.hwcomposer-3",
+              "ctl.start vendor.hwcomposer-3",
+              "ctl.start surfaceflinger",
+              "ctl.start zygote",
+              "ctl.start surfaceflinger"
+            ],
+            "restored_marker": false,
+            "watchdog_retried": true
+          },
+          "once-vendor.hwcomposer-3": {
+            "brightness": 588,
+            "entered_with": "stopped",
+            "exit42": false,
+            "not_running": [],
+            "requests": [
+              "ctl.stop zygote",
+              "ctl.stop zygote_secondary",
+              "ctl.stop surfaceflinger",
+              "ctl.stop vendor.hwcomposer-3",
+              "ctl.start vendor.hwcomposer-3",
+              "ctl.start surfaceflinger",
+              "ctl.start zygote",
+              "ctl.start vendor.hwcomposer-3"
+            ],
+            "restored_marker": false,
+            "watchdog_retried": true
+          },
+          "once-zygote": {
+            "brightness": 588,
+            "entered_with": "stopped",
+            "exit42": false,
+            "not_running": [],
+            "requests": [
+              "ctl.stop zygote",
+              "ctl.stop zygote_secondary",
+              "ctl.stop surfaceflinger",
+              "ctl.stop vendor.hwcomposer-3",
+              "ctl.start vendor.hwcomposer-3",
+              "ctl.start surfaceflinger",
+              "ctl.start zygote",
+              "ctl.start zygote"
+            ],
+            "restored_marker": false,
+            "watchdog_retried": true
+          },
+          "session": {
+            "brightness": 588,
+            "entered_with": "stopped",
+            "exit42": true,
+            "not_running": [],
+            "requests": [
+              "ctl.stop zygote",
+              "ctl.stop zygote_secondary",
+              "ctl.stop surfaceflinger",
+              "ctl.stop vendor.hwcomposer-3",
+              "ctl.start vendor.hwcomposer-3",
+              "ctl.start surfaceflinger",
+              "ctl.start zygote"
+            ],
+            "restored_marker": true,
+            "watchdog_retried": false
+          },
+          "startup": {
+            "brightness": 588,
+            "entered_with": null,
+            "exit42": false,
+            "not_running": [],
+            "requests": [],
+            "restored_marker": false,
+            "watchdog_retried": false
+          },
+          "surfaceflinger": {
+            "brightness": 588,
+            "entered_with": "stopped",
+            "exit42": false,
+            "not_running": [
+              "surfaceflinger"
+            ],
+            "requests": [
+              "ctl.stop zygote",
+              "ctl.stop zygote_secondary",
+              "ctl.stop surfaceflinger",
+              "ctl.stop vendor.hwcomposer-3",
+              "ctl.start vendor.hwcomposer-3",
+              "ctl.start surfaceflinger",
+              "ctl.start zygote",
+              "ctl.start surfaceflinger"
+            ],
+            "restored_marker": false,
+            "watchdog_retried": true
+          },
+          "vendor.hwcomposer-3": {
+            "brightness": 588,
+            "entered_with": "stopped",
+            "exit42": false,
+            "not_running": [
+              "vendor.hwcomposer-3"
+            ],
+            "requests": [
+              "ctl.stop zygote",
+              "ctl.stop zygote_secondary",
+              "ctl.stop surfaceflinger",
+              "ctl.stop vendor.hwcomposer-3",
+              "ctl.start vendor.hwcomposer-3",
+              "ctl.start surfaceflinger",
+              "ctl.start zygote",
+              "ctl.start vendor.hwcomposer-3"
+            ],
+            "restored_marker": false,
+            "watchdog_retried": true
+          },
+          "zygote": {
+            "brightness": 588,
+            "entered_with": "stopped",
+            "exit42": false,
+            "not_running": [
+              "zygote"
+            ],
+            "requests": [
+              "ctl.stop zygote",
+              "ctl.stop zygote_secondary",
+              "ctl.stop surfaceflinger",
+              "ctl.stop vendor.hwcomposer-3",
+              "ctl.start vendor.hwcomposer-3",
+              "ctl.start surfaceflinger",
+              "ctl.start zygote",
+              "ctl.start zygote"
+            ],
+            "restored_marker": false,
+            "watchdog_retried": true
+          }
+        },
+        "supervisor": {
+          "busy": {
+            "brightness": 588,
+            "entered_with": "running",
+            "exit42": false,
+            "not_running": [],
+            "requests": [
+              "ctl.stop zygote",
+              "ctl.stop zygote_secondary",
+              "ctl.stop surfaceflinger",
+              "ctl.stop vendor.hwcomposer-3",
+              "ctl.start surfaceflinger",
+              "ctl.start zygote"
+            ],
+            "restored_marker": true,
+            "watchdog_retried": false
+          },
+          "crash": {
+            "brightness": 588,
+            "entered_with": null,
+            "exit42": false,
+            "not_running": [],
+            "requests": [
+              "ctl.stop zygote",
+              "ctl.stop zygote_secondary",
+              "ctl.stop surfaceflinger",
+              "ctl.stop vendor.hwcomposer-3",
+              "ctl.start vendor.hwcomposer-3",
+              "ctl.start surfaceflinger",
+              "ctl.start zygote"
+            ],
+            "restored_marker": false,
+            "watchdog_retried": true
+          },
+          "gpu": {
+            "brightness": 588,
+            "entered_with": "stopped",
+            "exit42": false,
+            "not_running": [],
+            "requests": [
+              "ctl.stop zygote",
+              "ctl.stop zygote_secondary",
+              "ctl.stop surfaceflinger",
+              "ctl.stop vendor.hwcomposer-3",
+              "ctl.start vendor.hwcomposer-3",
+              "ctl.start surfaceflinger",
+              "ctl.start zygote"
+            ],
+            "restored_marker": true,
+            "watchdog_retried": false
+          },
+          "normal": {
+            "brightness": 588,
+            "entered_with": "stopped",
+            "exit42": false,
+            "not_running": [],
+            "requests": [
+              "ctl.stop zygote",
+              "ctl.stop zygote_secondary",
+              "ctl.stop surfaceflinger",
+              "ctl.stop vendor.hwcomposer-3",
+              "ctl.start vendor.hwcomposer-3",
+              "ctl.start surfaceflinger",
+              "ctl.start zygote"
+            ],
+            "restored_marker": true,
+            "watchdog_retried": false
+          },
+          "once-surfaceflinger": {
+            "brightness": 588,
+            "entered_with": "stopped",
+            "exit42": false,
+            "not_running": [
+              "surfaceflinger"
+            ],
+            "requests": [
+              "ctl.stop zygote",
+              "ctl.stop zygote_secondary",
+              "ctl.stop surfaceflinger",
+              "ctl.stop vendor.hwcomposer-3",
+              "ctl.start vendor.hwcomposer-3",
+              "ctl.start surfaceflinger",
+              "ctl.start zygote"
+            ],
+            "restored_marker": true,
+            "watchdog_retried": false
+          },
+          "once-vendor.hwcomposer-3": {
+            "brightness": 588,
+            "entered_with": "stopped",
+            "exit42": false,
+            "not_running": [
+              "vendor.hwcomposer-3"
+            ],
+            "requests": [
+              "ctl.stop zygote",
+              "ctl.stop zygote_secondary",
+              "ctl.stop surfaceflinger",
+              "ctl.stop vendor.hwcomposer-3",
+              "ctl.start vendor.hwcomposer-3",
+              "ctl.start surfaceflinger",
+              "ctl.start zygote"
+            ],
+            "restored_marker": true,
+            "watchdog_retried": false
+          },
+          "once-zygote": {
+            "brightness": 588,
+            "entered_with": "stopped",
+            "exit42": false,
+            "not_running": [
+              "zygote"
+            ],
+            "requests": [
+              "ctl.stop zygote",
+              "ctl.stop zygote_secondary",
+              "ctl.stop surfaceflinger",
+              "ctl.stop vendor.hwcomposer-3",
+              "ctl.start vendor.hwcomposer-3",
+              "ctl.start surfaceflinger",
+              "ctl.start zygote"
+            ],
+            "restored_marker": true,
+            "watchdog_retried": false
+          },
+          "session": {
+            "brightness": 588,
+            "entered_with": "stopped",
+            "exit42": true,
+            "not_running": [],
+            "requests": [
+              "ctl.stop zygote",
+              "ctl.stop zygote_secondary",
+              "ctl.stop surfaceflinger",
+              "ctl.stop vendor.hwcomposer-3",
+              "ctl.start vendor.hwcomposer-3",
+              "ctl.start surfaceflinger",
+              "ctl.start zygote"
+            ],
+            "restored_marker": true,
+            "watchdog_retried": false
+          },
+          "startup": {
+            "brightness": 588,
+            "entered_with": null,
+            "exit42": false,
+            "not_running": [],
+            "requests": [],
+            "restored_marker": false,
+            "watchdog_retried": false
+          },
+          "surfaceflinger": {
+            "brightness": 588,
+            "entered_with": "stopped",
+            "exit42": false,
+            "not_running": [
+              "surfaceflinger"
+            ],
+            "requests": [
+              "ctl.stop zygote",
+              "ctl.stop zygote_secondary",
+              "ctl.stop surfaceflinger",
+              "ctl.stop vendor.hwcomposer-3",
+              "ctl.start vendor.hwcomposer-3",
+              "ctl.start surfaceflinger",
+              "ctl.start zygote"
+            ],
+            "restored_marker": true,
+            "watchdog_retried": false
+          },
+          "vendor.hwcomposer-3": {
+            "brightness": 588,
+            "entered_with": "stopped",
+            "exit42": false,
+            "not_running": [
+              "vendor.hwcomposer-3"
+            ],
+            "requests": [
+              "ctl.stop zygote",
+              "ctl.stop zygote_secondary",
+              "ctl.stop surfaceflinger",
+              "ctl.stop vendor.hwcomposer-3",
+              "ctl.start vendor.hwcomposer-3",
+              "ctl.start surfaceflinger",
+              "ctl.start zygote"
+            ],
+            "restored_marker": true,
+            "watchdog_retried": false
+          },
+          "zygote": {
+            "brightness": 588,
+            "entered_with": "stopped",
+            "exit42": false,
+            "not_running": [
+              "zygote"
+            ],
+            "requests": [
+              "ctl.stop zygote",
+              "ctl.stop zygote_secondary",
+              "ctl.stop surfaceflinger",
+              "ctl.stop vendor.hwcomposer-3",
+              "ctl.start vendor.hwcomposer-3",
+              "ctl.start surfaceflinger",
+              "ctl.start zygote"
+            ],
+            "restored_marker": true,
+            "watchdog_retried": false
+          }
+        },
+        "suspend": {
+          "loginctl": {
+            "fixture_exit": 127,
+            "requested": "/usr/local/lib/o3-tablet/o3-do-suspend",
+            "suspend_delta": 0
+          },
+          "systemctl": {
+            "fixture_exit": 127,
+            "requested": "/usr/local/lib/o3-tablet/o3-do-suspend",
+            "suspend_delta": 0
+          }
+        }
+      }
+    }
+  }
+}

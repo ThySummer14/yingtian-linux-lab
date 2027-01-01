@@ -4,6 +4,8 @@
 
 使用 [scripts/yingtian-collect-summary.sh](../scripts/yingtian-collect-summary.sh) 在运行 Linux 的零售 Xiaomi Pad 9 Pro Max（`yingtian`）上采集紧凑脱敏摘要。脚本**零 sysfs 写入、零凭证读取**，并自动过滤 IPv4/IPv6、MAC、UUID 与序列号。
 
+**使用 BoomJY 容器时，请先看[手动切换与合盖检查](../comparison/README.zh-CN.md#拿到平板后先做什么)。** 下文的 systemd 服务和 DPMS 操作针对 Omarchy 上游路线。BoomJY 通过背光控制熄屏，跳过下文主动关闭 DPMS 的步骤。容器没有同名的 systemd 服务，单凭这一点无法判断图形加速失败。
+
 ## 前置准备
 
 记录 HyperOS 固件号、Omarchy 提交号（如 `854aa42` 或已合入[三批后续补丁](../third_party/omarchy/README.md#proposed-follow-up-patches)）、启动方式（原生解锁 / 锁 BL 容器）以及是否已合入补丁。准备一个可持续运行并记录应用层 `DOWN`/`UP` 事件的硬件加速测试窗口。

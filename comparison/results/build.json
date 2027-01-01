@@ -1,0 +1,414 @@
+{
+  "commit": "aa31162033b2742ee28d9b587c0bdc806160958c",
+  "matched": {
+    "o3_aidl_audio_sink": {
+      "api": 35,
+      "differing_allocated_sections": [],
+      "differing_sections": [
+        ".comment"
+      ],
+      "identical": false,
+      "options": [
+        "-O2",
+        "o3_aidl_audio_sink.c",
+        "-lm",
+        "-ldl"
+      ],
+      "revision": "27.2.12479018",
+      "tag": "r27c"
+    },
+    "o3_aidl_audio_source": {
+      "api": 29,
+      "differing_allocated_sections": [],
+      "differing_sections": [
+        ".comment",
+        ".symtab"
+      ],
+      "identical": false,
+      "options": [
+        "-O2",
+        "-ldl",
+        "o3_aidl_audio_source.c",
+        "-lm"
+      ],
+      "revision": "29.0.14206865",
+      "tag": "r29"
+    },
+    "o3_aidl_bt_bridge": {
+      "api": 29,
+      "differing_allocated_sections": [],
+      "differing_sections": [
+        ".comment",
+        ".symtab"
+      ],
+      "identical": false,
+      "options": [
+        "-O2",
+        "o3_aidl_bt_bridge.c",
+        "-ldl"
+      ],
+      "revision": "29.0.14206865",
+      "tag": "r29"
+    },
+    "o3_aidl_fp_bridge": {
+      "api": 29,
+      "differing_allocated_sections": [],
+      "differing_sections": [
+        ".comment",
+        ".symtab"
+      ],
+      "identical": false,
+      "options": [
+        "-O2",
+        "o3_aidl_fp_bridge.c",
+        "-ldl"
+      ],
+      "revision": "29.0.14206865",
+      "tag": "r29"
+    },
+    "o3_cam_bridge": {
+      "api": 29,
+      "differing_allocated_sections": [],
+      "differing_sections": [
+        ".comment",
+        ".symtab"
+      ],
+      "identical": false,
+      "options": [
+        "-O2",
+        "o3_cam_bridge.c",
+        "-ldl"
+      ],
+      "revision": "29.0.14206865",
+      "tag": "r29"
+    },
+    "o3_npu_sidecar": {
+      "api": 35,
+      "differing_allocated_sections": [],
+      "differing_sections": [
+        ".comment"
+      ],
+      "identical": false,
+      "options": [
+        "-O3",
+        "-fPIE",
+        "-pie",
+        "-Wl,--dynamic-linker=/system/bin/linker64",
+        "-Wl,--allow-shlib-undefined",
+        "-Wl,-rpath,/vendor/lib64:/system/lib64",
+        "-ldl",
+        "-lm",
+        "o3_npu_sidecar.c"
+      ],
+      "revision": "27.2.12479018",
+      "tag": "r27c"
+    },
+    "o3_sensor_bridge": {
+      "api": 29,
+      "differing_allocated_sections": [],
+      "differing_sections": [
+        ".comment",
+        ".symtab"
+      ],
+      "identical": false,
+      "options": [
+        "-O2",
+        "o3_sensor_bridge.c",
+        "-ldl"
+      ],
+      "revision": "29.0.14206865",
+      "tag": "r29"
+    }
+  },
+  "native": {
+    "apis": {
+      "29": {
+        "o3_aaudio_sink": {
+          "identical": null,
+          "libraries": [
+            "libc.so",
+            "libdl.so",
+            "libm.so"
+          ],
+          "target": "AArch64 Bionic",
+          "warnings": 0
+        },
+        "o3_aidl_audio_sink": {
+          "identical": false,
+          "libraries": [
+            "libc.so",
+            "libdl.so",
+            "libm.so"
+          ],
+          "target": "AArch64 Bionic",
+          "warnings": 0
+        },
+        "o3_aidl_audio_source": {
+          "identical": false,
+          "libraries": [
+            "libc.so",
+            "libdl.so",
+            "libm.so"
+          ],
+          "target": "AArch64 Bionic",
+          "warnings": 0
+        },
+        "o3_aidl_bt_bridge": {
+          "identical": false,
+          "libraries": [
+            "libc.so",
+            "libdl.so",
+            "libm.so"
+          ],
+          "target": "AArch64 Bionic",
+          "warnings": 0
+        },
+        "o3_aidl_fp_bridge": {
+          "identical": false,
+          "libraries": [
+            "libc.so",
+            "libdl.so",
+            "libm.so"
+          ],
+          "target": "AArch64 Bionic",
+          "warnings": 0
+        },
+        "o3_cam_bridge": {
+          "identical": false,
+          "libraries": [
+            "libc.so",
+            "libdl.so",
+            "libm.so"
+          ],
+          "target": "AArch64 Bionic",
+          "warnings": 0
+        },
+        "o3_npu_sidecar": {
+          "identical": false,
+          "libraries": [
+            "libc.so",
+            "libdl.so",
+            "libm.so"
+          ],
+          "target": "AArch64 Bionic",
+          "warnings": 0
+        },
+        "o3_sensor_bridge": {
+          "identical": false,
+          "libraries": [
+            "libc.so",
+            "libdl.so",
+            "libm.so"
+          ],
+          "target": "AArch64 Bionic",
+          "warnings": 0
+        }
+      },
+      "37": {
+        "o3_aaudio_sink": {
+          "identical": null,
+          "libraries": [
+            "libc.so",
+            "libdl.so",
+            "libm.so"
+          ],
+          "target": "AArch64 Bionic",
+          "warnings": 0
+        },
+        "o3_aidl_audio_sink": {
+          "identical": false,
+          "libraries": [
+            "libc.so",
+            "libdl.so",
+            "libm.so"
+          ],
+          "target": "AArch64 Bionic",
+          "warnings": 0
+        },
+        "o3_aidl_audio_source": {
+          "identical": false,
+          "libraries": [
+            "libc.so",
+            "libdl.so",
+            "libm.so"
+          ],
+          "target": "AArch64 Bionic",
+          "warnings": 0
+        },
+        "o3_aidl_bt_bridge": {
+          "identical": false,
+          "libraries": [
+            "libc.so",
+            "libdl.so",
+            "libm.so"
+          ],
+          "target": "AArch64 Bionic",
+          "warnings": 0
+        },
+        "o3_aidl_fp_bridge": {
+          "identical": false,
+          "libraries": [
+            "libc.so",
+            "libdl.so",
+            "libm.so"
+          ],
+          "target": "AArch64 Bionic",
+          "warnings": 0
+        },
+        "o3_cam_bridge": {
+          "identical": false,
+          "libraries": [
+            "libc.so",
+            "libdl.so",
+            "libm.so"
+          ],
+          "target": "AArch64 Bionic",
+          "warnings": 0
+        },
+        "o3_npu_sidecar": {
+          "identical": false,
+          "libraries": [
+            "libc.so",
+            "libdl.so",
+            "libm.so"
+          ],
+          "target": "AArch64 Bionic",
+          "warnings": 0
+        },
+        "o3_sensor_bridge": {
+          "identical": false,
+          "libraries": [
+            "libc.so",
+            "libdl.so",
+            "libm.so"
+          ],
+          "target": "AArch64 Bionic",
+          "warnings": 0
+        }
+      }
+    },
+    "ndk": "30.0.16248370"
+  },
+  "release": {
+    "sha256": "5d307d29df051a50a3ce17b80d7ee79c6ec2211ff632177fdc73870d88b84cfe",
+    "v3_verified": true
+  },
+  "switcher": {
+    "android-34-d8-30.0.3": {
+      "aapt": "Android Asset Packaging Tool (aapt) 2.19-10229193",
+      "build_tools": "34.0.0",
+      "class_count": 3,
+      "d8": "30.0.3",
+      "entries": {
+        "AndroidManifest.xml": {
+          "identical": true,
+          "local_sha256": "cedc44ceec04eaca01eca8ec072be635ce699c28b15ff26d1e8dc3d35b5f8a71"
+        },
+        "classes.dex": {
+          "identical": false,
+          "local_sha256": "a219d4516261bfa05df2adf46294269b24a2882ac7a619c5016176843c6b8b62"
+        },
+        "res/drawable/ic_omarchy.xml": {
+          "identical": true,
+          "local_sha256": "7b207670825f7e63d71fadc16be8d99bb7b7e4189326b03f5c57a833e5f13586"
+        },
+        "resources.arsc": {
+          "identical": true,
+          "local_sha256": "e7c4c490eb64e3c52e02c5084f3a22957d0eeafd823a802f6a4c9f3c5fd93670"
+        }
+      },
+      "installed": false,
+      "javac": "javac 21.0.12.1",
+      "platform": "34",
+      "release_other_files": [],
+      "signed_by_lab": false
+    },
+    "android-34-d8-30.0.3-javac8": {
+      "aapt": "Android Asset Packaging Tool (aapt) 2.19-10229193",
+      "build_tools": "34.0.0",
+      "class_count": 3,
+      "d8": "30.0.3",
+      "entries": {
+        "AndroidManifest.xml": {
+          "identical": true,
+          "local_sha256": "cedc44ceec04eaca01eca8ec072be635ce699c28b15ff26d1e8dc3d35b5f8a71"
+        },
+        "classes.dex": {
+          "identical": true,
+          "local_sha256": "f01df857e39809f645c3b0d6f2663ce9a4d1b5a987b5e35ce7f12e58c5d8482e"
+        },
+        "res/drawable/ic_omarchy.xml": {
+          "identical": true,
+          "local_sha256": "7b207670825f7e63d71fadc16be8d99bb7b7e4189326b03f5c57a833e5f13586"
+        },
+        "resources.arsc": {
+          "identical": true,
+          "local_sha256": "e7c4c490eb64e3c52e02c5084f3a22957d0eeafd823a802f6a4c9f3c5fd93670"
+        }
+      },
+      "installed": false,
+      "javac": "javac 1.8.0_514",
+      "platform": "34",
+      "release_other_files": [],
+      "signed_by_lab": false
+    },
+    "android-34-d8-34.0.0": {
+      "aapt": "Android Asset Packaging Tool (aapt) 2.19-10229193",
+      "build_tools": "34.0.0",
+      "class_count": 3,
+      "d8": "34.0.0",
+      "entries": {
+        "AndroidManifest.xml": {
+          "identical": true,
+          "local_sha256": "cedc44ceec04eaca01eca8ec072be635ce699c28b15ff26d1e8dc3d35b5f8a71"
+        },
+        "classes.dex": {
+          "identical": false,
+          "local_sha256": "73fee1e87446375cf729452108d66f34c853a7d389df401c934e4cbf22a7eff9"
+        },
+        "res/drawable/ic_omarchy.xml": {
+          "identical": true,
+          "local_sha256": "7b207670825f7e63d71fadc16be8d99bb7b7e4189326b03f5c57a833e5f13586"
+        },
+        "resources.arsc": {
+          "identical": true,
+          "local_sha256": "e7c4c490eb64e3c52e02c5084f3a22957d0eeafd823a802f6a4c9f3c5fd93670"
+        }
+      },
+      "installed": false,
+      "javac": "javac 21.0.12.1",
+      "platform": "34",
+      "release_other_files": [],
+      "signed_by_lab": false
+    },
+    "android-37.0-d8-37.0.0": {
+      "aapt": "Android Asset Packaging Tool (aapt) 2.20-15087165",
+      "build_tools": "37.0.0",
+      "class_count": 3,
+      "d8": "37.0.0",
+      "entries": {
+        "AndroidManifest.xml": {
+          "identical": false,
+          "local_sha256": "5b5cab9dc3e76e4ff313276f648615e2b3c78c4c09cc059996f28cd4c9b0d03b"
+        },
+        "classes.dex": {
+          "identical": false,
+          "local_sha256": "11f59e9344320378649521625975363bedc412f2172b993a67415ab26c45b40f"
+        },
+        "res/drawable/ic_omarchy.xml": {
+          "identical": true,
+          "local_sha256": "7b207670825f7e63d71fadc16be8d99bb7b7e4189326b03f5c57a833e5f13586"
+        },
+        "resources.arsc": {
+          "identical": false,
+          "local_sha256": "04bb1a9b7f177729a52f8ec3d762b7d6a8f692a46d7bf7da82908794d1b25457"
+        }
+      },
+      "installed": false,
+      "javac": "javac 21.0.12.1",
+      "platform": "37.0",
+      "release_other_files": [],
+      "signed_by_lab": false
+    }
+  }
+}

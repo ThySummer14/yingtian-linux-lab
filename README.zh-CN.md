@@ -6,6 +6,12 @@
 
 这个独立仓库跟踪 [Omarchy 的 Android 平台与 yingtian 适配](https://github.com/omacom/omarchy/pull/22206)。实验使用 QEMU 虚拟硬件和模拟触屏，**还没有在零售平板上验证**。仓库没有刷机包，也不会给电脑改权限。
 
+## 保留安卓，还是优先研究合盖休眠？
+
+[BoomJY v1.1.4 和 DHH 方案的实测对照](comparison/README.zh-CN.md)覆盖切换器、图形启动、合盖、电源档位、游戏退出、触控板和笔。BoomJY 提供从安卓进入 Linux 再返回的流程。DHH 的适配包含内核休眠与恢复服务。我们在虚拟机中看到合盖后屏幕已暗而内核仍在运行，也看到启动器返回成功而桌面没有启动。
+
+用 `python3 comparison/verify.py` 离线核对[结果](comparison/results/)。拿到平板后，可以在已有 Linux 会话里用[只读检查](comparison/README.zh-CN.md#拿到平板后先做什么)区分背光关闭和内核休眠。
+
 ## 先用普通电脑试试
 
 在 macOS 或 Linux 上准备 Git 和 Python 3.9 以上版本。下载仓库后，下面三条 Python 命令可以断网运行，不需要管理员权限。

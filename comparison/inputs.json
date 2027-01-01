@@ -1,0 +1,41 @@
+{
+  "repository": "BoomJY/MiPad9_PM_Omarchy_InBLLock",
+  "tag": "v1.1.4",
+  "commit": "aa31162033b2742ee28d9b587c0bdc806160958c",
+  "archives": {
+    "source.tgz": {
+      "url": "https://codeload.github.com/BoomJY/MiPad9_PM_Omarchy_InBLLock/tar.gz/aa31162033b2742ee28d9b587c0bdc806160958c",
+      "sha256": "271abdb3d5b165e9dae17e6a51795e6ea0208b65ff8faf09e4fd2a510967ac52"
+    },
+    "release.zip": {
+      "url": "https://github.com/BoomJY/MiPad9_PM_Omarchy_InBLLock/releases/download/v1.1.4/MiPad9_PM_Omarchy_InBLLock-v1.1.4.zip",
+      "asset_id": 983041001,
+      "sha256": "a2e33a4909dd6caa8872f78f4eaef6bc294dc57d02e88d95fd44e77a72b96136"
+    }
+  },
+  "control": {
+    "filename": "libdisplay-info3_0.3.0-1+b1_arm64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/libd/libdisplay-info/libdisplay-info3_0.3.0-1+b1_arm64.deb",
+    "sha256": "96ada7f7f0cd50abd3bc506d8626b8ac421efa3d53413eaba1837807fcfafa42"
+  },
+  "headers": {
+    "libdisplay-info-dev_0.3.0-1+b1_arm64.deb": "9e8ecc28bf350238816aad075cda78121cb0358fecd188638201910ffcebd0fb",
+    "libdisplay-info-dev_0.4.0-1_arm64.deb": "8ffa6283a4f44573d5aabc173c72bbe8a72dd1cf97e14e5e03b1fe9b3fce1895"
+  },
+  "libpipewire": {
+    "extra/libpipewire-1:1.6.12-1-aarch64.pkg.tar.xz": "f778a34b3ffc1e0e08b2c7a773e3806ed98794ef420fa638dc698566b9fd227b"
+  },
+  "apk": {
+    "asset_id": 983041004,
+    "url": "https://github.com/BoomJY/MiPad9_PM_Omarchy_InBLLock/releases/download/v1.1.4/OmarchySwitch.apk",
+    "sha256": "5d307d29df051a50a3ce17b80d7ee79c6ec2211ff632177fdc73870d88b84cfe"
+  },
+  "stable": {
+    "mesa-venus-android-1:26.3.1-1-aarch64.pkg.tar.zst": "073fab6386a6bdcb0ba5efb6a52e6d1b4f968a955c12d72f061adf9bc100254d",
+    "omarchy-4.6.3-1-aarch64.pkg.tar.zst": "f447ec9097916ce2bd918fc9a8c2bac3096ab64ae65122003f52c36caf7da207",
+    "omarchy-android-tools-0.1.0-1-aarch64.pkg.tar.zst": "b8e93bfd7c089f20ac9f8c260ec403a33cb7eded5b8306cbe23728427c21d398",
+    "virglrenderer-android-1.3.0.r0.g07a5bc3-1-aarch64.pkg.tar.zst": "dc38d8a0d1fcbd3afd222fa99777d7d0a6185965f3d193b58088191fe0bb5d11",
+    "vulkan-virtio-android-1:26.3.1-1-aarch64.pkg.tar.zst": "481aaf9e3346f05a32d4ae28baa0c080562b28384f26470a162178f55e8af3c8"
+  },
+  "index_sha256": "9d47b63a6d3508f6351b5f42a128be9a8f615506eb3e779c62e7aaab858b809c"
+}

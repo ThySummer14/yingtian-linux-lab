@@ -4,6 +4,8 @@
 
 Use [scripts/yingtian-collect-summary.sh](../scripts/yingtian-collect-summary.sh) to capture compact, redacted snapshots on a retail Xiaomi Pad 9 Pro Max (`yingtian`) running Linux. The script performs zero sysfs writes, reads no credentials and redacts IPv4/IPv6 addresses, MACs, UUIDs and serials.
 
+**For BoomJY, start with the [read-only observations](../comparison/README.md#observing-a-tablet).** The service checks and DPMS commands below assume an upstream-style systemd session. The container blanks the backlight. Skip the forced DPMS step in that environment. Absence of a systemd unit alone says little about GPU acceleration there.
+
 ## Before you start
 
 Record (without serial numbers, accounts, IPs or full raw logs): HyperOS build version, Omarchy commit (e.g. `854aa42` or with the [three follow-up patches](../third_party/omarchy/README.md#proposed-follow-up-patches)), boot path (unlocked native vs locked-BL container) and whether the fixes are applied. Keep a continuously running hardware-accelerated window ready that logs application-level `DOWN`/`UP` touch events.
