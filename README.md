@@ -1,22 +1,60 @@
-# Yingtian Linux Lab
+# Yingtian · Xiaomi Pad 9 Pro Max
 
-[中文说明](README.zh-CN.md) · [Deployment assistant](deploy/README.md) · [iDroid lab](idroid/README.en.md) · [Graphics and wake-up](docs/gpu-power.md) · [Follow-up fixes](docs/followup.md) · [Retail runbook](docs/retail-runbook.md) · [Rebuild the guests](docs/vm.md) · [Source notes](docs/references.md) · [Measurements](evidence/)
+**[中文说明](README.zh-CN.md)** · [Deployment assistant](deploy/README.md) · [Retail checklist](docs/retail-runbook.md) · [Reproduce the trials](deploy/lab/README.md) · [Source notes](docs/references.md)
 
-**Can a normal user tap a window yet lose three-finger gestures?** Yes, in this ARM64 guest. The compositor can send touch events to a window even when a separate gesture service cannot open the touch device. Here you can replay that distinction and test two proposed fixes.
+Yingtian is an independent lab for the Xiaomi Pad 9 Pro Max. The goal is to keep HyperOS and existing artwork, use Linux for development, and return to Android with work intact. A separate path explores iPadOS and macOS through iDroid.
 
-This is an independent lab for the Xiaomi Pad 9 Pro Max (`yingtian`) work in [Omarchy #22206](https://github.com/omacom/omarchy/pull/22206). The hardware here is QEMU `virt` with a synthetic panel. **Retail hardware remains untested.** This repository provides no firmware, bootable tablet image, system installer or unlock method.
+**Assistant v0.1.1 · No retail tablet tested.** The assistant can inspect a device, back up exported work and verify pinned software. With explicit confirmation it can perform a first install of either iDroid or OmarchySwitch on Android. It does not obtain root, unlock the bootloader, flash partitions or replace installed apps. This repository contains no complete operating system image.
 
 ## Try the deployment assistant
 
-[Prepare Linux, macOS or iPadOS](deploy/README.md) from a Mac or Linux computer. You can preview the workflow offline, scan a connected device, preserve exported artwork and check pinned software. With explicit confirmation the tool can perform a first installation of one of two Android applications. Full OS deployment and switching require separate work on the device.
-
-From the repository root, run the following command with Python 3.9+ and open `预览.html` in the new directory. On macOS, `启动.command` starts the Chinese terminal guide.
+Use Git and Python 3.9 or later on macOS or Linux. Once the repository is on disk, creating and checking a lightweight kit works offline. No tablet, administrator account or Android SDK is required for the preview.
 
 ```sh
+git clone https://github.com/ThySummer14/yingtian-linux-lab.git
+cd yingtian-linux-lab
 python3 -m deploy make-kit --dest Yingtian-0.1.1
+python3 -m deploy check-kit Yingtian-0.1.1
 ```
 
-The [emulator evidence and reproduction guide](deploy/lab/README.md) distinguish application checks, userspace tests, pixel readback and QEMU sleep observations from XRING hardware support.
+Open **`预览.html`** in the new folder to switch between the Linux, macOS and iPadOS tabs. The Chinese preview uses sample data. Copying a command leaves the device untouched. On macOS, double-click **`启动.command`** and select `1` for a walkthrough, or run `python3 -m deploy guide` from the repository root.
+
+<details>
+<summary>View a screenshot of the offline preview with sample data</summary>
+
+![Yingtian sample report in Chinese. The left column lists device details. The Linux tab shows preparation commands, storage requirements and unresolved startup conditions.](deploy/preview.png)
+
+</details>
+
+The default kit is about **300 KB**. Three optional upstream files add about 70 MB. A full kit with the pinned Linux package cache takes about 2.59 GB. Read the [cache and version notes](deploy/README.md#optional-linux-cache) before downloading the larger inputs.
+
+## What has been tested?
+
+| Goal | Evidence from emulators and virtual machines | Needs a retail tablet |
+| --- | --- | --- |
+| Keep Android and artwork | Exported test files were copied, restored to a fresh folder and read back. The assistant rejected a changed copy. | Reopen real projects in their original apps and check layers, brushes, pen pressure and shortcuts. |
+| [Linux and Omarchy](comparison/README.md) | The lab verified 613 package signatures, edited Python in Neovim, ran the program and staged it in Git on ARM64. Two software-rendered desktops each went through two suspend and resume cycles. | Start Linux on the Android kernel, exercise XRING O3 graphics and lid wake, then return to a working Android session. |
+| [iPadOS and macOS](deploy/lab/README.md#android) | Twelve iDroid v0.15.2 setup checks across 4 KiB and 16 KiB Android guests. Both options passed the host graphics drawing check and identified limited software graphics and low RAM. | Complete the in-app setup and test windows, input, graphics and sustained performance. macOS support is experimental. |
+
+**The setup checks stopped before any Apple firmware download.** No Apple desktop boot or tablet frame rate was measured. The Linux work compares [BoomJY v1.1.4](https://github.com/BoomJY/MiPad9_PM_Omarchy_InBLLock/releases/tag/v1.1.4) with the [Omarchy Android work](https://github.com/omacom/omarchy/pull/22206). The Android switcher and package cache alone cannot start a Linux desktop.
+
+With an authorized tablet, [scan first](deploy/README.md#on-a-tablet), export your work and test a restore. Backups are plaintext copies of selected exports. Keep originals and leave used kits, private backups and raw logs out of public repositories.
+
+## Try it offline
+
+Run these checks from the repository root. They read stored evidence without starting a VM or accessing your input devices.
+
+```sh
+python3 -B -m deploy.lab.verify
+python3 -B replay.py
+python3 -B verify.py
+python3 -B -m unittest discover -s tests
+```
+
+- `deploy.lab.verify` checks the [deployment evidence](deploy/evidence/), Linux transaction and [portable program digest](deploy/evidence/portable.sha256). See [full reproduction](deploy/lab/README.md) for live Android and Linux runs.
+- `replay.py` runs selected functions from two pinned gesture helpers with synthetic frames. Expect 16 dispatches, 16 no-action cases and 16 restart comparisons. Only the patched helper discovers a read-only device.
+- `verify.py` includes two `KNOWN FAILURE` results. The default graphics path failed to present a window, and Hyprgrass crashed on desktop exit.
+- The tests modify copies of records and files to check rejection paths. See [VM requirements and commands](docs/vm.md) to rebuild the Linux guests on a supported ARM64 host.
 
 ## Switching from Android and closing the lid
 
@@ -24,25 +62,13 @@ The [BoomJY v1.1.4 and Omarchy comparison](comparison/README.md) covers Android 
 
 Run `python3 comparison/verify.py` offline to check the [reports](comparison/results/). A separate [read-only tool](comparison/witness.py) can compare observations inside an existing tablet Linux session.
 
-## Try it offline
-
-On Linux or macOS with Python 3.9 or later, use a normal account. The quick checks use the standard library and bundled source snapshots. They do not read your input devices or send desktop commands.
-
-```sh
-git clone https://github.com/ThySummer14/yingtian-linux-lab.git
-cd yingtian-linux-lab
-python3 replay.py
-python3 verify.py
-python3 -m unittest discover -s tests
-```
-
-- `replay.py` runs selected functions from two pinned gesture helpers with synthetic frames. Expect **16 dispatches, 16 no-action cases and 16 restart comparisons**. Only the patched helper discovers a read-only device.
-- `verify.py` checks the saved VM measurements, including two known failures. It does not boot a VM. The tests alter copies of the reports to make sure a missing control or a wrong result is caught.
-- [Run the VM experiments](docs/vm.md) to generate new evidence on a supported ARM64 host.
+[Graphics and wake-up](docs/gpu-power.md) · [Follow-up fixes](docs/followup.md) · [Measurements](evidence/)
 
 ## How does iDroid select a GPU driver?
 
-The [iDroid lab](idroid/README.en.md) compares the official release with TeslaZY’s tablet branch. On a fresh O3 configuration both try the system Vulkan driver first. The Java replay covers 2,880 scenarios per branch, including the cases where the tablet branch prefers the Reader display path. The emulators reached the device checks only. We have no retail tablet frame rates.
+**Start with automatic selection.** The [earlier iDroid lab](idroid/README.en.md) compared official v0.15.1 with TeslaZY’s tablet branch in 2,880 Java scenarios per branch. On a simulated fresh O3 configuration both tried the system Vulkan driver first. The tablet branch preferred Reader in some macOS cases.
+
+The assistant now pins [official v0.15.2](https://github.com/tiann/iDroid/releases/tag/v0.15.2). The [release comparison](deploy/lab/README.md#release-comparison) found the same two graphics patches and bundled Panfrost driver, along with changed graphics clients. The announced icon fix concerns Adreno 650. Picture quality and frame rates on XRING O3 still require a tablet.
 
 ```sh
 python3 -B idroid/verify.py
@@ -61,6 +87,8 @@ python3 -B idroid/phase2/replay_matrix.py
 [One window path failed](evidence/wsi.json) even before suspend. With both stock and Omarchy Mesa against a Linux software server, the first buffer failed to attach under the default presentation settings. Mesa's software path displayed both changing frames on either side of the failure. [See what was measured](docs/gpu-power.md), including a touch recovery script that can return success without an input device. **Mali acceleration, physical wake-up and battery life remain open.**
 
 ## What changed upstream
+
+**Can a normal user tap a window yet lose three-finger gestures?** Yes, in this ARM64 guest. The compositor can send touch events to a window even when a separate gesture service cannot open the touch device. Here you can replay that distinction and test two proposed fixes.
 
 [PR #26041](https://github.com/omacom/omarchy/pull/26041) added targeted read access and changed evdev discovery. The project bot [continued it](https://github.com/omacom/omarchy/pull/26041#issuecomment-8249550853) in [#26044](https://github.com/omacom/omarchy/pull/26044) with an additional refresh for already registered input devices. [The follow-up commit](https://github.com/omacom/omarchy/commit/cd2e3d7e39f04cfad82155fa186d61144ae9f937) has the original contribution as its direct parent. The lab compares the three immutable revisions independently of PR status.
 

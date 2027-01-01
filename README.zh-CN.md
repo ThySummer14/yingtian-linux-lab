@@ -1,22 +1,60 @@
-# 小米平板 9 Pro Max 的 Linux 复现实验
+# Yingtian · 小米平板 9 Pro Max 多系统实验室
 
-[English](README.md) · [多系统部署助手](deploy/README.zh-CN.md) · [iDroid 与 GPU](idroid/phase2/README.md) · [图形和休眠唤醒](docs/gpu-power.zh-CN.md) · [后续补丁对照](docs/followup.zh-CN.md) · [真机验收手册](docs/retail-runbook.zh-CN.md) · [虚拟机复现步骤](docs/vm.md) · [开源项目对照](docs/references.md) · [实验数据](evidence/)
+[English](README.md) · [部署助手使用说明](deploy/README.zh-CN.md) · [真机验收手册](docs/retail-runbook.zh-CN.md) · [复现实验](deploy/lab/README.md) · [开源项目对照](docs/references.md)
 
-**为什么手指能点开窗口，三指滑动却没反应？** 我们在 ARM64 虚拟机里复现了这种情况。桌面可以把点按传给窗口。Omarchy 的独立手势程序还要自己打开触屏设备，普通账号可能没有这项权限。
+我们想保留 HyperOS 和日常画稿，需要时进入 Linux 写代码，再安全地回到安卓。另一路用 iDroid 尝试 iPadOS 和 macOS。这里记录小米平板 9 Pro Max（`yingtian`）的部署准备和实验结果。
 
-这个独立仓库跟踪 [Omarchy 的 Android 平台与 yingtian 适配](https://github.com/omacom/omarchy/pull/22206)。实验使用 QEMU 虚拟硬件和模拟触屏，**还没有在零售平板上验证**。仓库没有刷机包，也不会给电脑改权限。
+**当前版本 v0.1.1，尚未在零售平板上验证。** 助手能检查设备、备份已导出的作品、核对安装文件。明确确认后，它可以首次安装 iDroid 或 OmarchySwitch 这两个安卓应用。工具不会获取 root、解锁、刷分区或替换已有应用。仓库不含完整系统镜像。
 
 ## 先试用多系统部署助手
 
-[Yingtian 的中文向导](deploy/README.zh-CN.md)可以在没有平板时预览 Linux、macOS 和 iPadOS 的准备步骤。拿到设备后，可以只读扫描、备份已导出的作品、核验安装文件，并在明确确认后首次安装指定安卓应用。工具保留 HyperOS，不会自动获取 root、刷入系统或切换桌面。
-
-在仓库根目录运行以下命令，打开新目录里的 `预览.html`。Mac 也可以双击 `启动.command`。
+在 macOS 或 Linux 上准备 Git 和 Python 3.9 以上版本。下载仓库后，生成和核对轻量包都可以断网进行。无需平板、管理员权限或 Android SDK。
 
 ```sh
+git clone https://github.com/ThySummer14/yingtian-linux-lab.git
+cd yingtian-linux-lab
 python3 -m deploy make-kit --dest Yingtian-0.1.1
+python3 -m deploy check-kit Yingtian-0.1.1
 ```
 
-[模拟器记录与复现方法](deploy/lab/README.md)区分了安卓应用自检、Linux 用户空间运行、离屏绘图和虚拟机休眠。这些测试尚未覆盖玄戒 O3 硬件。
+打开新目录中的 **`预览.html`**，切换 Linux、macOS 和 iPadOS 标签。预览使用示例数据，复制命令不会操作设备。Mac 上双击 **`启动.command`**，在向导中选 `1` 体验流程。也可以从仓库根目录执行 `python3 -m deploy guide`。
+
+<details>
+<summary>查看离线预览截图（示例设备）</summary>
+
+![Yingtian 示例报告。左侧列出设备和应用信息，右侧显示 Linux 的准备命令、空间要求和待确认的启动条件。](deploy/preview.png)
+
+</details>
+
+默认生成约 **300 KB** 的工具包。按需准备三份上游文件会增加约 70 MB。包含 Linux 依赖快照的完整包约 2.59 GB。下载前请先看[缓存和版本说明](deploy/README.zh-CN.md#可选的-linux-快照和便携包)。
+
+## 目前验证到哪一步
+
+| 目标 | 已在模拟器或虚拟机里验证 | 还要拿平板验证 |
+| --- | --- | --- |
+| 保留安卓和作品 | 用测试文件演练导出、备份、恢复到新目录和回读。被修改的副本会被拒绝 | 用原绘画应用打开作品，检查图层、笔刷、压感和快捷键 |
+| [Linux / Omarchy](comparison/README.zh-CN.md) | 核验 613 个软件包的签名，在 ARM64 环境用 Neovim 修改 Python 程序、运行并加入 Git。两组软件渲染桌面各完成两次休眠和恢复 | 沿用安卓内核启动 Linux、使用玄戒 O3 图形硬件、合盖唤醒，再返回功能正常的安卓 |
+| [iPadOS 和 macOS](deploy/lab/README.md#android) | iDroid v0.15.2 在 4 KiB 和 16 KiB 内存页环境共做 12 次应用自检。两种系统选项都能通过宿主图形绘图检查，也能识别软件渲染受限和低内存 | 在应用内完成系统安装，验证桌面、输入、图形和持续使用体验。macOS 仍属实验功能 |
+
+**自检止于下载固件之前。** 这些结果不能证明 Apple 系统已启动，也没有平板实测帧率。Linux 使用 [BoomJY v1.1.4](https://github.com/BoomJY/MiPad9_PM_Omarchy_InBLLock/releases/tag/v1.1.4) 和 [Omarchy 的 Android 适配](https://github.com/omacom/omarchy/pull/22206) 做对照。切换器和软件包缓存本身不能启动桌面。
+
+拿到设备后，先按[只读扫描步骤](deploy/README.zh-CN.md#1-只读扫描)连接已经授权的平板，导出作品并试恢复。备份只包含你选中的导出文件，按明文保存。请保留原件，避免把使用过的工具目录、私人备份或原始日志上传到公开仓库。
+
+## 先用普通电脑试试
+
+在仓库根目录运行这些检查。它们读取已保存的实验数据，不会启动虚拟机或读取真实触屏。
+
+```sh
+python3 -B -m deploy.lab.verify
+python3 -B replay.py
+python3 -B verify.py
+python3 -B -m unittest discover -s tests
+```
+
+- `deploy.lab.verify` 核对[部署实验记录](deploy/evidence/)、Linux 软件清单和[便携程序摘要](deploy/evidence/portable.sha256)。[完整复现步骤](deploy/lab/README.md)包括重新启动 Android 和 Linux 虚拟机。
+- `replay.py` 用模拟触点运行两版上游手势代码。应看到 16 次有效滑动、16 次不应触发的操作，以及 16 组手势程序重启对照。
+- `verify.py` 保留两处 `KNOWN FAILURE`。默认图形路径未能正常显示窗口，Hyprgrass 插件在桌面退出时崩溃。
+- 单元测试会故意改坏记录、文件和设备状态，检查工具能否发现错误。重新编译和启动 Linux 虚拟机请看[主机要求与命令](docs/vm.md)。
 
 ## 保留安卓，还是优先研究合盖休眠？
 
@@ -24,27 +62,13 @@ python3 -m deploy make-kit --dest Yingtian-0.1.1
 
 用 `python3 comparison/verify.py` 离线核对[结果](comparison/results/)。拿到平板后，可以在已有 Linux 会话里用[只读检查](comparison/README.zh-CN.md#拿到平板后先做什么)区分背光关闭和内核休眠。
 
-## 先用普通电脑试试
-
-在 macOS 或 Linux 上准备 Git 和 Python 3.9 以上版本。下载仓库后，下面三条 Python 命令可以断网运行，不需要管理员权限。
-
-```sh
-git clone https://github.com/ThySummer14/yingtian-linux-lab.git
-cd yingtian-linux-lab
-python3 replay.py
-python3 verify.py
-python3 -m unittest discover -s tests
-```
-
-- 第一个程序运行两版上游手势代码中的相关函数，用模拟触点生成动作。应看到 16 次有效滑动、16 次不应触发的操作，以及 16 组手势程序重启对照。它不会读取你的触屏，也不会真的切换你的桌面。
-- 第二个程序核对仓库保存的虚拟机结果。会看到两处 `KNOWN FAILURE`，分别对应默认的窗口显示路径和 Hyprgrass 退出时的崩溃。
-- 第三个程序故意改错数据，检查验证器能否抓到遗漏。例如，把设备刷新后的成绩冒充刚安装时的成绩，验证器应当拒绝。
-
-想从头编译和启动虚拟机，请看[完整步骤](docs/vm.md)。这需要支持硬件虚拟化的 ARM64 电脑。
+[图形和休眠唤醒](docs/gpu-power.zh-CN.md) · [后续补丁对照](docs/followup.zh-CN.md) · [原始实验记录](evidence/)
 
 ## 用 iDroid 需要自己配 GPU 驱动吗？
 
-**先留在「自动」。** 在模拟的 O3 首次使用条件下，官方版和 TeslaZY 平板分支都先试系统 Vulkan 驱动。我们对两版分别运行了 2,880 组 Java 测试，平板版在部分 macOS 场景下会优先用 Reader 送出画面。模拟器里的官方应用只走到设备检查，没有测零售平板的桌面帧率。
+**初次使用建议选「自动」。** [早期驱动选择实验](idroid/phase2/README.md)对官方 v0.15.1 和 TeslaZY 平板分支各运行了 2,880 组 Java 测试。在模拟的 O3 新装条件下，两版都先试系统 Vulkan 驱动。平板版在部分 macOS 场景下优先用 Reader 送出画面。
+
+当前助手锁定[官方 v0.15.2](https://github.com/tiann/iDroid/releases/tag/v0.15.2)。[新版对比](deploy/lab/README.md#release-comparison)确认两份相关图形补丁和内置 Panfrost 驱动文件与上一版相同，但图形客户端有变化。这版公布的图标修复针对 Adreno 650，玄戒 O3 上的画面和流畅度仍需实测。
 
 ```sh
 python3 -B idroid/verify.py
@@ -63,6 +87,8 @@ python3 -B idroid/phase2/replay_matrix.py
 [默认显示方式](evidence/wsi.json)在这套 Linux 软件服务上连睡前的第一帧都没显示成功。换用 Mesa 的软件路径后，两帧都能看到。我们还发现，触控脚本可以在没有触屏设备时返回成功。详见[实验步骤、失败对照和真机证据](docs/gpu-power.zh-CN.md)。**玄戒 O3 的实际图形性能、开盖唤醒和续航仍要用平板测。**
 
 ## 三份代码分别做到了什么
+
+**为什么手指能点开窗口，三指滑动却没反应？** 我们在 ARM64 虚拟机里复现了这种情况。桌面可以把点按传给窗口。Omarchy 的独立手势程序还要自己打开触屏设备，普通账号可能没有这项权限。
 
 [原提交 #26041](https://github.com/omacom/omarchy/pull/26041) 增加了只读触屏组，并让手势程序能找到只读设备。上游机器人[保留了这份提交](https://github.com/omacom/omarchy/pull/26041#issuecomment-8249550853)，又在 [#26044](https://github.com/omacom/omarchy/pull/26044) 里处理已经连接的设备。表格只描述锁定版本的测试结果。
 
