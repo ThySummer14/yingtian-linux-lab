@@ -1,0 +1,52 @@
+{
+  "ios_sdk": "27.3",
+  "metal": "Apple metal version 32023.928 (metalfe-32023.928.1)",
+  "clients": {
+    "base": {
+      "script": "1fee2ec62c67db51e856fc0561ed411d94fe1b8da79391ee3a5eebf11f8784dd",
+      "binary": "65d55ef57d1b17a7fce177e8463d2625401e864b5bb15ed26d953d7134f334de",
+      "arch": [
+        "arm64e"
+      ],
+      "size": 2872416,
+      "wire": "wire-version-3",
+      "units": 80,
+      "shaders": {
+        "RgfxTurn": {
+          "sha256": "cebee0d2740b6029b436626a5e0fe0498f30acbeb6e618458273048815fd8b84",
+          "size": 7854,
+          "embedded": true
+        },
+        "RgfxPvrtc": {
+          "sha256": "10560ae828dbfccf72030c83a6354a770fc85a742c4298707acbf2093286cd9b",
+          "size": 11410,
+          "embedded": true
+        }
+      },
+      "local_ad_hoc": true
+    },
+    "t15": {
+      "script": "1fee2ec62c67db51e856fc0561ed411d94fe1b8da79391ee3a5eebf11f8784dd",
+      "binary": "d5f78b0a619b48252dcb0f76d06c8fa15b048beb7943030b86ed498fc97f67ab",
+      "arch": [
+        "arm64e"
+      ],
+      "size": 2889664,
+      "wire": "wire-version-3",
+      "units": 80,
+      "shaders": {
+        "RgfxTurn": {
+          "sha256": "cebee0d2740b6029b436626a5e0fe0498f30acbeb6e618458273048815fd8b84",
+          "size": 7854,
+          "embedded": true
+        },
+        "RgfxPvrtc": {
+          "sha256": "10560ae828dbfccf72030c83a6354a770fc85a742c4298707acbf2093286cd9b",
+          "size": 11410,
+          "embedded": true
+        }
+      },
+      "local_ad_hoc": true
+    }
+  }
+}

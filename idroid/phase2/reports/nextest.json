@@ -1,0 +1,158 @@
+{
+  "base": {
+    "core": {
+      "exit": 100,
+      "complete": true,
+      "count": 2075,
+      "passed": 2073,
+      "failed": 2,
+      "skipped": 17,
+      "failed_names": [
+        "every_export_runs_its_body_inside_ffi_export",
+        "the_dylib_exports_every_header_function"
+      ],
+      "binaries": {
+        "reims_vgpu_compile-bf07f60d85e38793": "74dd81a409a9347196b663e9c856e8a31a58d8ca03ce0aa9129b2f3df5c1ce0b",
+        "reims_vgpu-31a99ce1fb7eaadd": "7122916183c56cf4f7c2955bd6eea56232b04f186132ecfb7757f6ddafded240",
+        "exports-6a82d44f6cb6ca3c": "bd464c3821c98031a8ae716a8a1a05cda8564f257dcc6db3bda211499073b5d0",
+        "c_harness-aaeede56c325ba1a": "a22a0f304c1101e206fc52dd2028ad83fc9837f3c9d65086777eb00171aca356",
+        "reims_vgpu_c-42d55efea3307278": "63689e89baf6df0649fbafeb2ab185f370840512f61ea9dbaf7b13355ff0f8aa"
+      }
+    },
+    "runtime": {
+      "exit": 0,
+      "complete": true,
+      "count": 509,
+      "passed": 509,
+      "failed": 0,
+      "skipped": 2,
+      "failed_names": [],
+      "binaries": {
+        "metal2vulkan_runtime-22568e7fa4eb7541": "9348c6405e194bdad5ff9ee11adecf9fbb968888fa81fdf2e0b64898005f9549"
+      }
+    },
+    "graphics": {
+      "exit": 0,
+      "complete": true,
+      "count": 402,
+      "passed": 402,
+      "failed": 0,
+      "skipped": 2,
+      "failed_names": [],
+      "binaries": {
+        "reims_vgpu_graphics-26bd1b0cb6ee238c": "7c79e93281ab51fdfb27f373ee12e3ae2966fcbaefcc359581cf803c88361944",
+        "wire_sizes-0959d0974e82a6fb": "6d8f17ae818442d4faec10ef2fe7f6489a09a211b7454a6e372767a3dec6914f",
+        "header-4d0a04e74f4ff64e": "772f9b894d7005048e8d741ae1f1bca3d11e6946c335c9a39275e1b3fb79b187",
+        "firmware_mode-145d9e3d97bfe8d6": "93deea353008108370e94ed5c1b7a4c39a3c0b4cd14119b8db1fe5cec9ceb5a6"
+      }
+    },
+    "vulkan": {
+      "exit": 0,
+      "complete": true,
+      "count": 894,
+      "passed": 894,
+      "failed": 0,
+      "skipped": 4,
+      "failed_names": [],
+      "binaries": {
+        "reims_vgpu_vulkan-5dda9d1de7d5df26": "377a967376bf0e784f4bc0824d50077b495fcb557c4cc367db5e69f067cbd7b0"
+      }
+    },
+    "translation": {
+      "exit": 100,
+      "complete": true,
+      "count": 3890,
+      "passed": 3887,
+      "failed": 3,
+      "skipped": 19,
+      "failed_names": [
+        "pipeline::compile::tests::the_interface_states_the_textures_read_at_the_fragments_own_pixel",
+        "tests::engine_fragment::own_pixel_reads_take_their_colours_input_where_the_word_says_so",
+        "tests::golden_hashes::golden_hashes_match_the_table"
+      ],
+      "binaries": {
+        "metal2vulkan_air-423e58faf84d3b60": "64c8aaec4f7f1c296d3812daea0f9f22676e5085de714c9feef2ba053cbb692f",
+        "metal2vulkan-bf56edbe353b0fe6": "80df9fed733a1bebfe8075f1f541a8da362dfc2f3f83d3bf24e05fe54be974e0"
+      }
+    }
+  },
+  "t15": {
+    "core": {
+      "exit": 100,
+      "complete": true,
+      "count": 2075,
+      "passed": 2073,
+      "failed": 2,
+      "skipped": 18,
+      "failed_names": [
+        "every_export_runs_its_body_inside_ffi_export",
+        "the_dylib_exports_every_header_function"
+      ],
+      "binaries": {
+        "reims_vgpu_compile-86218a9e4ae9efa4": "46158bb72efac95701e1505b96a418431f0e52d98365fb450843e4a655960f68",
+        "reims_vgpu-799b541d9c3603a8": "71ea719477ccdaae7f2ebdbeedd19a2325ceca046609cd942429778377602ce0",
+        "exports-985bf05d25f6b097": "91b4bc91c3f84e94fe20fa1787b28603a2829bc713090e522ca36da004dd6602",
+        "c_harness-32fbb0553232221f": "d7d59a7341e04a5d6d05cfbd49533df6a5aca9b619a601d5aa5014453fa538a9",
+        "reims_vgpu_c-2f895cbe8ab2f079": "e2418ea226817401f54d0d8076af21f55685f24d9fa19d75fc20e02c51b9c318"
+      }
+    },
+    "runtime": {
+      "exit": 100,
+      "complete": true,
+      "count": 524,
+      "passed": 523,
+      "failed": 1,
+      "skipped": 2,
+      "failed_names": [
+        "tests::one_path::the_product_sources_take_one_path_for_every_device"
+      ],
+      "binaries": {
+        "metal2vulkan_runtime-22568e7fa4eb7541": "5bda461292572425402b06aff60cffb213ca1f99014406489176941c80e0c749"
+      }
+    },
+    "graphics": {
+      "exit": 0,
+      "complete": true,
+      "count": 403,
+      "passed": 403,
+      "failed": 0,
+      "skipped": 2,
+      "failed_names": [],
+      "binaries": {
+        "reims_vgpu_graphics-26bd1b0cb6ee238c": "7f0899ee1a5fd5b91cf14b8ef9f608d627198312e9e8e648c9748742dc4fd8fd",
+        "wire_sizes-0959d0974e82a6fb": "70c3478d94662eebafbbb4e0899798250b80cc1af4d3e1b557ae694d09462856",
+        "header-4d0a04e74f4ff64e": "93a04da1cfd37679c159ea254337709dac92c19316cd1ed66cf413bcaadb96fc",
+        "firmware_mode-145d9e3d97bfe8d6": "93deea353008108370e94ed5c1b7a4c39a3c0b4cd14119b8db1fe5cec9ceb5a6"
+      }
+    },
+    "vulkan": {
+      "exit": 0,
+      "complete": true,
+      "count": 895,
+      "passed": 895,
+      "failed": 0,
+      "skipped": 4,
+      "failed_names": [],
+      "binaries": {
+        "reims_vgpu_vulkan-7a5bb27a4533654a": "e5b941f5eb7797937229e0902a89b9684cdb9bc828a0c49d4944912cb7cda88a"
+      }
+    },
+    "translation": {
+      "exit": 100,
+      "complete": true,
+      "count": 3891,
+      "passed": 3888,
+      "failed": 3,
+      "skipped": 19,
+      "failed_names": [
+        "pipeline::compile::tests::the_interface_states_the_textures_read_at_the_fragments_own_pixel",
+        "tests::engine_fragment::own_pixel_reads_take_their_colours_input_where_the_word_says_so",
+        "tests::golden_hashes::golden_hashes_match_the_table"
+      ],
+      "binaries": {
+        "metal2vulkan_air-423e58faf84d3b60": "64c8aaec4f7f1c296d3812daea0f9f22676e5085de714c9feef2ba053cbb692f",
+        "metal2vulkan-bf56edbe353b0fe6": "98159406b1b1053b5daf73b9f4774f274ca317776d1e1f7c96291202e45ac443"
+      }
+    }
+  }
+}

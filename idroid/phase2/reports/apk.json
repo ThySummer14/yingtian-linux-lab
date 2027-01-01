@@ -1,0 +1,269 @@
+{
+  "tag": "v0.15.1",
+  "url": "https://github.com/tiann/iDroid/releases/download/v0.15.1/iDroid-v0.15.1.apk",
+  "asset_id": 978528192,
+  "size": 44699164,
+  "sha256": "70450952af10d33b318b9e22bfb71b3aa67a6378235a6089bab0df44dbc9384d",
+  "zipalign_16k": true,
+  "schemes": [
+    "v2",
+    "v3"
+  ],
+  "app": {
+    "name": "dev.idroid.panel",
+    "versionCode": "2379",
+    "versionName": "0.15.1",
+    "platformBuildVersionName": "17",
+    "platformBuildVersionCode": "37",
+    "compileSdkVersion": "37",
+    "compileSdkVersionCodename": "17"
+  },
+  "libraries": {
+    "libandroidx.graphics.path.so": {
+      "sha256": "17ee8d0a8f3c2a7b7b2f0b4e1a93c09e4fbdd1c9bfb335fee238c2767c2c03c1",
+      "size": 9952,
+      "min_alignment": 16384,
+      "congruent16k": true,
+      "needed": [
+        "libm.so",
+        "libdl.so",
+        "libc.so"
+      ],
+      "compressed": true
+    },
+    "libfile_redirect_hook.so": {
+      "sha256": "19031d63dfc0e145a586420544e834222f794b30a220da35d69981482ec7f75f",
+      "size": 3392,
+      "min_alignment": 16384,
+      "congruent16k": true,
+      "needed": [
+        "libhook_impl.so",
+        "libandroid.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so",
+        "libc.so"
+      ],
+      "compressed": true
+    },
+    "libfwprep.so": {
+      "sha256": "d50e28d0c0a25980138efe2e770cc14fac2d3b44ac115e22d8517d1399ec9f69",
+      "size": 8855336,
+      "min_alignment": 16384,
+      "congruent16k": true,
+      "needed": [
+        "libz.so",
+        "liblog.so",
+        "libdl.so",
+        "libc.so"
+      ],
+      "compressed": true
+    },
+    "libgpuhost.so": {
+      "sha256": "0492a01ab4ae4951088e14e8cecb4d9eb7c1f41aeb7eef01cba34ccecb2c06b9",
+      "size": 632040,
+      "min_alignment": 16384,
+      "congruent16k": true,
+      "needed": [
+        "libreims_vgpu.so",
+        "libmediandk.so",
+        "libnativewindow.so",
+        "libandroid.so",
+        "libm.so",
+        "libdl.so",
+        "libc.so"
+      ],
+      "compressed": true,
+      "base_identical": true,
+      "t15_identical": false
+    },
+    "libgsl_alloc_hook.so": {
+      "sha256": "61ff84879cb386fc9d1312832c1e9c9716d4ccd765de73623ee2d966627792b4",
+      "size": 3688,
+      "min_alignment": 16384,
+      "congruent16k": true,
+      "needed": [
+        "libhook_impl.so",
+        "libandroid.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so",
+        "libc.so"
+      ],
+      "compressed": true
+    },
+    "libhook_impl.so": {
+      "sha256": "416608b1e7b0e64e637d631f96d264259ad836a53b3ffb178b9cd6947cbd11db",
+      "size": 104808,
+      "min_alignment": 16384,
+      "congruent16k": true,
+      "needed": [
+        "liblog.so",
+        "libandroid.so",
+        "libdl.so",
+        "libm.so",
+        "libc.so"
+      ],
+      "compressed": true
+    },
+    "libidroid_vulkan.so": {
+      "sha256": "54c9c14932261c699bbff1c7a7345fb0d23fe2c0a83851b18fcbec69a1ac62b7",
+      "size": 192416,
+      "min_alignment": 16384,
+      "congruent16k": true,
+      "needed": [
+        "libandroid.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so",
+        "libc.so"
+      ],
+      "compressed": true
+    },
+    "libidroidkeygrab.so": {
+      "sha256": "6843c098501481c63f8cad90ebd0a0c98532a4027ffc8cfe04563ad319eae41f",
+      "size": 12696,
+      "min_alignment": 16384,
+      "congruent16k": true,
+      "needed": [
+        "libdl.so",
+        "libc.so"
+      ],
+      "compressed": true
+    },
+    "libidroidpanel.so": {
+      "sha256": "5db2e2541560a747a5407dcad2f71aaf1178e70afb41ad040efe0060b6530c92",
+      "size": 56616,
+      "min_alignment": 16384,
+      "congruent16k": true,
+      "needed": [
+        "libandroid.so",
+        "libnativewindow.so",
+        "liblog.so",
+        "libdl.so",
+        "libc.so"
+      ],
+      "compressed": true,
+      "base_identical": false,
+      "t15_identical": false
+    },
+    "libidroidrelay.so": {
+      "sha256": "cf7a5232311e65759ae217f4306371c7141c2a6c8c6fdf87d6a7ecced388ef96",
+      "size": 10160,
+      "min_alignment": 16384,
+      "congruent16k": true,
+      "needed": [
+        "libdl.so",
+        "libc.so"
+      ],
+      "compressed": true,
+      "base_identical": false,
+      "t15_identical": false
+    },
+    "libikernel.so": {
+      "sha256": "0676328e15edf59a25c1c3cf0accca016f93a058c20d4d4c634fbb05ed26907f",
+      "size": 3585824,
+      "min_alignment": 16384,
+      "congruent16k": true,
+      "needed": [],
+      "compressed": true,
+      "base_identical": false,
+      "t15_identical": false
+    },
+    "libmain_hook.so": {
+      "sha256": "df522f250d28c2ed1caf953fcc5ab2eb44b98d2941eeb1e5ce5d442adc22ed90",
+      "size": 3608,
+      "min_alignment": 16384,
+      "congruent16k": true,
+      "needed": [
+        "libhook_impl.so",
+        "libandroid.so",
+        "libdl.so",
+        "liblog.so",
+        "libm.so",
+        "libc.so"
+      ],
+      "compressed": true
+    },
+    "libreims_vgpu.so": {
+      "sha256": "bdf9a640531f48d9baca353d729d928b5c359e976f0f2051d6fdba2979da9a1d",
+      "size": 28386936,
+      "min_alignment": 16384,
+      "congruent16k": true,
+      "needed": [
+        "libnativewindow.so",
+        "libdl.so",
+        "libm.so",
+        "libc.so"
+      ],
+      "compressed": true,
+      "base_identical": false,
+      "t15_identical": false
+    },
+    "libreims_vgpu_compile.so": {
+      "sha256": "69abdfd34d884f7813d763534929c3b2d1cf07fac1958145b5b63017f90e31f3",
+      "size": 2498920,
+      "min_alignment": 16384,
+      "congruent16k": true,
+      "needed": [
+        "libdl.so",
+        "libc.so"
+      ],
+      "compressed": true,
+      "base_identical": false,
+      "t15_identical": false
+    },
+    "libvulkan_freedreno.so": {
+      "sha256": "ec51a59ced0213a60d84f2d7c3e6f76eacfec891be4b0fbf789a520041a71218",
+      "size": 8373992,
+      "min_alignment": 16384,
+      "congruent16k": true,
+      "needed": [
+        "libhardware.so",
+        "liblog.so",
+        "libnativewindow.so",
+        "libsync.so",
+        "libm.so",
+        "libz.so",
+        "libdl.so",
+        "libc.so"
+      ],
+      "compressed": true
+    },
+    "libvulkan_panfrost.so": {
+      "sha256": "212224e35a9fdb75c81074d3211176ed67ca0320acf89b4c923d73f4ffc3554a",
+      "size": 18956248,
+      "min_alignment": 16384,
+      "congruent16k": true,
+      "needed": [
+        "libhardware.so",
+        "liblog.so",
+        "libnativewindow.so",
+        "libsync.so",
+        "libm.so",
+        "libc++.so",
+        "libdl.so",
+        "libc.so"
+      ],
+      "compressed": true
+    }
+  },
+  "client": {
+    "mac": {
+      "size": 5570256,
+      "sha256": "df711caa73fafce91c58533f93697d76319518b5d582021b1d39effd7c930105",
+      "arch": [
+        "arm64",
+        "arm64e"
+      ]
+    },
+    "mobile": {
+      "size": 2872416,
+      "sha256": "53b0560601fe6d4c61b5054210cac16ca85d759e4b6ad04d10ab31dcd2b3a859",
+      "arch": [
+        "arm64e"
+      ]
+    }
+  },
+  "teslazy_published_tags": []
+}

@@ -1,0 +1,39 @@
+{
+  "source": "fold1536",
+  "static_checks": [
+    [
+      "Kernel.java",
+      275
+    ],
+    [
+      "Kernel.java",
+      278
+    ],
+    [
+      "SettingsActivity.java",
+      2228
+    ],
+    [
+      "DuoCadence.java",
+      74
+    ],
+    [
+      "app/jni/display.c",
+      2022
+    ],
+    [
+      "PerformanceOverlay.java",
+      200
+    ],
+    [
+      "PerformanceOverlay.java",
+      213
+    ]
+  ],
+  "synthetic": true,
+  "labels": [
+    "Begin 120 | Glass 60 fps",
+    "Deliv 120 fps | Mode 120 Hz | GPU/system"
+  ],
+  "device_measurement": false
+}

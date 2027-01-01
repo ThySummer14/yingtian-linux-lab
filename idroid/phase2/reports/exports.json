@@ -1,0 +1,32 @@
+{
+  "base": {
+    "before": {
+      "passed": 1,
+      "failed": 2,
+      "exit": 101
+    },
+    "after": {
+      "passed": 3,
+      "failed": 0,
+      "exit": 0
+    },
+    "sha256": "411ab3d8b75b519106c65b72f13efacc5bd2551a3c93cc7d9036636c4101c5b8",
+    "android_c": true,
+    "android_cpp": true
+  },
+  "t15": {
+    "before": {
+      "passed": 1,
+      "failed": 2,
+      "exit": 101
+    },
+    "after": {
+      "passed": 3,
+      "failed": 0,
+      "exit": 0
+    },
+    "sha256": "411ab3d8b75b519106c65b72f13efacc5bd2551a3c93cc7d9036636c4101c5b8",
+    "android_c": true,
+    "android_cpp": true
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "platform": {
+    "abi": "arm64-v8a",
+    "api": "37.2",
+    "page_bytes": 4096,
+    "variant": "userdebug",
+    "renderer": "swiftshader",
+    "ram_mib": 3072,
+    "memtotal_kib": 4008840,
+    "vulkan": [
+      [
+        "Goldfish GFXStream (SwiftShader Device (LLVM 10.0.0))",
+        "3",
+        "1.3.0",
+        "16384",
+        "256"
+      ]
+    ],
+    "vulkan_exit": 0,
+    "kbase": false
+  },
+  "probes": {
+    "base": {
+      "full": {
+        "ready": false,
+        "reason": "below_floor",
+        "exit": 1,
+        "lacks": "VkPhysicalDeviceFeatures.shaderInt64; VkPhysicalDeviceFeatures.shaderImageGatherExtended; VkPhysicalDeviceFeatures.shaderInt16; VkPhysicalDeviceVulkan12Features.shaderInt8; VkPhysicalDeviceFeatures.tessellationShader; VkPhysicalDeviceVulkan12Features.shaderOutputLayer; VkPhysicalDeviceVulkan11Features.shaderDrawParameters; maxComputeWorkGroupInvocations 256, below 1024; maxComputeWorkGroupSize[0] 256, below 1024; maxComputeWorkGroupSize[1] 256, below 1024"
+      },
+      "small": {
+        "ready": false,
+        "reason": "below_floor",
+        "exit": 1,
+        "lacks": "VkPhysicalDeviceFeatures.shaderInt64; VkPhysicalDeviceFeatures.shaderImageGatherExtended; VkPhysicalDeviceFeatures.shaderInt16; VkPhysicalDeviceVulkan12Features.shaderInt8; VkPhysicalDeviceFeatures.tessellationShader; VkPhysicalDeviceVulkan11Features.shaderDrawParameters; maxComputeWorkGroupInvocations 256, below 384; maxComputeWorkGroupSize[0] 256, below 384; maxComputeWorkGroupSize[1] 256, below 384"
+      }
+    },
+    "t15": {
+      "full": {
+        "ready": false,
+        "reason": "below_floor",
+        "exit": 1,
+        "lacks": "VkPhysicalDeviceFeatures.shaderInt64; VkPhysicalDeviceFeatures.shaderImageGatherExtended; VkPhysicalDeviceFeatures.shaderInt16; VkPhysicalDeviceVulkan12Features.shaderInt8; VkPhysicalDeviceFeatures.tessellationShader; VkPhysicalDeviceVulkan12Features.shaderOutputLayer; VkPhysicalDeviceVulkan11Features.shaderDrawParameters; maxComputeWorkGroupInvocations 256, below 1024; maxComputeWorkGroupSize[0] 256, below 1024; maxComputeWorkGroupSize[1] 256, below 1024"
+      },
+      "small": {
+        "ready": false,
+        "reason": "below_floor",
+        "exit": 1,
+        "lacks": "VkPhysicalDeviceFeatures.shaderInt64; VkPhysicalDeviceFeatures.shaderImageGatherExtended; VkPhysicalDeviceFeatures.shaderInt16; VkPhysicalDeviceVulkan12Features.shaderInt8; VkPhysicalDeviceFeatures.tessellationShader; VkPhysicalDeviceVulkan11Features.shaderDrawParameters; maxComputeWorkGroupInvocations 256, below 384; maxComputeWorkGroupSize[0] 256, below 384; maxComputeWorkGroupSize[1] 256, below 384"
+      }
+    }
+  },
+  "tests": {
+    "base": {
+      "AmbientLight": 0,
+      "AudioEof": 137,
+      "AudioFocusGain": 0,
+      "AudioVolumeReconnect": 0,
+      "CameraProfile": 0,
+      "GamepadExtras": 0,
+      "HapticTiming": 0,
+      "InstallHistory": 0,
+      "InstallShare": 0,
+      "LogTail": 0,
+      "MacMenuBar": 0,
+      "GpuDriver": 0,
+      "GpuCacheKey": 0,
+      "DeviceTier": 0,
+      "MacDesktop": 0,
+      "MacKeyMap": 0,
+      "PhoneDisplay": 0,
+      "TouchSlots": 0,
+      "ExternalTrackpad": 0,
+      "ExternalTouch": 0,
+      "ScrollPacing": 0,
+      "ColorTransformState": 0,
+      "PenState": 0,
+      "ThermalSnapshot": 0,
+      "DesktopShape": 0
+    },
+    "t15": {
+      "AmbientLight": 0,
+      "AudioEof": 137,
+      "AudioFocusGain": 0,
+      "AudioVolumeReconnect": 0,
+      "CameraProfile": 0,
+      "GamepadExtras": 0,
+      "HapticTiming": 0,
+      "InstallHistory": 0,
+      "InstallShare": 0,
+      "LogTail": 0,
+      "MacMenuBar": 0,
+      "GpuDriver": 0,
+      "GpuCacheKey": 0,
+      "DeviceTier": 0,
+      "MacDesktop": 0,
+      "MacKeyMap": 0,
+      "PhoneDisplay": 0,
+      "TouchSlots": 0,
+      "ExternalTrackpad": 0,
+      "ExternalTouch": 0,
+      "ScrollPacing": 0,
+      "ColorTransformState": 0,
+      "PenState": 0,
+      "ThermalSnapshot": 0,
+      "PadFocus": 0,
+      "PadMotion": 0,
+      "DesktopShape": 0
+    }
+  },
+  "audio_eof_flags": {
+    "base": {
+      "bind": true,
+      "denied": true,
+      "audio_case": true
+    },
+    "t15": {
+      "bind": true,
+      "denied": true,
+      "audio_case": true
+    }
+  }
+}

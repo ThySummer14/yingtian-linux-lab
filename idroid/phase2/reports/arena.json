@@ -1,0 +1,65 @@
+{
+  "patch": "71427bc0b839b2ecd8bef3450c5b905d43b6f018623350ca1f0ea1678360e415",
+  "binaries": {
+    "base-fixed": "ce7588abf07af51b365eb236aa4eb32cfe590c1dd3c7a867e67ba0cf2d3f1ffb",
+    "base-negative": "0dfc7a3492645e114010a0821e334e6ee99fb42ae7550b4abdb9fd007be0a961",
+    "base-old": "b84c3d65919ed18409462f313b6ecefbb001517d9e5d377d4a89a992f626edc9",
+    "t15-fixed": "ce7588abf07af51b365eb236aa4eb32cfe590c1dd3c7a867e67ba0cf2d3f1ffb",
+    "t15-negative": "0dfc7a3492645e114010a0821e334e6ee99fb42ae7550b4abdb9fd007be0a961",
+    "t15-old": "b84c3d65919ed18409462f313b6ecefbb001517d9e5d377d4a89a992f626edc9"
+  },
+  "results": {
+    "16": {
+      "base-old": {
+        "exit": 1,
+        "refill_failed": 1
+      },
+      "base-fixed": {
+        "exit": 0,
+        "refill_failed": 0
+      },
+      "base-negative": {
+        "exit": 1,
+        "refill_failed": 1
+      },
+      "t15-old": {
+        "exit": 1,
+        "refill_failed": 1
+      },
+      "t15-fixed": {
+        "exit": 0,
+        "refill_failed": 0
+      },
+      "t15-negative": {
+        "exit": 1,
+        "refill_failed": 1
+      }
+    },
+    "4": {
+      "base-old": {
+        "exit": 0,
+        "refill_failed": 0
+      },
+      "base-fixed": {
+        "exit": 0,
+        "refill_failed": 0
+      },
+      "base-negative": {
+        "exit": 1,
+        "refill_failed": 1
+      },
+      "t15-old": {
+        "exit": 0,
+        "refill_failed": 0
+      },
+      "t15-fixed": {
+        "exit": 0,
+        "refill_failed": 0
+      },
+      "t15-negative": {
+        "exit": 1,
+        "refill_failed": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "platform": {
+    "abi": "arm64-v8a",
+    "api": "37.2",
+    "page_bytes": 4096,
+    "variant": "userdebug",
+    "renderer": "host",
+    "ram_mib": 3072,
+    "memtotal_kib": 4008840
+  },
+  "system_selections": [
+    "macOS",
+    "iPadOS",
+    "macOS"
+  ],
+  "layer": "Android iDroid welcome",
+  "source_sha256": "70450952af10d33b318b9e22bfb71b3aa67a6378235a6089bab0df44dbc9384d",
+  "windows": 4,
+  "total_presentations": 184,
+  "start_tapped": false,
+  "firmware_download": false
+}

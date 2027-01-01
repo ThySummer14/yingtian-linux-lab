@@ -1,0 +1,80 @@
+{
+  "air": "499a9143804473109ef331819f98006ebdc44afe1a50014a6e932fc8c957d596",
+  "shader": "2cc284af5c8c68b06d89f45b3c470243a05dde4608259ee944154ce59c25b08c",
+  "case": "graphics::decode::cmdbuf::mode8_vulkan::mode8_cached_surface_pixels_and_writer_refusal",
+  "fixture": "independent Metal vertex+fragment",
+  "runs": {
+    "original-kosmic": {
+      "exit": 101,
+      "passed": false,
+      "enabled": true,
+      "driver": "kosmic",
+      "failed_line": 394,
+      "checked_bounds": 0,
+      "pairs": 0,
+      "binary": "71ea719477ccdaae7f2ebdbeedd19a2325ceca046609cd942429778377602ce0",
+      "traces": []
+    },
+    "original-lvp": {
+      "exit": 101,
+      "passed": false,
+      "enabled": true,
+      "driver": "lvp",
+      "failed_line": 394,
+      "checked_bounds": 0,
+      "pairs": 0,
+      "binary": "71ea719477ccdaae7f2ebdbeedd19a2325ceca046609cd942429778377602ce0",
+      "traces": []
+    },
+    "trace-kosmic": {
+      "exit": 101,
+      "passed": false,
+      "enabled": true,
+      "driver": "kosmic",
+      "failed_line": 394,
+      "checked_bounds": 0,
+      "pairs": 0,
+      "binary": "d834cd7fc61685736d0bf174075c981112a6ee310bc1fe607af39e71825167e8",
+      "traces": [
+        "area=Some([0, 0, 128, 128])",
+        "area=Some([0, 0, 3408, 2272])",
+        "area=Some([700, 384, 128, 128])",
+        "authorized",
+        "drawing",
+        "entry bytes=true span=true",
+        "isolated=true shape=true grant=true",
+        "local=None",
+        "mode8=false admitted=false recorded=false held=false behind=false whole=false",
+        "mode8=true admitted=true recorded=false held=false behind=false whole=false",
+        "no-copy",
+        "reason=[4, 1, 0]",
+        "selected=4"
+      ]
+    },
+    "trace-lvp": {
+      "exit": 101,
+      "passed": false,
+      "enabled": true,
+      "driver": "lvp",
+      "failed_line": 394,
+      "checked_bounds": 0,
+      "pairs": 0,
+      "binary": "d834cd7fc61685736d0bf174075c981112a6ee310bc1fe607af39e71825167e8",
+      "traces": [
+        "area=Some([0, 0, 128, 128])",
+        "area=Some([0, 0, 3408, 2272])",
+        "area=Some([700, 384, 128, 128])",
+        "authorized",
+        "drawing",
+        "entry bytes=true span=true",
+        "isolated=true shape=true grant=true",
+        "local=None",
+        "mode8=false admitted=false recorded=false held=false behind=false whole=false",
+        "mode8=true admitted=true recorded=false held=false behind=false whole=false",
+        "no-copy",
+        "reason=[4, 1, 0]",
+        "selected=4"
+      ]
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "base": {
+    "reims-vgpu-window-shape_checks-test": {
+      "crate": "reims-vgpu-window",
+      "path": "target/aarch64-linux-android/debug/build/reims-vgpu-window/c5adf2a1a1c89752/out/shape_checks-c5adf2a1a1c89752",
+      "sha256": "d564776b03d45c3ed17fde8a0ecee5dab00bc92308062fd80e0b6b8e182d376a"
+    },
+    "reims-vgpu-reims-vgpu-compile-bin": {
+      "crate": "reims-vgpu",
+      "path": "target/aarch64-linux-android/debug/build/reims-vgpu/2e871aa9e8a931c8/out/reims_vgpu_compile-2e871aa9e8a931c8",
+      "sha256": "226ec058eb047cf1f0cc4de4abff82405b614fcdaa5b1ddb6be6f1607123c49b"
+    },
+    "reims-vgpu-reims_vgpu-lib": {
+      "crate": "reims-vgpu",
+      "path": "target/aarch64-linux-android/debug/build/reims-vgpu/29b9268df45a4a2a/out/reims_vgpu-29b9268df45a4a2a",
+      "sha256": "1df1cb2a3aff609c7a44e3046d0d86511af0b6b7fa3087ad7fe89c395c43e311"
+    },
+    "reims-vgpu-window-sdl_config-test": {
+      "crate": "reims-vgpu-window",
+      "path": "target/aarch64-linux-android/debug/build/reims-vgpu-window/7c6f60546f9c73b9/out/sdl_config-7c6f60546f9c73b9",
+      "sha256": "0a5c7042325b5233c3beb4afa0f6baca6edfcbeaf5cd63ee7e94380661f60dab"
+    },
+    "reims-vgpu-window-reims_vgpu_window-lib": {
+      "crate": "reims-vgpu-window",
+      "path": "target/aarch64-linux-android/debug/build/reims-vgpu-window/1dc471dbadd2f168/out/reims_vgpu_window-1dc471dbadd2f168",
+      "sha256": "b0465863a38f1f3e8da38e6271a6162d295647055dd026a9432ecfa2d5088a02"
+    },
+    "reims-vgpu-vulkan-one_queue-test": {
+      "crate": "reims-vgpu-vulkan",
+      "path": "target/aarch64-linux-android/debug/build/reims-vgpu-vulkan/a8c61178f8782470/out/one_queue-a8c61178f8782470",
+      "sha256": "959b4ca4a36950d9421baa81f257f50f6ee514dc624da8ba0690dd491ef3696a"
+    },
+    "reims-vgpu-vulkan-reims_vgpu_vulkan-lib": {
+      "crate": "reims-vgpu-vulkan",
+      "path": "target/aarch64-linux-android/debug/build/reims-vgpu-vulkan/0cf23ba070abb79b/out/reims_vgpu_vulkan-0cf23ba070abb79b",
+      "sha256": "dcddac7522c075f5fb4a494fe35dfe7ac96f3950022c7816c2fa0e43715c6ea9"
+    },
+    "reims-vgpu-graphics-header-test": {
+      "crate": "reims-vgpu-graphics",
+      "path": "target/aarch64-linux-android/debug/build/reims-vgpu-graphics/6561b5c3881d405c/out/header-6561b5c3881d405c",
+      "sha256": "63a4f2a466334215dc7e0949dc6592339107735673756338e96583e1c063d071"
+    },
+    "reims-vgpu-graphics-wire_sizes-test": {
+      "crate": "reims-vgpu-graphics",
+      "path": "target/aarch64-linux-android/debug/build/reims-vgpu-graphics/8c4f1cf1dce9e548/out/wire_sizes-8c4f1cf1dce9e548",
+      "sha256": "33410179dfde1480b93e29da0ab6d00a130304ecd01740d8e848dc199f8a236b"
+    },
+    "reims-vgpu-graphics-firmware_mode-test": {
+      "crate": "reims-vgpu-graphics",
+      "path": "target/aarch64-linux-android/debug/build/reims-vgpu-graphics/958e3acedd8cf336/out/firmware_mode-958e3acedd8cf336",
+      "sha256": "b7937917dce374d8e9658729dd8afa878163b3235b95b3f5d08eb4187b0cb134"
+    },
+    "reims-vgpu-graphics-reims_vgpu_graphics-lib": {
+      "crate": "reims-vgpu-graphics",
+      "path": "target/aarch64-linux-android/debug/build/reims-vgpu-graphics/330d068da151234c/out/reims_vgpu_graphics-330d068da151234c",
+      "sha256": "939a497078e0c685e40197d6e6cf3cd5b8e74f0b5ba597c16713ad24304fd1d5"
+    },
+    "reims-vgpu-c-exports-test": {
+      "crate": "reims-vgpu-c",
+      "path": "target/aarch64-linux-android/debug/build/reims-vgpu-c/06810524c138a6de/out/exports-06810524c138a6de",
+      "sha256": "d6a48ed6dcd20f1ba33172357ccab8e1389618a5fcb2b5384421e0603e16571c"
+    },
+    "reims-vgpu-c-c_harness-test": {
+      "crate": "reims-vgpu-c",
+      "path": "target/aarch64-linux-android/debug/build/reims-vgpu-c/8685c604006faa01/out/c_harness-8685c604006faa01",
+      "sha256": "ec72616f012c0f66eb5cc84d2a01481b6e98d7feed1a2940af8816931e15893f"
+    },
+    "reims-vgpu-c-reims_vgpu_c-cdylib": {
+      "crate": "reims-vgpu-c",
+      "path": "target/aarch64-linux-android/debug/build/reims-vgpu-c/ac879844fb9d4305/out/reims_vgpu_c-ac879844fb9d4305",
+      "sha256": "1dd8d4cae6422f944e41dd1124043eb6a9c623b8fde8a561cf4a4da2acce8ce8"
+    }
+  },
+  "t15": {
+    "reims-vgpu-graphics-wire_sizes-test": {
+      "crate": "reims-vgpu-graphics",
+      "path": "target/aarch64-linux-android/debug/build/reims-vgpu-graphics/8c4f1cf1dce9e548/out/wire_sizes-8c4f1cf1dce9e548",
+      "sha256": "afdddf94494d3f243d2c1926e61a50f5cdb3ca106a1c45d62c275209053e1ec2"
+    },
+    "reims-vgpu-graphics-header-test": {
+      "crate": "reims-vgpu-graphics",
+      "path": "target/aarch64-linux-android/debug/build/reims-vgpu-graphics/6561b5c3881d405c/out/header-6561b5c3881d405c",
+      "sha256": "2fb51ea15aa38c11d01992780b8fe8d476568e6855dd03d1a0cdfd299c0484af"
+    },
+    "reims-vgpu-graphics-firmware_mode-test": {
+      "crate": "reims-vgpu-graphics",
+      "path": "target/aarch64-linux-android/debug/build/reims-vgpu-graphics/958e3acedd8cf336/out/firmware_mode-958e3acedd8cf336",
+      "sha256": "b7937917dce374d8e9658729dd8afa878163b3235b95b3f5d08eb4187b0cb134"
+    },
+    "reims-vgpu-graphics-reims_vgpu_graphics-lib": {
+      "crate": "reims-vgpu-graphics",
+      "path": "target/aarch64-linux-android/debug/build/reims-vgpu-graphics/330d068da151234c/out/reims_vgpu_graphics-330d068da151234c",
+      "sha256": "3a8311f16f2989b5b18fceee6582140103cb0b23a4d255f0b51ff70cdaeb7956"
+    },
+    "reims-vgpu-window-shape_checks-test": {
+      "crate": "reims-vgpu-window",
+      "path": "target/aarch64-linux-android/debug/build/reims-vgpu-window/8650f0b33058885f/out/shape_checks-8650f0b33058885f",
+      "sha256": "e0dede357f7dc0435e86e89ea8d3783fb0cce93caae9a31dcebc46f71091e9e1"
+    },
+    "reims-vgpu-window-reims_vgpu_window-lib": {
+      "crate": "reims-vgpu-window",
+      "path": "target/aarch64-linux-android/debug/build/reims-vgpu-window/dc207529fdc790c2/out/reims_vgpu_window-dc207529fdc790c2",
+      "sha256": "80703385101e98ebe2a360cbaa47933c4b82d8ae2a2c25f005f98728c9ad405b"
+    },
+    "reims-vgpu-vulkan-one_queue-test": {
+      "crate": "reims-vgpu-vulkan",
+      "path": "target/aarch64-linux-android/debug/build/reims-vgpu-vulkan/4fca008242a39a74/out/one_queue-4fca008242a39a74",
+      "sha256": "2c100a7de2c71d0e15a5741f84ade5b740e4ee320b036f5e6602909eb3cd12b7"
+    },
+    "reims-vgpu-reims-vgpu-compile-bin": {
+      "crate": "reims-vgpu",
+      "path": "target/aarch64-linux-android/debug/build/reims-vgpu/b08e7bcaea90d04d/out/reims_vgpu_compile-b08e7bcaea90d04d",
+      "sha256": "145dde0825d4b2f4c0fe8187ab66906b36cbd4b5a9b184478be3fd3d00ad9d25"
+    },
+    "reims-vgpu-window-sdl_config-test": {
+      "crate": "reims-vgpu-window",
+      "path": "target/aarch64-linux-android/debug/build/reims-vgpu-window/98404c07c1e626fd/out/sdl_config-98404c07c1e626fd",
+      "sha256": "c8dff691c0c746d2c029345ebc0af8a213a8ba6626d1e813f0c5ee31315824fd"
+    },
+    "reims-vgpu-vulkan-reims_vgpu_vulkan-lib": {
+      "crate": "reims-vgpu-vulkan",
+      "path": "target/aarch64-linux-android/debug/build/reims-vgpu-vulkan/021dcf7507b99158/out/reims_vgpu_vulkan-021dcf7507b99158",
+      "sha256": "e61e6820503a910f7f8c6ad1470bb6b74446705aafbf915942ecd963844f737d"
+    },
+    "reims-vgpu-c-exports-test": {
+      "crate": "reims-vgpu-c",
+      "path": "target/aarch64-linux-android/debug/build/reims-vgpu-c/20c22af2517df946/out/exports-20c22af2517df946",
+      "sha256": "b2f731fb57e33b5f3a8a65424e01289c1d27df96c266b471bfa2f5376acebf30"
+    },
+    "reims-vgpu-c-c_harness-test": {
+      "crate": "reims-vgpu-c",
+      "path": "target/aarch64-linux-android/debug/build/reims-vgpu-c/82182f57a9686824/out/c_harness-82182f57a9686824",
+      "sha256": "143ae9f0d46c0b0d3e2588adcf542c0b1e434332e346048ee4edecb649adfa86"
+    },
+    "reims-vgpu-c-reims_vgpu_c-cdylib": {
+      "crate": "reims-vgpu-c",
+      "path": "target/aarch64-linux-android/debug/build/reims-vgpu-c/d02e6366e6391aa0/out/reims_vgpu_c-d02e6366e6391aa0",
+      "sha256": "ccf233b27fd8b51e1b3da89868859c59b418f844f024484f14e26be1912cba1d"
+    },
+    "reims-vgpu-reims_vgpu-lib": {
+      "crate": "reims-vgpu",
+      "path": "target/aarch64-linux-android/debug/build/reims-vgpu/293fc75a5e736efd/out/reims_vgpu-293fc75a5e736efd",
+      "sha256": "025ef3ba69bbf420272b9635bd439ff2443f3a0a9575bb7af10553962bb1dadc"
+    }
+  }
+}

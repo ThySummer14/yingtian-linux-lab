@@ -1,0 +1,403 @@
+{
+  "os": "27.2",
+  "darwin": "27.2.0",
+  "vnode": [
+    {
+      "create": 2,
+      "extend": 6,
+      "overwrite": 2,
+      "rename": 2,
+      "remove": 2
+    },
+    {
+      "create": 2,
+      "extend": 6,
+      "overwrite": 2,
+      "rename": 2,
+      "remove": 2
+    },
+    {
+      "create": 2,
+      "extend": 6,
+      "overwrite": 2,
+      "rename": 2,
+      "remove": 2
+    },
+    {
+      "create": 2,
+      "extend": 6,
+      "overwrite": 2,
+      "rename": 2,
+      "remove": 2
+    },
+    {
+      "create": 2,
+      "extend": 6,
+      "overwrite": 2,
+      "rename": 2,
+      "remove": 2
+    },
+    {
+      "create": 2,
+      "extend": 6,
+      "overwrite": 2,
+      "rename": 2,
+      "remove": 2
+    },
+    {
+      "create": 2,
+      "extend": 6,
+      "overwrite": 2,
+      "rename": 2,
+      "remove": 2
+    },
+    {
+      "create": 2,
+      "extend": 6,
+      "overwrite": 2,
+      "rename": 2,
+      "remove": 2
+    },
+    {
+      "create": 2,
+      "extend": 6,
+      "overwrite": 2,
+      "rename": 2,
+      "remove": 2
+    },
+    {
+      "create": 2,
+      "extend": 6,
+      "overwrite": 2,
+      "rename": 2,
+      "remove": 2
+    }
+  ],
+  "route": [
+    [
+      {
+        "address": "ipv4",
+        "tag": 13,
+        "flags": 35,
+        "mtu": 0,
+        "loopback": true
+      },
+      {
+        "address": "ipv6",
+        "tag": 13,
+        "flags": 35,
+        "mtu": 0,
+        "loopback": true
+      },
+      {
+        "address": "mapped",
+        "tag": 13,
+        "flags": 35,
+        "mtu": 0,
+        "loopback": true
+      },
+      {
+        "address": "ipv4",
+        "tag": 201,
+        "flags": 1048620,
+        "mtu": 1500,
+        "loopback": false
+      },
+      {
+        "address": "ipv6",
+        "tag": 201,
+        "flags": 1048620,
+        "mtu": 1500,
+        "loopback": false
+      },
+      {
+        "address": "mapped",
+        "tag": 201,
+        "flags": 1048620,
+        "mtu": 1500,
+        "loopback": false
+      },
+      {
+        "address": "ipv4",
+        "tag": 12,
+        "flags": 35,
+        "mtu": 0,
+        "loopback": true
+      },
+      {
+        "address": "ipv6",
+        "tag": 12,
+        "flags": 35,
+        "mtu": 0,
+        "loopback": true
+      },
+      {
+        "address": "mapped",
+        "tag": 12,
+        "flags": 0,
+        "mtu": 0,
+        "loopback": false
+      }
+    ],
+    [
+      {
+        "address": "ipv4",
+        "tag": 13,
+        "flags": 35,
+        "mtu": 0,
+        "loopback": true
+      },
+      {
+        "address": "ipv6",
+        "tag": 13,
+        "flags": 35,
+        "mtu": 0,
+        "loopback": true
+      },
+      {
+        "address": "mapped",
+        "tag": 13,
+        "flags": 35,
+        "mtu": 0,
+        "loopback": true
+      },
+      {
+        "address": "ipv4",
+        "tag": 201,
+        "flags": 1048620,
+        "mtu": 1500,
+        "loopback": false
+      },
+      {
+        "address": "ipv6",
+        "tag": 201,
+        "flags": 1048620,
+        "mtu": 1500,
+        "loopback": false
+      },
+      {
+        "address": "mapped",
+        "tag": 201,
+        "flags": 1048620,
+        "mtu": 1500,
+        "loopback": false
+      },
+      {
+        "address": "ipv4",
+        "tag": 12,
+        "flags": 35,
+        "mtu": 0,
+        "loopback": true
+      },
+      {
+        "address": "ipv6",
+        "tag": 12,
+        "flags": 35,
+        "mtu": 0,
+        "loopback": true
+      },
+      {
+        "address": "mapped",
+        "tag": 12,
+        "flags": 0,
+        "mtu": 0,
+        "loopback": false
+      }
+    ],
+    [
+      {
+        "address": "ipv4",
+        "tag": 13,
+        "flags": 35,
+        "mtu": 0,
+        "loopback": true
+      },
+      {
+        "address": "ipv6",
+        "tag": 13,
+        "flags": 35,
+        "mtu": 0,
+        "loopback": true
+      },
+      {
+        "address": "mapped",
+        "tag": 13,
+        "flags": 35,
+        "mtu": 0,
+        "loopback": true
+      },
+      {
+        "address": "ipv4",
+        "tag": 201,
+        "flags": 1048620,
+        "mtu": 1500,
+        "loopback": false
+      },
+      {
+        "address": "ipv6",
+        "tag": 201,
+        "flags": 1048620,
+        "mtu": 1500,
+        "loopback": false
+      },
+      {
+        "address": "mapped",
+        "tag": 201,
+        "flags": 1048620,
+        "mtu": 1500,
+        "loopback": false
+      },
+      {
+        "address": "ipv4",
+        "tag": 12,
+        "flags": 35,
+        "mtu": 0,
+        "loopback": true
+      },
+      {
+        "address": "ipv6",
+        "tag": 12,
+        "flags": 35,
+        "mtu": 0,
+        "loopback": true
+      },
+      {
+        "address": "mapped",
+        "tag": 12,
+        "flags": 0,
+        "mtu": 0,
+        "loopback": false
+      }
+    ],
+    [
+      {
+        "address": "ipv4",
+        "tag": 13,
+        "flags": 35,
+        "mtu": 0,
+        "loopback": true
+      },
+      {
+        "address": "ipv6",
+        "tag": 13,
+        "flags": 35,
+        "mtu": 0,
+        "loopback": true
+      },
+      {
+        "address": "mapped",
+        "tag": 13,
+        "flags": 35,
+        "mtu": 0,
+        "loopback": true
+      },
+      {
+        "address": "ipv4",
+        "tag": 201,
+        "flags": 1048620,
+        "mtu": 1500,
+        "loopback": false
+      },
+      {
+        "address": "ipv6",
+        "tag": 201,
+        "flags": 1048620,
+        "mtu": 1500,
+        "loopback": false
+      },
+      {
+        "address": "mapped",
+        "tag": 201,
+        "flags": 1048620,
+        "mtu": 1500,
+        "loopback": false
+      },
+      {
+        "address": "ipv4",
+        "tag": 12,
+        "flags": 35,
+        "mtu": 0,
+        "loopback": true
+      },
+      {
+        "address": "ipv6",
+        "tag": 12,
+        "flags": 35,
+        "mtu": 0,
+        "loopback": true
+      },
+      {
+        "address": "mapped",
+        "tag": 12,
+        "flags": 0,
+        "mtu": 0,
+        "loopback": false
+      }
+    ],
+    [
+      {
+        "address": "ipv4",
+        "tag": 13,
+        "flags": 35,
+        "mtu": 0,
+        "loopback": true
+      },
+      {
+        "address": "ipv6",
+        "tag": 13,
+        "flags": 35,
+        "mtu": 0,
+        "loopback": true
+      },
+      {
+        "address": "mapped",
+        "tag": 13,
+        "flags": 35,
+        "mtu": 0,
+        "loopback": true
+      },
+      {
+        "address": "ipv4",
+        "tag": 201,
+        "flags": 1048620,
+        "mtu": 1500,
+        "loopback": false
+      },
+      {
+        "address": "ipv6",
+        "tag": 201,
+        "flags": 1048620,
+        "mtu": 1500,
+        "loopback": false
+      },
+      {
+        "address": "mapped",
+        "tag": 201,
+        "flags": 1048620,
+        "mtu": 1500,
+        "loopback": false
+      },
+      {
+        "address": "ipv4",
+        "tag": 12,
+        "flags": 35,
+        "mtu": 0,
+        "loopback": true
+      },
+      {
+        "address": "ipv6",
+        "tag": 12,
+        "flags": 35,
+        "mtu": 0,
+        "loopback": true
+      },
+      {
+        "address": "mapped",
+        "tag": 12,
+        "flags": 0,
+        "mtu": 0,
+        "loopback": false
+      }
+    ]
+  ]
+}

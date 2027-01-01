@@ -1,0 +1,17 @@
+--- a/tests/host/threadinfotest.cpp
++++ b/tests/host/threadinfotest.cpp
+@@ -1318,8 +1318,12 @@
+     munmap(raw, raw_size);
+     return;
+   }
+-  void* stack = reinterpret_cast<void*>(base + ThreadHost::kAltStackOffset);
+-  const size_t stack_sz = ThreadHost::kStackSize - ThreadHost::kAltStackOffset;
++  // This test uses a pthread stack to put the worker inside ThreadHost's range.
++  // Unlike sigaltstack, bionic requires the supplied stack to be page aligned.
++  const size_t page = static_cast<size_t>(getpagesize());
++  const size_t offset = (ThreadHost::kAltStackOffset + page - 1) / page * page;
++  void* stack = reinterpret_cast<void*>(base + offset);
++  const size_t stack_sz = ThreadHost::kStackSize - offset;
+   const int setstack_rc = pthread_attr_setstack(&attr, stack, stack_sz);
+   check(setstack_rc == 0, "set ThreadHost-backed pthread stack");
+   if (setstack_rc != 0) {

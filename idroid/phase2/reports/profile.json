@@ -1,0 +1,48 @@
+{
+  "cases": {
+    "retail-reference": "match",
+    "decimal": "match",
+    "c-string": "match",
+    "truncated": "unknown",
+    "unreported": "unknown",
+    "label-only": "unknown",
+    "different-ddk": "different",
+    "suffix": "different",
+    "newer-version": "different",
+    "older-version": "different",
+    "other-driver": "different"
+  },
+  "versions": {
+    "base": {
+      "source": "9ca5ac380a6798075fbcb5f97b2d97ca759a6fc0157be8578aca2093d211beed",
+      "rows": [
+        "OptimalColorAfbc"
+      ],
+      "regression": {
+        "exit": 0,
+        "complete": true,
+        "count": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 510,
+        "failed_names": []
+      }
+    },
+    "t15": {
+      "source": "723e15ee9aa69f8bb20f5c4669db54a73ff5d5d13f77f4a4bbdee3028d6815c5",
+      "rows": [
+        "OptimalColorAfbc",
+        "SeparateBgraLoad"
+      ],
+      "regression": {
+        "exit": 0,
+        "complete": true,
+        "count": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 525,
+        "failed_names": []
+      }
+    }
+  }
+}

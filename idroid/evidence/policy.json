@@ -1,0 +1,321 @@
+{
+  "base": {
+    "java_package": "dev.idroid.panel",
+    "manifest_package": null,
+    "guests": {
+      "MAC": [
+        "MacBookAir10,1",
+        "27.2.1",
+        "26B131"
+      ],
+      "PAD": [
+        "iPad14,1",
+        "27.2.1",
+        "24B156"
+      ]
+    },
+    "device_list_line": 220,
+    "gpu_class": "app/src/dev/idroid/panel/Gpu.java",
+    "driver_policy_source_blobs": {
+      "attempts_cpu": "1f7c21bda25db32160db35646c10df6b7634090e",
+      "attempts": "568337db0aa94a7bf1970f4abcdc937491e21512",
+      "promoteRemembered": "024dcce575b14a2f9d4febcfde74e96361851efe",
+      "orderDrivers": "d227dd5dc1609a519857746a7727bd454880f138",
+      "includePanvk": "0415fb736ee486275ea4e784c610fafcfb949892",
+      "formatRecord": "1ad92d7a5f9d022dd1b8936b1118bab3b2318d60"
+    },
+    "upstream_test_methods": [
+      "checkAttempts",
+      "checkDriverOrder"
+    ],
+    "driver_examples": [
+      "fresh=SYSTEM,PANVK",
+      "remembered=PANVK,SYSTEM"
+    ],
+    "has_automatic_reader_rule": false,
+    "reader_matrix_total_and_matched": null,
+    "gpu_auto_line": null,
+    "host_route_line": 6019
+  },
+  "tesla": {
+    "java_package": "dev.idroid.panel",
+    "manifest_package": "dev.idroid.panel",
+    "guests": {
+      "MAC": [
+        "MacBookAir10,1",
+        "27.2.1",
+        "26B131"
+      ],
+      "PAD": [
+        "iPad14,1",
+        "27.2.1",
+        "24B156"
+      ]
+    },
+    "device_list_line": 220,
+    "gpu_class": "app/src/dev/idroid/panel/Gpu.java",
+    "driver_policy_source_blobs": {
+      "attempts_cpu": "1f7c21bda25db32160db35646c10df6b7634090e",
+      "attempts": "568337db0aa94a7bf1970f4abcdc937491e21512",
+      "promoteRemembered": "024dcce575b14a2f9d4febcfde74e96361851efe",
+      "orderDrivers": "d227dd5dc1609a519857746a7727bd454880f138",
+      "includePanvk": "0415fb736ee486275ea4e784c610fafcfb949892",
+      "formatRecord": "1ad92d7a5f9d022dd1b8936b1118bab3b2318d60",
+      "preferReader": "87e1507b7533b3cd549969a14e265cf0b24f6b3c"
+    },
+    "upstream_test_methods": [
+      "checkAttempts",
+      "checkDriverOrder",
+      "checkReaderDefault"
+    ],
+    "driver_examples": [
+      "fresh=SYSTEM,PANVK",
+      "remembered=PANVK,SYSTEM"
+    ],
+    "has_automatic_reader_rule": true,
+    "reader_matrix_total_and_matched": [
+      1512,
+      3
+    ],
+    "gpu_auto_line": 108,
+    "host_route_line": 6028
+  },
+  "pad": {
+    "java_package": "dev.idroid.panel",
+    "manifest_package": "dev.idroid.panel",
+    "guests": {
+      "MAC": [
+        "MacBookAir10,1",
+        "27.3",
+        "26C62"
+      ],
+      "PAD": [
+        "iPad14,1",
+        "27.2.1",
+        "24B156"
+      ]
+    },
+    "device_list_line": 143,
+    "gpu_class": "app/src/dev/idroid/panel/Gpu.java",
+    "driver_policy_source_blobs": {
+      "attempts_cpu": "6c41c865cff5872873f4c7007d8c47149092f6d8",
+      "attempts": "15efc30b94c6ea364bf6891291cd189b64f59599",
+      "promoteRemembered": "024dcce575b14a2f9d4febcfde74e96361851efe",
+      "orderDrivers": "d227dd5dc1609a519857746a7727bd454880f138",
+      "includePanvk": "0415fb736ee486275ea4e784c610fafcfb949892",
+      "formatRecord": "1ad92d7a5f9d022dd1b8936b1118bab3b2318d60"
+    },
+    "upstream_test_methods": [
+      "checkAttempts",
+      "checkDriverOrder"
+    ],
+    "driver_examples": [
+      "fresh=SYSTEM,PANVK",
+      "remembered=PANVK,SYSTEM"
+    ],
+    "has_automatic_reader_rule": false,
+    "reader_matrix_total_and_matched": null,
+    "gpu_auto_line": null,
+    "host_route_line": null
+  },
+  "ipad": {
+    "java_package": "dev.idroid.panel",
+    "manifest_package": "dev.idroid.panel",
+    "guests": {
+      "MAC": [
+        "MacBookAir10,1",
+        "27.2.1",
+        "26B131"
+      ],
+      "PAD": [
+        "iPad14,1",
+        "27.2.1",
+        "24B156"
+      ]
+    },
+    "device_list_line": 220,
+    "gpu_class": "app/src/dev/idroid/panel/Gpu.java",
+    "driver_policy_source_blobs": {
+      "attempts_cpu": "1f7c21bda25db32160db35646c10df6b7634090e",
+      "attempts": "568337db0aa94a7bf1970f4abcdc937491e21512",
+      "promoteRemembered": "024dcce575b14a2f9d4febcfde74e96361851efe",
+      "orderDrivers": "d227dd5dc1609a519857746a7727bd454880f138",
+      "includePanvk": "0415fb736ee486275ea4e784c610fafcfb949892",
+      "formatRecord": "1ad92d7a5f9d022dd1b8936b1118bab3b2318d60"
+    },
+    "upstream_test_methods": [
+      "checkAttempts",
+      "checkDriverOrder"
+    ],
+    "driver_examples": [
+      "fresh=SYSTEM,PANVK",
+      "remembered=PANVK,SYSTEM"
+    ],
+    "has_automatic_reader_rule": false,
+    "reader_matrix_total_and_matched": null,
+    "gpu_auto_line": null,
+    "host_route_line": null
+  },
+  "v13": {
+    "java_package": "dev.idroid.panel",
+    "manifest_package": "dev.idroid.panel",
+    "guests": {
+      "MAC": [
+        "MacBookAir10,1",
+        "27.2.1",
+        "26B131"
+      ],
+      "PAD": [
+        "iPad14,1",
+        "27.2.1",
+        "24B156"
+      ]
+    },
+    "device_list_line": 203,
+    "gpu_class": "app/src/dev/idroid/panel/Gpu.java",
+    "driver_policy_source_blobs": {
+      "attempts_cpu": "6c41c865cff5872873f4c7007d8c47149092f6d8",
+      "attempts": "6aa3c4d7aeee8286878d5ee6ade8ba3197713625",
+      "promoteRemembered": "024dcce575b14a2f9d4febcfde74e96361851efe",
+      "orderDrivers": "d227dd5dc1609a519857746a7727bd454880f138",
+      "includePanvk": "0415fb736ee486275ea4e784c610fafcfb949892",
+      "formatRecord": "1ad92d7a5f9d022dd1b8936b1118bab3b2318d60",
+      "preferReader": "87e1507b7533b3cd549969a14e265cf0b24f6b3c"
+    },
+    "upstream_test_methods": [
+      "checkAttempts",
+      "checkDriverOrder",
+      "checkReaderDefault"
+    ],
+    "driver_examples": [
+      "fresh=SYSTEM,PANVK",
+      "remembered=PANVK,SYSTEM"
+    ],
+    "has_automatic_reader_rule": true,
+    "reader_matrix_total_and_matched": [
+      1512,
+      3
+    ],
+    "gpu_auto_line": 108,
+    "host_route_line": 5728
+  },
+  "fold1511": {
+    "java_package": "dev.idroid.panel",
+    "manifest_package": "dev.idroid.o3",
+    "guests": {
+      "MAC": [
+        "MacBookAir10,1",
+        "27.2.1",
+        "26B131"
+      ],
+      "PAD": [
+        "iPad14,1",
+        "27.2.1",
+        "24B156"
+      ]
+    },
+    "device_list_line": 217,
+    "gpu_class": "app/src/dev/idroid/panel/Gpu.java",
+    "driver_policy_source_blobs": {
+      "attempts_cpu": "6c41c865cff5872873f4c7007d8c47149092f6d8",
+      "attempts": "6aa3c4d7aeee8286878d5ee6ade8ba3197713625",
+      "promoteRemembered": "024dcce575b14a2f9d4febcfde74e96361851efe",
+      "orderDrivers": "d227dd5dc1609a519857746a7727bd454880f138",
+      "includePanvk": "0415fb736ee486275ea4e784c610fafcfb949892",
+      "formatRecord": "1ad92d7a5f9d022dd1b8936b1118bab3b2318d60"
+    },
+    "upstream_test_methods": [
+      "checkAttempts",
+      "checkDriverOrder"
+    ],
+    "driver_examples": [
+      "fresh=SYSTEM,PANVK",
+      "remembered=PANVK,SYSTEM"
+    ],
+    "has_automatic_reader_rule": false,
+    "reader_matrix_total_and_matched": null,
+    "gpu_auto_line": null,
+    "host_route_line": null
+  },
+  "fold1536": {
+    "java_package": "dev.foldora.o3",
+    "manifest_package": "dev.idroid.o3",
+    "guests": {
+      "MAC": [
+        "MacBookAir10,1",
+        "27.2.1",
+        "26B131"
+      ],
+      "PAD": [
+        "iPad14,1",
+        "27.2.1",
+        "24B156"
+      ]
+    },
+    "device_list_line": 222,
+    "gpu_class": "app/src/dev/foldora/o3/Gpu.java",
+    "driver_policy_source_blobs": {
+      "attempts_cpu": "6c41c865cff5872873f4c7007d8c47149092f6d8",
+      "attempts": "6aa3c4d7aeee8286878d5ee6ade8ba3197713625",
+      "promoteRemembered": "024dcce575b14a2f9d4febcfde74e96361851efe",
+      "orderDrivers": "d227dd5dc1609a519857746a7727bd454880f138",
+      "includePanvk": "0415fb736ee486275ea4e784c610fafcfb949892",
+      "formatRecord": "1ad92d7a5f9d022dd1b8936b1118bab3b2318d60"
+    },
+    "upstream_test_methods": [
+      "checkAttempts",
+      "checkDriverOrder"
+    ],
+    "driver_examples": [
+      "fresh=SYSTEM,PANVK",
+      "remembered=PANVK,SYSTEM"
+    ],
+    "has_automatic_reader_rule": false,
+    "reader_matrix_total_and_matched": null,
+    "gpu_auto_line": null,
+    "host_route_line": null
+  },
+  "t15": {
+    "java_package": "dev.idroid.panel",
+    "manifest_package": null,
+    "guests": {
+      "MAC": [
+        "MacBookAir10,1",
+        "27.2.1",
+        "26B131"
+      ],
+      "PAD": [
+        "iPad14,1",
+        "27.2.1",
+        "24B156"
+      ]
+    },
+    "device_list_line": 220,
+    "gpu_class": "app/src/dev/idroid/panel/Gpu.java",
+    "driver_policy_source_blobs": {
+      "attempts_cpu": "1f7c21bda25db32160db35646c10df6b7634090e",
+      "attempts": "568337db0aa94a7bf1970f4abcdc937491e21512",
+      "promoteRemembered": "024dcce575b14a2f9d4febcfde74e96361851efe",
+      "orderDrivers": "d227dd5dc1609a519857746a7727bd454880f138",
+      "includePanvk": "0415fb736ee486275ea4e784c610fafcfb949892",
+      "formatRecord": "1ad92d7a5f9d022dd1b8936b1118bab3b2318d60",
+      "preferReader": "87e1507b7533b3cd549969a14e265cf0b24f6b3c"
+    },
+    "upstream_test_methods": [
+      "checkAttempts",
+      "checkDriverOrder",
+      "checkReaderDefault"
+    ],
+    "driver_examples": [
+      "fresh=SYSTEM,PANVK",
+      "remembered=PANVK,SYSTEM"
+    ],
+    "has_automatic_reader_rule": true,
+    "reader_matrix_total_and_matched": [
+      1512,
+      3
+    ],
+    "gpu_auto_line": 108,
+    "host_route_line": 6087
+  }
+}

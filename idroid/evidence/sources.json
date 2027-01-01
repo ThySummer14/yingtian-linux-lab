@@ -1,0 +1,62 @@
+{
+  "base": {
+    "repo": "tiann/iDroid",
+    "sha": "666fa2a1caaedbe0404ad2f207abed73b1f880b3",
+    "files_verified": 2810,
+    "text_files_retained": 1794,
+    "crlf_to_lf": [
+      "gradlew.bat"
+    ]
+  },
+  "tesla": {
+    "repo": "TeslaZY/iDroid",
+    "sha": "595a6b50062eaae84825f508bcba97b9d4be811c",
+    "files_verified": 2526,
+    "text_files_retained": 1587,
+    "crlf_to_lf": []
+  },
+  "pad": {
+    "repo": "stephenwzl/PadDesk",
+    "sha": "f8c6eb45932aeb63636f97bbbc65da99e6f77c78",
+    "files_verified": 1297,
+    "text_files_retained": 871,
+    "crlf_to_lf": []
+  },
+  "ipad": {
+    "repo": "yk5fp2w9bf-commits/iDroid",
+    "sha": "fe8aa808880ce4274829775bb6dc4c1706758d42",
+    "files_verified": 2443,
+    "text_files_retained": 1516,
+    "crlf_to_lf": []
+  },
+  "v13": {
+    "repo": "TeslaZY/iDroid",
+    "sha": "a3b4ed7d4594cd256a052f1613b988fa22d11755",
+    "files_verified": 2421,
+    "text_files_retained": 1499,
+    "crlf_to_lf": []
+  },
+  "fold1511": {
+    "repo": "zygame/iDroid_o3",
+    "sha": "8e9f3ee500a0a0cebdba90e7eb97e29deb75b125",
+    "files_verified": 1833,
+    "text_files_retained": 1285,
+    "crlf_to_lf": []
+  },
+  "fold1536": {
+    "repo": "zygame/iDroid_o3",
+    "sha": "157f153bc2d954e9d4f2ac7f9baeada8d9cc1bcf",
+    "files_verified": 2421,
+    "text_files_retained": 1491,
+    "crlf_to_lf": []
+  },
+  "t15": {
+    "repo": "TeslaZY/iDroid",
+    "sha": "31e3dabffc3c66d01e780ddb2f755d787cf554b0",
+    "files_verified": 2875,
+    "text_files_retained": 1852,
+    "crlf_to_lf": [
+      "gradlew.bat"
+    ]
+  }
+}

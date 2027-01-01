@@ -1,0 +1,54 @@
+{
+ "5110a56e7f934b5bbf90c983171d306839b97783": {
+  "name": "Runtime-accept-VK_ARM_rasterization_order_attachment.patch",
+  "rev": "b12e90bde0bdc986975f054098a1a374c8d7c13c"
+ },
+ "67a46a2f13e6d8bc96f1594d52811abcd5a077f1": {
+  "name": "Runtime-accept-verified-physical-page-aliases-for-no.patch",
+  "rev": "b12e90bde0bdc986975f054098a1a374c8d7c13c"
+ },
+ "8bb2f888daf22060c7ac99f91976f34d20c7a110": {
+  "name": "Runtime-diag1498-diagnostics-for-XRing-O3-import-poo.patch",
+  "rev": "337f696f8950ee142ce2a5314d014180e1bc3d02"
+ },
+ "8156f0279a3c42812dda196ce6eaee19398ba3c2": {
+  "name": "Runtime-reclaim-image-reserves-under-held-pressure-d.patch",
+  "rev": "337f696f8950ee142ce2a5314d014180e1bc3d02"
+ },
+ "830ae64a1e805dea8bafa0a2b371fdc1e1174449": {
+  "name": "Runtime-reuse-queued-loose-image-blocks-for-placemen.patch",
+  "rev": "337f696f8950ee142ce2a5314d014180e1bc3d02"
+ },
+ "9d481605b5025173d7dcfb6dcb3f7772c0a99ad4": {
+  "name": "series",
+  "rev": "b12e90bde0bdc986975f054098a1a374c8d7c13c"
+ },
+ "1948f93cf5e75eede02b07bda0298ec1fafa6af7": {
+  "name": "Runtime-diag1498-diagnostics-for-XRing-O3-import-poo.patch",
+  "rev": "b12e90bde0bdc986975f054098a1a374c8d7c13c"
+ },
+ "db9fb65e71450c27815038d2a39263cb3d0252ae": {
+  "name": "Runtime-diag1498-diagnostics-for-XRing-O3-import-poo.patch",
+  "rev": "8881c137dc10b65635cc68f282da310ef0631cb0"
+ },
+ "919fa79359c55a69c97ed38d01019ca48f9b71be": {
+  "name": "series",
+  "rev": "a90425c822c6b5993f66c41038500989a3107bef"
+ },
+ "1c8f6d5bd6842da69159c2de76edfb3fc0321819": {
+  "name": "series",
+  "rev": "2674b854c81277d02ad790c80d7165905dfa24b1"
+ },
+ "a66e8671c60b4bf0ece4f5de48f365f6f81601ab": {
+  "name": "series",
+  "rev": "8881c137dc10b65635cc68f282da310ef0631cb0"
+ },
+ "1a67729633f48508a92792928cd4d7e5cdaad649": {
+  "name": "series",
+  "rev": "e5344fffd4019eb88594c5a27bad02e68caa6b9b"
+ },
+ "20b7dcd9e29f0eb060a4a39a5f44b2c0a274a07c": {
+  "name": "series",
+  "rev": "df209256326080609d37af530980c3f8fa67f40a"
+ }
+}

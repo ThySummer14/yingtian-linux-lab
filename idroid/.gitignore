@@ -1,0 +1,15 @@
+# Keep local input, device exports and build products out of the public lab.
+.work/
+*.apk
+*.aab
+*.ipsw
+*.dmg
+*.so
+*.dylib
+*.sf
+gpu.json
+vkjson.json
+!phase2/reports/vkjson.json
+gpu-driver
+device.txt
+local-inputs/

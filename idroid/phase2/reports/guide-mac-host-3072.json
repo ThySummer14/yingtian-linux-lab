@@ -1,0 +1,43 @@
+{
+  "platform": {
+    "abi": "arm64-v8a",
+    "api": "37.2",
+    "page_bytes": 4096,
+    "variant": "userdebug",
+    "renderer": "host",
+    "ram_mib": 3072,
+    "memtotal_kib": 4008840,
+    "vulkan": [
+      "Goldfish GFXStream (Apple M6)",
+      "3",
+      "1.3.0",
+      "32768",
+      "1024"
+    ],
+    "driver_id": 29,
+    "driver_version": 109060195,
+    "xring_match": false
+  },
+  "guest": "macOS",
+  "version": "27.2.1",
+  "page_download": "13.7 GB",
+  "page_free_required": null,
+  "check_text": [],
+  "last_action": "Start on welcome",
+  "apk_sha256": "70450952af10d33b318b9e22bfb71b3aa67a6378235a6089bab0df44dbc9384d",
+  "device_selected": true,
+  "check_page": true,
+  "log_present": false,
+  "page_title": "This device is not supported",
+  "listening": false,
+  "missing_features": false,
+  "driver": null,
+  "cache_has_mode_row": false,
+  "mode": null,
+  "auto": false,
+  "gpu_ok": false,
+  "memory_block": true,
+  "cpu_block": false,
+  "kernel_block": false,
+  "download_clicked": false
+}

@@ -1,0 +1,150 @@
+{
+  "soft": 1024,
+  "hard": 4096,
+  "cases": [
+    {
+      "limit": 1024,
+      "branch": "base",
+      "test": "iokittest",
+      "exit": 1
+    },
+    {
+      "limit": 1024,
+      "branch": "base",
+      "test": "chroottest",
+      "exit": 1
+    },
+    {
+      "limit": 1024,
+      "branch": "t15",
+      "test": "iokittest",
+      "exit": 1
+    },
+    {
+      "limit": 1024,
+      "branch": "t15",
+      "test": "chroottest",
+      "exit": 1
+    },
+    {
+      "limit": 1999,
+      "branch": "base",
+      "test": "iokittest",
+      "exit": 1
+    },
+    {
+      "limit": 1999,
+      "branch": "base",
+      "test": "chroottest",
+      "exit": 1
+    },
+    {
+      "limit": 1999,
+      "branch": "t15",
+      "test": "iokittest",
+      "exit": 1
+    },
+    {
+      "limit": 1999,
+      "branch": "t15",
+      "test": "chroottest",
+      "exit": 1
+    },
+    {
+      "limit": 2000,
+      "branch": "base",
+      "test": "iokittest",
+      "exit": 1
+    },
+    {
+      "limit": 2000,
+      "branch": "base",
+      "test": "chroottest",
+      "exit": 1
+    },
+    {
+      "limit": 2000,
+      "branch": "t15",
+      "test": "iokittest",
+      "exit": 1
+    },
+    {
+      "limit": 2000,
+      "branch": "t15",
+      "test": "chroottest",
+      "exit": 1
+    },
+    {
+      "limit": 2001,
+      "branch": "base",
+      "test": "iokittest",
+      "exit": 0
+    },
+    {
+      "limit": 2001,
+      "branch": "base",
+      "test": "chroottest",
+      "exit": 0
+    },
+    {
+      "limit": 2001,
+      "branch": "t15",
+      "test": "iokittest",
+      "exit": 0
+    },
+    {
+      "limit": 2001,
+      "branch": "t15",
+      "test": "chroottest",
+      "exit": 0
+    },
+    {
+      "limit": 2048,
+      "branch": "base",
+      "test": "iokittest",
+      "exit": 0
+    },
+    {
+      "limit": 2048,
+      "branch": "base",
+      "test": "chroottest",
+      "exit": 0
+    },
+    {
+      "limit": 2048,
+      "branch": "t15",
+      "test": "iokittest",
+      "exit": 0
+    },
+    {
+      "limit": 2048,
+      "branch": "t15",
+      "test": "chroottest",
+      "exit": 0
+    },
+    {
+      "limit": 4096,
+      "branch": "base",
+      "test": "iokittest",
+      "exit": 0
+    },
+    {
+      "limit": 4096,
+      "branch": "base",
+      "test": "chroottest",
+      "exit": 0
+    },
+    {
+      "limit": 4096,
+      "branch": "t15",
+      "test": "iokittest",
+      "exit": 0
+    },
+    {
+      "limit": 4096,
+      "branch": "t15",
+      "test": "chroottest",
+      "exit": 0
+    }
+  ]
+}

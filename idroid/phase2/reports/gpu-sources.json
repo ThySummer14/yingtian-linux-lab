@@ -1,0 +1,70 @@
+{
+  "upstream": {
+    "metal2vulkan": {
+      "repo": "https://github.com/steelbrain/metal2vulkan",
+      "revision": "9d1c797cecca18753654ff53e7e088c65bd083f1",
+      "verified": 11131,
+      "regular": 11131,
+      "bytes": 585339366,
+      "sha256": "81d46ba3ed7cd4d43accab487a35321ca2358a42a46cecdaa0799f07086ad836"
+    },
+    "reims-vgpu": {
+      "repo": "https://github.com/steelbrain/reims-vgpu",
+      "revision": "54088c083375e137b27a1cc341d1333e0948c391",
+      "verified": 2743,
+      "regular": 2738,
+      "bytes": 81553326,
+      "sha256": "4bad5c475aaa24264a6e463b1a575d8e7cdbd2326ef102816fe8ad20dec3612b"
+    },
+    "libadrenotools": {
+      "repo": "https://github.com/bylaws/libadrenotools",
+      "revision": "8fae8ce254dfc1344527e05301e43f37dea2df80",
+      "verified": 43,
+      "regular": 43,
+      "bytes": 541293,
+      "sha256": "ceffce971676d4cfdf348a082df06fc92a1dca6d95bea892a480d63f200961cb"
+    }
+  },
+  "variants": {
+    "base": {
+      "metal2vulkan": {
+        "proof": "04e34f33af47c340819116be587c6ad65ed232e4e86efbe6ec5e4a49c6d3c82a",
+        "patches": 128,
+        "mechanical": "",
+        "series": "d11a7b7c2d3c4a2e9d58b8e0fe36be1d91d211d440864dd0bea768b15cfe473a"
+      },
+      "reims-vgpu": {
+        "proof": "5c3d40c2d455458d51842fac082434a64eb5e18cbce56e97fb1a01a9ef87c081",
+        "patches": 73,
+        "mechanical": "367 sites",
+        "series": "11594663d0e7c13c675c66ac9f0f24728b0b9ee39d795aba7c1970a44a5100fb"
+      },
+      "libadrenotools": {
+        "proof": "10e962bc5c40a0199fc576856868f54a01c145293dfdd91f23c6e132a4580edd",
+        "patches": 1,
+        "mechanical": "",
+        "series": "d3628558989d9830c8cc96c33f8dafb1ba874d3a00c48a82574ad8e9f6a69dca"
+      }
+    },
+    "t15": {
+      "metal2vulkan": {
+        "proof": "8fb7878721da63586259a5f3bb6a6b753d63b9f0fbb4864456831377738bb1f9",
+        "patches": 140,
+        "mechanical": "",
+        "series": "3761b5218841a43f8f026b2c8967519bc08216e6112677a80f31af0f4bddb4a5"
+      },
+      "reims-vgpu": {
+        "proof": "3b14a9f255c7ace41bd9e3cfecf8d6bf1b0420ae93c2214b76c1e090ea716920",
+        "patches": 78,
+        "mechanical": "367 sites",
+        "series": "cd2250453aa238e72001e197c916e39ef0e370ca9b399870f9848fa8efcac4f0"
+      },
+      "libadrenotools": {
+        "proof": "10e962bc5c40a0199fc576856868f54a01c145293dfdd91f23c6e132a4580edd",
+        "patches": 1,
+        "mechanical": "",
+        "series": "d3628558989d9830c8cc96c33f8dafb1ba874d3a00c48a82574ad8e9f6a69dca"
+      }
+    }
+  }
+}

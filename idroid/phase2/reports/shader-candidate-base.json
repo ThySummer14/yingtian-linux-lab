@@ -1,0 +1,50 @@
+{
+  "patch_sha256": "6b6595a918aa3619e5f770fc6811e870fc1b495795c1467d4815d7d73fab32f3",
+  "control_source": "c06e6400048f9c401c96ff7e420385d5a2348e27cb5ee95a7c39c65e164bfeca",
+  "control": {
+    "exit": 100,
+    "complete": true,
+    "count": 3,
+    "passed": 0,
+    "failed": 3,
+    "skipped": 3136,
+    "failed_names": [
+      "pipeline::compile::tests::the_interface_states_the_textures_read_at_the_fragments_own_pixel",
+      "spirv::requirements::own_pixel::tests::under_the_identity_domains_a_slots_element_is_its_binding",
+      "tests::engine_fragment::own_pixel_reads_take_their_colours_input_where_the_word_says_so"
+    ],
+    "tob_mismatches": 2,
+    "profiles": [
+      "moltenvk-m3",
+      "runtime-floor:"
+    ]
+  },
+  "candidate_source": "3f17c8042900e97550fa5a81d27d3b0016ce15925b46180cb61aa2e545603d83",
+  "focused": {
+    "exit": 0,
+    "complete": true,
+    "count": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 3136,
+    "failed_names": [],
+    "tob_mismatches": 0,
+    "profiles": []
+  },
+  "full": {
+    "exit": 100,
+    "complete": true,
+    "count": 3890,
+    "passed": 3889,
+    "failed": 1,
+    "skipped": 19,
+    "failed_names": [
+      "tests::golden_hashes::golden_hashes_match_the_table"
+    ],
+    "tob_mismatches": 0,
+    "profiles": [],
+    "golden_delta": 2723,
+    "output_version": 2730,
+    "table_version": 2728
+  }
+}

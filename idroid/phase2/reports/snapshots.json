@@ -1,0 +1,1032 @@
+{
+  "pins": {
+    "base": {
+      "repo": "tiann/iDroid",
+      "sha": "666fa2a1caaedbe0404ad2f207abed73b1f880b3",
+      "files": 2810,
+      "archive": "ef4a9bef43fdda2ae97098b1047e14fe064840fde4d5e7061bb8bf5c8efa5fc6"
+    },
+    "t15": {
+      "repo": "TeslaZY/iDroid",
+      "sha": "31e3dabffc3c66d01e780ddb2f755d787cf554b0",
+      "files": 2875,
+      "archive": "486d4129225c811357840c5caf2763fe24bca163c608a9616a8d744edcb10045"
+    }
+  },
+  "changes": [
+    {
+      "path": ".github/workflows/test.yml",
+      "status": "edit",
+      "official": "e22f5caf34c489a8b5e4a05dd18a9530ff77cf7e",
+      "tablet": "2ac1b7ee91032439dc636977ecadf399b17cb72f"
+    },
+    {
+      "path": "app/AndroidManifest.xml",
+      "status": "edit",
+      "official": "6194ae7f81af240c0d8e416cf7759e009945124e",
+      "tablet": "b6d61ff717f6dfab50c5d801e33f3124f162948b"
+    },
+    {
+      "path": "app/build.gradle.kts",
+      "status": "edit",
+      "official": "a1a642ab3f94ee17643a3a93ea2d8388da233c31",
+      "tablet": "3dae4d511b9a2b542ac52c80309ccb62514d1041"
+    },
+    {
+      "path": "app/res/values-b+zh+Hant/mic_recovery.xml",
+      "status": "add",
+      "official": null,
+      "tablet": "debd8734ae449155bff65514105a09ee4fd9ac85"
+    },
+    {
+      "path": "app/res/values-b+zh+Hant/strings.xml",
+      "status": "edit",
+      "official": "cf9ac613ab0a895ac918ea1672e3fbbb64b99ab5",
+      "tablet": "230390d9416d0962cedb2330b1420155a8c65234"
+    },
+    {
+      "path": "app/res/values-zh/mac_desktop.xml",
+      "status": "edit",
+      "official": "5398fadef3dc801dbfd64bda4146ee9e546a2867",
+      "tablet": "031ce719195daa643cd2d65971b987ce90aef325"
+    },
+    {
+      "path": "app/res/values-zh/mic.xml",
+      "status": "edit",
+      "official": "50e77c94515799017651bfffff2102d6d382b1a6",
+      "tablet": "6596e1c270e5cd54ced34281521dc4c8243743c6"
+    },
+    {
+      "path": "app/res/values-zh/mic_recovery.xml",
+      "status": "add",
+      "official": null,
+      "tablet": "0950eb2838a50e9d20584f8e94ec90b1c41fea2d"
+    },
+    {
+      "path": "app/res/values-zh/strings.xml",
+      "status": "edit",
+      "official": "8a48e40a9dfe22cca2ca9337206e209338d7d498",
+      "tablet": "45a8e9867ed65ad65727d10ae7804f9af052c1c9"
+    },
+    {
+      "path": "app/res/values/mac_desktop.xml",
+      "status": "edit",
+      "official": "d5d7c2e8199b7d63c96f27e7ef3b88d857e3a0a4",
+      "tablet": "8b5fa5177b4e9609ec637bf7b1468b90c06251a1"
+    },
+    {
+      "path": "app/res/values/mic.xml",
+      "status": "edit",
+      "official": "d6d21ace05b43931874fb2461e9492d1c2a05759",
+      "tablet": "ff15c0f3239abbb9aebf72733eb46d1112bb0aeb"
+    },
+    {
+      "path": "app/res/values/mic_recovery.xml",
+      "status": "add",
+      "official": null,
+      "tablet": "ed0e8e2400cb8d605bb0148478d300cd102190c3"
+    },
+    {
+      "path": "app/res/values/strings.xml",
+      "status": "edit",
+      "official": "b9e4f26f65d181d32842146e88fa01f8d9167627",
+      "tablet": "4c271051a2ef76b67a3f5a96b10afc2ef6e6b66b"
+    },
+    {
+      "path": "app/src/dev/idroid/panel/AudioLink.java",
+      "status": "edit",
+      "official": "96471cd0f117f9653c4b4f29d92a0a31102d3c40",
+      "tablet": "cede9514225787b1c862e9caae070d7edbf56f4c"
+    },
+    {
+      "path": "app/src/dev/idroid/panel/ControlsPage.kt",
+      "status": "edit",
+      "official": "f56d923d675520413b16089657e562f1f0d7b15a",
+      "tablet": "a0d68491e4dd7731e7715d5159111bbe285417c2"
+    },
+    {
+      "path": "app/src/dev/idroid/panel/Device.java",
+      "status": "edit",
+      "official": "c49d51c2ed50db62ef9cde0eb479c0fcccd7b298",
+      "tablet": "760ab453a86ddb602825dd379313719e8d30fbaf"
+    },
+    {
+      "path": "app/src/dev/idroid/panel/DisplayPage.kt",
+      "status": "edit",
+      "official": "7360c075f0e5195edfafe0b461b1ed4ccfaee06b",
+      "tablet": "509a2ef1c7f619a2772c3c76196ef08cbe903c0d"
+    },
+    {
+      "path": "app/src/dev/idroid/panel/ExternalDisplay.java",
+      "status": "edit",
+      "official": "00495c9affc18276eb44bc2108629ccf7f718c86",
+      "tablet": "42ed05c994af0f322104810608cd1dac96a5b445"
+    },
+    {
+      "path": "app/src/dev/idroid/panel/FocusGate.java",
+      "status": "add",
+      "official": null,
+      "tablet": "74d3a24936382af0dcf744f1b2c9c153fac15827"
+    },
+    {
+      "path": "app/src/dev/idroid/panel/Gpu.java",
+      "status": "edit",
+      "official": "eae842f9712c8546ec8764da9ae72e68a9c15aa8",
+      "tablet": "c8173fa88ef8a4b3a4be7bbc67772795e61b04dd"
+    },
+    {
+      "path": "app/src/dev/idroid/panel/GuestFiles.java",
+      "status": "edit",
+      "official": "58910255ad9f6d4ac393b4b7bd8459c8b8f92be9",
+      "tablet": "1453028a11b26232fbbd50dbd4d1a537b32aa3dd"
+    },
+    {
+      "path": "app/src/dev/idroid/panel/HardwarePage.kt",
+      "status": "edit",
+      "official": "23ddcd9a56ad485f0ddf85a8d40b35b70308f852",
+      "tablet": "e075c71c060ef846794835760068a1655cbd7030"
+    },
+    {
+      "path": "app/src/dev/idroid/panel/Kernel.java",
+      "status": "edit",
+      "official": "906455eb15eace1e4494583dcc5864380857c477",
+      "tablet": "0cfdef4ce43ed65651176a893cdde8137a4fe948"
+    },
+    {
+      "path": "app/src/dev/idroid/panel/KeyboardCapture.java",
+      "status": "edit",
+      "official": "98de5d81a9a6b05cfa6c71afa3ef04b8e65469b1",
+      "tablet": "c51ad83442309cc6db0930b654ae126d00816a01"
+    },
+    {
+      "path": "app/src/dev/idroid/panel/KeyboardLease.java",
+      "status": "add",
+      "official": null,
+      "tablet": "fa31f2aebde7b4d69334ff9d516bf8221a61d6e0"
+    },
+    {
+      "path": "app/src/dev/idroid/panel/MacControls.java",
+      "status": "edit",
+      "official": "eab84189442829d238fc2ea3da6e419a8a71a4fd",
+      "tablet": "946b8681d3eee01f59dc1adf60e6b3f4867e6699"
+    },
+    {
+      "path": "app/src/dev/idroid/panel/MacDesktop.java",
+      "status": "edit",
+      "official": "17cec4dbe0b6e78d6ac0e80208e6653df693896e",
+      "tablet": "16cf23d9c1195659378854f346b2d872afad3e2a"
+    },
+    {
+      "path": "app/src/dev/idroid/panel/MacKeyMap.java",
+      "status": "edit",
+      "official": "27c929c4cd0d8912cdf897feff198f7251fb9717",
+      "tablet": "cafdf1f2b153950c2e03d59003d977502c2740c6"
+    },
+    {
+      "path": "app/src/dev/idroid/panel/MacMediaKeys.java",
+      "status": "add",
+      "official": null,
+      "tablet": "8bdaf68d05a9c055da43fb2253409abb52739962"
+    },
+    {
+      "path": "app/src/dev/idroid/panel/MacMicPolicy.java",
+      "status": "add",
+      "official": null,
+      "tablet": "15048e75f8ac7900944f4ada59b86dda99666d09"
+    },
+    {
+      "path": "app/src/dev/idroid/panel/MainActivity.java",
+      "status": "edit",
+      "official": "a93d8cf3ee8dd6d535a370684bc558508e30c26d",
+      "tablet": "2543208a3b6b583ed52061b12775624882425b99"
+    },
+    {
+      "path": "app/src/dev/idroid/panel/MicLink.java",
+      "status": "edit",
+      "official": "a5d9238914d9b57cde56f5779a0747d390bf784d",
+      "tablet": "1e15bb4624c27dfda37505166d9c3266d4c35da5"
+    },
+    {
+      "path": "app/src/dev/idroid/panel/MicRecovery.java",
+      "status": "add",
+      "official": null,
+      "tablet": "a59b0350065fd81e7e53f49d53239dab4eee3987"
+    },
+    {
+      "path": "app/src/dev/idroid/panel/MouseState.java",
+      "status": "edit",
+      "official": "8d6da88bb046eff912b1a8e84989c62c7d63912b",
+      "tablet": "81c896f62f7902ea4d0a95dfc6c65c6c1bb2b2b8"
+    },
+    {
+      "path": "app/src/dev/idroid/panel/PadFocus.java",
+      "status": "add",
+      "official": null,
+      "tablet": "55e767626c7a671dec991302f442667f7e442d95"
+    },
+    {
+      "path": "app/src/dev/idroid/panel/PadMotion.java",
+      "status": "add",
+      "official": null,
+      "tablet": "e06a5e6e05571d80ba0e6ad4a3d9739f68531fbd"
+    },
+    {
+      "path": "app/src/dev/idroid/panel/PanelLink.java",
+      "status": "edit",
+      "official": "ea598e510a622a4e28c9ac66d1d245db90851fc6",
+      "tablet": "8ac6bee07ba1ff4e719b3e55088d60c9b428a7f1"
+    },
+    {
+      "path": "app/src/dev/idroid/panel/PanelView.java",
+      "status": "edit",
+      "official": "0c2834d64a2ea1f4e117eea2270403c897fad344",
+      "tablet": "f215fc95730811bfbf8b59eae714d6e51970e6b5"
+    },
+    {
+      "path": "app/src/dev/idroid/panel/WifiLink.java",
+      "status": "edit",
+      "official": "64242bcdbe848e6a6c1c0b98af28b7d17ccc33d2",
+      "tablet": "1200948309b2aba5de52521609f5dadb7ba13abb"
+    },
+    {
+      "path": "app/tests/MacMediaKeysTest.java",
+      "status": "add",
+      "official": null,
+      "tablet": "3e706d192463ab7cc9ff691e2a3f17766c5c36a6"
+    },
+    {
+      "path": "app/tests/MacMicPolicyTest.java",
+      "status": "add",
+      "official": null,
+      "tablet": "302ad226fb4ca4b2b875d94eda9d03083d89ad24"
+    },
+    {
+      "path": "docs/architecture.md",
+      "status": "edit",
+      "official": "aa7df4f4d2a772d9fdb99e2553d6f9d8276221e0",
+      "tablet": "b94c8b912735638a216b09bbc54955768e97a00e"
+    },
+    {
+      "path": "docs/building.md",
+      "status": "edit",
+      "official": "6e49ed844bc349ad1c3c58366b22e3dd382d09f9",
+      "tablet": "7fc6e371f50b24b2817f44281d89ebf3f4f1f7f8"
+    },
+    {
+      "path": "docs/gpu/README.md",
+      "status": "edit",
+      "official": "9709836abdad2723e2707fa150b8e9bc3fb160ac",
+      "tablet": "1cfab9daf9a26a0e5ccf37bc4a99aefbd03be81c"
+    },
+    {
+      "path": "docs/gpu/xring-o3-native-calculator-v014.md",
+      "status": "add",
+      "official": null,
+      "tablet": "527affdf0f0c4ba83355240f29dfc72a51537c75"
+    },
+    {
+      "path": "docs/gpu/xring-o3-next.md",
+      "status": "add",
+      "official": null,
+      "tablet": "0f75beb972e7dce03a81337544b78644d38477e8"
+    },
+    {
+      "path": "docs/gpu/xring-o3-qc-finish-v014.md",
+      "status": "add",
+      "official": null,
+      "tablet": "a77fef31d6879d966ba8652dcdb73952c9d99eb7"
+    },
+    {
+      "path": "docs/gpu/xring-o3-reader-comparison.md",
+      "status": "add",
+      "official": null,
+      "tablet": "778f93d69093e7c04ca5a45f6b9f5f863f0a89d9"
+    },
+    {
+      "path": "docs/gpu/xring-o3-s11.md",
+      "status": "add",
+      "official": null,
+      "tablet": "491a7e3c8c2c17218850b00bdd49aca41bfc1223"
+    },
+    {
+      "path": "docs/gpu/xring-o3-s12-v014-mode8.md",
+      "status": "add",
+      "official": null,
+      "tablet": "18d4bbc8bfb79c0b45a5cd3a95a97837263a053d"
+    },
+    {
+      "path": "docs/gpu/xring-o3-s12-v014.md",
+      "status": "add",
+      "official": null,
+      "tablet": "6c474998e46d6c94d4a2f16bf9dea509d12e53cf"
+    },
+    {
+      "path": "docs/gpu/xring-o3-s7.md",
+      "status": "add",
+      "official": null,
+      "tablet": "f4e65cfbccfd85bbf8b91917dbe52b82ac1867f5"
+    },
+    {
+      "path": "docs/gpu/xring-o3-s7r-baseline.md",
+      "status": "add",
+      "official": null,
+      "tablet": "e0018cfa9298c35a1af8b1fd438666e7f605e284"
+    },
+    {
+      "path": "docs/gpu/xring-o3-v0.13.0-baseline.md",
+      "status": "add",
+      "official": null,
+      "tablet": "dcb31d5de8641b35e76c11cd6ba6c9373cfdce35"
+    },
+    {
+      "path": "docs/gpu/xring-o3-v0.13.0-keyboard.md",
+      "status": "add",
+      "official": null,
+      "tablet": "515001b4d4f1452f191cb86a8d1dd30859f94c9f"
+    },
+    {
+      "path": "docs/gpu/xring-o3-v0.14.0-keyboard.md",
+      "status": "add",
+      "official": null,
+      "tablet": "3d8a140c3c9ad6af2d5ab3140c99f768907ce393"
+    },
+    {
+      "path": "docs/gpu/xring-o3-v014-second-submit.md",
+      "status": "add",
+      "official": null,
+      "tablet": "8bc3fcf8d172936a6c88b1ba43766203513a6bd9"
+    },
+    {
+      "path": "docs/settings-and-translations.md",
+      "status": "edit",
+      "official": "84ac9add4500553cabaae7c1f96c0ea1847fd009",
+      "tablet": "5ad351c434e52d770fff4824b319b7fcff718eee"
+    },
+    {
+      "path": "gpu/README.md",
+      "status": "edit",
+      "official": "ce32e57184283d2df780f9394ff5e25ed0c1a88c",
+      "tablet": "f5123875efd78526eca2a6ecf861d92b11f7ee18"
+    },
+    {
+      "path": "gpu/host/display_out.hpp",
+      "status": "edit",
+      "official": "a6d0e6b8b2cdac728445b451d1c95b2dd530cfae",
+      "tablet": "0dc8c44624141c5e7ec624a4038a4e7358798fcd"
+    },
+    {
+      "path": "gpu/host/gpu-host.cpp",
+      "status": "edit",
+      "official": "74b3b50ec93042853eabd9f01243c6f6afbb596a",
+      "tablet": "2f8e2398f1406561873f64197ca1ba5670f4b239"
+    },
+    {
+      "path": "gpu/host/private_surface_writes.hpp",
+      "status": "add",
+      "official": null,
+      "tablet": "dba2e3b05bf760e267dfb82a5ba41721de19d032"
+    },
+    {
+      "path": "gpu/patches/metal2vulkan/Runtime-allow-default-compression-for-4K-BGRA-snapsh.patch",
+      "status": "add",
+      "official": null,
+      "tablet": "f41f0941cd9c8065688aac122d1c1b107635ad5a"
+    },
+    {
+      "path": "gpu/patches/metal2vulkan/Runtime-allow-default-layout-for-guarded-4K-BGRA-cac.patch",
+      "status": "add",
+      "official": null,
+      "tablet": "03c10c3c350a39a334de3eb5733ed32d221271fd"
+    },
+    {
+      "path": "gpu/patches/metal2vulkan/Runtime-allow-default-layout-for-indexed-4096x2176-B.patch",
+      "status": "add",
+      "official": null,
+      "tablet": "b732785f2ce00e7915c39f8d1c49a56ab3e0e239"
+    },
+    {
+      "path": "gpu/patches/metal2vulkan/Runtime-conservatively-bound-indexed-attachment-draw.patch",
+      "status": "add",
+      "official": null,
+      "tablet": "9e75386c80e36ba6efb5f4afeb2777c2ff9d3c97"
+    },
+    {
+      "path": "gpu/patches/metal2vulkan/Runtime-draw-full-BGRA-surface-snapshots-on-Mali-r56.patch",
+      "status": "add",
+      "official": null,
+      "tablet": "165821d7d627df84430c0215c1764594ca59252c"
+    },
+    {
+      "path": "gpu/patches/metal2vulkan/Runtime-match-heap-image-queries-to-color-layout-at-.patch",
+      "status": "add",
+      "official": null,
+      "tablet": "61b29316b9d172f38722610a633a520d0d4e43e8"
+    },
+    {
+      "path": "gpu/patches/metal2vulkan/Runtime-pair-cached-BGRA-surface-and-snapshot-layout.patch",
+      "status": "add",
+      "official": null,
+      "tablet": "aed3a489af4e48753f9928ad9c9d07af201eb39e"
+    },
+    {
+      "path": "gpu/patches/metal2vulkan/Runtime-preserve-BGRA-tiles-in-cached-surface-views.patch",
+      "status": "add",
+      "official": null,
+      "tablet": "32387ad30f3f6befa3a8bb69d645fa69c778b2a9"
+    },
+    {
+      "path": "gpu/patches/metal2vulkan/Runtime-preserve-clipped-BGRA-loads-inside-private-t.patch",
+      "status": "add",
+      "official": null,
+      "tablet": "c65409e77186e0850e0a5d69f49992faf7def78e"
+    },
+    {
+      "path": "gpu/patches/metal2vulkan/Runtime-preserve-loaded-BGRA-tiles-on-the-verified-M.patch",
+      "status": "add",
+      "official": null,
+      "tablet": "02f39f3726a3b2a7b64c4cf2ece5ef2278e20d08"
+    },
+    {
+      "path": "gpu/patches/metal2vulkan/Runtime-reduce-wide-stride-reads-from-private-BGRA-s.patch",
+      "status": "add",
+      "official": null,
+      "tablet": "8b6a99c20aa686321fb391dbf0255a6bd89b5433"
+    },
+    {
+      "path": "gpu/patches/metal2vulkan/Runtime-support-disjoint-image-and-buffer-memory-typ.patch",
+      "status": "add",
+      "official": null,
+      "tablet": "fd163b9e65450b8ddbad4b1d4af36e8a4e67d919"
+    },
+    {
+      "path": "gpu/patches/metal2vulkan/series",
+      "status": "edit",
+      "official": "ba1a2c7bf238edb032b40c07c9b406ec17da53a5",
+      "tablet": "1b19235d1969aab9d49dec8f3ebaa81b9732d920"
+    },
+    {
+      "path": "gpu/patches/reims-vgpu/Avoid-handing-off-a-lane-when-pacing-is-already-read.patch",
+      "status": "add",
+      "official": null,
+      "tablet": "5c85230b171cb3e128c96d0b4302c22079dc2eb4"
+    },
+    {
+      "path": "gpu/patches/reims-vgpu/Cover-arm64-guest-replies-in-the-Metal-family-wire-t.patch",
+      "status": "add",
+      "official": null,
+      "tablet": "7c2b8a6b080f215fa7562751ccb3f84c2d9ae4ff"
+    },
+    {
+      "path": "gpu/patches/reims-vgpu/Keep-bounded-draws-when-no-draw-uses-a-scissor-array.patch",
+      "status": "add",
+      "official": null,
+      "tablet": "b3dadaca86cfa10e8eb2226dbec067c0fad60905"
+    },
+    {
+      "path": "gpu/patches/reims-vgpu/Keep-ordered-surface-refills-within-proven-geometry-.patch",
+      "status": "add",
+      "official": null,
+      "tablet": "190231b3a7554f5c19c33a6e2c696d0d5540f06c"
+    },
+    {
+      "path": "gpu/patches/reims-vgpu/Order-reads-of-private-IOSurface-copies-after-write-.patch",
+      "status": "add",
+      "official": null,
+      "tablet": "a870493f5db72206d0fd08dc9140518436e22c34"
+    },
+    {
+      "path": "gpu/patches/reims-vgpu/series",
+      "status": "edit",
+      "official": "3e0201268dc45e3fc6156dd82447ea42c2172dd4",
+      "tablet": "06a06df30b0084622265430e4158e60e87d65158"
+    },
+    {
+      "path": "gpu/perf/present.py",
+      "status": "edit",
+      "official": "965f5db2867dbbb49aec341179f9fd02143f1419",
+      "tablet": "7e07fe9ca25897c36631b0d66918f774479979ca"
+    },
+    {
+      "path": "gpu/perf/s7r_baseline.py",
+      "status": "add",
+      "official": null,
+      "tablet": "d4e96a4cea10a67746cbb055a8f7b5c9a762ad74"
+    },
+    {
+      "path": "gpu/perf/swap_intervals.py",
+      "status": "add",
+      "official": null,
+      "tablet": "138f8eee8833dc0ce41c1a53cbcf1a975bfd2e5c"
+    },
+    {
+      "path": "gpu/perf/test_s7r_baseline.py",
+      "status": "add",
+      "official": null,
+      "tablet": "3b8cb1c2b3e4bad72dc44d6dd6a1730048ee22ea"
+    },
+    {
+      "path": "gpu/perf/test_swap_intervals.py",
+      "status": "add",
+      "official": null,
+      "tablet": "14416d54305d3f4066c7e4fb77c71de3cec4f53f"
+    },
+    {
+      "path": "guest/audio/idroid_audio.c",
+      "status": "edit",
+      "official": "d0a6dce1e14095fcb546331b9c299b99a48d06b4",
+      "tablet": "5023d8fc71a3ce4e988f64bf591bcaa8dde8c57d"
+    },
+    {
+      "path": "guest/dns/idroid-dns.c",
+      "status": "edit",
+      "official": "76b63fe12d94b091d6c4e929548d0e4c03b72d68",
+      "tablet": "37519ee0f68a7d1eedf81d25e4e961e046a2c158"
+    },
+    {
+      "path": "guest/panel/mac-browser.m",
+      "status": "add",
+      "official": null,
+      "tablet": "e8cf44774fb2f14340c67e9e2e324850c4adebbf"
+    },
+    {
+      "path": "guest/panel/mac-input.c",
+      "status": "edit",
+      "official": "158d96cbcec2ff0f206d29e913dc87024ca8139d",
+      "tablet": "7d796748d315fbe7a3a9d5c8b3b49c6336f0310c"
+    },
+    {
+      "path": "kernel/avc.cpp",
+      "status": "edit",
+      "official": "8985a7eb328d20201c69a700fc309139eadfcb90",
+      "tablet": "c055cf6ee57703ce33f85ea712348efb3d67f7c7"
+    },
+    {
+      "path": "kernel/avc.h",
+      "status": "edit",
+      "official": "1640a1ebde8a948033a2e0794d24216dafab7cde",
+      "tablet": "25f825cbabd0491dc85bdc145381787e8261e610"
+    },
+    {
+      "path": "kernel/bsd.cpp",
+      "status": "edit",
+      "official": "85d9915b264ed6eda31fbeaa64b456f1265b9fe9",
+      "tablet": "383f0c51f2e291f5ef0e52e4f38bb585b2e50dac"
+    },
+    {
+      "path": "kernel/bsd_fs.cpp",
+      "status": "edit",
+      "official": "eca51b724d115360af76eab587ce746c0d6f07e8",
+      "tablet": "c58738440060975a27c1530849102d1f4b02d68f"
+    },
+    {
+      "path": "kernel/bsd_if.cpp",
+      "status": "edit",
+      "official": "b44c15cc47ac222bebbc8ec0382fa664c09bf0a3",
+      "tablet": "f9d03674e3c23b57faf7da49a76304bfc8beb732"
+    },
+    {
+      "path": "kernel/bsd_net.cpp",
+      "status": "edit",
+      "official": "b4da9a33c5a3c3d102d1f025a066d8a39708c31f",
+      "tablet": "fb5e378456c1ea7c1cb6a53fd253283e631d8df3"
+    },
+    {
+      "path": "kernel/bsd_sysctl.cpp",
+      "status": "edit",
+      "official": "1585132f987ec70505a12faa83b10df80051e2dc",
+      "tablet": "87008bd1ab447e76c98872894f5e7c021e1ce8ff"
+    },
+    {
+      "path": "kernel/darwin.h",
+      "status": "edit",
+      "official": "885c470d9aed4d708823f68272d0aed2cc261ccb",
+      "tablet": "0c60b1f89824780db3ceb668032c60be10fdeb8f"
+    },
+    {
+      "path": "kernel/diskimage.cpp",
+      "status": "edit",
+      "official": "cb8971f67dbbbe67fb6d6a21fe9e14cf092f419e",
+      "tablet": "176b71aa03c2a6d19e0983cad5bb728685d5cb4e"
+    },
+    {
+      "path": "kernel/diskimage.h",
+      "status": "edit",
+      "official": "4915063994edde451aa56d75dc322996cac63565",
+      "tablet": "3cc858545392e5f42ffa309d051b8ad326e3bb81"
+    },
+    {
+      "path": "kernel/fsevents.h",
+      "status": "edit",
+      "official": "980dbc41ef8cd185b67796b21d605d1ae93d87f8",
+      "tablet": "d30d32a15e2de9532d5705d103d862ed54b5a424"
+    },
+    {
+      "path": "kernel/gpu.cpp",
+      "status": "edit",
+      "official": "4f42a679f72fe70ed66043f8b9f5955e89ba55e9",
+      "tablet": "c50c8233cb64d93a41754b0d194327a95760cff6"
+    },
+    {
+      "path": "kernel/gpu.h",
+      "status": "edit",
+      "official": "1e318d2d973488631ef2e25d048e245394fb7a0c",
+      "tablet": "e5dad8ece91ab95b67d57774cade8787cb86365f"
+    },
+    {
+      "path": "kernel/gpu_activity.h",
+      "status": "add",
+      "official": null,
+      "tablet": "f8b34d8f3b9447a96550d1e5dec2bd712bd86af7"
+    },
+    {
+      "path": "kernel/gpu_link.h",
+      "status": "edit",
+      "official": "491d691acbf06536acb39d2e76936146a6369520",
+      "tablet": "39d7a05f2a900011672d5ca7b88564fb588edbc7"
+    },
+    {
+      "path": "kernel/hostlink.cpp",
+      "status": "edit",
+      "official": "be068f7a278635b176d61eda4fdad92d08482c43",
+      "tablet": "67f53e83e1117d6e7fb07ec1fdbdb7cc3dff692a"
+    },
+    {
+      "path": "kernel/hostlink.h",
+      "status": "edit",
+      "official": "b434fbd0305cc071f5d70438f2f97279ed385195",
+      "tablet": "f2591cfc8e97c303d13a0df8782062b2de9af8de"
+    },
+    {
+      "path": "kernel/iokit.cpp",
+      "status": "edit",
+      "official": "4fa568d4511c7844a8021fe019f96507230becc5",
+      "tablet": "d73b2c245a5e3e37cb36423054743b32f85fd3a0"
+    },
+    {
+      "path": "kernel/kevent.cpp",
+      "status": "edit",
+      "official": "13ac5c7c6cd34ddfb22890de8c20ceff5d323996",
+      "tablet": "47b95158e6f152a4717c43e2c5a98abd02724958"
+    },
+    {
+      "path": "kernel/mig.cpp",
+      "status": "edit",
+      "official": "d032ad9c9846025f1dfa71b08fdc76afb2023664",
+      "tablet": "0ee2e84da3d268af99e99156e171a8911c0eb858"
+    },
+    {
+      "path": "kernel/path.cpp",
+      "status": "edit",
+      "official": "8550763660814c5a4515dba6bd8d37b296eb2df3",
+      "tablet": "1cb071b56bd1bd45d46fec43524dcdef923281bd"
+    },
+    {
+      "path": "kernel/path.h",
+      "status": "edit",
+      "official": "2cdcbe8feccb4009b835f3c7209e32248c63a733",
+      "tablet": "4b68b485e3731bcd5b1305a6d5d3685fc801a5e8"
+    },
+    {
+      "path": "kernel/proc.cpp",
+      "status": "edit",
+      "official": "327b7f70d7a27e7e5c3fdd8971362c5f2eb51d86",
+      "tablet": "79eddc29d539bb68834b623031ceb8e6ef7e1fe3"
+    },
+    {
+      "path": "kernel/sandbox.cpp",
+      "status": "edit",
+      "official": "082f0a7f8ac8205eb35596efd80cf730308bdbce",
+      "tablet": "cb4fa3ca09c776eaa304718c58a660e88cedc640"
+    },
+    {
+      "path": "kernel/sandbox.h",
+      "status": "edit",
+      "official": "a947180846b573c3daafece67512b03b43ed48b1",
+      "tablet": "b3ebb3c6d72f36857862a14b74fb496671e42c80"
+    },
+    {
+      "path": "kernel/sbpl.h",
+      "status": "add",
+      "official": null,
+      "tablet": "7edecd4cef3b7690b76c22cce0b49aa2602ea90d"
+    },
+    {
+      "path": "kernel/trap.h",
+      "status": "edit",
+      "official": "daec175c30f0f0db6cf082454fb16f50db3d256b",
+      "tablet": "a5a88c9ebc297d0597c40493632c3b7e38dd0b8b"
+    },
+    {
+      "path": "kernel/udif.h",
+      "status": "add",
+      "official": null,
+      "tablet": "8bd65f064b6a99f13601044445c41a61f40d218a"
+    },
+    {
+      "path": "kernel/wifi.cpp",
+      "status": "edit",
+      "official": "886127e3172cb38aa5f6c9130420bfbf4965bf4c",
+      "tablet": "403b096da933bde47ec3f2d0977b6a069fcf936d"
+    },
+    {
+      "path": "scripts/build-apk.sh",
+      "status": "edit",
+      "official": "a58fda628eb3a18ad4693e29e9477310bae5fb83",
+      "tablet": "26e4458a556528a7240ada243e9ed15f707dadca"
+    },
+    {
+      "path": "scripts/build-guest.sh",
+      "status": "edit",
+      "official": "675a2fba1839be43b2460129a315b15c1bae41be",
+      "tablet": "3d583e589123a72cfe1d98306c8ab23e282d4060"
+    },
+    {
+      "path": "scripts/build-installer.sh",
+      "status": "edit",
+      "official": "fc892c80ea909d61e45e334fd4e10e696d5dd628",
+      "tablet": "84de374f8d2df90f8a46f229abd3ef872e07e1b3"
+    },
+    {
+      "path": "scripts/mac-keyboard-adb.sh",
+      "status": "add",
+      "official": null,
+      "tablet": "b251bcf0530ccac69c1a435007ccd28da7a3281c"
+    },
+    {
+      "path": "scripts/test-host.sh",
+      "status": "edit",
+      "official": "6f0bfa26e078e2b519df9a4dcb367a68ac4f9b29",
+      "tablet": "8394af9cf9d27b57ddf30d60dab32d6a57fa9fee"
+    },
+    {
+      "path": "scripts/test_build_apk_version.py",
+      "status": "edit",
+      "official": "6ad984e047fdb4db21236bed87c72db414089a3b",
+      "tablet": "b879e8fd4b2e33da80fe744131b3f57365797f9e"
+    },
+    {
+      "path": "scripts/test_host_wrapper.py",
+      "status": "edit",
+      "official": "a95cd78249b6002886de340b5d0be3ebfbfac225",
+      "tablet": "b35ffbdc6e4b873b2373aefa4754ce6c35d58d92"
+    },
+    {
+      "path": "tests/abi/deviations.txt",
+      "status": "edit",
+      "official": "169164e509d54c8e1a10806783c6c979a73b2764",
+      "tablet": "8a7ebd93c9d3a3f51545aea5cbe64ee6f47d21a8"
+    },
+    {
+      "path": "tests/abi/expected/kqvnode.txt",
+      "status": "add",
+      "official": null,
+      "tablet": "109baa68549dc386485fdf72f630b64473f7b8ba"
+    },
+    {
+      "path": "tests/abi/expected/procpid.txt",
+      "status": "add",
+      "official": null,
+      "tablet": "05f9a715739aba4ff8a7b352cf980118d6ed7c17"
+    },
+    {
+      "path": "tests/abi/expected/setattrlist.txt",
+      "status": "edit",
+      "official": "672cbbeb520c0258f36f67e7893a9b82da842afe",
+      "tablet": "6091bedaa2a46a58551d3a658ebf24ce9cfeecc8"
+    },
+    {
+      "path": "tests/abi/kqvnode.c",
+      "status": "add",
+      "official": null,
+      "tablet": "fdec4f9bf09b29cd73a573a2f1d61a8366ce534d"
+    },
+    {
+      "path": "tests/abi/procpid.c",
+      "status": "add",
+      "official": null,
+      "tablet": "005643f17c0e06ef600a1fd7b844aa966dd2f946"
+    },
+    {
+      "path": "tests/abi/setattrlist.c",
+      "status": "edit",
+      "official": "f8ccf2f547d52a0c9daae8126ece25b132312c47",
+      "tablet": "76fc89309c2feb9fd3c2e717f9075ccee4acfdfd"
+    },
+    {
+      "path": "tests/android/GpuDriverTest.java",
+      "status": "edit",
+      "official": "c39ad7115f7c89bd41d6e6d3aa07f492fe3c6f2d",
+      "tablet": "82e4995abef7c230ee9271eb628a8f50ffd0ef56"
+    },
+    {
+      "path": "tests/android/KeyboardLeaseTest.java",
+      "status": "add",
+      "official": null,
+      "tablet": "1c332a936d319cdfe765392c5eebebed9a312fc7"
+    },
+    {
+      "path": "tests/android/MacDesktopTest.java",
+      "status": "edit",
+      "official": "7bb20fd1c214b0759cef61033c27380f6dd75dc0",
+      "tablet": "df84c8711995439e8e4e6f9bce71bc889ee4aeca"
+    },
+    {
+      "path": "tests/android/MacKeyMapTest.java",
+      "status": "edit",
+      "official": "3d9e8d81c131fdff6d70bc3540cae11d00dbafd4",
+      "tablet": "35af3756f93c9572fd6c91939ae720dd09033c61"
+    },
+    {
+      "path": "tests/android/PadFocusTest.java",
+      "status": "add",
+      "official": null,
+      "tablet": "c723b69a75530573c7d4d576cd97662d8d17f7b4"
+    },
+    {
+      "path": "tests/android/PadMotionTest.java",
+      "status": "add",
+      "official": null,
+      "tablet": "05cc267c1c606ac1fde653d520cf9f574ffaa114"
+    },
+    {
+      "path": "tests/guest/bigdir.c",
+      "status": "edit",
+      "official": "e6fd901bed5185390da1b2678fe29cccaae51a55",
+      "tablet": "ab50ecbbfb2e9940944548a34b0ac5fadfa42e2d"
+    },
+    {
+      "path": "tests/guest/network.c",
+      "status": "edit",
+      "official": "e6eb7810501f52bd8ad9b29c2ce61da6ee8b89e7",
+      "tablet": "74173fd2de879484d6130f43d9738f2371ede812"
+    },
+    {
+      "path": "tests/host/MouseStateTest.java",
+      "status": "edit",
+      "official": "bd82978acafae6e4aecef5e9fa3bfc0f95d2f635",
+      "tablet": "410d70cefdf7a9571ba75c6f4f75cf8f9d7d5b70"
+    },
+    {
+      "path": "tests/host/airdropenvtest.cpp",
+      "status": "edit",
+      "official": "6de17a20e4cbcf966b26c56932e9393414c12dd6",
+      "tablet": "32ce1a98a95fa04c7c3a49b0252e822263b0aac6"
+    },
+    {
+      "path": "tests/host/bsdproctest.cpp",
+      "status": "edit",
+      "official": "3e71c6b9b863df3cbd8009d9e139d75514dbd4a5",
+      "tablet": "6ff086939caee56d55601a2d360daa6005fadba0"
+    },
+    {
+      "path": "tests/host/gpulocktest.cpp",
+      "status": "edit",
+      "official": "ee16ec53170a85b4761d41b0a786a59c3e18fc21",
+      "tablet": "d6c3ee12f2569e1e6d5ce073e690caf55780d5a0"
+    },
+    {
+      "path": "tests/host/gpuperftest.cpp",
+      "status": "edit",
+      "official": "a5379ae90c49c176df16babbdb2ecb3e11e73ec3",
+      "tablet": "8c11820e4a21a606980eee1e665e1224d003a431"
+    },
+    {
+      "path": "tests/host/iokittest.cpp",
+      "status": "edit",
+      "official": "f7541a7c4c1b41b7f508cb9e336ad8161ebe98a1",
+      "tablet": "7cde7ef2a4535559833f2fd71fd4ec9b45a33d3b"
+    },
+    {
+      "path": "tests/host/netiftest.cpp",
+      "status": "edit",
+      "official": "3c5e3b5b6b446265e0db377fc2d6b12ba5864ee9",
+      "tablet": "5aac41df8ecafe25bb3167762ba3228c28816ec8"
+    },
+    {
+      "path": "tests/host/pathtest.cpp",
+      "status": "edit",
+      "official": "e9e09ebd6415f7c31a23578ece92ba44fe1200fb",
+      "tablet": "4372d9d8ed910a843b53b75db1d99bde2c82ba06"
+    },
+    {
+      "path": "tests/host/privatesurfacewritestest.cpp",
+      "status": "add",
+      "official": null,
+      "tablet": "e702e16dba1479acd0da1f702c5c000c71fb1549"
+    },
+    {
+      "path": "tests/host/sbpltest.cpp",
+      "status": "add",
+      "official": null,
+      "tablet": "27e64009c2e2bce04dd733118d93815f0dc18c59"
+    },
+    {
+      "path": "tests/host/socktest.cpp",
+      "status": "edit",
+      "official": "845df943cdda5f4b61ecde3f7cc589c6da2b56d5",
+      "tablet": "5bfb3acca62800638763850018accdb086587609"
+    },
+    {
+      "path": "tests/host/taskporttest.cpp",
+      "status": "edit",
+      "official": "b39900c8295a3247355454aefb4a2a3742ab6cec",
+      "tablet": "1262799e5722f2f74ea2ebd6f6aa5690c82f29a8"
+    },
+    {
+      "path": "tests/host/test_dns_lease.py",
+      "status": "edit",
+      "official": "ced7a9467243db849310532984e69d0d23fb8bb7",
+      "tablet": "56425912c30af48b923f1cac888de8e81060c597"
+    },
+    {
+      "path": "tests/host/test_dns_supplemental.py",
+      "status": "add",
+      "official": null,
+      "tablet": "1ce1990124744f7975c984579ff3d782ec3100c7"
+    },
+    {
+      "path": "tests/host/test_gpu_surface_retire.py",
+      "status": "edit",
+      "official": "839187bfbff179371fd7c0f665dac4cab266a038",
+      "tablet": "cd0ee7bd057e7e2ebc038c8722ae7bdc04bafc2d"
+    },
+    {
+      "path": "tests/host/test_gpu_surface_writes.py",
+      "status": "edit",
+      "official": "0fb7750e422ee6faddef1666299438e0a9ec5d2f",
+      "tablet": "aff5022f22706f9fe85b4cef722258f199594f87"
+    },
+    {
+      "path": "tests/host/test_gpu_unconfirmed_swap.py",
+      "status": "edit",
+      "official": "cf81e7d411c189bb9512ef3edbba7b2f990c4771",
+      "tablet": "824981f1479ed161ddda773b20c1a700c8b227b9"
+    },
+    {
+      "path": "tests/host/test_keyboard_session.py",
+      "status": "add",
+      "official": null,
+      "tablet": "af4cb77706fed1a5c429c123e994e5e25fb4bd60"
+    },
+    {
+      "path": "tests/host/test_mac_swap_queue.py",
+      "status": "add",
+      "official": null,
+      "tablet": "4b86ddca1a6ccdd34eea44c2a99c6eba50f27989"
+    },
+    {
+      "path": "tests/host/test_panel_fallback_publication.py",
+      "status": "edit",
+      "official": "75e7e34c94c9ba6a7bd400e31b90b3221f8b8363",
+      "tablet": "5c37c69d1626ac55d55b31838657245475a6cbbf"
+    },
+    {
+      "path": "tests/host/test_panel_redraw.py",
+      "status": "edit",
+      "official": "51fbe04ac1b5ae74f976f8a7abe1a30dc15f0394",
+      "tablet": "4db607151191c9837415704b5b78710078e28c57"
+    },
+    {
+      "path": "tests/host/test_wifi_link.py",
+      "status": "edit",
+      "official": "fde80640183352d8b3a75c92fa1b2a19a70f5dca",
+      "tablet": "3a4217169880b2225ea554444c4a79de130566be"
+    },
+    {
+      "path": "tests/host/threadinfotest.cpp",
+      "status": "edit",
+      "official": "e38049be6424e55eef3b287b91d0b9a2fca6f8e7",
+      "tablet": "493661a4b7e5def0ab391874332f3e45b53b0a17"
+    },
+    {
+      "path": "tests/host/udiftest.cpp",
+      "status": "add",
+      "official": null,
+      "tablet": "c9ec4f67e0d26a46d83219c1e85eb87c6a9e21a4"
+    },
+    {
+      "path": "tools/fwprep/launchd_test.go",
+      "status": "edit",
+      "official": "7d00682bbf409c436d1db5bcf91815ff6b5aa2c0",
+      "tablet": "1deaa8c4bb4bcc57cfb461c10caa52776517d1f3"
+    },
+    {
+      "path": "tools/fwprep/macnet_test.go",
+      "status": "edit",
+      "official": "210850ad076b80ba8b205163db0b8445bd203708",
+      "tablet": "c41927028ba408276563e55e757fe7dd722a0705"
+    },
+    {
+      "path": "tools/fwprep/macos.go",
+      "status": "edit",
+      "official": "ed66096a0fadfcaa7e3e0c17bc47fc57b9947799",
+      "tablet": "73aaf32e6ca585b92f8616a4f9379a8068fab10a"
+    },
+    {
+      "path": "tools/fwprep/registry.go",
+      "status": "edit",
+      "official": "abfe204f89708cbdd163aa633cacfe9dc78f4425",
+      "tablet": "646394c4ede72327e54ae4286ef2e7431f0c7aeb"
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "patch": "25ad499b4d8d744f3513cabf5fe6da120f8ae93aa1056617d000c27fa40a9fe5",
+  "built": {
+    "base-old": "a0f66bd9fdc40069cd7977fb4a684c1d59500124392d9efb6050b77728714566",
+    "base-fixed": "0c3825b43f421fbfa38c39280c2e0cadc9387bae0a26ed4d6abeca5df9990fdf",
+    "t15-old": "243a0558d09ec5dab8ebd2f750ba3b9fc8db5e1a2dc8d05519708cdf40017a16",
+    "t15-fixed": "7b0525ebba1fb4a0430146d304fc045c73b9f75a85059fd8edbe595dd8fe4ee7"
+  },
+  "results": {
+    "4": {
+      "columns": [
+        "page_bytes",
+        "offset",
+        "pthread",
+        "sigaltstack"
+      ],
+      "stack": [
+        [
+          4096,
+          8192,
+          0,
+          0
+        ],
+        [
+          4096,
+          8192,
+          0,
+          0
+        ]
+      ],
+      "case_columns": [
+        "exit",
+        "failure_mentions"
+      ],
+      "tests": {
+        "base-old": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "base-fixed": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "t15-old": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "t15-fixed": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "16": {
+      "columns": [
+        "page_bytes",
+        "offset",
+        "pthread",
+        "sigaltstack"
+      ],
+      "stack": [
+        [
+          16384,
+          8192,
+          22,
+          0
+        ],
+        [
+          16384,
+          16384,
+          0,
+          0
+        ]
+      ],
+      "case_columns": [
+        "exit",
+        "failure_mentions"
+      ],
+      "tests": {
+        "base-old": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "base-fixed": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "t15-old": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "t15-fixed": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "base": {
+    "repo": "tiann/iDroid",
+    "sha": "666fa2a1caaedbe0404ad2f207abed73b1f880b3"
+  },
+  "tesla": {
+    "repo": "TeslaZY/iDroid",
+    "sha": "595a6b50062eaae84825f508bcba97b9d4be811c"
+  },
+  "pad": {
+    "repo": "stephenwzl/PadDesk",
+    "sha": "f8c6eb45932aeb63636f97bbbc65da99e6f77c78"
+  },
+  "ipad": {
+    "repo": "yk5fp2w9bf-commits/iDroid",
+    "sha": "fe8aa808880ce4274829775bb6dc4c1706758d42"
+  },
+  "v13": {
+    "repo": "TeslaZY/iDroid",
+    "sha": "a3b4ed7d4594cd256a052f1613b988fa22d11755"
+  },
+  "fold1511": {
+    "repo": "zygame/iDroid_o3",
+    "sha": "8e9f3ee500a0a0cebdba90e7eb97e29deb75b125"
+  },
+  "fold1536": {
+    "repo": "zygame/iDroid_o3",
+    "sha": "157f153bc2d954e9d4f2ac7f9baeada8d9cc1bcf"
+  },
+  "t15": {
+    "repo": "TeslaZY/iDroid",
+    "sha": "31e3dabffc3c66d01e780ddb2f755d787cf554b0"
+  }
+}

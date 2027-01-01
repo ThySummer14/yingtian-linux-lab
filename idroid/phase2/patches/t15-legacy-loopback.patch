@@ -1,0 +1,62 @@
+--- a/kernel/bsd_net.cpp
++++ b/kernel/bsd_net.cpp
+@@ -5384,7 +5384,7 @@
+   return pos;
+ }
+ 
+-enum class LocalRoute { other, loopback, unavailable };
++enum class LocalRoute { other, legacy_loopback, loopback, unavailable };
+ enum class EndpointRoute { other, loopback, unspecified };
+ 
+ // The address records in XNU's bsd/net/necp.h use Darwin sockaddr layouts.
+@@ -5453,7 +5453,10 @@
+   if (endpoint_route(remote.empty() ? remote_legacy : remote) != EndpointRoute::loopback) return LocalRoute::other;
+   if (local.empty()) local = local_legacy;
+   if (!local.empty() && endpoint_route(local) == EndpointRoute::other) allows_loopback = false;
+-  return allows_loopback ? LocalRoute::loopback : LocalRoute::unavailable;
++  if (!allows_loopback) return LocalRoute::unavailable;
++  // Darwin 27.2 answers a legacy REMOTE_ADDRESS with lo0 and flags 0x23,
++  // without the endpoint route's extra address-family flags or MTU.
++  return remote.empty() ? LocalRoute::legacy_loopback : LocalRoute::loopback;
+ }
+ 
+ // What a client's parameters say about its route. A loopback address at either end, or lo0
+@@ -5499,7 +5502,7 @@
+   if (route == LocalRoute::unavailable) {
+     to.loopback = false;
+     up = false;
+-  } else if (route == LocalRoute::loopback) {
++  } else if (route == LocalRoute::loopback || route == LocalRoute::legacy_loopback) {
+     to.loopback = true;
+   }
+   size_t n = 0;
+--- a/tests/host/socktest.cpp
++++ b/tests/host/socktest.cpp
+@@ -1487,7 +1487,9 @@
+       return v;
+     };
+     // The result's flags, and its interface index (0: none).
+-    auto path = [](int fd, const std::vector<uint8_t>& params, uint32_t* index) {
++    bool has_mtu = false;
++    auto path = [&](int fd, const std::vector<uint8_t>& params, uint32_t* index) {
++      has_mtu = false;
+       memcpy(gmem + kData, params.data(), params.size());
+       *index = 0;
+       if (call(B_necp_client_action, {uint64_t(fd), 1, G(kAddr), 16, G(kData), params.size()}).err) return ~0u;
+@@ -1497,6 +1499,7 @@
+         memcpy(&length, gmem + 2048 + at + 1, 4);
+         if (gmem[2048 + at] == 7) memcpy(&flags, gmem + 2048 + at + 5, 4);
+         if (gmem[2048 + at] == 5) memcpy(index, gmem + 2048 + at + 5, 4);
++        if (gmem[2048 + at] == 10) has_mtu = true;
+       }
+       if (call(B_necp_client_action, {uint64_t(fd), 2, G(kAddr), 16, 0, 0}).err) return ~0u;
+       return flags;
+@@ -1509,7 +1512,7 @@
+       if (up && !publish_route(true)) check("NECP route for the loopback clients", false);
+       for (auto& ip : {std::vector<uint8_t>{127, 0, 0, 1}, v6, mapped})
+         check("NECP a loopback destination routes through lo0",
+-              path(second, address(13, ip), &index) == 0x23 && index == 1);
++              path(second, address(13, ip), &index) == 0x23 && index == 1 && !has_mtu);
+       check("NECP a loopback source routes through lo0",
+             path(second, address(12, {127, 0, 0, 1}), &index) == 0x23 && index == 1);
+       check("NECP lo0 by name", path(second, {9, 4, 0, 0, 0, 'l', 'o', '0', 0}, &index) == 0x23 && index == 1);

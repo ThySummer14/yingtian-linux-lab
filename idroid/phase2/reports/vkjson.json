@@ -1,0 +1,62 @@
+{
+  "host": {
+    "vkjson": {
+      "driver_id": 29,
+      "driver_version": 109060195,
+      "conflict": false,
+      "state": "different",
+      "shader_int64": true,
+      "max_compute_invocations": 1024
+    },
+    "native_agrees": true,
+    "platform": {
+      "abi": "arm64-v8a",
+      "api": "37.2",
+      "page_bytes": 4096,
+      "variant": "userdebug",
+      "renderer": "host",
+      "ram_mib": 3072,
+      "memtotal_kib": 4008840
+    }
+  },
+  "lavapipe": {
+    "vkjson": {
+      "driver_id": 29,
+      "driver_version": 109060195,
+      "conflict": false,
+      "state": "different",
+      "shader_int64": true,
+      "max_compute_invocations": 1024
+    },
+    "native_agrees": true,
+    "platform": {
+      "abi": "arm64-v8a",
+      "api": "37.2",
+      "page_bytes": 4096,
+      "variant": "userdebug",
+      "renderer": "lavapipe",
+      "ram_mib": 3072,
+      "memtotal_kib": 4008840
+    }
+  },
+  "swiftshader": {
+    "vkjson": {
+      "driver_id": 29,
+      "driver_version": 109060195,
+      "conflict": false,
+      "state": "different",
+      "shader_int64": false,
+      "max_compute_invocations": 256
+    },
+    "native_agrees": true,
+    "platform": {
+      "abi": "arm64-v8a",
+      "api": "37.2",
+      "page_bytes": 4096,
+      "variant": "userdebug",
+      "renderer": "swiftshader",
+      "ram_mib": 3072,
+      "memtotal_kib": 4008840
+    }
+  }
+}

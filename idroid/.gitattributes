@@ -1,0 +1,7 @@
+evidence/*.csv text eol=lf
+phase2/reports/*.csv -text
+phase2/patches/*.patch -text whitespace=-blank-at-eol
+phase2/fixtures/*.patch -text whitespace=-blank-at-eol
+phase2/screens/*.png binary
+phase2/vendor/present.py -text
+phase2/LICENSE -text

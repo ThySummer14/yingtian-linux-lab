@@ -1,0 +1,28 @@
+{
+  "fixture_patch": "31aa0b45e7ce399be4263bb309f0a09daeace644c3dd8a48ec3cc43010eddc81",
+  "air": "499a9143804473109ef331819f98006ebdc44afe1a50014a6e932fc8c957d596",
+  "runs": {
+    "kosmic": {
+      "exit": 0,
+      "passed": true,
+      "enabled": true,
+      "driver": "kosmic",
+      "failed_line": null,
+      "checked_bounds": 4,
+      "pairs": 40,
+      "binary": "35a3d67399377a9ce15d4645147c9428d49f9b6c185e9f7dab2c3405d95ad064",
+      "traces": []
+    },
+    "lvp": {
+      "exit": 0,
+      "passed": true,
+      "enabled": true,
+      "driver": "lvp",
+      "failed_line": null,
+      "checked_bounds": 4,
+      "pairs": 40,
+      "binary": "35a3d67399377a9ce15d4645147c9428d49f9b6c185e9f7dab2c3405d95ad064",
+      "traces": []
+    }
+  }
+}

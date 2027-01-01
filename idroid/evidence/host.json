@@ -1,0 +1,405 @@
+{
+  "python": "3.12.16",
+  "compiler": "javac 21.0.12.1",
+  "results": {
+    "base": {
+      "upstream": [
+        "test_present.PresentCliTest.test_invalid_rows",
+        "test_present.PresentCliTest.test_missing_file_and_directory",
+        "test_present.PresentCliTest.test_usage",
+        "test_present.PresentCliTest.test_valid_capture",
+        "test_present.PresentTest.test_incomplete_measurement",
+        "test_present.PresentTest.test_long_run_with_empty_initial_window",
+        "test_present.PresentTest.test_long_stall_counts_towards_rate",
+        "test_present.PresentTest.test_oplus_frame_tracker_footer",
+        "test_present.PresentTest.test_overlap_repeats_and_long_gap",
+        "test_gaps.GapTest.test_longest_first_and_limit",
+        "test_gaps.GapTest.test_no_wait_samples_or_long_gaps",
+        "test_gaps.GapTest.test_windows_and_ambiguous_refresh"
+      ],
+      "synthetic": [
+        [
+          1,
+          121,
+          120.0
+        ],
+        [
+          2,
+          61,
+          60.0
+        ],
+        [
+          4,
+          31,
+          30.0
+        ]
+      ],
+      "rejected": [
+        "disjoint",
+        "changed_period"
+      ],
+      "java": [
+        "MacDesktopTest",
+        "ScrollPacingTest",
+        "PenStateTest",
+        "MacKeyMapTest",
+        "ExternalTrackpadTest",
+        "GpuCacheKeyTest",
+        "TouchSlotsTest",
+        "RimTouchTest",
+        "TouchpadScrollTest",
+        "PhoneDisplayTest",
+        "ExternalTouchTest",
+        "MacKeyMapCharTest"
+      ]
+    },
+    "tesla": {
+      "upstream": [
+        "test_present.PresentCliTest.test_invalid_rows",
+        "test_present.PresentCliTest.test_missing_file_and_directory",
+        "test_present.PresentCliTest.test_usage",
+        "test_present.PresentCliTest.test_valid_capture",
+        "test_present.PresentTest.test_incomplete_measurement",
+        "test_present.PresentTest.test_long_run_with_empty_initial_window",
+        "test_present.PresentTest.test_long_stall_counts_towards_rate",
+        "test_present.PresentTest.test_oplus_frame_tracker_footer",
+        "test_present.PresentTest.test_overlap_repeats_and_long_gap",
+        "test_gaps.GapTest.test_longest_first_and_limit",
+        "test_gaps.GapTest.test_no_wait_samples_or_long_gaps",
+        "test_gaps.GapTest.test_windows_and_ambiguous_refresh"
+      ],
+      "synthetic": [
+        [
+          1,
+          121,
+          120.0
+        ],
+        [
+          2,
+          61,
+          60.0
+        ],
+        [
+          4,
+          31,
+          30.0
+        ]
+      ],
+      "rejected": [
+        "disjoint",
+        "changed_period"
+      ],
+      "java": [
+        "MacDesktopTest",
+        "ScrollPacingTest",
+        "PenStateTest",
+        "MacKeyMapTest",
+        "ExternalTrackpadTest",
+        "GpuCacheKeyTest",
+        "TouchSlotsTest",
+        "RimTouchTest",
+        "PhoneDisplayTest",
+        "KeyboardLeaseTest",
+        "PadFocusTest",
+        "PadMotionTest",
+        "MacKeyMapCharTest"
+      ]
+    },
+    "pad": {
+      "upstream": [
+        "test_present.PresentCliTest.test_invalid_rows",
+        "test_present.PresentCliTest.test_missing_file_and_directory",
+        "test_present.PresentCliTest.test_usage",
+        "test_present.PresentCliTest.test_valid_capture",
+        "test_present.PresentTest.test_incomplete_measurement",
+        "test_present.PresentTest.test_long_run_with_empty_initial_window",
+        "test_present.PresentTest.test_long_stall_counts_towards_rate",
+        "test_present.PresentTest.test_overlap_repeats_and_long_gap",
+        "test_gaps.GapTest.test_longest_first_and_limit",
+        "test_gaps.GapTest.test_no_wait_samples_or_long_gaps",
+        "test_gaps.GapTest.test_windows_and_ambiguous_refresh"
+      ],
+      "synthetic": [
+        [
+          1,
+          121,
+          120.0
+        ],
+        [
+          2,
+          61,
+          60.0
+        ],
+        [
+          4,
+          31,
+          30.0
+        ]
+      ],
+      "rejected": [
+        "disjoint",
+        "changed_period"
+      ],
+      "java": [
+        "MacDesktopTest",
+        "ScrollPacingTest",
+        "MacKeyMapTest",
+        "ExternalTrackpadTest",
+        "GpuCacheKeyTest",
+        "PhoneDisplayTest",
+        "MacKeyMapCharTest"
+      ]
+    },
+    "ipad": {
+      "upstream": [
+        "test_present.PresentCliTest.test_invalid_rows",
+        "test_present.PresentCliTest.test_missing_file_and_directory",
+        "test_present.PresentCliTest.test_usage",
+        "test_present.PresentCliTest.test_valid_capture",
+        "test_present.PresentTest.test_incomplete_measurement",
+        "test_present.PresentTest.test_long_run_with_empty_initial_window",
+        "test_present.PresentTest.test_long_stall_counts_towards_rate",
+        "test_present.PresentTest.test_oplus_frame_tracker_footer",
+        "test_present.PresentTest.test_overlap_repeats_and_long_gap",
+        "test_gaps.GapTest.test_longest_first_and_limit",
+        "test_gaps.GapTest.test_no_wait_samples_or_long_gaps",
+        "test_gaps.GapTest.test_windows_and_ambiguous_refresh"
+      ],
+      "synthetic": [
+        [
+          1,
+          121,
+          120.0
+        ],
+        [
+          2,
+          61,
+          60.0
+        ],
+        [
+          4,
+          31,
+          30.0
+        ]
+      ],
+      "rejected": [
+        "disjoint",
+        "changed_period"
+      ],
+      "java": [
+        "MacDesktopTest",
+        "ScrollPacingTest",
+        "PenStateTest",
+        "MacKeyMapTest",
+        "ExternalTrackpadTest",
+        "GpuCacheKeyTest",
+        "TouchSlotsTest",
+        "RimTouchTest",
+        "PhoneDisplayTest",
+        "MacKeyMapCharTest"
+      ]
+    },
+    "v13": {
+      "upstream": [
+        "test_present.PresentCliTest.test_invalid_rows",
+        "test_present.PresentCliTest.test_missing_file_and_directory",
+        "test_present.PresentCliTest.test_usage",
+        "test_present.PresentCliTest.test_valid_capture",
+        "test_present.PresentTest.test_incomplete_measurement",
+        "test_present.PresentTest.test_long_run_with_empty_initial_window",
+        "test_present.PresentTest.test_long_stall_counts_towards_rate",
+        "test_present.PresentTest.test_overlap_repeats_and_long_gap",
+        "test_gaps.GapTest.test_longest_first_and_limit",
+        "test_gaps.GapTest.test_no_wait_samples_or_long_gaps",
+        "test_gaps.GapTest.test_windows_and_ambiguous_refresh"
+      ],
+      "synthetic": [
+        [
+          1,
+          121,
+          120.0
+        ],
+        [
+          2,
+          61,
+          60.0
+        ],
+        [
+          4,
+          31,
+          30.0
+        ]
+      ],
+      "rejected": [
+        "disjoint",
+        "changed_period"
+      ],
+      "java": [
+        "MacDesktopTest",
+        "ScrollPacingTest",
+        "PenStateTest",
+        "MacKeyMapTest",
+        "ExternalTrackpadTest",
+        "GpuCacheKeyTest",
+        "TouchSlotsTest",
+        "RimTouchTest",
+        "PhoneDisplayTest",
+        "PadFocusTest",
+        "PadMotionTest",
+        "MacKeyMapCharTest"
+      ]
+    },
+    "fold1511": {
+      "upstream": [
+        "test_present.PresentCliTest.test_invalid_rows",
+        "test_present.PresentCliTest.test_missing_file_and_directory",
+        "test_present.PresentCliTest.test_usage",
+        "test_present.PresentCliTest.test_valid_capture",
+        "test_present.PresentTest.test_incomplete_measurement",
+        "test_present.PresentTest.test_long_run_with_empty_initial_window",
+        "test_present.PresentTest.test_long_stall_counts_towards_rate",
+        "test_present.PresentTest.test_overlap_repeats_and_long_gap",
+        "test_gaps.GapTest.test_longest_first_and_limit",
+        "test_gaps.GapTest.test_no_wait_samples_or_long_gaps",
+        "test_gaps.GapTest.test_windows_and_ambiguous_refresh"
+      ],
+      "synthetic": [
+        [
+          1,
+          121,
+          120.0
+        ],
+        [
+          2,
+          61,
+          60.0
+        ],
+        [
+          4,
+          31,
+          30.0
+        ]
+      ],
+      "rejected": [
+        "disjoint",
+        "changed_period"
+      ],
+      "java": [
+        "MacDesktopTest",
+        "ScrollPacingTest",
+        "PenStateTest",
+        "MacKeyMapTest",
+        "ExternalTrackpadTest",
+        "GpuCacheKeyTest",
+        "RimTouchTest",
+        "PhoneDisplayTest",
+        "DuoTurnsTest",
+        "MacKeyMapCharTest"
+      ]
+    },
+    "fold1536": {
+      "upstream": [
+        "test_present.PresentCliTest.test_invalid_rows",
+        "test_present.PresentCliTest.test_missing_file_and_directory",
+        "test_present.PresentCliTest.test_usage",
+        "test_present.PresentCliTest.test_valid_capture",
+        "test_present.PresentTest.test_incomplete_measurement",
+        "test_present.PresentTest.test_long_run_with_empty_initial_window",
+        "test_present.PresentTest.test_long_stall_counts_towards_rate",
+        "test_present.PresentTest.test_overlap_repeats_and_long_gap",
+        "test_gaps.GapTest.test_longest_first_and_limit",
+        "test_gaps.GapTest.test_no_wait_samples_or_long_gaps",
+        "test_gaps.GapTest.test_windows_and_ambiguous_refresh"
+      ],
+      "synthetic": [
+        [
+          1,
+          121,
+          120.0
+        ],
+        [
+          2,
+          61,
+          60.0
+        ],
+        [
+          4,
+          31,
+          30.0
+        ]
+      ],
+      "rejected": [
+        "disjoint",
+        "changed_period"
+      ],
+      "java": [
+        "MacDesktopTest",
+        "ScrollPacingTest",
+        "PenStateTest",
+        "MacKeyMapTest",
+        "ExternalTrackpadTest",
+        "GpuCacheKeyTest",
+        "TouchSlotsTest",
+        "RimTouchTest",
+        "PhoneDisplayTest",
+        "DuoTurnsTest",
+        "DuoHingeStateTest",
+        "MacKeyMapCharTest"
+      ]
+    },
+    "t15": {
+      "upstream": [
+        "test_present.PresentCliTest.test_invalid_rows",
+        "test_present.PresentCliTest.test_missing_file_and_directory",
+        "test_present.PresentCliTest.test_usage",
+        "test_present.PresentCliTest.test_valid_capture",
+        "test_present.PresentTest.test_incomplete_measurement",
+        "test_present.PresentTest.test_long_run_with_empty_initial_window",
+        "test_present.PresentTest.test_long_stall_counts_towards_rate",
+        "test_present.PresentTest.test_oplus_frame_tracker_footer",
+        "test_present.PresentTest.test_overlap_repeats_and_long_gap",
+        "test_gaps.GapTest.test_longest_first_and_limit",
+        "test_gaps.GapTest.test_no_wait_samples_or_long_gaps",
+        "test_gaps.GapTest.test_windows_and_ambiguous_refresh"
+      ],
+      "synthetic": [
+        [
+          1,
+          121,
+          120.0
+        ],
+        [
+          2,
+          61,
+          60.0
+        ],
+        [
+          4,
+          31,
+          30.0
+        ]
+      ],
+      "rejected": [
+        "disjoint",
+        "changed_period"
+      ],
+      "java": [
+        "MacDesktopTest",
+        "ScrollPacingTest",
+        "PenStateTest",
+        "MacKeyMapTest",
+        "ExternalTrackpadTest",
+        "GpuCacheKeyTest",
+        "TouchSlotsTest",
+        "RimTouchTest",
+        "TouchpadScrollTest",
+        "PhoneDisplayTest",
+        "KeyboardLeaseTest",
+        "PadFocusTest",
+        "PadMotionTest",
+        "ExternalTouchTest",
+        "MacKeyMapCharTest"
+      ]
+    }
+  }
+}

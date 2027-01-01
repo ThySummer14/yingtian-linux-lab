@@ -1,0 +1,26 @@
+--- a/tests/host/keventvnodetest.cpp
++++ b/tests/host/keventvnodetest.cpp
+@@ -194,6 +194,7 @@
+     ok &= check("opened for writing, not written", (close(reopen()), w.notes()), 0);
+     const int other = reopen();
+     ok &= check("written", (write(other, "x", 1), w.notes()), kChanged);
++    ok &= check("overwritten without extending", (pwrite(other, "y", 1, 0), w.notes()), NOTE_WRITE);
+     ok &= check("the writer closes", (close(other), w.notes()), 0);
+   }
+   {
+@@ -201,12 +202,12 @@
+     Watch w(kChanged | NOTE_ATTRIB | NOTE_LINK, true);
+     const std::string a = w.path + "/a", b = w.path + "/b";
+     const int fd = open(a.c_str(), O_CREAT | O_RDWR | O_CLOEXEC, 0644);
+-    ok &= check("folder: a file made in it", w.notes(), kChanged);
++    ok &= check("folder: a file made in it", w.notes(), NOTE_WRITE);
+     ok &= check("folder: that file written", (write(fd, "x", 1), w.notes()), 0);
+     ok &= check("folder: and closed", (close(fd), w.notes()), 0);
+     ok &= check("folder: chmod of the file", (chmod(a.c_str(), 0600), w.notes()), 0);
+-    ok &= check("folder: the file renamed", (rename(a.c_str(), b.c_str()), w.notes()), kChanged);
+-    ok &= check("folder: the file removed", (unlink(b.c_str()), w.notes()), kChanged);
++    ok &= check("folder: the file renamed", (rename(a.c_str(), b.c_str()), w.notes()), NOTE_WRITE);
++    ok &= check("folder: the file removed", (unlink(b.c_str()), w.notes()), NOTE_WRITE);
+     ok &= check("folder: its own chmod", (fchmod(w.fd, 0750), w.notes()), NOTE_ATTRIB);
+   }
+   return ok;

@@ -1,6 +1,6 @@
 # Yingtian Linux Lab
 
-[中文说明](README.zh-CN.md) · [Graphics and wake-up](docs/gpu-power.md) · [Follow-up fixes](docs/followup.md) · [Retail runbook](docs/retail-runbook.md) · [Rebuild the guests](docs/vm.md) · [Source notes](docs/references.md) · [Measurements](evidence/)
+[中文说明](README.zh-CN.md) · [iDroid lab](idroid/README.en.md) · [Graphics and wake-up](docs/gpu-power.md) · [Follow-up fixes](docs/followup.md) · [Retail runbook](docs/retail-runbook.md) · [Rebuild the guests](docs/vm.md) · [Source notes](docs/references.md) · [Measurements](evidence/)
 
 **Can a normal user tap a window yet lose three-finger gestures?** Yes, in this ARM64 guest. The compositor can send touch events to a window even when a separate gesture service cannot open the touch device. Here you can replay that distinction and test two proposed fixes.
 
@@ -21,6 +21,19 @@ python3 -m unittest discover -s tests
 - `replay.py` runs selected functions from two pinned gesture helpers with synthetic frames. Expect **16 dispatches, 16 no-action cases and 16 restart comparisons**. Only the patched helper discovers a read-only device.
 - `verify.py` checks the saved VM measurements, including two known failures. It does not boot a VM. The tests alter copies of the reports to make sure a missing control or a wrong result is caught.
 - [Run the VM experiments](docs/vm.md) to generate new evidence on a supported ARM64 host.
+
+## How does iDroid select a GPU driver?
+
+The [iDroid lab](idroid/README.en.md) compares the official release with TeslaZY’s tablet branch. On a fresh O3 configuration both try the system Vulkan driver first. The Java replay covers 2,880 scenarios per branch, including the cases where the tablet branch prefers the Reader display path. The emulators reached the device checks only. We have no retail tablet frame rates.
+
+```sh
+python3 -B idroid/verify.py
+python3 -B idroid/phase2/verify.py
+# Optional offline replay with JDK 21
+python3 -B idroid/phase2/replay_matrix.py
+```
+
+[Results and open failures](idroid/phase2/RESULTS.md) · [Reproduction guide](idroid/phase2/REPRODUCE.md) · [Source credits](idroid/phase2/vendor/README.md)
 
 ## Does a running window survive suspend?
 

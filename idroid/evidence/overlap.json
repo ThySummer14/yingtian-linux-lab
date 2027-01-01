@@ -1,0 +1,402 @@
+{
+  "base": {
+    "metal2vulkan": {
+      "crates/metal2vulkan-runtime/README.md": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan-runtime/src/device.rs": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan-runtime/src/texture.rs": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan/src/cache/mod.rs": {
+        "conflict_blocks": 1,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan/tests/api_signatures.tsv": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      }
+    },
+    "reims-vgpu": {
+      "crates/reims-vgpu-vulkan/src/rt_platform/device.rs": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "crates/reims-vgpu/src/graphics/decode/mod.rs": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/src/RgfxSerializer.cpp": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/src/RgfxSerializer.hpp": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/tests/resource_tests.mm": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/tests/serializer_tests.cpp": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      }
+    }
+  },
+  "tesla": {
+    "metal2vulkan": {
+      "crates/metal2vulkan-runtime/README.md": {
+        "conflict_blocks": 1,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan-runtime/src/device.rs": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan-runtime/src/texture.rs": {
+        "conflict_blocks": 3,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan/src/cache/mod.rs": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan/tests/api_signatures.tsv": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      }
+    },
+    "reims-vgpu": {
+      "crates/reims-vgpu-vulkan/src/rt_platform/device.rs": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "crates/reims-vgpu/src/graphics/decode/mod.rs": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/src/RgfxSerializer.cpp": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/src/RgfxSerializer.hpp": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/tests/resource_tests.mm": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/tests/serializer_tests.cpp": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      }
+    }
+  },
+  "pad": {
+    "metal2vulkan": {
+      "crates/metal2vulkan-runtime/README.md": {
+        "conflict_blocks": 1,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan-runtime/src/device.rs": {
+        "conflict_blocks": 2,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan-runtime/src/texture.rs": {
+        "conflict_blocks": 4,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan/src/cache/mod.rs": {
+        "conflict_blocks": 1,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan/tests/api_signatures.tsv": {
+        "conflict_blocks": 1,
+        "merged_text_differs_from_target": true
+      }
+    },
+    "reims-vgpu": {
+      "crates/reims-vgpu-vulkan/src/rt_platform/device.rs": {
+        "conflict_blocks": 1,
+        "merged_text_differs_from_target": true
+      },
+      "crates/reims-vgpu/src/graphics/decode/mod.rs": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/src/RgfxSerializer.cpp": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/src/RgfxSerializer.hpp": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/tests/resource_tests.mm": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/tests/serializer_tests.cpp": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      }
+    }
+  },
+  "ipad": {
+    "metal2vulkan": {
+      "crates/metal2vulkan-runtime/README.md": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan-runtime/src/device.rs": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan-runtime/src/texture.rs": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan/src/cache/mod.rs": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan/tests/api_signatures.tsv": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      }
+    },
+    "reims-vgpu": {
+      "crates/reims-vgpu-vulkan/src/rt_platform/device.rs": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "crates/reims-vgpu/src/graphics/decode/mod.rs": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/src/RgfxSerializer.cpp": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/src/RgfxSerializer.hpp": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/tests/resource_tests.mm": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/tests/serializer_tests.cpp": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      }
+    }
+  },
+  "v13": {
+    "metal2vulkan": {
+      "crates/metal2vulkan-runtime/README.md": {
+        "conflict_blocks": 1,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan-runtime/src/device.rs": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan-runtime/src/texture.rs": {
+        "conflict_blocks": 4,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan/src/cache/mod.rs": {
+        "conflict_blocks": 1,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan/tests/api_signatures.tsv": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      }
+    },
+    "reims-vgpu": {
+      "crates/reims-vgpu-vulkan/src/rt_platform/device.rs": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "crates/reims-vgpu/src/graphics/decode/mod.rs": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/src/RgfxSerializer.cpp": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/src/RgfxSerializer.hpp": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/tests/resource_tests.mm": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/tests/serializer_tests.cpp": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      }
+    }
+  },
+  "fold1511": {
+    "metal2vulkan": {
+      "crates/metal2vulkan-runtime/README.md": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan-runtime/src/device.rs": {
+        "conflict_blocks": 2,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan-runtime/src/texture.rs": {
+        "conflict_blocks": 3,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan/src/cache/mod.rs": {
+        "conflict_blocks": 1,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan/tests/api_signatures.tsv": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      }
+    },
+    "reims-vgpu": {
+      "crates/reims-vgpu-vulkan/src/rt_platform/device.rs": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "crates/reims-vgpu/src/graphics/decode/mod.rs": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/src/RgfxSerializer.cpp": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/src/RgfxSerializer.hpp": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/tests/resource_tests.mm": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/tests/serializer_tests.cpp": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      }
+    }
+  },
+  "fold1536": {
+    "metal2vulkan": {
+      "crates/metal2vulkan-runtime/README.md": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan-runtime/src/device.rs": {
+        "conflict_blocks": 2,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan-runtime/src/texture.rs": {
+        "conflict_blocks": 3,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan/src/cache/mod.rs": {
+        "conflict_blocks": 1,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan/tests/api_signatures.tsv": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      }
+    },
+    "reims-vgpu": {
+      "crates/reims-vgpu-vulkan/src/rt_platform/device.rs": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "crates/reims-vgpu/src/graphics/decode/mod.rs": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/src/RgfxSerializer.cpp": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/src/RgfxSerializer.hpp": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/tests/resource_tests.mm": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/tests/serializer_tests.cpp": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      }
+    }
+  },
+  "t15": {
+    "metal2vulkan": {
+      "crates/metal2vulkan-runtime/README.md": {
+        "conflict_blocks": 1,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan-runtime/src/device.rs": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan-runtime/src/texture.rs": {
+        "conflict_blocks": 3,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan/src/cache/mod.rs": {
+        "conflict_blocks": 1,
+        "merged_text_differs_from_target": true
+      },
+      "crates/metal2vulkan/tests/api_signatures.tsv": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      }
+    },
+    "reims-vgpu": {
+      "crates/reims-vgpu-vulkan/src/rt_platform/device.rs": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "crates/reims-vgpu/src/graphics/decode/mod.rs": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/src/RgfxSerializer.cpp": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/src/RgfxSerializer.hpp": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/tests/resource_tests.mm": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      },
+      "guest/bundle/tests/serializer_tests.cpp": {
+        "conflict_blocks": 0,
+        "merged_text_differs_from_target": true
+      }
+    }
+  }
+}

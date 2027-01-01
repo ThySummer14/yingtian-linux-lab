@@ -1,0 +1,383 @@
+{
+  "results": {
+    "6ed0a5fd6790b5f13a55c9163abd93688d28bf99": {
+      "tags": [
+        "o3-1507",
+        "o3-1508",
+        "o3-1509"
+      ],
+      "replay": {
+        "locked": "2d78d33a4aeacb7a25ba39c3d42dea265a008d6a",
+        "series_length": 88,
+        "applied_indices": [
+          30,
+          50,
+          51,
+          71,
+          74,
+          75,
+          77
+        ],
+        "rule_before": false,
+        "transitions": [],
+        "rule_after": false,
+        "separate_bgra_load": false,
+        "related_rust_tests_present": [],
+        "final_rule_file_blob": "573879e064d886b8f417e06be81030044ec96aea",
+        "final_test_file_blob": "d28dd744ab2862c3041ba44e01e9eb0be2ef9369"
+      }
+    },
+    "3075a81dbe3c99b66887af41c780c8c7d09a6e2d": {
+      "tags": [
+        "o3-1510"
+      ],
+      "replay": {
+        "locked": "2d78d33a4aeacb7a25ba39c3d42dea265a008d6a",
+        "series_length": 88,
+        "applied_indices": [
+          30,
+          50,
+          51,
+          71,
+          74,
+          75,
+          77
+        ],
+        "rule_before": false,
+        "transitions": [],
+        "rule_after": false,
+        "separate_bgra_load": false,
+        "related_rust_tests_present": [],
+        "final_rule_file_blob": "573879e064d886b8f417e06be81030044ec96aea",
+        "final_test_file_blob": "d28dd744ab2862c3041ba44e01e9eb0be2ef9369"
+      }
+    },
+    "4efdcd7aa607235253c43b2b53df1bfe5d84740b": {
+      "tags": [
+        "o3-1511",
+        "o3-1512"
+      ],
+      "replay": {
+        "locked": "2d78d33a4aeacb7a25ba39c3d42dea265a008d6a",
+        "series_length": 91,
+        "applied_indices": [
+          30,
+          50,
+          51,
+          71,
+          74,
+          75,
+          77,
+          80
+        ],
+        "rule_before": false,
+        "transitions": [],
+        "rule_after": false,
+        "separate_bgra_load": false,
+        "related_rust_tests_present": [],
+        "final_rule_file_blob": "a95988813347770ee3deb8118086972726afdb07",
+        "final_test_file_blob": "8c3123da0288bb68b91c161e6a31f84cf21dfa1d"
+      }
+    },
+    "907cc9884e555e82d6a150a21d2ee0f68d898c8f": {
+      "tags": [
+        "o3-1513"
+      ],
+      "replay": {
+        "locked": "2d78d33a4aeacb7a25ba39c3d42dea265a008d6a",
+        "series_length": 99,
+        "applied_indices": [
+          30,
+          50,
+          51,
+          71,
+          74,
+          75,
+          77,
+          80,
+          83,
+          85
+        ],
+        "rule_before": false,
+        "transitions": [
+          {
+            "at": 83,
+            "file": "Runtime-avoid-optimal-color-compression-on-one-Mali-.patch",
+            "enabled": true
+          }
+        ],
+        "rule_after": true,
+        "separate_bgra_load": false,
+        "related_rust_tests_present": [
+          "mali_r56p0_compression_matches_the_tested_build"
+        ],
+        "final_rule_file_blob": "097eb1dfe8efef539b33df7924cf73e31085618f",
+        "final_test_file_blob": "7ac4cc1effb095d66d0b3fe1852fe8baf4c23c91"
+      }
+    },
+    "9eb859f1bfc2c6e44f24e21fd7326721724f5c50": {
+      "tags": [
+        "o3-1514",
+        "o3-1515",
+        "o3-1516",
+        "o3-1517",
+        "o3-1518",
+        "o3-1519",
+        "o3-1520",
+        "o3-1521",
+        "o3-1522",
+        "o3-1523",
+        "o3-1524",
+        "o3-1525",
+        "o3-1526",
+        "o3-1527",
+        "o3-1528",
+        "o3-1529"
+      ],
+      "replay": {
+        "locked": "2d78d33a4aeacb7a25ba39c3d42dea265a008d6a",
+        "series_length": 100,
+        "applied_indices": [
+          30,
+          50,
+          51,
+          71,
+          74,
+          75,
+          77,
+          80,
+          83,
+          85,
+          100
+        ],
+        "rule_before": false,
+        "transitions": [
+          {
+            "at": 83,
+            "file": "Runtime-avoid-optimal-color-compression-on-one-Mali-.patch",
+            "enabled": true
+          },
+          {
+            "at": 100,
+            "file": "Runtime-test-default-AFBC-on-XRing-O3-r56p0.patch",
+            "enabled": false
+          }
+        ],
+        "rule_after": false,
+        "separate_bgra_load": false,
+        "related_rust_tests_present": [
+          "mali_r56p0_xring_o3_keeps_default_compression"
+        ],
+        "final_rule_file_blob": "78bd20b44f80c186cd9e1b7b15ea15363bfb48e0",
+        "final_test_file_blob": "7bdede996705bc93e317573dfaea1fe34bbd6811"
+      }
+    },
+    "04c7b79e8e400973a59e4916e0febb6fdfa39fe5": {
+      "tags": [
+        "o3-1530"
+      ],
+      "replay": {
+        "locked": "2d78d33a4aeacb7a25ba39c3d42dea265a008d6a",
+        "series_length": 109,
+        "applied_indices": [
+          30,
+          50,
+          51,
+          71,
+          74,
+          75,
+          77,
+          80,
+          83,
+          85,
+          100,
+          103
+        ],
+        "rule_before": false,
+        "transitions": [
+          {
+            "at": 83,
+            "file": "Runtime-avoid-optimal-color-compression-on-one-Mali-.patch",
+            "enabled": true
+          },
+          {
+            "at": 100,
+            "file": "Runtime-test-default-AFBC-on-XRing-O3-r56p0.patch",
+            "enabled": false
+          }
+        ],
+        "rule_after": false,
+        "separate_bgra_load": false,
+        "related_rust_tests_present": [
+          "mali_r56p0_xring_o3_keeps_default_compression"
+        ],
+        "final_rule_file_blob": "cda2f442f8ab8bbe0dd8ba2aeb050c4ec5eae9a5",
+        "final_test_file_blob": "3796645564c4e0a9ebc1db5d5b711cc035612471"
+      }
+    },
+    "6257c1edfd3adc9b55481bccc39c2767be50541f": {
+      "tags": [
+        "o3-1531"
+      ],
+      "replay": {
+        "locked": "2d78d33a4aeacb7a25ba39c3d42dea265a008d6a",
+        "series_length": 114,
+        "applied_indices": [
+          30,
+          50,
+          51,
+          71,
+          74,
+          75,
+          77,
+          80,
+          83,
+          85,
+          100,
+          103
+        ],
+        "rule_before": false,
+        "transitions": [
+          {
+            "at": 83,
+            "file": "Runtime-avoid-optimal-color-compression-on-one-Mali-.patch",
+            "enabled": true
+          },
+          {
+            "at": 100,
+            "file": "Runtime-test-default-AFBC-on-XRing-O3-r56p0.patch",
+            "enabled": false
+          }
+        ],
+        "rule_after": false,
+        "separate_bgra_load": false,
+        "related_rust_tests_present": [
+          "mali_r56p0_xring_o3_keeps_default_compression"
+        ],
+        "final_rule_file_blob": "cda2f442f8ab8bbe0dd8ba2aeb050c4ec5eae9a5",
+        "final_test_file_blob": "3796645564c4e0a9ebc1db5d5b711cc035612471"
+      }
+    },
+    "4a7d965e6fcc933ebb7124750de22551725def90": {
+      "tags": [
+        "o3-1532",
+        "o3-1533",
+        "o3-1534",
+        "o3-1535"
+      ],
+      "replay": {
+        "locked": "2d78d33a4aeacb7a25ba39c3d42dea265a008d6a",
+        "series_length": 115,
+        "applied_indices": [
+          30,
+          50,
+          51,
+          71,
+          74,
+          75,
+          77,
+          80,
+          83,
+          85,
+          100,
+          103
+        ],
+        "rule_before": false,
+        "transitions": [
+          {
+            "at": 83,
+            "file": "Runtime-avoid-optimal-color-compression-on-one-Mali-.patch",
+            "enabled": true
+          },
+          {
+            "at": 100,
+            "file": "Runtime-test-default-AFBC-on-XRing-O3-r56p0.patch",
+            "enabled": false
+          }
+        ],
+        "rule_after": false,
+        "separate_bgra_load": false,
+        "related_rust_tests_present": [
+          "mali_r56p0_xring_o3_keeps_default_compression"
+        ],
+        "final_rule_file_blob": "cda2f442f8ab8bbe0dd8ba2aeb050c4ec5eae9a5",
+        "final_test_file_blob": "3796645564c4e0a9ebc1db5d5b711cc035612471"
+      }
+    },
+    "db4fecac3b36ba2e8aebd0d6f953c92030c7692b": {
+      "tags": [
+        "o3-1536"
+      ],
+      "replay": {
+        "locked": "2d78d33a4aeacb7a25ba39c3d42dea265a008d6a",
+        "series_length": 117,
+        "applied_indices": [
+          30,
+          50,
+          51,
+          71,
+          74,
+          75,
+          77,
+          80,
+          83,
+          85,
+          100,
+          103
+        ],
+        "rule_before": false,
+        "transitions": [
+          {
+            "at": 83,
+            "file": "Runtime-avoid-optimal-color-compression-on-one-Mali-.patch",
+            "enabled": true
+          },
+          {
+            "at": 100,
+            "file": "Runtime-test-default-AFBC-on-XRing-O3-r56p0.patch",
+            "enabled": false
+          }
+        ],
+        "rule_after": false,
+        "separate_bgra_load": false,
+        "related_rust_tests_present": [
+          "mali_r56p0_xring_o3_keeps_default_compression"
+        ],
+        "final_rule_file_blob": "cda2f442f8ab8bbe0dd8ba2aeb050c4ec5eae9a5",
+        "final_test_file_blob": "3796645564c4e0a9ebc1db5d5b711cc035612471"
+      }
+    }
+  },
+  "rule_after": {
+    "o3-1507": false,
+    "o3-1508": false,
+    "o3-1509": false,
+    "o3-1510": false,
+    "o3-1511": false,
+    "o3-1512": false,
+    "o3-1513": true,
+    "o3-1514": false,
+    "o3-1515": false,
+    "o3-1516": false,
+    "o3-1517": false,
+    "o3-1518": false,
+    "o3-1519": false,
+    "o3-1520": false,
+    "o3-1521": false,
+    "o3-1522": false,
+    "o3-1523": false,
+    "o3-1524": false,
+    "o3-1525": false,
+    "o3-1526": false,
+    "o3-1527": false,
+    "o3-1528": false,
+    "o3-1529": false,
+    "o3-1530": false,
+    "o3-1531": false,
+    "o3-1532": false,
+    "o3-1533": false,
+    "o3-1534": false,
+    "o3-1535": false,
+    "o3-1536": false
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "names": [
+    "pipeline::compile::tests::the_interface_states_the_textures_read_at_the_fragments_own_pixel",
+    "tests::engine_fragment::own_pixel_reads_take_their_colours_input_where_the_word_says_so",
+    "tests::golden_hashes::golden_hashes_match_the_table"
+  ],
+  "runs": {
+    "0": {
+      "through": "pristine",
+      "test": {
+        "exit": 0,
+        "complete": true,
+        "count": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 3119,
+        "failed_names": [],
+        "tob_mismatches": 0
+      }
+    },
+    "12": {
+      "through": "shaderOutputViewportIndex-leaves-the-floor-PowerVR-s.patch",
+      "test": {
+        "exit": 0,
+        "complete": true,
+        "count": 2,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 3123,
+        "failed_names": [],
+        "tob_mismatches": 0
+      }
+    },
+    "13": {
+      "through": "Guard-unowned-texture-descriptors-when-the-device-la.patch",
+      "test": {
+        "exit": 0,
+        "complete": true,
+        "count": 2,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 3125,
+        "failed_names": [],
+        "tob_mismatches": 0
+      }
+    },
+    "49": {
+      "through": "PencilKit-split-instanced-and-TRIANGLE_STRIP-framebu.patch",
+      "test": {
+        "exit": 0,
+        "complete": true,
+        "count": 2,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 3127,
+        "failed_names": [],
+        "tob_mismatches": 0
+      }
+    },
+    "52": {
+      "through": "A-colour-read-in-place-and-not-returned-is-stored-as.patch",
+      "test": {
+        "exit": 0,
+        "complete": true,
+        "count": 2,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 3129,
+        "failed_names": [],
+        "tob_mismatches": 0
+      }
+    },
+    "53": {
+      "through": "Prefer-ordered-input-attachments-over-bare-feedback-.patch",
+      "test": {
+        "exit": 0,
+        "complete": true,
+        "count": 2,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 3129,
+        "failed_names": [],
+        "tob_mismatches": 0
+      }
+    },
+    "54": {
+      "through": "Preserve-feedback-loop-fallback-alongside-ordered-in.patch",
+      "test": {
+        "exit": 0,
+        "complete": true,
+        "count": 2,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 3130,
+        "failed_names": [],
+        "tob_mismatches": 0
+      }
+    },
+    "108": {
+      "through": "Refresh-shader-API-and-runtime-records-for-the-rebas.patch",
+      "test": {
+        "exit": 0,
+        "complete": true,
+        "count": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 3135,
+        "failed_names": [],
+        "tob_mismatches": 0
+      }
+    },
+    "115": {
+      "through": "Runtime-disable-bufferDeviceAddressCaptureReplay-on-.patch",
+      "test": {
+        "exit": 0,
+        "complete": true,
+        "count": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 3135,
+        "failed_names": [],
+        "tob_mismatches": 0
+      }
+    },
+    "116": {
+      "through": "Track-sampled-and-second-plane-fetch-tail-slots-in-t.patch",
+      "test": {
+        "exit": 100,
+        "complete": true,
+        "count": 3,
+        "passed": 0,
+        "failed": 3,
+        "skipped": 3135,
+        "failed_names": [
+          "pipeline::compile::tests::the_interface_states_the_textures_read_at_the_fragments_own_pixel",
+          "tests::engine_fragment::own_pixel_reads_take_their_colours_input_where_the_word_says_so",
+          "tests::golden_hashes::golden_hashes_match_the_table"
+        ],
+        "tob_mismatches": 2,
+        "golden_delta": 2723,
+        "output_version": 2729,
+        "table_version": 2728
+      }
+    },
+    "121": {
+      "through": "Runtime-choose-the-zero-source-memory-type-from-its-.patch",
+      "test": {
+        "exit": 100,
+        "complete": true,
+        "count": 3,
+        "passed": 0,
+        "failed": 3,
+        "skipped": 3135,
+        "failed_names": [
+          "pipeline::compile::tests::the_interface_states_the_textures_read_at_the_fragments_own_pixel",
+          "tests::engine_fragment::own_pixel_reads_take_their_colours_input_where_the_word_says_so",
+          "tests::golden_hashes::golden_hashes_match_the_table"
+        ],
+        "tob_mismatches": 2,
+        "golden_delta": 2723,
+        "output_version": 2729,
+        "table_version": 2728
+      }
+    },
+    "122": {
+      "through": "Skip-occupancy-checks-for-border-safe-plain-2D-float.patch",
+      "test": {
+        "exit": 100,
+        "complete": true,
+        "count": 3,
+        "passed": 0,
+        "failed": 3,
+        "skipped": 3136,
+        "failed_names": [
+          "pipeline::compile::tests::the_interface_states_the_textures_read_at_the_fragments_own_pixel",
+          "tests::engine_fragment::own_pixel_reads_take_their_colours_input_where_the_word_says_so",
+          "tests::golden_hashes::golden_hashes_match_the_table"
+        ],
+        "tob_mismatches": 2,
+        "golden_delta": 2723,
+        "output_version": 2730,
+        "table_version": 2728
+      }
+    },
+    "128": {
+      "through": "Runtime-import-Android-dma-heap-for-Shared-pool.patch",
+      "test": {
+        "exit": 100,
+        "complete": true,
+        "count": 3,
+        "passed": 0,
+        "failed": 3,
+        "skipped": 3136,
+        "failed_names": [
+          "pipeline::compile::tests::the_interface_states_the_textures_read_at_the_fragments_own_pixel",
+          "tests::engine_fragment::own_pixel_reads_take_their_colours_input_where_the_word_says_so",
+          "tests::golden_hashes::golden_hashes_match_the_table"
+        ],
+        "tob_mismatches": 2,
+        "golden_delta": 2723,
+        "output_version": 2730,
+        "table_version": 2728
+      }
+    }
+  }
+}

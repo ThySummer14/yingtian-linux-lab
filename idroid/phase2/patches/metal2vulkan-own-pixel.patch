@@ -1,0 +1,167 @@
+--- a/crates/metal2vulkan/src/spirv/requirements/own_pixel.rs
++++ b/crates/metal2vulkan/src/spirv/requirements/own_pixel.rs
+@@ -60,8 +60,10 @@
+ //! an extract of its low word or of its word (the high word, which reads no texel) or, as loaded,
+ //! to that fold, and the low word only to an access chain's first index into such an array or to an
+ //! equality test (the slot's nil test), which reads no texel. The bounds comparison and a
+-//! select used solely for occupancy indexing and bit tests also read no texture. Any other use (a store, a copy,
+-//! arithmetic, a phi, another select, a call) leaves the slot out, as does a slot whose ID the
++//! select used solely for occupancy indexing and bit tests also read no texture. The sampled and
++//! second-plane tails subtract the main array's length and select the tail or main index. Both
++//! the subtraction and the selected indices must stay in the guard. Any other use (a store, a
++//! copy, unrelated arithmetic, a phi, another select, a call) leaves the slot out, as does a slot whose ID the
+ //! stage reads from its parameter block in place of its push block (`PushLoc::ArgumentTable`), or
+ //! whose levels a run of the array holds (`PushField::TextureLevelBase`, a storage slot read at its
+ //! levels), since those reads reach the array by no binding the analysis follows.
+@@ -322,8 +324,24 @@
+                                 b,
+                                 ..
+                             } if *a == v => {
++                                const PLANE_END: u64 =
++                                    65_536 + crate::pipeline::OCCUPANCY_PLANE_FETCH_BITS as u64;
++                                const SAMPLED_END: u64 =
++                                    131_072 + crate::pipeline::OCCUPANCY_SAMPLED_FETCH_BITS as u64;
+                                 matches!(m.value(*b)?.origin, ValueOrigin::Const(c)
+-                                    if m.consts().scalar_bits(c).is_some_and(|bits| matches!(bits.0, 65_536 | 131_072)))
++                                    if m.consts().scalar_bits(c).is_some_and(|bits|
++                                        matches!(bits.0, 65_536 | 131_072 | PLANE_END | SAMPLED_END)))
++                            }
++                            Inst::Binary {
++                                op: BinOp::ISub,
++                                a,
++                                b,
++                                ..
++                            } if *a == v => {
++                                matches!(m.value(*b)?.origin, ValueOrigin::Const(c)
++                                    if m.consts().scalar_bits(c).is_some_and(|bits|
++                                        matches!(bits.0, 65_536 | 131_072)))
++                                    && n.result.is_some_and(|r| other_uses.get(r.index()) == Some(&0))
+                             }
+                             Inst::Select { .. } => n
+                                 .result
+@@ -417,6 +435,15 @@
+                     ..
+                 } => {
+                     n.inst.for_each_value(|v| discount(&mut uses, v));
++                }
++                // occupancy_live selects between the rebased tail index and the
++                // bounds-checked main index. Only follow the data arms, and only
++                // when every use of the result has already been accounted for.
++                Inst::Select { t, f, .. }
++                    if n.result.is_some_and(|r| uses.get(r.index()) == Some(&0)) =>
++                {
++                    discount(&mut uses, *t);
++                    discount(&mut uses, *f);
+                 }
+                 Inst::Binary {
+                     op: BinOp::IAdd | BinOp::ShiftRightLogical | BinOp::BitwiseAnd,
+--- a/crates/metal2vulkan/src/spirv/requirements/own_pixel/tests.rs
++++ b/crates/metal2vulkan/src/spirv/requirements/own_pixel/tests.rs
+@@ -175,6 +175,15 @@
+     NextElement,
+     /// A bounded element used for both metadata and a different image access.
+     EscapedGuard,
++    /// A sampled or second-plane fetch tail used only for occupancy lookup.
++    TailGuard,
++    PlaneTailGuard,
++    /// A second consumer of each intermediate, or unexpected guard arithmetic.
++    EscapeTailSelect,
++    EscapeTailOffset,
++    EscapeTailMain,
++    WrongTailCap,
++    WrongTailBase,
+     /// Its low word loaded through an access chain into its member's words, which indexes the
+     /// array for the fetch.
+     Within,
+@@ -260,7 +269,18 @@
+             images,
+         )
+         .expect("array");
+-    let occupancy = (how == Identity::EscapedGuard).then(|| {
++    let has_guard = matches!(
++        how,
++        Identity::EscapedGuard
++        | Identity::TailGuard
++        | Identity::PlaneTailGuard
++        | Identity::EscapeTailSelect
++        | Identity::EscapeTailOffset
++        | Identity::EscapeTailMain
++        | Identity::WrongTailCap
++        | Identity::WrongTailBase
++    );
++    let occupancy = has_guard.then(|| {
+         crate::memory::views::declare_at(
+             &mut b,
+             ResourceSlot {
+@@ -344,6 +364,13 @@
+         | Identity::Stored
+         | Identity::NextElement
+         | Identity::EscapedGuard
++        | Identity::TailGuard
++        | Identity::PlaneTailGuard
++        | Identity::EscapeTailSelect
++        | Identity::EscapeTailOffset
++        | Identity::EscapeTailMain
++        | Identity::WrongTailCap
++        | Identity::WrongTailBase
+         | Identity::Within => id0,
+     };
+     let mut low0 = low_word(&mut f, id0);
+@@ -387,6 +414,43 @@
+         | Identity::Phi
+         | Identity::TailInCoordinate => {}
+         Identity::Stored => f.store(private, id0, MemAccess::default()).expect("store"),
++        Identity::TailGuard
++        | Identity::PlaneTailGuard
++        | Identity::EscapeTailSelect
++        | Identity::EscapeTailOffset
++        | Identity::EscapeTailMain
++        | Identity::WrongTailCap
++        | Identity::WrongTailBase => {
++            let (bound, end) = match how {
++                Identity::PlaneTailGuard => (65_536, 65_792),
++                Identity::WrongTailCap => (131_072, 135_167),
++                _ => (131_072, 135_168),
++            };
++            let cap = scalar(&mut f, u32_, end);
++            let bound = scalar(&mut f, u32_, bound);
++            let base = if how == Identity::WrongTailBase { one } else { bound };
++            let live = f.binary(BinOp::ULessThan, low0, cap).expect("in bounds");
++            let main = f.binary(BinOp::ULessThan, low0, bound).expect("main");
++            let outside = f.unary(crate::spirv::ir::UnOp::LogicalNot, main).expect("tail");
++            let tail = f.binary(BinOp::LogicalAnd, live, outside).expect("in tail");
++            let delta = f.binary(BinOp::ISub, low0, base).expect("offset");
++            let safe = f.select(live, low0, zero).expect("main index");
++            let index = f.select(tail, delta, safe).expect("guarded index");
++            let five = scalar(&mut f, u32_, 5);
++            let word = f.binary(BinOp::ShiftRightLogical, index, five).expect("word");
++            crate::memory::views::read_word(&mut f, occupancy.expect("occupancy"), word)
++                .expect("read");
++            let escaped = match how {
++                Identity::EscapeTailSelect => Some(index),
++                Identity::EscapeTailOffset => Some(delta),
++                Identity::EscapeTailMain => Some(safe),
++                _ => None,
++            };
++            if let Some(index) = escaped {
++                let image = element(&mut f, index);
++                f.fetch(image, coord, &ops).expect("other fetch");
++            }
++        }
+         Identity::EscapedGuard => {
+             let cap = scalar(&mut f, u32_, 131_072);
+             let bounded = f.binary(BinOp::ULessThan, low0, cap).expect("in bounds");
+@@ -441,6 +505,13 @@
+         (Identity::Stored, &[][..], &[1][..]),
+         (Identity::NextElement, &[][..], &[1][..]),
+         (Identity::EscapedGuard, &[][..], &[1][..]),
++        (Identity::TailGuard, &[][..], &[0, 1][..]),
++        (Identity::PlaneTailGuard, &[][..], &[0, 1][..]),
++        (Identity::EscapeTailSelect, &[][..], &[1][..]),
++        (Identity::EscapeTailOffset, &[][..], &[1][..]),
++        (Identity::EscapeTailMain, &[][..], &[1][..]),
++        (Identity::WrongTailCap, &[][..], &[1][..]),
++        (Identity::WrongTailBase, &[][..], &[1][..]),
+         (Identity::Within, &[][..], &[1][..]),
+         (Identity::Folded, &[][..], &[0, 1][..]),
+         (Identity::FoldedSwapped, &[][..], &[0, 1][..]),

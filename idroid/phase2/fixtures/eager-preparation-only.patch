@@ -1,0 +1,18 @@
+--- a/crates/metal2vulkan-runtime/src/render.rs
++++ b/crates/metal2vulkan-runtime/src/render.rs
+@@ -2910,12 +2910,9 @@
+         | (u32::from(translated.writes_memory) << 3)
+         | (u32::from(pipeline.graphics.tessellation.is_some()) << 4)
+         | (u32::from(!pipeline.vertex_input.pulled.is_empty()) << 5);
+-    static ENABLED: std::sync::LazyLock<bool> = std::sync::LazyLock::new(|| {
+-        std::env::var("IDROID_MODE8_GEOMETRY").as_deref() == Ok("1")
+-    });
+-    let geometry = if !*ENABLED {
+-        Err([1, 0, 0])
+-    } else if gates != 0 {
++    // Lab-only cost tradeoff: prepare every eligible plan. The decoder
++    // remains responsible for deciding whether to request geometry.
++    let geometry = if gates != 0 {
+         Err([1, gates, 0])
+     } else if let Some(vertex) = pipeline
+         .stages

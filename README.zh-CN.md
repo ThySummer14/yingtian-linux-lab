@@ -1,6 +1,6 @@
 # 小米平板 9 Pro Max 的 Linux 复现实验
 
-[English](README.md) · [图形和休眠唤醒](docs/gpu-power.zh-CN.md) · [后续补丁对照](docs/followup.zh-CN.md) · [真机验收手册](docs/retail-runbook.zh-CN.md) · [虚拟机复现步骤](docs/vm.md) · [开源项目对照](docs/references.md) · [实验数据](evidence/)
+[English](README.md) · [iDroid 与 GPU](idroid/phase2/README.md) · [图形和休眠唤醒](docs/gpu-power.zh-CN.md) · [后续补丁对照](docs/followup.zh-CN.md) · [真机验收手册](docs/retail-runbook.zh-CN.md) · [虚拟机复现步骤](docs/vm.md) · [开源项目对照](docs/references.md) · [实验数据](evidence/)
 
 **为什么手指能点开窗口，三指滑动却没反应？** 我们在 ARM64 虚拟机里复现了这种情况。桌面可以把点按传给窗口。Omarchy 的独立手势程序还要自己打开触屏设备，普通账号可能没有这项权限。
 
@@ -23,6 +23,19 @@ python3 -m unittest discover -s tests
 - 第三个程序故意改错数据，检查验证器能否抓到遗漏。例如，把设备刷新后的成绩冒充刚安装时的成绩，验证器应当拒绝。
 
 想从头编译和启动虚拟机，请看[完整步骤](docs/vm.md)。这需要支持硬件虚拟化的 ARM64 电脑。
+
+## 用 iDroid 需要自己配 GPU 驱动吗？
+
+**先留在「自动」。** 在模拟的 O3 首次使用条件下，官方版和 TeslaZY 平板分支都先试系统 Vulkan 驱动。我们对两版分别运行了 2,880 组 Java 测试，平板版在部分 macOS 场景下会优先用 Reader 送出画面。模拟器里的官方应用只走到设备检查，没有测零售平板的桌面帧率。
+
+```sh
+python3 -B idroid/verify.py
+python3 -B idroid/phase2/verify.py
+# 可选，使用 JDK 21 离线重算
+python3 -B idroid/phase2/replay_matrix.py
+```
+
+[驱动选择与交互指南](idroid/phase2/README.md) · [8 个版本筛查](idroid/README.md) · [实测与已知失败](idroid/phase2/RESULTS.md) · [复现实验](idroid/phase2/REPRODUCE.md)
 
 ## 休眠后，同一个窗口还能显示和点按吗？
 

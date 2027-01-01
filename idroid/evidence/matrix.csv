@@ -1,0 +1,9 @@
+﻿name,key,revision,repo,mac,ipad,android_auto,native_geometry,native_2x,exact_afbc_rule,auto_reader,linear_preference,direct_conflicts,three_way_conflicts,java_classes,python_tests,source
+iDroid v0.15.1,base,666fa2a1caaedbe0404ad2f207abed73b1f880b3,tiann/iDroid,27.2.1,27.2.1,2560x1706,,,True,False,True,2,1,12,12,https://github.com/tiann/iDroid/tree/666fa2a1caaedbe0404ad2f207abed73b1f880b3
+TeslaZY O3 v0.15.1,t15,31e3dabffc3c66d01e780ddb2f755d787cf554b0,TeslaZY/iDroid,27.2.1,27.2.1,2560x1706,3408x2272,1704x1136,True,True,True,4,3,15,12,https://github.com/TeslaZY/iDroid/tree/31e3dabffc3c66d01e780ddb2f755d787cf554b0
+TeslaZY O3 v0.14.0,tesla,595a6b50062eaae84825f508bcba97b9d4be811c,TeslaZY/iDroid,27.2.1,27.2.1,2560x1706,3408x2272,1704x1136,True,True,True,3,2,13,12,https://github.com/TeslaZY/iDroid/tree/595a6b50062eaae84825f508bcba97b9d4be811c
+TeslaZY O3 v0.13.0,v13,a3b4ed7d4594cd256a052f1613b988fa22d11755,TeslaZY/iDroid,27.2.1,27.2.1,2560x1706,3408x2272,1704x1136,True,True,True,5,3,12,11,https://github.com/TeslaZY/iDroid/tree/a3b4ed7d4594cd256a052f1613b988fa22d11755
+iDroid O3 1511,fold1511,8e9f3ee500a0a0cebdba90e7eb97e29deb75b125,zygame/iDroid_o3,27.2.1,27.2.1,2560x1706,,,False,False,False,4,3,10,11,https://github.com/zygame/iDroid_o3/tree/8e9f3ee500a0a0cebdba90e7eb97e29deb75b125
+Foldora O3 1536,fold1536,157f153bc2d954e9d4f2ac7f9baeada8d9cc1bcf,zygame/iDroid_o3,27.2.1,27.2.1,2560x1706,,,False,False,True,5,3,12,11,https://github.com/zygame/iDroid_o3/tree/157f153bc2d954e9d4f2ac7f9baeada8d9cc1bcf
+PR #5409,ipad,fe8aa808880ce4274829775bb6dc4c1706758d42,yk5fp2w9bf-commits/iDroid,27.2.1,27.2.1,2560x1706,,,True,False,True,0,0,10,12,https://github.com/yk5fp2w9bf-commits/iDroid/tree/fe8aa808880ce4274829775bb6dc4c1706758d42
+PadDesk 38,pad,f8c6eb45932aeb63636f97bbbc65da99e6f77c78,stephenwzl/PadDesk,27.3,27.2.1,2560x1706,,,False,False,False,6,6,7,11,https://github.com/stephenwzl/PadDesk/tree/f8c6eb45932aeb63636f97bbbc65da99e6f77c78

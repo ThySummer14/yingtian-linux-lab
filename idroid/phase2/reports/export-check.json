@@ -1,0 +1,195 @@
+{
+  "platform": {
+    "abi": "arm64-v8a",
+    "api": "37.2",
+    "page_bytes": 4096,
+    "variant": "userdebug",
+    "renderer": "host",
+    "ram_mib": 8192,
+    "memtotal_kib": 8123256
+  },
+  "source": "70450952af10d33b318b9e22bfb71b3aa67a6378235a6089bab0df44dbc9384d",
+  "probes": 4,
+  "archives": {
+    "base": {
+      "MAC-active": {
+        "device.txt": {
+          "preference": "AUTO",
+          "state": "matches",
+          "driver": "system",
+          "mode": null
+        },
+        "gpu-probe.log": {
+          "status": "ready",
+          "advice": "图形服务至少有一次进入监听。还要看桌面能否出图、颜色是否正常、切换应用后是否稳定。",
+          "listening_seen": true,
+          "loss_seen": false,
+          "below_floor_seen": false,
+          "no_device_seen": false,
+          "missing_hints": [],
+          "display_preferences": [],
+          "delivery_seen": [],
+          "exported_summary": null,
+          "cache": null,
+          "cache_supplied": false
+        }
+      },
+      "MAC-updated": {
+        "device.txt": {
+          "preference": "AUTO",
+          "state": "stale",
+          "driver": "system",
+          "mode": null
+        },
+        "gpu-probe.log": {
+          "status": "ready",
+          "advice": "图形服务至少有一次进入监听。还要看桌面能否出图、颜色是否正常、切换应用后是否稳定。",
+          "listening_seen": true,
+          "loss_seen": false,
+          "below_floor_seen": false,
+          "no_device_seen": false,
+          "missing_hints": [],
+          "display_preferences": [],
+          "delivery_seen": [],
+          "exported_summary": null,
+          "cache": null,
+          "cache_supplied": false
+        }
+      },
+      "PAD-active": {
+        "device.txt": {
+          "preference": "AUTO",
+          "state": "matches",
+          "driver": "system",
+          "mode": null
+        },
+        "gpu-probe.log": {
+          "status": "ready",
+          "advice": "图形服务至少有一次进入监听。还要看桌面能否出图、颜色是否正常、切换应用后是否稳定。",
+          "listening_seen": true,
+          "loss_seen": false,
+          "below_floor_seen": false,
+          "no_device_seen": false,
+          "missing_hints": [],
+          "display_preferences": [],
+          "delivery_seen": [],
+          "exported_summary": null,
+          "cache": null,
+          "cache_supplied": false
+        }
+      },
+      "PAD-updated": {
+        "device.txt": {
+          "preference": "AUTO",
+          "state": "stale",
+          "driver": "system",
+          "mode": null
+        },
+        "gpu-probe.log": {
+          "status": "ready",
+          "advice": "图形服务至少有一次进入监听。还要看桌面能否出图、颜色是否正常、切换应用后是否稳定。",
+          "listening_seen": true,
+          "loss_seen": false,
+          "below_floor_seen": false,
+          "no_device_seen": false,
+          "missing_hints": [],
+          "display_preferences": [],
+          "delivery_seen": [],
+          "exported_summary": null,
+          "cache": null,
+          "cache_supplied": false
+        }
+      }
+    },
+    "t15": {
+      "MAC-active": {
+        "device.txt": {
+          "preference": "AUTO",
+          "state": "matches",
+          "driver": "system",
+          "mode": null
+        },
+        "gpu-probe.log": {
+          "status": "ready",
+          "advice": "图形服务至少有一次进入监听。还要看桌面能否出图、颜色是否正常、切换应用后是否稳定。",
+          "listening_seen": true,
+          "loss_seen": false,
+          "below_floor_seen": false,
+          "no_device_seen": false,
+          "missing_hints": [],
+          "display_preferences": [],
+          "delivery_seen": [],
+          "exported_summary": null,
+          "cache": null,
+          "cache_supplied": false
+        }
+      },
+      "MAC-updated": {
+        "device.txt": {
+          "preference": "AUTO",
+          "state": "stale",
+          "driver": "system",
+          "mode": null
+        },
+        "gpu-probe.log": {
+          "status": "ready",
+          "advice": "图形服务至少有一次进入监听。还要看桌面能否出图、颜色是否正常、切换应用后是否稳定。",
+          "listening_seen": true,
+          "loss_seen": false,
+          "below_floor_seen": false,
+          "no_device_seen": false,
+          "missing_hints": [],
+          "display_preferences": [],
+          "delivery_seen": [],
+          "exported_summary": null,
+          "cache": null,
+          "cache_supplied": false
+        }
+      },
+      "PAD-active": {
+        "device.txt": {
+          "preference": "AUTO",
+          "state": "matches",
+          "driver": "system",
+          "mode": null
+        },
+        "gpu-probe.log": {
+          "status": "ready",
+          "advice": "图形服务至少有一次进入监听。还要看桌面能否出图、颜色是否正常、切换应用后是否稳定。",
+          "listening_seen": true,
+          "loss_seen": false,
+          "below_floor_seen": false,
+          "no_device_seen": false,
+          "missing_hints": [],
+          "display_preferences": [],
+          "delivery_seen": [],
+          "exported_summary": null,
+          "cache": null,
+          "cache_supplied": false
+        }
+      },
+      "PAD-updated": {
+        "device.txt": {
+          "preference": "AUTO",
+          "state": "stale",
+          "driver": "system",
+          "mode": null
+        },
+        "gpu-probe.log": {
+          "status": "ready",
+          "advice": "图形服务至少有一次进入监听。还要看桌面能否出图、颜色是否正常、切换应用后是否稳定。",
+          "listening_seen": true,
+          "loss_seen": false,
+          "below_floor_seen": false,
+          "no_device_seen": false,
+          "missing_hints": [],
+          "display_preferences": [],
+          "delivery_seen": [],
+          "exported_summary": null,
+          "cache": null,
+          "cache_supplied": false
+        }
+      }
+    }
+  }
+}

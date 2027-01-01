@@ -1,0 +1,126 @@
+{
+  "variant": "base",
+  "revision": "666fa2a1caaedbe0404ad2f207abed73b1f880b3",
+  "series": "d11a7b7c2d3c4a2e9d58b8e0fe36be1d91d211d440864dd0bea768b15cfe473a",
+  "proof": "04e34f33af47c340819116be587c6ad65ed232e4e86efbe6ec5e4a49c6d3c82a",
+  "reference": {
+    "semantics": 2728,
+    "sha256": "22d0939880bc89abd785913623ebaa30deadf618951bab2827df480963957198",
+    "rows": 5338,
+    "profiles": [
+      "amd-780m-hawkpoint-radv",
+      "amd-780m-radv",
+      "amd-rdna2-apu-radv",
+      "gate-lavapipe",
+      "gate-lavapipe-x86_64",
+      "intel-arl-anv",
+      "intel-irisxe-anv",
+      "intel-irisxe-rplp-anv",
+      "intel-uhd770-rpls-anv",
+      "lavapipe",
+      "moltenvk-m3",
+      "nvidia-pascal-linux",
+      "nvidia-rtx50-linux",
+      "nvidia-rtx5080-laptop",
+      "runtime-floor"
+    ],
+    "cells": 80070
+  },
+  "original": {
+    "semantics": 2730,
+    "sha256": "74a6f93110ec951e3ef7d9453b1604ca06cf8bdc400897e7c97433f0398660a4",
+    "rows": 5338,
+    "profiles": [
+      "amd-780m-hawkpoint-radv",
+      "amd-780m-radv",
+      "amd-rdna2-apu-radv",
+      "gate-lavapipe",
+      "gate-lavapipe-x86_64",
+      "intel-arl-anv",
+      "intel-irisxe-anv",
+      "intel-irisxe-rplp-anv",
+      "intel-uhd770-rpls-anv",
+      "lavapipe",
+      "moltenvk-m3",
+      "nvidia-pascal-linux",
+      "nvidia-rtx50-linux",
+      "nvidia-rtx5080-laptop",
+      "runtime-floor"
+    ],
+    "cells": 80070
+  },
+  "candidate": {
+    "semantics": 2730,
+    "sha256": "74a6f93110ec951e3ef7d9453b1604ca06cf8bdc400897e7c97433f0398660a4",
+    "rows": 5338,
+    "profiles": [
+      "amd-780m-hawkpoint-radv",
+      "amd-780m-radv",
+      "amd-rdna2-apu-radv",
+      "gate-lavapipe",
+      "gate-lavapipe-x86_64",
+      "intel-arl-anv",
+      "intel-irisxe-anv",
+      "intel-irisxe-rplp-anv",
+      "intel-uhd770-rpls-anv",
+      "lavapipe",
+      "moltenvk-m3",
+      "nvidia-pascal-linux",
+      "nvidia-rtx50-linux",
+      "nvidia-rtx5080-laptop",
+      "runtime-floor"
+    ],
+    "cells": 80070
+  },
+  "reference_to_original": {
+    "shared_rows": 5338,
+    "left_only_rows": 0,
+    "right_only_rows": 0,
+    "compared_cells": 80070,
+    "changed_rows": 1398,
+    "changed_cells": 2723,
+    "counts": {
+      "unchanged": 77347,
+      "module_to_module": 2723
+    },
+    "changed_per_profile": {
+      "moltenvk-m3": 1398,
+      "runtime-floor": 1325
+    },
+    "differences_sha256": "b0ab47bed1cea4fa13b45851cc6378912b956f94c217c31c4b46e8e911b9241e"
+  },
+  "reference_to_candidate": {
+    "shared_rows": 5338,
+    "left_only_rows": 0,
+    "right_only_rows": 0,
+    "compared_cells": 80070,
+    "changed_rows": 1398,
+    "changed_cells": 2723,
+    "counts": {
+      "unchanged": 77347,
+      "module_to_module": 2723
+    },
+    "changed_per_profile": {
+      "moltenvk-m3": 1398,
+      "runtime-floor": 1325
+    },
+    "differences_sha256": "b0ab47bed1cea4fa13b45851cc6378912b956f94c217c31c4b46e8e911b9241e"
+  },
+  "original_to_candidate": {
+    "shared_rows": 5338,
+    "left_only_rows": 0,
+    "right_only_rows": 0,
+    "compared_cells": 80070,
+    "changed_rows": 0,
+    "changed_cells": 0,
+    "counts": {
+      "unchanged": 80070
+    },
+    "changed_per_profile": {},
+    "differences_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "patch": "6b6595a918aa3619e5f770fc6811e870fc1b495795c1467d4815d7d73fab32f3",
+  "source": "9c03a99632b52db3b11a175d9e468bc73722f03873cfde5a2faa29c3929f2117",
+  "instrumented": "3ac262cb1383cb261eb20bb3758b0695390ea900604ededb3703cf1ead1c911f",
+  "upstream_reference_unchanged": true
+}

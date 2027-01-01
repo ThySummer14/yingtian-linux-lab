@@ -1,0 +1,260 @@
+{
+  "driver_info": "v1.r56p0-15bet0.62068c9e2b6dab93feff4ddf773d9a12",
+  "scope": [
+    "crates/metal2vulkan-runtime/src/driver_bugs.rs",
+    "crates/metal2vulkan-runtime/src/tests/driver_bugs.rs"
+  ],
+  "results": {
+    "base": {
+      "locked": "9d1c797cecca18753654ff53e7e088c65bd083f1",
+      "series_length": 128,
+      "applied_indices": [
+        45,
+        46,
+        65,
+        68,
+        69,
+        71,
+        74,
+        76,
+        78,
+        102,
+        103,
+        115,
+        119,
+        120,
+        123,
+        126
+      ],
+      "rule_before": false,
+      "transitions": [
+        {
+          "at": 76,
+          "file": "Runtime-avoid-optimal-color-compression-on-one-Mali-.patch",
+          "enabled": true
+        }
+      ],
+      "rule_after": true,
+      "separate_bgra_load": false,
+      "related_rust_tests_present": [
+        "mali_r56p0_compression_matches_the_tested_build"
+      ],
+      "final_rule_file_blob": "7adcd9185c6836d9d30a22e4e60e45d25ffe70e2",
+      "final_test_file_blob": "93149297335ba2e2b7e2fc09bd8f8f42a89dd0d0"
+    },
+    "tesla": {
+      "locked": "9d1c797cecca18753654ff53e7e088c65bd083f1",
+      "series_length": 128,
+      "applied_indices": [
+        45,
+        46,
+        65,
+        68,
+        69,
+        71,
+        74,
+        76,
+        78,
+        102,
+        103,
+        115,
+        118
+      ],
+      "rule_before": false,
+      "transitions": [
+        {
+          "at": 76,
+          "file": "Runtime-avoid-optimal-color-compression-on-one-Mali-.patch",
+          "enabled": true
+        }
+      ],
+      "rule_after": true,
+      "separate_bgra_load": true,
+      "related_rust_tests_present": [
+        "mali_r56p0_compression_matches_the_tested_build"
+      ],
+      "final_rule_file_blob": "8d695b593e1b17a5cecb0840e879fe6b35ceeed7",
+      "final_test_file_blob": "26d89b5f814b48860ce09e69350e5e154056450e"
+    },
+    "pad": {
+      "locked": "13d88d6e636b3b8052906604d8ec29a11eb212ec",
+      "series_length": 98,
+      "applied_indices": [
+        69,
+        70,
+        96,
+        97
+      ],
+      "rule_before": false,
+      "transitions": [],
+      "rule_after": false,
+      "separate_bgra_load": false,
+      "related_rust_tests_present": [],
+      "final_rule_file_blob": "10ec1480a58a46d33aac60704cd56bb308cc0dd2",
+      "final_test_file_blob": "f128ff1e22127209af8c1733c1a5ffde8a1b6ade"
+    },
+    "ipad": {
+      "locked": "9d1c797cecca18753654ff53e7e088c65bd083f1",
+      "series_length": 109,
+      "applied_indices": [
+        45,
+        46,
+        65,
+        68,
+        69,
+        71,
+        74,
+        76,
+        78,
+        102,
+        103
+      ],
+      "rule_before": false,
+      "transitions": [
+        {
+          "at": 76,
+          "file": "Runtime-avoid-optimal-color-compression-on-one-Mali-.patch",
+          "enabled": true
+        }
+      ],
+      "rule_after": true,
+      "separate_bgra_load": false,
+      "related_rust_tests_present": [
+        "mali_r56p0_compression_matches_the_tested_build"
+      ],
+      "final_rule_file_blob": "b5c0898ef5f5aa71d2b7a0428d120338d5609aec",
+      "final_test_file_blob": "c78316becccb0d8389abfc7a529f7eb545bfad7d"
+    },
+    "v13": {
+      "locked": "2d78d33a4aeacb7a25ba39c3d42dea265a008d6a",
+      "series_length": 120,
+      "applied_indices": [
+        30,
+        50,
+        51,
+        71,
+        74,
+        75,
+        77,
+        80,
+        83,
+        85,
+        92,
+        110,
+        119
+      ],
+      "rule_before": false,
+      "transitions": [
+        {
+          "at": 83,
+          "file": "Runtime-avoid-optimal-color-compression-on-one-Mali-.patch",
+          "enabled": true
+        }
+      ],
+      "rule_after": true,
+      "separate_bgra_load": true,
+      "related_rust_tests_present": [
+        "mali_r56p0_compression_matches_the_tested_build"
+      ],
+      "final_rule_file_blob": "d890d39194edcd427e0725da1d164f4fdf52dfa0",
+      "final_test_file_blob": "a6561e0f5e6467dd4e5fbe8e4e4f391cd2765c55"
+    },
+    "fold1511": {
+      "locked": "2d78d33a4aeacb7a25ba39c3d42dea265a008d6a",
+      "series_length": 91,
+      "applied_indices": [
+        30,
+        50,
+        51,
+        71,
+        74,
+        75,
+        77,
+        80
+      ],
+      "rule_before": false,
+      "transitions": [],
+      "rule_after": false,
+      "separate_bgra_load": false,
+      "related_rust_tests_present": [],
+      "final_rule_file_blob": "a95988813347770ee3deb8118086972726afdb07",
+      "final_test_file_blob": "8c3123da0288bb68b91c161e6a31f84cf21dfa1d"
+    },
+    "fold1536": {
+      "locked": "2d78d33a4aeacb7a25ba39c3d42dea265a008d6a",
+      "series_length": 117,
+      "applied_indices": [
+        30,
+        50,
+        51,
+        71,
+        74,
+        75,
+        77,
+        80,
+        83,
+        85,
+        100,
+        103
+      ],
+      "rule_before": false,
+      "transitions": [
+        {
+          "at": 83,
+          "file": "Runtime-avoid-optimal-color-compression-on-one-Mali-.patch",
+          "enabled": true
+        },
+        {
+          "at": 100,
+          "file": "Runtime-test-default-AFBC-on-XRing-O3-r56p0.patch",
+          "enabled": false
+        }
+      ],
+      "rule_after": false,
+      "separate_bgra_load": false,
+      "related_rust_tests_present": [
+        "mali_r56p0_xring_o3_keeps_default_compression"
+      ],
+      "final_rule_file_blob": "cda2f442f8ab8bbe0dd8ba2aeb050c4ec5eae9a5",
+      "final_test_file_blob": "3796645564c4e0a9ebc1db5d5b711cc035612471"
+    },
+    "t15": {
+      "locked": "9d1c797cecca18753654ff53e7e088c65bd083f1",
+      "series_length": 140,
+      "applied_indices": [
+        45,
+        46,
+        65,
+        68,
+        69,
+        71,
+        74,
+        76,
+        78,
+        102,
+        103,
+        115,
+        119,
+        120,
+        123,
+        126,
+        130
+      ],
+      "rule_before": false,
+      "transitions": [
+        {
+          "at": 76,
+          "file": "Runtime-avoid-optimal-color-compression-on-one-Mali-.patch",
+          "enabled": true
+        }
+      ],
+      "rule_after": true,
+      "separate_bgra_load": true,
+      "related_rust_tests_present": [
+        "mali_r56p0_compression_matches_the_tested_build"
+      ],
+      "final_rule_file_blob": "31797fbde5a6e586e0b57998c6b60cccfd62cdfe",
+      "final_test_file_blob": "a7312f60b9f30fd123157e284906ba57f6775809"
+    }
+  }
+}

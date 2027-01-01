@@ -1,0 +1,532 @@
+{
+  "base": {
+    "metal2vulkan": {
+      "upstream_revision": "9d1c797cecca18753654ff53e7e088c65bd083f1",
+      "candidate_file": "Runtime-give-unfit-Private-heap-textures-separate-ba.patch",
+      "candidate_blob": "0283e2cd8c3558a981e93a5c7b92ea9e032a9115",
+      "already_in_series": false,
+      "prior_patches_touching_files": 79,
+      "text_applies_at_end": false,
+      "per_file": {
+        "crates/metal2vulkan-runtime/README.md": true,
+        "crates/metal2vulkan-runtime/src/device.rs": true,
+        "crates/metal2vulkan-runtime/src/texture.rs": false,
+        "crates/metal2vulkan/src/cache/mod.rs": false,
+        "crates/metal2vulkan/tests/api_signatures.tsv": true
+      },
+      "before": {
+        "crates/metal2vulkan-runtime/README.md": "e3e0cfd0cb63f4111960b389cf832416780eb310",
+        "crates/metal2vulkan-runtime/src/device.rs": "b14acdbf225315b31dc0291f999a2784af7a5698",
+        "crates/metal2vulkan-runtime/src/texture.rs": "529bd971a4fb8e41f6e7f986efe994f987f0f680",
+        "crates/metal2vulkan/src/cache/mod.rs": "f3c5d0ac37a86cacc5f64f9959bfe6b723d33ff4",
+        "crates/metal2vulkan/tests/api_signatures.tsv": "9851f2185b5bb67684fa74ab1f581392b4fa6b6e"
+      },
+      "after": {},
+      "runtime_before": [
+        "pub const RUNTIME_VERSION: u32 = 2753;"
+      ],
+      "markers_before": {
+        "logical_heap_texture_size_and_align": [],
+        "test_automatic_texture_heap_capacity_and_reclaim": []
+      }
+    },
+    "reims-vgpu": {
+      "upstream_revision": "54088c083375e137b27a1cc341d1333e0948c391",
+      "candidate_file": "bundle-cache-heap-texture-size-refusals-and-keep-IPC.patch",
+      "candidate_blob": "d98d6fc1949788fc3b18157b726193817d9d0fce",
+      "already_in_series": false,
+      "prior_patches_touching_files": 14,
+      "text_applies_at_end": true,
+      "per_file": {
+        "crates/reims-vgpu-vulkan/src/rt_platform/device.rs": true,
+        "crates/reims-vgpu/src/graphics/decode/mod.rs": true,
+        "guest/bundle/src/RgfxSerializer.cpp": true,
+        "guest/bundle/src/RgfxSerializer.hpp": true,
+        "guest/bundle/tests/resource_tests.mm": true,
+        "guest/bundle/tests/serializer_tests.cpp": true
+      },
+      "before": {
+        "crates/reims-vgpu-vulkan/src/rt_platform/device.rs": "f6117d04473cee3aa4349b463a6de113683d9509",
+        "crates/reims-vgpu/src/graphics/decode/mod.rs": "396d90f0fb404fbb5b27e3f9283697646b2015dd",
+        "guest/bundle/src/RgfxSerializer.cpp": "69ee3d7556e0774faacc43b25ad0e4089685a0f9",
+        "guest/bundle/src/RgfxSerializer.hpp": "57330a4e89abc15ef884ca38402007223e1239c4",
+        "guest/bundle/tests/resource_tests.mm": "c2734f0f0903a6e0a0f6409f6bc1498890b25480",
+        "guest/bundle/tests/serializer_tests.cpp": "9a8dae3692070863c78a7c154eff2c70093ee6c0"
+      },
+      "after": {
+        "crates/reims-vgpu-vulkan/src/rt_platform/device.rs": "2b4124dd46af4c5271686970d63802571afe4a08",
+        "crates/reims-vgpu/src/graphics/decode/mod.rs": "1d5f017888c60785d223fdf7ae739033ad2bf782",
+        "guest/bundle/src/RgfxSerializer.cpp": "ca9539392a33c31f4dacdb3f299c3bb6a5ab6c9c",
+        "guest/bundle/src/RgfxSerializer.hpp": "abe1ecaeb364938652fd4a2561ecbfb80c63ea50",
+        "guest/bundle/tests/resource_tests.mm": "53d121c75232b137ea14765df7267296523a7b79",
+        "guest/bundle/tests/serializer_tests.cpp": "a8fd152f77ff693584fce2cd2a4ee463f99d86a4"
+      },
+      "runtime_before": [],
+      "markers_before": {
+        "logical_heap_texture_size_and_align": [],
+        "test_automatic_texture_heap_capacity_and_reclaim": []
+      }
+    }
+  },
+  "tesla": {
+    "metal2vulkan": {
+      "upstream_revision": "9d1c797cecca18753654ff53e7e088c65bd083f1",
+      "candidate_file": "Runtime-give-unfit-Private-heap-textures-separate-ba.patch",
+      "candidate_blob": "0283e2cd8c3558a981e93a5c7b92ea9e032a9115",
+      "already_in_series": false,
+      "prior_patches_touching_files": 79,
+      "text_applies_at_end": false,
+      "per_file": {
+        "crates/metal2vulkan-runtime/README.md": false,
+        "crates/metal2vulkan-runtime/src/device.rs": false,
+        "crates/metal2vulkan-runtime/src/texture.rs": false,
+        "crates/metal2vulkan/src/cache/mod.rs": true,
+        "crates/metal2vulkan/tests/api_signatures.tsv": true
+      },
+      "before": {
+        "crates/metal2vulkan-runtime/README.md": "d9b16a7a555b96aa64086c9a064e37e7b66ecaf9",
+        "crates/metal2vulkan-runtime/src/device.rs": "ef703361bdad1f1a41523a9fb4c2a82ed80cd575",
+        "crates/metal2vulkan-runtime/src/texture.rs": "dfa04c1cefab0a836bbfe457bc82d7978c114a68",
+        "crates/metal2vulkan/src/cache/mod.rs": "48af5b504343d61ecbf93584de1183b2d3b9ca38",
+        "crates/metal2vulkan/tests/api_signatures.tsv": "759d349966c3fbcd91fc2de6507f9dc759f4a0e5"
+      },
+      "after": {},
+      "runtime_before": [
+        "pub const RUNTIME_VERSION: u32 = 2747;"
+      ],
+      "markers_before": {
+        "logical_heap_texture_size_and_align": [],
+        "test_automatic_texture_heap_capacity_and_reclaim": []
+      }
+    },
+    "reims-vgpu": {
+      "upstream_revision": "54088c083375e137b27a1cc341d1333e0948c391",
+      "candidate_file": "bundle-cache-heap-texture-size-refusals-and-keep-IPC.patch",
+      "candidate_blob": "d98d6fc1949788fc3b18157b726193817d9d0fce",
+      "already_in_series": false,
+      "prior_patches_touching_files": 13,
+      "text_applies_at_end": true,
+      "per_file": {
+        "crates/reims-vgpu-vulkan/src/rt_platform/device.rs": true,
+        "crates/reims-vgpu/src/graphics/decode/mod.rs": true,
+        "guest/bundle/src/RgfxSerializer.cpp": true,
+        "guest/bundle/src/RgfxSerializer.hpp": true,
+        "guest/bundle/tests/resource_tests.mm": true,
+        "guest/bundle/tests/serializer_tests.cpp": true
+      },
+      "before": {
+        "crates/reims-vgpu-vulkan/src/rt_platform/device.rs": "4e8575d5315aa6321cdf854ffeb71013d90c9bd8",
+        "crates/reims-vgpu/src/graphics/decode/mod.rs": "b0c0c79d1a9de440b53cedef7f71f57bdcaa36fd",
+        "guest/bundle/src/RgfxSerializer.cpp": "69ee3d7556e0774faacc43b25ad0e4089685a0f9",
+        "guest/bundle/src/RgfxSerializer.hpp": "57330a4e89abc15ef884ca38402007223e1239c4",
+        "guest/bundle/tests/resource_tests.mm": "c2734f0f0903a6e0a0f6409f6bc1498890b25480",
+        "guest/bundle/tests/serializer_tests.cpp": "9a8dae3692070863c78a7c154eff2c70093ee6c0"
+      },
+      "after": {
+        "crates/reims-vgpu-vulkan/src/rt_platform/device.rs": "935affde25dfd2608e1513e5ad47b2a389f10d25",
+        "crates/reims-vgpu/src/graphics/decode/mod.rs": "5137edc8245f39057a9b5bf6cf00c267c1b5d9d6",
+        "guest/bundle/src/RgfxSerializer.cpp": "ca9539392a33c31f4dacdb3f299c3bb6a5ab6c9c",
+        "guest/bundle/src/RgfxSerializer.hpp": "abe1ecaeb364938652fd4a2561ecbfb80c63ea50",
+        "guest/bundle/tests/resource_tests.mm": "53d121c75232b137ea14765df7267296523a7b79",
+        "guest/bundle/tests/serializer_tests.cpp": "a8fd152f77ff693584fce2cd2a4ee463f99d86a4"
+      },
+      "runtime_before": [],
+      "markers_before": {
+        "logical_heap_texture_size_and_align": [],
+        "test_automatic_texture_heap_capacity_and_reclaim": []
+      }
+    }
+  },
+  "pad": {
+    "metal2vulkan": {
+      "upstream_revision": "13d88d6e636b3b8052906604d8ec29a11eb212ec",
+      "candidate_file": "Runtime-give-unfit-Private-heap-textures-separate-ba.patch",
+      "candidate_blob": "0283e2cd8c3558a981e93a5c7b92ea9e032a9115",
+      "already_in_series": false,
+      "prior_patches_touching_files": 56,
+      "text_applies_at_end": false,
+      "per_file": {
+        "crates/metal2vulkan-runtime/README.md": false,
+        "crates/metal2vulkan-runtime/src/device.rs": false,
+        "crates/metal2vulkan-runtime/src/texture.rs": false,
+        "crates/metal2vulkan/src/cache/mod.rs": false,
+        "crates/metal2vulkan/tests/api_signatures.tsv": false
+      },
+      "before": {
+        "crates/metal2vulkan-runtime/README.md": "10991fd8839a3c99c41da5b275d4fdb25c3c0127",
+        "crates/metal2vulkan-runtime/src/device.rs": "d1d9bb8ec50f242c40d5b4696e12428494274d1b",
+        "crates/metal2vulkan-runtime/src/texture.rs": "3b5f48826d2aa8342d69b88322c766fe3b361ca3",
+        "crates/metal2vulkan/src/cache/mod.rs": "e07c982fd96763bc3ef05687b99ce820f682c919",
+        "crates/metal2vulkan/tests/api_signatures.tsv": "8dd6f7428c02a921a879e8b5463b91cc02de0f11"
+      },
+      "after": {},
+      "runtime_before": [
+        "pub const RUNTIME_VERSION: u32 = 2637;"
+      ],
+      "markers_before": {
+        "logical_heap_texture_size_and_align": [],
+        "test_automatic_texture_heap_capacity_and_reclaim": []
+      }
+    },
+    "reims-vgpu": {
+      "upstream_revision": "35ae0d81e4ed4563c852cbee201f7913cca32817",
+      "candidate_file": "bundle-cache-heap-texture-size-refusals-and-keep-IPC.patch",
+      "candidate_blob": "d98d6fc1949788fc3b18157b726193817d9d0fce",
+      "already_in_series": false,
+      "prior_patches_touching_files": 6,
+      "text_applies_at_end": false,
+      "per_file": {
+        "crates/reims-vgpu-vulkan/src/rt_platform/device.rs": false,
+        "crates/reims-vgpu/src/graphics/decode/mod.rs": true,
+        "guest/bundle/src/RgfxSerializer.cpp": true,
+        "guest/bundle/src/RgfxSerializer.hpp": true,
+        "guest/bundle/tests/resource_tests.mm": true,
+        "guest/bundle/tests/serializer_tests.cpp": true
+      },
+      "before": {
+        "crates/reims-vgpu-vulkan/src/rt_platform/device.rs": "7bcbce19b46673fdc254b7e03ea6a4f2bfbf2fa7",
+        "crates/reims-vgpu/src/graphics/decode/mod.rs": "80a5a49aaa5b9475dbd0eb223683f18f3cdc7013",
+        "guest/bundle/src/RgfxSerializer.cpp": "c22ea0284eb1d30fe77c8a61fc4fac4966476182",
+        "guest/bundle/src/RgfxSerializer.hpp": "6e9a5d23a11f1fa63e1f62b548f90d1984eb145d",
+        "guest/bundle/tests/resource_tests.mm": "f5d4ef73eae99dad65033f9ff69513500e0e5a3b",
+        "guest/bundle/tests/serializer_tests.cpp": "4701387d05b7d66f8bab6bd63b7b031836d76691"
+      },
+      "after": {},
+      "runtime_before": [],
+      "markers_before": {
+        "logical_heap_texture_size_and_align": [],
+        "test_automatic_texture_heap_capacity_and_reclaim": []
+      }
+    }
+  },
+  "ipad": {
+    "metal2vulkan": {
+      "upstream_revision": "9d1c797cecca18753654ff53e7e088c65bd083f1",
+      "candidate_file": "Runtime-give-unfit-Private-heap-textures-separate-ba.patch",
+      "candidate_blob": "0283e2cd8c3558a981e93a5c7b92ea9e032a9115",
+      "already_in_series": true,
+      "prior_patches_touching_files": 63,
+      "text_applies_at_end": true,
+      "per_file": {
+        "crates/metal2vulkan-runtime/README.md": true,
+        "crates/metal2vulkan-runtime/src/device.rs": true,
+        "crates/metal2vulkan-runtime/src/texture.rs": true,
+        "crates/metal2vulkan/src/cache/mod.rs": true,
+        "crates/metal2vulkan/tests/api_signatures.tsv": true
+      },
+      "before": {
+        "crates/metal2vulkan-runtime/README.md": "1cbef8e714f3d537fe0fd9c5883108d9a409b79e",
+        "crates/metal2vulkan-runtime/src/device.rs": "65e5492dfdef1f2e13a262f9ed341a1e14622c37",
+        "crates/metal2vulkan-runtime/src/texture.rs": "f4b7d4ba1c0c66d0ce2bab6da6a3a74a9bc27187",
+        "crates/metal2vulkan/src/cache/mod.rs": "48af5b504343d61ecbf93584de1183b2d3b9ca38",
+        "crates/metal2vulkan/tests/api_signatures.tsv": "759d349966c3fbcd91fc2de6507f9dc759f4a0e5"
+      },
+      "after": {
+        "crates/metal2vulkan-runtime/README.md": "12743f44161bdca8d0e318297ea9b98c67a04a3f",
+        "crates/metal2vulkan-runtime/src/device.rs": "d1a29a9537bcf7ddd7f714b9b84173950f254722",
+        "crates/metal2vulkan-runtime/src/texture.rs": "d5af99af831d6784adb667615a17c36cba4752e1",
+        "crates/metal2vulkan/src/cache/mod.rs": "927afd0f77d58e3a00eaf10178f2dc629ba20c5b",
+        "crates/metal2vulkan/tests/api_signatures.tsv": "e30d56c2d1facba39c6642990e9a9112f1cedfae"
+      },
+      "runtime_before": [
+        "pub const RUNTIME_VERSION: u32 = 2747;"
+      ],
+      "markers_before": {
+        "logical_heap_texture_size_and_align": [],
+        "test_automatic_texture_heap_capacity_and_reclaim": []
+      }
+    },
+    "reims-vgpu": {
+      "upstream_revision": "54088c083375e137b27a1cc341d1333e0948c391",
+      "candidate_file": "bundle-cache-heap-texture-size-refusals-and-keep-IPC.patch",
+      "candidate_blob": "d98d6fc1949788fc3b18157b726193817d9d0fce",
+      "already_in_series": true,
+      "prior_patches_touching_files": 11,
+      "text_applies_at_end": true,
+      "per_file": {
+        "crates/reims-vgpu-vulkan/src/rt_platform/device.rs": true,
+        "crates/reims-vgpu/src/graphics/decode/mod.rs": true,
+        "guest/bundle/src/RgfxSerializer.cpp": true,
+        "guest/bundle/src/RgfxSerializer.hpp": true,
+        "guest/bundle/tests/resource_tests.mm": true,
+        "guest/bundle/tests/serializer_tests.cpp": true
+      },
+      "before": {
+        "crates/reims-vgpu-vulkan/src/rt_platform/device.rs": "84a41b3e3ba7ac1cf6e2d5882c60a2f190a43f55",
+        "crates/reims-vgpu/src/graphics/decode/mod.rs": "8ddad2de27ec0e7d27f5852635c92b85562a5331",
+        "guest/bundle/src/RgfxSerializer.cpp": "69ee3d7556e0774faacc43b25ad0e4089685a0f9",
+        "guest/bundle/src/RgfxSerializer.hpp": "57330a4e89abc15ef884ca38402007223e1239c4",
+        "guest/bundle/tests/resource_tests.mm": "c2734f0f0903a6e0a0f6409f6bc1498890b25480",
+        "guest/bundle/tests/serializer_tests.cpp": "9a8dae3692070863c78a7c154eff2c70093ee6c0"
+      },
+      "after": {
+        "crates/reims-vgpu-vulkan/src/rt_platform/device.rs": "9ad9b8bab4030e42eb0c565e3747637e37177440",
+        "crates/reims-vgpu/src/graphics/decode/mod.rs": "f3fae879af82d5de4214e556e7c7a1e8221b48e5",
+        "guest/bundle/src/RgfxSerializer.cpp": "ca9539392a33c31f4dacdb3f299c3bb6a5ab6c9c",
+        "guest/bundle/src/RgfxSerializer.hpp": "abe1ecaeb364938652fd4a2561ecbfb80c63ea50",
+        "guest/bundle/tests/resource_tests.mm": "53d121c75232b137ea14765df7267296523a7b79",
+        "guest/bundle/tests/serializer_tests.cpp": "a8fd152f77ff693584fce2cd2a4ee463f99d86a4"
+      },
+      "runtime_before": [],
+      "markers_before": {
+        "logical_heap_texture_size_and_align": [],
+        "test_automatic_texture_heap_capacity_and_reclaim": []
+      }
+    }
+  },
+  "v13": {
+    "metal2vulkan": {
+      "upstream_revision": "2d78d33a4aeacb7a25ba39c3d42dea265a008d6a",
+      "candidate_file": "Runtime-give-unfit-Private-heap-textures-separate-ba.patch",
+      "candidate_blob": "0283e2cd8c3558a981e93a5c7b92ea9e032a9115",
+      "already_in_series": false,
+      "prior_patches_touching_files": 70,
+      "text_applies_at_end": false,
+      "per_file": {
+        "crates/metal2vulkan-runtime/README.md": false,
+        "crates/metal2vulkan-runtime/src/device.rs": false,
+        "crates/metal2vulkan-runtime/src/texture.rs": false,
+        "crates/metal2vulkan/src/cache/mod.rs": false,
+        "crates/metal2vulkan/tests/api_signatures.tsv": true
+      },
+      "before": {
+        "crates/metal2vulkan-runtime/README.md": "ab74ab699f145d3f2591dfac5d5a0d284a295a12",
+        "crates/metal2vulkan-runtime/src/device.rs": "84e4b5e0a2ec2fba4a4d3ae55f925ad5ef512dd6",
+        "crates/metal2vulkan-runtime/src/texture.rs": "2a1505ad423cb674a6fa08cc420a1400231a3f74",
+        "crates/metal2vulkan/src/cache/mod.rs": "0043d530c4c9cce444d78f2e888492f77833940a",
+        "crates/metal2vulkan/tests/api_signatures.tsv": "18e3947eea7face80390ec8efa618b8cddfafae7"
+      },
+      "after": {},
+      "runtime_before": [
+        "pub const RUNTIME_VERSION: u32 = 2718;"
+      ],
+      "markers_before": {
+        "logical_heap_texture_size_and_align": [],
+        "test_automatic_texture_heap_capacity_and_reclaim": []
+      }
+    },
+    "reims-vgpu": {
+      "upstream_revision": "3b899cbdf39314775630789ea9969b660c89e82a",
+      "candidate_file": "bundle-cache-heap-texture-size-refusals-and-keep-IPC.patch",
+      "candidate_blob": "d98d6fc1949788fc3b18157b726193817d9d0fce",
+      "already_in_series": false,
+      "prior_patches_touching_files": 9,
+      "text_applies_at_end": false,
+      "per_file": {
+        "crates/reims-vgpu-vulkan/src/rt_platform/device.rs": false,
+        "crates/reims-vgpu/src/graphics/decode/mod.rs": true,
+        "guest/bundle/src/RgfxSerializer.cpp": true,
+        "guest/bundle/src/RgfxSerializer.hpp": true,
+        "guest/bundle/tests/resource_tests.mm": true,
+        "guest/bundle/tests/serializer_tests.cpp": true
+      },
+      "before": {
+        "crates/reims-vgpu-vulkan/src/rt_platform/device.rs": "c0f36ab3ca7f21123b8aa609a842b70c30643bd5",
+        "crates/reims-vgpu/src/graphics/decode/mod.rs": "cb13515b916ecb4f0cfc36976970e671410628d6",
+        "guest/bundle/src/RgfxSerializer.cpp": "ba7659e447323489b6b49f49c157bdb323d3e482",
+        "guest/bundle/src/RgfxSerializer.hpp": "695b43ec2017c4f46fcefc55d4489e08d51a3d48",
+        "guest/bundle/tests/resource_tests.mm": "f5d4ef73eae99dad65033f9ff69513500e0e5a3b",
+        "guest/bundle/tests/serializer_tests.cpp": "b8cda9e35c86f49f842a0710abae7362560c2518"
+      },
+      "after": {},
+      "runtime_before": [],
+      "markers_before": {
+        "logical_heap_texture_size_and_align": [],
+        "test_automatic_texture_heap_capacity_and_reclaim": []
+      }
+    }
+  },
+  "fold1511": {
+    "metal2vulkan": {
+      "upstream_revision": "2d78d33a4aeacb7a25ba39c3d42dea265a008d6a",
+      "candidate_file": "Runtime-give-unfit-Private-heap-textures-separate-ba.patch",
+      "candidate_blob": "0283e2cd8c3558a981e93a5c7b92ea9e032a9115",
+      "already_in_series": false,
+      "prior_patches_touching_files": 51,
+      "text_applies_at_end": false,
+      "per_file": {
+        "crates/metal2vulkan-runtime/README.md": true,
+        "crates/metal2vulkan-runtime/src/device.rs": false,
+        "crates/metal2vulkan-runtime/src/texture.rs": false,
+        "crates/metal2vulkan/src/cache/mod.rs": false,
+        "crates/metal2vulkan/tests/api_signatures.tsv": true
+      },
+      "before": {
+        "crates/metal2vulkan-runtime/README.md": "8fa19c23f7deb3de5d9aa89e4dda1a070ae80268",
+        "crates/metal2vulkan-runtime/src/device.rs": "dc08c429c8920ea31c24e5e8dffdd7110428925a",
+        "crates/metal2vulkan-runtime/src/texture.rs": "c4c204988c5c5af9b4ea4ffdd830f8917ab84df1",
+        "crates/metal2vulkan/src/cache/mod.rs": "b6d4a6ea81ac222f4d0e4bc7b668cbdb583e16cb",
+        "crates/metal2vulkan/tests/api_signatures.tsv": "18e3947eea7face80390ec8efa618b8cddfafae7"
+      },
+      "after": {},
+      "runtime_before": [
+        "pub const RUNTIME_VERSION: u32 = 2712;"
+      ],
+      "markers_before": {
+        "logical_heap_texture_size_and_align": [],
+        "test_automatic_texture_heap_capacity_and_reclaim": []
+      }
+    },
+    "reims-vgpu": {
+      "upstream_revision": "3b899cbdf39314775630789ea9969b660c89e82a",
+      "candidate_file": "bundle-cache-heap-texture-size-refusals-and-keep-IPC.patch",
+      "candidate_blob": "d98d6fc1949788fc3b18157b726193817d9d0fce",
+      "already_in_series": false,
+      "prior_patches_touching_files": 11,
+      "text_applies_at_end": false,
+      "per_file": {
+        "crates/reims-vgpu-vulkan/src/rt_platform/device.rs": false,
+        "crates/reims-vgpu/src/graphics/decode/mod.rs": true,
+        "guest/bundle/src/RgfxSerializer.cpp": true,
+        "guest/bundle/src/RgfxSerializer.hpp": true,
+        "guest/bundle/tests/resource_tests.mm": true,
+        "guest/bundle/tests/serializer_tests.cpp": true
+      },
+      "before": {
+        "crates/reims-vgpu-vulkan/src/rt_platform/device.rs": "cd0eff6090d116b202be535ad5414599caa286c0",
+        "crates/reims-vgpu/src/graphics/decode/mod.rs": "a4c65fb67c27c837ddb1003f2f915a599e8af0ca",
+        "guest/bundle/src/RgfxSerializer.cpp": "5fd6d3c42a20783cb53b98d44b4b92d94177b720",
+        "guest/bundle/src/RgfxSerializer.hpp": "273e7d6fb533f54ece54431304c2ce6b79cace99",
+        "guest/bundle/tests/resource_tests.mm": "f5d4ef73eae99dad65033f9ff69513500e0e5a3b",
+        "guest/bundle/tests/serializer_tests.cpp": "b8cda9e35c86f49f842a0710abae7362560c2518"
+      },
+      "after": {},
+      "runtime_before": [],
+      "markers_before": {
+        "logical_heap_texture_size_and_align": [],
+        "test_automatic_texture_heap_capacity_and_reclaim": []
+      }
+    }
+  },
+  "fold1536": {
+    "metal2vulkan": {
+      "upstream_revision": "2d78d33a4aeacb7a25ba39c3d42dea265a008d6a",
+      "candidate_file": "Runtime-give-unfit-Private-heap-textures-separate-ba.patch",
+      "candidate_blob": "0283e2cd8c3558a981e93a5c7b92ea9e032a9115",
+      "already_in_series": false,
+      "prior_patches_touching_files": 64,
+      "text_applies_at_end": false,
+      "per_file": {
+        "crates/metal2vulkan-runtime/README.md": true,
+        "crates/metal2vulkan-runtime/src/device.rs": false,
+        "crates/metal2vulkan-runtime/src/texture.rs": false,
+        "crates/metal2vulkan/src/cache/mod.rs": false,
+        "crates/metal2vulkan/tests/api_signatures.tsv": false
+      },
+      "before": {
+        "crates/metal2vulkan-runtime/README.md": "b0bea2f235c14c5df7e87785d10fc30578d11b12",
+        "crates/metal2vulkan-runtime/src/device.rs": "4dd66d4416cadcbd60aa85584113ece38a7413b4",
+        "crates/metal2vulkan-runtime/src/texture.rs": "e6554086f92e3ac70a4defeccf579ab4a205ba6b",
+        "crates/metal2vulkan/src/cache/mod.rs": "f45e395c9cba0082271c0300f4af7217982372f0",
+        "crates/metal2vulkan/tests/api_signatures.tsv": "200d8f343e552ab71f30ab9b55ceb68d4d0d3848"
+      },
+      "after": {},
+      "runtime_before": [
+        "pub const RUNTIME_VERSION: u32 = 2720;"
+      ],
+      "markers_before": {
+        "logical_heap_texture_size_and_align": [],
+        "test_automatic_texture_heap_capacity_and_reclaim": []
+      }
+    },
+    "reims-vgpu": {
+      "upstream_revision": "3b899cbdf39314775630789ea9969b660c89e82a",
+      "candidate_file": "bundle-cache-heap-texture-size-refusals-and-keep-IPC.patch",
+      "candidate_blob": "d98d6fc1949788fc3b18157b726193817d9d0fce",
+      "already_in_series": false,
+      "prior_patches_touching_files": 15,
+      "text_applies_at_end": false,
+      "per_file": {
+        "crates/reims-vgpu-vulkan/src/rt_platform/device.rs": false,
+        "crates/reims-vgpu/src/graphics/decode/mod.rs": true,
+        "guest/bundle/src/RgfxSerializer.cpp": true,
+        "guest/bundle/src/RgfxSerializer.hpp": true,
+        "guest/bundle/tests/resource_tests.mm": true,
+        "guest/bundle/tests/serializer_tests.cpp": true
+      },
+      "before": {
+        "crates/reims-vgpu-vulkan/src/rt_platform/device.rs": "e7a43b901830779f451d8273b841015c69c8157c",
+        "crates/reims-vgpu/src/graphics/decode/mod.rs": "a4c65fb67c27c837ddb1003f2f915a599e8af0ca",
+        "guest/bundle/src/RgfxSerializer.cpp": "ba7659e447323489b6b49f49c157bdb323d3e482",
+        "guest/bundle/src/RgfxSerializer.hpp": "695b43ec2017c4f46fcefc55d4489e08d51a3d48",
+        "guest/bundle/tests/resource_tests.mm": "f5d4ef73eae99dad65033f9ff69513500e0e5a3b",
+        "guest/bundle/tests/serializer_tests.cpp": "b8cda9e35c86f49f842a0710abae7362560c2518"
+      },
+      "after": {},
+      "runtime_before": [],
+      "markers_before": {
+        "logical_heap_texture_size_and_align": [],
+        "test_automatic_texture_heap_capacity_and_reclaim": []
+      }
+    }
+  },
+  "t15": {
+    "metal2vulkan": {
+      "upstream_revision": "9d1c797cecca18753654ff53e7e088c65bd083f1",
+      "candidate_file": "Runtime-give-unfit-Private-heap-textures-separate-ba.patch",
+      "candidate_blob": "0283e2cd8c3558a981e93a5c7b92ea9e032a9115",
+      "already_in_series": false,
+      "prior_patches_touching_files": 90,
+      "text_applies_at_end": false,
+      "per_file": {
+        "crates/metal2vulkan-runtime/README.md": false,
+        "crates/metal2vulkan-runtime/src/device.rs": false,
+        "crates/metal2vulkan-runtime/src/texture.rs": false,
+        "crates/metal2vulkan/src/cache/mod.rs": false,
+        "crates/metal2vulkan/tests/api_signatures.tsv": true
+      },
+      "before": {
+        "crates/metal2vulkan-runtime/README.md": "049f8d9aacc517bdbf2d0c9257ef861004c2d859",
+        "crates/metal2vulkan-runtime/src/device.rs": "4984d21eaa5f7a2c4a7e8388c6538b216a78e2ff",
+        "crates/metal2vulkan-runtime/src/texture.rs": "d3dd845dc03f9566a73b51599977d38079d294a3",
+        "crates/metal2vulkan/src/cache/mod.rs": "f3c5d0ac37a86cacc5f64f9959bfe6b723d33ff4",
+        "crates/metal2vulkan/tests/api_signatures.tsv": "9851f2185b5bb67684fa74ab1f581392b4fa6b6e"
+      },
+      "after": {},
+      "runtime_before": [
+        "pub const RUNTIME_VERSION: u32 = 2753;"
+      ],
+      "markers_before": {
+        "logical_heap_texture_size_and_align": [],
+        "test_automatic_texture_heap_capacity_and_reclaim": []
+      }
+    },
+    "reims-vgpu": {
+      "upstream_revision": "54088c083375e137b27a1cc341d1333e0948c391",
+      "candidate_file": "bundle-cache-heap-texture-size-refusals-and-keep-IPC.patch",
+      "candidate_blob": "d98d6fc1949788fc3b18157b726193817d9d0fce",
+      "already_in_series": false,
+      "prior_patches_touching_files": 15,
+      "text_applies_at_end": true,
+      "per_file": {
+        "crates/reims-vgpu-vulkan/src/rt_platform/device.rs": true,
+        "crates/reims-vgpu/src/graphics/decode/mod.rs": true,
+        "guest/bundle/src/RgfxSerializer.cpp": true,
+        "guest/bundle/src/RgfxSerializer.hpp": true,
+        "guest/bundle/tests/resource_tests.mm": true,
+        "guest/bundle/tests/serializer_tests.cpp": true
+      },
+      "before": {
+        "crates/reims-vgpu-vulkan/src/rt_platform/device.rs": "f6117d04473cee3aa4349b463a6de113683d9509",
+        "crates/reims-vgpu/src/graphics/decode/mod.rs": "11f7c32fe88df2fc18370e5e9443475fe43bc0d5",
+        "guest/bundle/src/RgfxSerializer.cpp": "69ee3d7556e0774faacc43b25ad0e4089685a0f9",
+        "guest/bundle/src/RgfxSerializer.hpp": "57330a4e89abc15ef884ca38402007223e1239c4",
+        "guest/bundle/tests/resource_tests.mm": "c2734f0f0903a6e0a0f6409f6bc1498890b25480",
+        "guest/bundle/tests/serializer_tests.cpp": "9a8dae3692070863c78a7c154eff2c70093ee6c0"
+      },
+      "after": {
+        "crates/reims-vgpu-vulkan/src/rt_platform/device.rs": "2b4124dd46af4c5271686970d63802571afe4a08",
+        "crates/reims-vgpu/src/graphics/decode/mod.rs": "36b409f6f097a77608f4f3155ced108c2acd6b7c",
+        "guest/bundle/src/RgfxSerializer.cpp": "ca9539392a33c31f4dacdb3f299c3bb6a5ab6c9c",
+        "guest/bundle/src/RgfxSerializer.hpp": "abe1ecaeb364938652fd4a2561ecbfb80c63ea50",
+        "guest/bundle/tests/resource_tests.mm": "53d121c75232b137ea14765df7267296523a7b79",
+        "guest/bundle/tests/serializer_tests.cpp": "a8fd152f77ff693584fce2cd2a4ee463f99d86a4"
+      },
+      "runtime_before": [],
+      "markers_before": {
+        "logical_heap_texture_size_and_align": [],
+        "test_automatic_texture_heap_capacity_and_reclaim": []
+      }
+    }
+  }
+}

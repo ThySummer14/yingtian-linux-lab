@@ -1,0 +1,164 @@
+[
+ {
+  "number": 6281,
+  "state": "open",
+  "title": "app, fwprep: add Native resolution option for local macOS displays",
+  "head_repo": "qianwanbie/iDroid",
+  "head_sha": "ae424691b1dee9f40c36282243f315b4b9a9d4ac",
+  "created_at": "2026-12-31T17:01:42Z",
+  "html_url": "https://github.com/tiann/iDroid/pull/6281",
+  "branch": "feat/mac-native-local-resolution",
+  "base_sha": "666fa2a1caaedbe0404ad2f207abed73b1f880b3",
+  "files": {
+   "app/res/values-zh/strings.xml": "b6d6790a1a44a1046a5e03b39c244af97f01bf94",
+   "app/res/values/strings.xml": "d9a08dc985515a3180289a8ab8da4364c0d0d98d",
+   "app/src/dev/idroid/panel/Device.java": "247983c83d9db59d272d3d6a3d5055408c4dad5f",
+   "app/src/dev/idroid/panel/DisplayPage.kt": "af28ff0ea9c778828c1eb07bcad717a729082ef0",
+   "app/src/dev/idroid/panel/MacDesktop.java": "09d8895b3a41801d008f8156398d394503ce6a12",
+   "tests/android/MacDesktopTest.java": "2c571b00ec3a6667e38ce8d6bd609858cbad1559",
+   "tools/fwprep/launchd_test.go": "fc4beb5a0b53ea43eb4deb4536e061bcee5103d1",
+   "tools/fwprep/macos.go": "50c6bcfac34f439763ef3c67b4e02989ffabc79d"
+  }
+ },
+ {
+  "number": 6338,
+  "support": {"app/src/dev/idroid/panel/Device.java": "c49d51c2ed50db62ef9cde0eb479c0fcccd7b298"},
+  "state": "open",
+  "title": "macOS: prefer AImageReader on the Xiaomi Pad 9 Pro Max stock driver",
+  "head_repo": "TeslaZY/iDroid",
+  "head_sha": "15dae1f757c5991162aa1a9c15cf6adc305ede4d",
+  "created_at": "2027-01-01T05:10:47Z",
+  "html_url": "https://github.com/tiann/iDroid/pull/6338",
+  "branch": "pr/m367fc-reader-default",
+  "base_sha": "6f3c0a6fb2c441aaaad75e03e4f7aa39dda46127",
+  "files": {
+   "app/src/dev/idroid/panel/Gpu.java": "a2309190f2109cd56512f2e77cab029c67b0cb85",
+   "tests/android/GpuDriverTest.java": "82e4995abef7c230ee9271eb628a8f50ffd0ef56"
+  }
+ },
+ {
+  "number": 6339,
+  "state": "open",
+  "title": "macOS: request high display refresh only during activity",
+  "head_repo": "TeslaZY/iDroid",
+  "head_sha": "795cdeb584eba013e2851db33d7aedc1a055199b",
+  "created_at": "2027-01-01T05:39:14Z",
+  "html_url": "https://github.com/tiann/iDroid/pull/6339",
+  "branch": "pr/mac-refresh",
+  "base_sha": "6f3c0a6fb2c441aaaad75e03e4f7aa39dda46127",
+  "files": {
+   "app/src/dev/idroid/panel/MacDesktop.java": "a86e38d72141bda8eab168e811606cc1f595649f",
+   "app/src/dev/idroid/panel/PanelView.java": "1515bbeb1fd5a5009dc32e3074ed1789f2300f9c",
+   "tests/android/MacDesktopTest.java": "f0001f33e35bc5c30433de7b30d7b80b01888d40"
+  }
+ },
+ {
+  "number": 6340,
+  "state": "open",
+  "title": "GPU: preserve bounded rendering when scissor arrays are unused",
+  "head_repo": "TeslaZY/iDroid",
+  "head_sha": "ac5805e6791351b990fc5765979aebfe9f04c2ca",
+  "created_at": "2027-01-01T05:39:16Z",
+  "html_url": "https://github.com/tiann/iDroid/pull/6340",
+  "branch": "pr/s12-scissor",
+  "base_sha": "6f3c0a6fb2c441aaaad75e03e4f7aa39dda46127",
+  "files": {
+   "gpu/patches/reims-vgpu/Keep-bounded-draws-when-no-draw-uses-a-scissor-array.patch": "d062efab3e9c30d62de0d401b6116bd3125e4cec",
+   "gpu/patches/reims-vgpu/series": "0dda46e0edbe9eb0bef971f19ddfa6cc4a44136d"
+  }
+ },
+ {
+  "number": 6341,
+  "state": "open",
+  "title": "macOS: capture physical trackpads and forward three-finger gestures",
+  "head_repo": "TeslaZY/iDroid",
+  "head_sha": "11e2251ac1b531da1f02e666aa43b9be231aeb8b",
+  "created_at": "2027-01-01T05:42:38Z",
+  "html_url": "https://github.com/tiann/iDroid/pull/6341",
+  "branch": "pr/mac-trackpad-gestures",
+  "base_sha": "6f3c0a6fb2c441aaaad75e03e4f7aa39dda46127",
+  "files": {
+   ".github/workflows/test.yml": "5d09679b372603d8ad1b4412b60adb0aeeeef0fe",
+   "app/src/dev/idroid/panel/FocusGate.java": "74d3a24936382af0dcf744f1b2c9c153fac15827",
+   "app/src/dev/idroid/panel/MainActivity.java": "40ef19dc05750f202a8ad3f95e74b2bdb000c1fb",
+   "app/src/dev/idroid/panel/PadFocus.java": "02b25deb4ff9992191f6cbc570535ce743ebf123",
+   "app/src/dev/idroid/panel/PadMotion.java": "e06a5e6e05571d80ba0e6ad4a3d9739f68531fbd",
+   "app/src/dev/idroid/panel/PanelLink.java": "48d4e3d90bb7276f781a5df0ca26060492c937ca",
+   "app/src/dev/idroid/panel/PanelView.java": "3b9cbce96c427a62c71b4b4909cbd33f7d2e97be",
+   "guest/panel/mac-browser.m": "e8cf44774fb2f14340c67e9e2e324850c4adebbf",
+   "guest/panel/mac-input.c": "7d796748d315fbe7a3a9d5c8b3b49c6336f0310c",
+   "scripts/build-installer.sh": "84de374f8d2df90f8a46f229abd3ef872e07e1b3",
+   "tests/android/PadFocusTest.java": "c723b69a75530573c7d4d576cd97662d8d17f7b4",
+   "tests/android/PadMotionTest.java": "05cc267c1c606ac1fde653d520cf9f574ffaa114"
+  }
+ },
+ {
+  "number": 6342,
+  "state": "open",
+  "title": "macOS: support an independent external display and native HiDPI",
+  "head_repo": "TeslaZY/iDroid",
+  "head_sha": "4de4831bb2c03b2ef21724e57fb47ba6d4c25116",
+  "created_at": "2027-01-01T05:42:40Z",
+  "html_url": "https://github.com/tiann/iDroid/pull/6342",
+  "branch": "pr/mac-external-display",
+  "base_sha": "6f3c0a6fb2c441aaaad75e03e4f7aa39dda46127",
+  "files": {
+   "app/res/values-zh/strings.xml": "1866178cb5059ef3c5f68947a83034480822e434",
+   "app/res/values/strings.xml": "f69becdcf5b20f253cff23359573929e6721f431",
+   "app/src/dev/idroid/panel/Device.java": "760ab453a86ddb602825dd379313719e8d30fbaf",
+   "app/src/dev/idroid/panel/DisplayPage.kt": "509a2ef1c7f619a2772c3c76196ef08cbe903c0d",
+   "app/src/dev/idroid/panel/ExternalDisplay.java": "42ed05c994af0f322104810608cd1dac96a5b445",
+   "app/src/dev/idroid/panel/MacDesktop.java": "4ad0611bfa449b4a0565a5637aca413dc9a662a9",
+   "app/src/dev/idroid/panel/MainActivity.java": "32647652f2ccf52c6614a71d4c6cbc18fb5cc30c",
+   "app/src/dev/idroid/panel/PanelLink.java": "872fc44d25ec6b2936ee94fa7681c6f5c5a3c63a",
+   "app/src/dev/idroid/panel/PanelView.java": "e1f649311903c2e2abbab5d46e9a62712454bd7d",
+   "docs/contracts/links.md": "f5dbb9628e356fdfc3a21a3315aa7897332ab1aa",
+   "docs/contracts/numbers.toml": "d64a49b7aab6f63a5e1cfa3cf59a2ab12ce5ff5c",
+   "kernel/hostlink.cpp": "8aa393eb98f00b36e2ab4baeddc01c8b340d29a8",
+   "kernel/hostlink.h": "ee17c3c201a4d76942b695cd54fd557809b1e156",
+   "kernel/iokit.cpp": "d676e192f4ed0b6e3b563a61fc45c831e3c1d37b",
+   "tests/android/MacDesktopTest.java": "3bc14527a420818ad908f8b9844b416594e6cb34",
+   "tools/fwprep/launchd_test.go": "1dc07d5437744c507a9c7acaf2ffcf2d7a9ac764",
+   "tools/fwprep/macos.go": "a9f60b97b238df8454b2601f5e2aab52bb06c8b2"
+  }
+ },
+ {
+  "number": 6343,
+  "state": "open",
+  "title": "GPU: order private IOSurface reads after write-back",
+  "head_repo": "TeslaZY/iDroid",
+  "head_sha": "8adfd849c9955a5249e666018f68f7fea1a560fc",
+  "created_at": "2027-01-01T05:43:16Z",
+  "html_url": "https://github.com/tiann/iDroid/pull/6343",
+  "branch": "pr/iosurface-write-order",
+  "base_sha": "6f3c0a6fb2c441aaaad75e03e4f7aa39dda46127",
+  "files": {
+   "gpu/patches/reims-vgpu/Order-reads-of-private-IOSurface-copies-after-write-.patch": "a870493f5db72206d0fd08dc9140518436e22c34",
+   "gpu/patches/reims-vgpu/series": "b11088bbb49dd750a8e28e87522b024ac9afb00d"
+  }
+ },
+ {
+  "number": 6344,
+  "state": "open",
+  "title": "macOS: show physical keyboard status and reconnect an ADB session",
+  "head_repo": "TeslaZY/iDroid",
+  "head_sha": "8ecfd780ad175f3fb7d0a6bddf0f27a9f41d2c18",
+  "created_at": "2027-01-01T05:48:10Z",
+  "html_url": "https://github.com/tiann/iDroid/pull/6344",
+  "branch": "pr/mac-keyboard-status",
+  "base_sha": "6f3c0a6fb2c441aaaad75e03e4f7aa39dda46127",
+  "files": {
+   ".github/workflows/test.yml": "69236caf45cfc29189d4afbe56b64448f35fdf07",
+   "app/res/values-zh/strings.xml": "dfbf5b050a57c216cd154394d526c9e08e09905c",
+   "app/res/values/strings.xml": "7d3a78b582821176e755b8931b97501dafc91c77",
+   "app/src/dev/idroid/panel/ControlsPage.kt": "2aa1693bf36f8d6b140d765276de6eeb00fe02a5",
+   "app/src/dev/idroid/panel/KeyboardCapture.java": "c51ad83442309cc6db0930b654ae126d00816a01",
+   "app/src/dev/idroid/panel/KeyboardLease.java": "fa31f2aebde7b4d69334ff9d516bf8221a61d6e0",
+   "app/src/dev/idroid/panel/MacControls.java": "cf37f049d6681fc370eef64a63f79c8c73c6015c",
+   "app/src/dev/idroid/panel/MainActivity.java": "8c9648189e69336db977f5c1d5c62da2bfe48c3f",
+   "scripts/mac-keyboard-adb.sh": "8ad1b75501dbf9e335febaa8f55cc724792de5d1",
+   "tests/android/KeyboardLeaseTest.java": "1c332a936d319cdfe765392c5eebebed9a312fc7",
+   "tests/host/test_keyboard_session.py": "fe816ba987f08bf7376d898fdaed3f3aac791ae8"
+  }
+ }
+]

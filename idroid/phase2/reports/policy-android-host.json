@@ -1,0 +1,424 @@
+{
+  "platform": {
+    "abi": "arm64-v8a",
+    "api": "37.2",
+    "page_bytes": 4096,
+    "variant": "userdebug",
+    "renderer": "host",
+    "ram_mib": 8192,
+    "memtotal_kib": 8123256
+  },
+  "driver_source": "70450952af10d33b318b9e22bfb71b3aa67a6378235a6089bab0df44dbc9384d",
+  "driver_libs": [
+    "libidroid_vulkan.so",
+    "libvulkan_freedreno.so",
+    "libvulkan_panfrost.so",
+    "libhook_impl.so",
+    "libmain_hook.so",
+    "libfile_redirect_hook.so",
+    "libgsl_alloc_hook.so"
+  ],
+  "compiled": [
+    "libgpuhost.so",
+    "libreims_vgpu.so",
+    "libreims_vgpu_compile.so"
+  ],
+  "runs": {
+    "base": {
+      "MAC": {
+        "AUTO": [
+          {
+            "boot": 0,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          },
+          {
+            "boot": 1,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          }
+        ],
+        "SYSTEM": [
+          {
+            "boot": 0,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          },
+          {
+            "boot": 1,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          }
+        ],
+        "PANVK": [
+          {
+            "boot": 0,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          },
+          {
+            "boot": 1,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          }
+        ],
+        "TURNIP": [
+          {
+            "boot": 0,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          },
+          {
+            "boot": 1,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          }
+        ]
+      },
+      "PAD": {
+        "AUTO": [
+          {
+            "boot": 0,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          },
+          {
+            "boot": 1,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          }
+        ],
+        "SYSTEM": [
+          {
+            "boot": 0,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          },
+          {
+            "boot": 1,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          }
+        ],
+        "PANVK": [
+          {
+            "boot": 0,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          },
+          {
+            "boot": 1,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          }
+        ],
+        "TURNIP": [
+          {
+            "boot": 0,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          },
+          {
+            "boot": 1,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          }
+        ]
+      }
+    },
+    "t15": {
+      "MAC": {
+        "AUTO": [
+          {
+            "boot": 0,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          },
+          {
+            "boot": 1,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          }
+        ],
+        "SYSTEM": [
+          {
+            "boot": 0,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          },
+          {
+            "boot": 1,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          }
+        ],
+        "PANVK": [
+          {
+            "boot": 0,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          },
+          {
+            "boot": 1,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          }
+        ],
+        "TURNIP": [
+          {
+            "boot": 0,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          },
+          {
+            "boot": 1,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          }
+        ]
+      },
+      "PAD": {
+        "AUTO": [
+          {
+            "boot": 0,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          },
+          {
+            "boot": 1,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          }
+        ],
+        "SYSTEM": [
+          {
+            "boot": 0,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          },
+          {
+            "boot": 1,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          }
+        ],
+        "PANVK": [
+          {
+            "boot": 0,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          },
+          {
+            "boot": 1,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          }
+        ],
+        "TURNIP": [
+          {
+            "boot": 0,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          },
+          {
+            "boot": 1,
+            "verdict": "YES",
+            "driver": "system",
+            "variant": "full",
+            "stamp_match": true,
+            "mali": false,
+            "modes": 4,
+            "listening": true,
+            "below_floor_seen": false
+          }
+        ]
+      }
+    }
+  }
+}

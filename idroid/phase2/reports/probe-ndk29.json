@@ -1,0 +1,142 @@
+[
+  {
+    "branch": "base",
+    "test": "sensorstest",
+    "case": "cold",
+    "uptime_s": 0,
+    "exit": 1
+  },
+  {
+    "branch": "t15",
+    "test": "sensorstest",
+    "case": "cold",
+    "uptime_s": 4,
+    "exit": 1
+  },
+  {
+    "branch": "base",
+    "test": "iokittest",
+    "case": "cold",
+    "uptime_s": 9,
+    "exit": 1
+  },
+  {
+    "branch": "t15",
+    "test": "iokittest",
+    "case": "cold",
+    "uptime_s": 12,
+    "exit": 1
+  },
+  {
+    "branch": "base",
+    "test": "chroottest",
+    "case": "early",
+    "uptime_s": 15,
+    "exit": 1
+  },
+  {
+    "branch": "t15",
+    "test": "chroottest",
+    "case": "early",
+    "uptime_s": 15,
+    "exit": 1
+  },
+  {
+    "branch": "t15",
+    "test": "keventvnodetest",
+    "case": "1",
+    "uptime_s": 15,
+    "exit": 1
+  },
+  {
+    "branch": "t15",
+    "test": "socktest",
+    "case": "1",
+    "uptime_s": 15,
+    "exit": 1
+  },
+  {
+    "branch": "base",
+    "test": "keventvnodetest",
+    "case": "1",
+    "uptime_s": 19,
+    "exit": 0
+  },
+  {
+    "branch": "base",
+    "test": "socktest",
+    "case": "1",
+    "uptime_s": 19,
+    "exit": 0
+  },
+  {
+    "branch": "t15",
+    "test": "keventvnodetest",
+    "case": "2",
+    "uptime_s": 24,
+    "exit": 1
+  },
+  {
+    "branch": "t15",
+    "test": "socktest",
+    "case": "2",
+    "uptime_s": 24,
+    "exit": 1
+  },
+  {
+    "branch": "base",
+    "test": "keventvnodetest",
+    "case": "2",
+    "uptime_s": 28,
+    "exit": 0
+  },
+  {
+    "branch": "base",
+    "test": "socktest",
+    "case": "2",
+    "uptime_s": 28,
+    "exit": 0
+  },
+  {
+    "branch": "base",
+    "test": "sensorstest",
+    "case": "aged",
+    "uptime_s": 36,
+    "exit": 0
+  },
+  {
+    "branch": "base",
+    "test": "iokittest",
+    "case": "aged",
+    "uptime_s": 37,
+    "exit": 1
+  },
+  {
+    "branch": "base",
+    "test": "chroottest",
+    "case": "aged",
+    "uptime_s": 40,
+    "exit": 1
+  },
+  {
+    "branch": "t15",
+    "test": "sensorstest",
+    "case": "aged",
+    "uptime_s": 40,
+    "exit": 0
+  },
+  {
+    "branch": "t15",
+    "test": "iokittest",
+    "case": "aged",
+    "uptime_s": 41,
+    "exit": 1
+  },
+  {
+    "branch": "t15",
+    "test": "chroottest",
+    "case": "aged",
+    "uptime_s": 44,
+    "exit": 1
+  }
+]

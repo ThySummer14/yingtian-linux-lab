@@ -1,0 +1,14 @@
+{
+  "4": {
+    "url": "https://android.googlesource.com/kernel/prebuilts/6.12/arm64/+/2f9157ee30383c0296faadbc601121d4f8e53222/kernel-6.12",
+    "blob": "1402bdad977d6337e16bcdb2302b16669b82f691",
+    "sha256": "d837db4f294002539fc20796d58a089803b28207d802d3ffc65651a38a69001d",
+    "bytes": 42576384
+  },
+  "16": {
+    "url": "https://android.googlesource.com/kernel/prebuilts/6.12/arm64/+/2f9157ee30383c0296faadbc601121d4f8e53222/16k/kernel-6.12",
+    "blob": "ecdeb89f48f9c6041a260530ffde4b8ed3dc72e8",
+    "sha256": "11633529a608a444ab7a4f3f08921ea93aca650fda2230af9cd0b3299a67d6c4",
+    "bytes": 42568192
+  }
+}

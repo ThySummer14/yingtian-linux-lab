@@ -1,0 +1,245 @@
+{
+  "platform": {
+    "abi": "arm64-v8a",
+    "api": "37.2",
+    "page_bytes": 4096,
+    "variant": "userdebug",
+    "renderer": "host",
+    "ram_mib": 3072,
+    "memtotal_kib": 4008840
+  },
+  "runs": {
+    "base": {
+      "full": {
+        "exit": 0,
+        "ok": true,
+        "passed": [
+          "driver-reload",
+          "compute-reload",
+          "compute-threadgroup-memory",
+          "compute-atomics",
+          "compute-dispatch-order",
+          "compute-store-after-branches",
+          "texture-rg8",
+          "texture-r16",
+          "texture-rgba8",
+          "texture-bgra8",
+          "texture-bgr10a2",
+          "texture-rgba16float",
+          "texture-bc3",
+          "texture-bc7",
+          "texture-astc4x4",
+          "draw-resolve-into-slices",
+          "draw-line-mipmaps"
+        ],
+        "wrong": [],
+        "skipped": [
+          {
+            "case": "texture-over-imported-buffer",
+            "why": "no export: the device exports no DmaBuf"
+          },
+          {
+            "case": "driver-video-landing",
+            "why": "the GPU (0x106b) is not NVIDIA's"
+          },
+          {
+            "case": "video-h264",
+            "why": "the library has no hardware video on this GPU"
+          },
+          {
+            "case": "video-hevc",
+            "why": "the library has no hardware video on this GPU"
+          },
+          {
+            "case": "video-hevc-10-bit",
+            "why": "the library has no hardware video on this GPU"
+          },
+          {
+            "case": "video-hevc-10-bit-240x240",
+            "why": "the library has no hardware video on this GPU"
+          }
+        ],
+        "clean": true,
+        "plane": [
+          64,
+          64,
+          0,
+          0
+        ]
+      },
+      "small": {
+        "exit": 0,
+        "ok": true,
+        "passed": [
+          "driver-reload",
+          "compute-reload",
+          "compute-threadgroup-memory",
+          "compute-atomics",
+          "compute-dispatch-order",
+          "compute-store-after-branches",
+          "texture-rg8",
+          "texture-r16",
+          "texture-rgba8",
+          "texture-bgra8",
+          "texture-bgr10a2",
+          "texture-rgba16float",
+          "texture-bc3",
+          "texture-bc7",
+          "texture-astc4x4",
+          "draw-resolve-into-slices",
+          "draw-line-mipmaps"
+        ],
+        "wrong": [],
+        "skipped": [
+          {
+            "case": "texture-over-imported-buffer",
+            "why": "no export: the device exports no DmaBuf"
+          },
+          {
+            "case": "driver-video-landing",
+            "why": "the GPU (0x106b) is not NVIDIA's"
+          },
+          {
+            "case": "video-h264",
+            "why": "the library has no hardware video on this GPU"
+          },
+          {
+            "case": "video-hevc",
+            "why": "the library has no hardware video on this GPU"
+          },
+          {
+            "case": "video-hevc-10-bit",
+            "why": "the library has no hardware video on this GPU"
+          },
+          {
+            "case": "video-hevc-10-bit-240x240",
+            "why": "the library has no hardware video on this GPU"
+          }
+        ],
+        "clean": true,
+        "plane": [
+          64,
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "t15": {
+      "full": {
+        "exit": 0,
+        "ok": true,
+        "passed": [
+          "driver-reload",
+          "compute-reload",
+          "compute-threadgroup-memory",
+          "compute-atomics",
+          "compute-dispatch-order",
+          "compute-store-after-branches",
+          "texture-rg8",
+          "texture-r16",
+          "texture-rgba8",
+          "texture-bgra8",
+          "texture-bgr10a2",
+          "texture-rgba16float",
+          "texture-bc3",
+          "texture-bc7",
+          "texture-astc4x4",
+          "draw-resolve-into-slices",
+          "draw-line-mipmaps"
+        ],
+        "wrong": [],
+        "skipped": [
+          {
+            "case": "texture-over-imported-buffer",
+            "why": "no export: the device exports no DmaBuf"
+          },
+          {
+            "case": "driver-video-landing",
+            "why": "the GPU (0x106b) is not NVIDIA's"
+          },
+          {
+            "case": "video-h264",
+            "why": "the library has no hardware video on this GPU"
+          },
+          {
+            "case": "video-hevc",
+            "why": "the library has no hardware video on this GPU"
+          },
+          {
+            "case": "video-hevc-10-bit",
+            "why": "the library has no hardware video on this GPU"
+          },
+          {
+            "case": "video-hevc-10-bit-240x240",
+            "why": "the library has no hardware video on this GPU"
+          }
+        ],
+        "clean": true,
+        "plane": [
+          64,
+          64,
+          0,
+          0
+        ]
+      },
+      "small": {
+        "exit": 0,
+        "ok": true,
+        "passed": [
+          "driver-reload",
+          "compute-reload",
+          "compute-threadgroup-memory",
+          "compute-atomics",
+          "compute-dispatch-order",
+          "compute-store-after-branches",
+          "texture-rg8",
+          "texture-r16",
+          "texture-rgba8",
+          "texture-bgra8",
+          "texture-bgr10a2",
+          "texture-rgba16float",
+          "texture-bc3",
+          "texture-bc7",
+          "texture-astc4x4",
+          "draw-resolve-into-slices",
+          "draw-line-mipmaps"
+        ],
+        "wrong": [],
+        "skipped": [
+          {
+            "case": "texture-over-imported-buffer",
+            "why": "no export: the device exports no DmaBuf"
+          },
+          {
+            "case": "driver-video-landing",
+            "why": "the GPU (0x106b) is not NVIDIA's"
+          },
+          {
+            "case": "video-h264",
+            "why": "the library has no hardware video on this GPU"
+          },
+          {
+            "case": "video-hevc",
+            "why": "the library has no hardware video on this GPU"
+          },
+          {
+            "case": "video-hevc-10-bit",
+            "why": "the library has no hardware video on this GPU"
+          },
+          {
+            "case": "video-hevc-10-bit-240x240",
+            "why": "the library has no hardware video on this GPU"
+          }
+        ],
+        "clean": true,
+        "plane": [
+          64,
+          64,
+          0,
+          0
+        ]
+      }
+    }
+  }
+}

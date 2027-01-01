@@ -1,0 +1,42 @@
+--- a/crates/reims-vgpu-vulkan/src/rt_platform/buffer.rs
++++ b/crates/reims-vgpu-vulkan/src/rt_platform/buffer.rs
+@@ -3250,7 +3250,7 @@
+     super::diag::import_path(kind, ImportPath::Refused, len);
+ }
+ 
+-#[cfg(test)]
++#[cfg(any(test, feature = "testkit"))]
+ thread_local! {
+     /// Whether this thread's imports find their pointer refused, with nothing asked of rt, as
+     /// RADV refuses a memfd's pages at the import (the tests').
+@@ -3301,10 +3301,16 @@
+     }
+ }
+ 
++/// For this testkit build, ask the existing fake import to reject this thread's pointers.
++#[cfg(feature = "testkit")]
++pub fn lab_refuse_pointer(on: bool) {
++    POINTER_REFUSED.set(on);
++}
++
+ /// The tests' refusal of the thread's pointers (`POINTER_REFUSED`), RADV's to a memfd's pages;
+ /// never outside the tests.
+ fn pointer_refused() -> Option<rt::Error> {
+-    #[cfg(test)]
++    #[cfg(any(test, feature = "testkit"))]
+     if POINTER_REFUSED.get() {
+         return Some(rt::Error::Vulkan {
+             call: "vkAllocateMemory",
+--- a/crates/reims-vgpu/src/graphics/decode/cmdbuf/mode8_vulkan.rs
++++ b/crates/reims-vgpu/src/graphics/decode/cmdbuf/mode8_vulkan.rs
+@@ -283,7 +283,10 @@
+         region_offset: BASE,
+         ..Default::default()
+     };
++    // Exercise the copied-heap path on a Vulkan backend that can also import in place.
++    reims_vgpu_vulkan::rt_platform::buffer::lab_refuse_pointer(true);
+     assert_eq!(dec.decode(&device, heap.as_bytes()).unwrap(), Ok(()));
++    reims_vgpu_vulkan::rt_platform::buffer::lab_refuse_pointer(false);
+     let buffer = RgfxBufferAtOffset {
+         header: header::<RgfxBufferAtOffset>(RGFX_CMD_BUFFER_AT_OFFSET),
+         obj_id: 2,

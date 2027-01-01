@@ -1,0 +1,65 @@
+{
+ "9d1c797cecca18753654ff53e7e088c65bd083f1": {
+  "lib": "metal2vulkan",
+  "files": {
+   "crates/metal2vulkan-runtime/README.md": "d8e70a75365589ef090573e63150272b4ad8a45c",
+   "crates/metal2vulkan-runtime/src/device.rs": "0b207fb0e4ce6f7196a356e57b29e88bdaee0b30",
+   "crates/metal2vulkan-runtime/src/texture.rs": "b0e2061ba4d1f4e34c6633707fae0c2e22acc86b",
+   "crates/metal2vulkan/src/cache/mod.rs": "619f20224e0a5194dd0d0f5c0e38024b73ae315f",
+   "crates/metal2vulkan/tests/api_signatures.tsv": "ae3f646e9fdf7ce07d740eab61fcf5d24b5b1331"
+  }
+ },
+ "2d78d33a4aeacb7a25ba39c3d42dea265a008d6a": {
+  "lib": "metal2vulkan",
+  "files": {
+   "crates/metal2vulkan-runtime/README.md": "b75370b2e40d6b412f11884cd5c9831859f92a37",
+   "crates/metal2vulkan-runtime/src/device.rs": "ca84d0af0f20a00f33cf40498edb459aa81fd6cd",
+   "crates/metal2vulkan-runtime/src/texture.rs": "ebb5fb455c62a0a6d3f083fd9fa10e0cf8e224b3",
+   "crates/metal2vulkan/src/cache/mod.rs": "1bfa9e8c7f2bcda1a87ee4910292e6a2b80e397c",
+   "crates/metal2vulkan/tests/api_signatures.tsv": "9afa5d293ca48db8e9bb01697ec0faacbcf6ccf4"
+  }
+ },
+ "13d88d6e636b3b8052906604d8ec29a11eb212ec": {
+  "lib": "metal2vulkan",
+  "files": {
+   "crates/metal2vulkan-runtime/README.md": "ceec7c0c2c0a71d8b69df70ff5ac7f8c7c6b37e0",
+   "crates/metal2vulkan-runtime/src/device.rs": "976aba2600a7166611c30a595286ad4bf7f5c8fb",
+   "crates/metal2vulkan-runtime/src/texture.rs": "eddecf7e28e8dddba2dafa3523b428e52f1abe30",
+   "crates/metal2vulkan/src/cache/mod.rs": "0ae222b522a99749fb37abd945470c7daca1e69e",
+   "crates/metal2vulkan/tests/api_signatures.tsv": "36a7d48528a5af29bccfb0bcfc90cf9c543f8d8c"
+  }
+ },
+ "54088c083375e137b27a1cc341d1333e0948c391": {
+  "lib": "reims-vgpu",
+  "files": {
+   "crates/reims-vgpu-vulkan/src/rt_platform/device.rs": "bbbb595d5ac9d0c668a61f1efd4e40422e895a47",
+   "crates/reims-vgpu/src/graphics/decode/mod.rs": "bad8f68900f0cb9fb9cd30c323b65e9b871f0260",
+   "guest/bundle/src/RgfxSerializer.cpp": "0982f3b33e94496b91db6d9a017ffb639e2be939",
+   "guest/bundle/src/RgfxSerializer.hpp": "84a938149faab1c71412d87cd0ca74380bdfc020",
+   "guest/bundle/tests/resource_tests.mm": "c2734f0f0903a6e0a0f6409f6bc1498890b25480",
+   "guest/bundle/tests/serializer_tests.cpp": "64bf6fe8520ca31c60e94b001e31e318f56387a8"
+  }
+ },
+ "3b899cbdf39314775630789ea9969b660c89e82a": {
+  "lib": "reims-vgpu",
+  "files": {
+   "crates/reims-vgpu-vulkan/src/rt_platform/device.rs": "b892e01d90f401f27cdba66936f00cc0e4a9496b",
+   "crates/reims-vgpu/src/graphics/decode/mod.rs": "47250e82e8235b6c19b599a2cd2a1aebcf1153b3",
+   "guest/bundle/src/RgfxSerializer.cpp": "5fd6d3c42a20783cb53b98d44b4b92d94177b720",
+   "guest/bundle/src/RgfxSerializer.hpp": "273e7d6fb533f54ece54431304c2ce6b79cace99",
+   "guest/bundle/tests/resource_tests.mm": "f5d4ef73eae99dad65033f9ff69513500e0e5a3b",
+   "guest/bundle/tests/serializer_tests.cpp": "b8cda9e35c86f49f842a0710abae7362560c2518"
+  }
+ },
+ "35ae0d81e4ed4563c852cbee201f7913cca32817": {
+  "lib": "reims-vgpu",
+  "files": {
+   "crates/reims-vgpu-vulkan/src/rt_platform/device.rs": "e3d16de61e54d6c1a0879d3c1f020ed2701cbf5b",
+   "crates/reims-vgpu/src/graphics/decode/mod.rs": "da1a681272d5abf1249e22341895770fd6c81828",
+   "guest/bundle/src/RgfxSerializer.cpp": "c22ea0284eb1d30fe77c8a61fc4fac4966476182",
+   "guest/bundle/src/RgfxSerializer.hpp": "6e9a5d23a11f1fa63e1f62b548f90d1984eb145d",
+   "guest/bundle/tests/resource_tests.mm": "f5d4ef73eae99dad65033f9ff69513500e0e5a3b",
+   "guest/bundle/tests/serializer_tests.cpp": "147edc0faf00fe804427bdd18c6a5c644c8a7a24"
+  }
+ }
+}

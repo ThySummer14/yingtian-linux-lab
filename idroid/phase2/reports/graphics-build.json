@@ -1,0 +1,218 @@
+{
+  "rust": "rustc 1.101.0-nightly (1c3a65069 2026-11-02)",
+  "sdk": "27.2",
+  "builds": {
+    "base": {
+      "android": {
+        "libgpuhost.so": {
+          "sha256": "0492a01ab4ae4951088e14e8cecb4d9eb7c1f41aeb7eef01cba34ccecb2c06b9",
+          "size": 632040,
+          "min_alignment": 16384,
+          "congruent16k": true,
+          "needed": [
+            "libreims_vgpu.so",
+            "libmediandk.so",
+            "libnativewindow.so",
+            "libandroid.so",
+            "libm.so",
+            "libdl.so",
+            "libc.so"
+          ]
+        },
+        "libidroidpanel.so": {
+          "sha256": "8a6c357c43006a325ee4191ccfc50ce05dcd98cde72b103671d68a7a9614d91d",
+          "size": 56616,
+          "min_alignment": 16384,
+          "congruent16k": true,
+          "needed": [
+            "libandroid.so",
+            "libnativewindow.so",
+            "liblog.so",
+            "libdl.so",
+            "libc.so"
+          ]
+        },
+        "libidroidrelay.so": {
+          "sha256": "ef502eb944f478cb26a6a6d1ad26a24c4cc6f6f5e39913bf8d5b45f01097c30e",
+          "size": 10168,
+          "min_alignment": 16384,
+          "congruent16k": true,
+          "needed": [
+            "libdl.so",
+            "libc.so"
+          ]
+        },
+        "libikernel.so": {
+          "sha256": "ec71fceff4dcaa7075f867e76ca6bbfe541c4cdb563a1c7399729333a3051be7",
+          "size": 3586008,
+          "min_alignment": 16384,
+          "congruent16k": true,
+          "needed": []
+        },
+        "libreims_vgpu.so": {
+          "sha256": "e744fbdad0d2aacc860e4198422cb0f8b11a7b863c53cbe41083fe2d21bf7866",
+          "size": 27859200,
+          "min_alignment": 16384,
+          "congruent16k": true,
+          "needed": [
+            "libnativewindow.so",
+            "libdl.so",
+            "libm.so",
+            "libc.so"
+          ]
+        },
+        "libreims_vgpu_compile.so": {
+          "sha256": "75187f17dba5a1cc4f14c1c3bc90aad747cc0654784b33748558f5f6545f0c59",
+          "size": 2390424,
+          "min_alignment": 16384,
+          "congruent16k": true,
+          "needed": [
+            "libdl.so",
+            "libc.so"
+          ]
+        }
+      },
+      "mac": {
+        "sha256": "df711caa73fafce91c58533f93697d76319518b5d582021b1d39effd7c930105",
+        "size": 5570256,
+        "arch": [
+          "arm64",
+          "arm64e"
+        ],
+        "local_ad_hoc": true,
+        "tests": {
+          "serializer_tests": {
+            "compiled": true,
+            "exit": 0
+          },
+          "video_h264_tests": {
+            "compiled": true,
+            "exit": 0
+          },
+          "video_h265_tests": {
+            "compiled": true,
+            "exit": 0
+          },
+          "video_driver_tests": {
+            "compiled": true,
+            "exit": 0
+          },
+          "inherited_tests": {
+            "compiled": true,
+            "exit": 0
+          },
+          "protocol_members_tests": {
+            "compiled": true,
+            "exit": 0
+          }
+        }
+      }
+    },
+    "t15": {
+      "android": {
+        "libgpuhost.so": {
+          "sha256": "d4a8054436f7d77ea00c46e4f0bbfb618cb88ffe5f8b9f003f2ebbb7dc1fbb0d",
+          "size": 639288,
+          "min_alignment": 16384,
+          "congruent16k": true,
+          "needed": [
+            "libreims_vgpu.so",
+            "libmediandk.so",
+            "libnativewindow.so",
+            "libandroid.so",
+            "libm.so",
+            "libdl.so",
+            "libc.so"
+          ]
+        },
+        "libidroidpanel.so": {
+          "sha256": "8a6c357c43006a325ee4191ccfc50ce05dcd98cde72b103671d68a7a9614d91d",
+          "size": 56616,
+          "min_alignment": 16384,
+          "congruent16k": true,
+          "needed": [
+            "libandroid.so",
+            "libnativewindow.so",
+            "liblog.so",
+            "libdl.so",
+            "libc.so"
+          ]
+        },
+        "libidroidrelay.so": {
+          "sha256": "ef502eb944f478cb26a6a6d1ad26a24c4cc6f6f5e39913bf8d5b45f01097c30e",
+          "size": 10168,
+          "min_alignment": 16384,
+          "congruent16k": true,
+          "needed": [
+            "libdl.so",
+            "libc.so"
+          ]
+        },
+        "libikernel.so": {
+          "sha256": "c4fcfc2d22c5ca6620e3c831233844b875e8b054746a8af2c58f07a2ece941df",
+          "size": 3640264,
+          "min_alignment": 16384,
+          "congruent16k": true,
+          "needed": []
+        },
+        "libreims_vgpu.so": {
+          "sha256": "57530eebf85c8bd39c75e182de4b2e44ea05d8a72819468659cc7ec6ed1e795c",
+          "size": 27898568,
+          "min_alignment": 16384,
+          "congruent16k": true,
+          "needed": [
+            "libnativewindow.so",
+            "libdl.so",
+            "libm.so",
+            "libc.so"
+          ]
+        },
+        "libreims_vgpu_compile.so": {
+          "sha256": "41851dab27e9eee8f60931036de1df32df4c6e3259facb25738dc4b53c49c842",
+          "size": 2391408,
+          "min_alignment": 16384,
+          "congruent16k": true,
+          "needed": [
+            "libdl.so",
+            "libc.so"
+          ]
+        }
+      },
+      "mac": {
+        "sha256": "d5b519584c4f2b7ae0de44aa6e79b1f0ba4cede4c3f8bfd801b4ed12774550ef",
+        "size": 5571056,
+        "arch": [
+          "arm64",
+          "arm64e"
+        ],
+        "local_ad_hoc": true,
+        "tests": {
+          "serializer_tests": {
+            "compiled": true,
+            "exit": 0
+          },
+          "video_h264_tests": {
+            "compiled": true,
+            "exit": 0
+          },
+          "video_h265_tests": {
+            "compiled": true,
+            "exit": 0
+          },
+          "video_driver_tests": {
+            "compiled": true,
+            "exit": 0
+          },
+          "inherited_tests": {
+            "compiled": true,
+            "exit": 0
+          },
+          "protocol_members_tests": {
+            "compiled": true,
+            "exit": 0
+          }
+        }
+      }
+    }
+  }
+}

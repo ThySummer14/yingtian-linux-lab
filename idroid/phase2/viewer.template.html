@@ -1,0 +1,319 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; img-src data:; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>小米平板 9 Pro Max 上的 iDroid · GPU 驱动指南</title>
+<style>
+:root{color-scheme:light dark;--paper:#f6f6f1;--fg:#192920;--sub:#526057;--line:#cfd7cd;--panel:#fff;--strong:#075b43;--soft:#deeee1;--warm:#8a431a;--warn:#fbe8d3}
+@media(prefers-color-scheme:dark){:root{--paper:#101915;--fg:#edf2ed;--sub:#b1bfb6;--line:#394a40;--panel:#1a261f;--strong:#93e4bd;--soft:#1f4033;--warm:#ffc29c;--warn:#402f26}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--fg);font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(1080px,90vw);margin:auto}
+header,nav,footer,.line,li,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:75px;border-bottom:1px solid var(--line);font-size:15px}
+header strong{font-size:17px;letter-spacing:.01em}
+.stamp,small,footer,figcaption,.muted{color:var(--sub);font-size:14px}
+.stamp,code,.index,.num{font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+h1{margin:34px 0 9px;font-size:clamp(30px,4vw,46px);line-height:1.23;letter-spacing:-.04em;text-wrap:balance}
+h2,h3,p,figure,ol,dl{margin:0}h2{font-size:22px;letter-spacing:-.02em;line-height:1.36}h3{font-size:17px}
+.lead{font-size:17px;line-height:1.75;max-width:47em;color:var(--sub)}
+strong,b{font-weight:650}
+.lead strong,.green,.index{color:var(--strong)}
+nav{justify-content:flex-start;gap:34px;border-bottom:1px solid var(--line);margin-top:23px}
+button,textarea,select,input{font:inherit;color:inherit}
+button,select,input,textarea{border:1px solid var(--line);border-radius:7px;background:var(--panel);padding:10px 13px;min-height:46px}
+button,select,summary{cursor:pointer}
+button:hover,select:hover{border-color:var(--strong);color:var(--strong)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--strong);outline-offset:3px}
+nav button,.plain{border:none;border-radius:0;background:none;color:var(--sub);padding:12px 0}
+nav button{margin-bottom:-1px;border-bottom:3px solid transparent}
+nav button[aria-pressed=true]{color:var(--strong);font-weight:700;border-color:currentColor}
+.plain{color:var(--strong);font-size:14px;padding:0 2px;text-decoration:underline;text-underline-offset:4px}
+.grid{display:grid;grid-template-columns:minmax(265px,.83fr) minmax(0,1.54fr);gap:6%;align-items:start;margin:25px 0 30px}
+label{display:block;font-size:15px;margin-top:15px;font-weight:600}
+select,textarea,input{display:block;width:100%;margin-top:6px;font-weight:450;font-size:16px;min-width:0}
+select{text-overflow:ellipsis}
+.hint{display:block;margin-top:15px;line-height:1.65}
+.panel{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:24px 28px}
+.flow{list-style:none;padding:0;margin:17px 0}
+li{border-bottom:1px solid var(--line);padding:11px 7px;min-height:53px;position:relative;gap:8px}
+li:first-child{background:var(--soft);color:var(--strong);border:none;border-radius:7px;padding-inline:12px}
+li:last-child{border-bottom:0}
+li strong{flex:1}
+li .num{width:29px;color:var(--sub);text-align:center}
+li small{margin-left:auto;text-align:right}
+li:first-child small,li:first-child .num{color:var(--strong)}
+.note{border-left:3px solid var(--strong);padding:0 0 0 15px;margin-top:16px;font-size:15px;line-height:1.75}
+.note p+p{margin-top:6px}
+details{border-top:1px solid var(--line);padding-top:16px;margin-top:19px;color:var(--sub);font-size:15px}
+summary{font-weight:600;color:var(--fg)}
+details p{margin-top:10px;max-width:46em}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.verdict{font-size:20px;font-weight:650;color:var(--strong);margin-bottom:9px}
+.warn{color:var(--warm)}
+dl{margin-top:14px}
+dl div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0;gap:10px}
+dt{color:var(--sub)}dd{font-weight:650;margin:0}
+figure{padding:14px 0;text-align:center}figure img{display:block;object-fit:contain;width:100%;max-height:565px;border-radius:5px}
+figcaption{margin-top:11px}
+#device{overflow-wrap:anywhere;display:block;color:var(--sub)}
+#missing{padding:22px;background:var(--warn);color:var(--warm);margin:24px 0 12px;border-radius:8px}
+textarea{resize:vertical;min-height:140px;font:15px/1.6 ui-monospace,monospace}
+.buttons{justify-content:flex-start;flex-wrap:wrap;margin-top:14px}
+.primary{color:var(--paper);background:var(--strong);border-color:var(--strong);font-weight:600}
+.primary:hover{background:var(--soft)}
+.output{padding:16px;background:var(--soft);border-radius:7px;margin-top:15px;overflow-wrap:anywhere;white-space:pre-line}
+footer{padding:20px 0 30px;border-top:1px solid var(--line);flex-wrap:wrap;font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:795px){
+main{width:min(90vw,620px)}
+header{height:auto;padding:17px 0;flex-wrap:wrap;gap:3px 10px}
+header strong{font-size:15px}.stamp{font-size:12px}
+h1{margin-top:24px;letter-spacing:-.035em}
+.lead{font-size:16px}
+.grid{grid-template-columns:minmax(0,1fr);gap:19px;margin-top:14px}
+nav{gap:19px;justify-content:space-between;margin-top:12px}
+nav button{font-size:15px}
+.panel{padding:18px}
+h2{font-size:20px}
+.flow li{padding:10px 0;flex-wrap:wrap;font-size:15px}
+li:first-child{padding-inline:7px}
+li small,li .num{font-size:13px}li .num{width:22px}
+.line{flex-wrap:wrap}
+footer{gap:4px}
+}
+@media(max-width:369px){.choice{display:block}nav{gap:4px}nav button{font-size:14px}h1{font-size:26px}.panel{padding:13px}.flow li{gap:5px}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>小米平板 9 Pro Max · GPU 指南</strong><span class="stamp">yingtian / iDroid v0.15.1</span></header>
+<h1>先把 GPU 驱动留在「自动」</h1>
+<p class="lead">在 iDroid 里打开<strong>设置 → 显示与图形 → GPU 驱动</strong>。首次检查先用系统 Vulkan 驱动，成功后会记住。平板用的是 Mali，无需另找骁龙的 Turnip 驱动包。</p>
+<nav aria-label="查看内容">
+<button aria-pressed="true" aria-controls="policy">驱动顺序</button>
+<button aria-pressed="false" aria-controls="evidence">模拟器实测</button>
+<button aria-pressed="false" aria-controls="logs">检查日志</button>
+</nav>
+<noscript><p>切换场景与本地检查需要启用 JavaScript。也可以直接阅读随附的 README.md。</p></noscript>
+<section id="policy" class="grid">
+<div>
+<div class="line"><h2>模拟一次检查</h2><button id="reset" class="plain">恢复默认</button></div>
+<div class="choice">
+<label>目标系统<select id="guest"><option value="MAC">macOS</option><option value="PAD">iPadOS</option></select></label>
+<label>驱动偏好<select id="pref"><option value="AUTO">自动</option><option value="SYSTEM">系统驱动</option><option value="PANVK">PanVK</option><option value="TURNIP">Turnip</option></select></label>
+</div>
+<label>上次的情况<select id="history">
+<option value="clean">首次检查</option><option value="system">系统驱动可用</option><option value="panvk">PanVK 可用</option>
+<option value="panvk-small">PanVK 精简模式可用</option><option value="system-adapt">系统适配模式可用</option>
+<option value="lost">系统驱动报设备丢失</option><option value="update">iDroid 更新，之前用 PanVK</option>
+<option value="ota">系统版本变动，之前用 PanVK</option><option value="mode">以前手选过 PanVK</option>
+</select></label>
+<label>Mali 设备节点<select id="kbase"><option value="true">假设应用能看到</option><option value="false">假设应用看不到</option></select></label>
+<small class="hint">这里展示两版 Java 代码跑出的 144 组情形。假设内存为 16 GB，安装包带有全部驱动组件。页面不读取设备。</small>
+<details><summary>没看到驱动设置怎么办</summary><p>向导会自行检测。只有安装包内置了可选驱动，设置里才会显示这个菜单。没有菜单时，先看向导里的图形检查结果。</p></details>
+</div>
+<div class="panel" aria-live="polite">
+<div class="line"><h2>应用会按什么顺序试</h2><span class="index" id="total"></span></div>
+<p class="muted">官方版与 TeslaZY 版顺序一致。通常第一项成功就停，后面的只作备用。</p>
+<ol class="flow" id="order"></ol>
+<div class="note"><p id="reason"></p><p id="reader"></p></div>
+<details><summary>备选驱动和刷新率怎么看</summary>
+<p>Turnip 面向高通 Adreno。通用安装包可能把它列入候选，列表不代表这块 Mali 能使用它。PanVK 是面向部分 Mali 的实验选项，自动模式会先看应用能否看到设备节点。手选只改变优先级，仍可退到别的驱动。</p>
+<p id="cap"></p>
+<p>“适配”和“精简”会降低部分图形要求。“仅应用”代表只给部分应用启用加速。列表中的标签描述尝试方式，不能代替实机结果。</p></details>
+</div>
+</section>
+<section id="evidence" class="grid" hidden>
+<div>
+<h2>官方安装包实测</h2>
+<div class="choice">
+<label>检查目标<select id="system"><option value="mac">macOS</option><option value="pad">iPadOS</option></select></label>
+<label>绘图方式<select id="renderer"><option value="host">Apple M6</option><option value="lavapipe">Lavapipe</option><option value="swiftshader">SwiftShader</option></select></label>
+</div>
+<p class="hint muted">Mac mini 上的 8 GB Android ARM64 模拟器，每次用全新环境。检查到这里就停，未下载或启动 Apple 系统。</p>
+<dl><div><dt>目标版本</dt><dd id="ver"></dd></div><div><dt>预计下载</dt><dd id="size"></dd></div><div><dt>安装前需可用</dt><dd id="space"></dd></div></dl>
+<p class="hint muted">空间提示适用于当次向导，包含临时所需空间。截图上的红色容量提示来自测试盘。</p>
+<details><summary>这是在运行 macOS 虚拟机吗</summary><p>平板上的 iDroid 作为安卓应用运行。它直接执行能兼容的 ARM64 指令，用 ikernel 提供苹果程序需要的系统服务，把 Metal 绘图指令转成 Vulkan。安卓一直在底层运行。</p><p>这轮实验用了 Android 模拟器来代替暂时没有的平板，测到了安装向导和图形服务。没有进入 macOS 或 iPadOS 桌面。</p></details>
+<div class="note">即使用 CPU 绘图的 Lavapipe 也能通过检查。绿勾只能证明图形服务能启动，无法预测玄戒 O3 的流畅度。</div>
+</div>
+<div class="panel" aria-live="polite">
+<h2 id="verdict" class="verdict"></h2><code id="device"></code>
+<figure id="shot"><img id="picture" alt=""><figcaption>官方 iDroid 的设备检查页 · Android 模拟器截图</figcaption></figure>
+<div id="missing" hidden>日志提示缺少 shaderInt64 等能力。这个后端的最大工作组调用数为 256，低于测试版本完整版要求的 1024 和精简版要求的 384。此组未保存截图。</div>
+</div>
+</section>
+<section id="logs" class="grid" hidden>
+<div>
+<h2>看懂检查结果</h2>
+<p class="hint">打开 iDroid 的<strong>设置 → 反馈与诊断 → 文本日志</strong>，预览图形检查片段。也可以在本机保存诊断 ZIP，用 device.txt 中的 GPU driver 行核对缓存。</p>
+<p class="hint muted">只粘贴同一次记录里与 GPU 相关的几行，先去掉账号和路径。页面只在本地匹配已知标记，不上传或保存输入。向导和实际启动日志请分开检查。</p>
+<details open><summary>如果已经正常显示</summary><p>保持自动。用同一个网页试试滚动、拖窗和锁屏唤醒。看到黑块时，先记录系统和 iDroid 版本，再逐项改变设置对照。</p></details>
+<details><summary>如何核对 O3 的专用规则</summary><p>只有同一个 Vulkan 设备提供的三个字段都对得上，才算命中这里检查的规则。安卓系统升级可能更改驱动版本，不必为匹配旧记录而降级。</p></details>
+</div>
+<div class="panel">
+<h2>离线检查一段日志</h2>
+<label>GPU 日志或设备摘要<textarea id="log" placeholder="粘贴 GPU 日志片段" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" maxlength="131072"></textarea></label>
+<div class="buttons"><button class="primary" id="analyze">分析日志</button><button id="clear">清空</button><button class="plain" id="example">试用示例</button></div>
+<p id="diagnosis" class="output" role="status" hidden></p>
+<details id="android"><summary>用 Android 导出的 JSON 自动核对</summary>
+<p>如果自己的平板已经授权 ADB 且只连了一台设备，可以在电脑终端执行下面的只读命令。系统不支持时改用手动核对。</p>
+<p><code>adb shell cmd gpu vkjson &gt; gpu.json</code></p>
+<label>本机 GPU 文件（最多 4 MiB）<input id="vkfile" type="file" accept=".json,application/json"></label>
+<p class="hint muted">每个 Vulkan 设备单独判断。这里只在本页读取所选文件，不上传文件或显示设备标识。无需发送原文件。</p>
+<p id="vkout" class="output" role="status" hidden></p>
+<button class="plain" id="vkreset">清空文件结果</button>
+</details>
+<details id="build"><summary>手动核对 O3 的驱动版本</summary>
+<div class="choice"><label>driverID<input id="did" placeholder="十进制或名称" autocomplete="off" spellcheck="false" maxlength="96"></label><label>driverVersion<input id="version" placeholder="十进制或 0x 开头" autocomplete="off" spellcheck="false" maxlength="24"></label></div>
+<label>完整的 driverInfo<input id="info" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="512"></label>
+<div class="buttons"><button class="primary" id="lookup">核对版本</button><button id="forget">清空版本</button><button id="sample" class="plain">填入作者样本</button></div>
+<p id="match" class="output" role="status" hidden></p>
+</details>
+</div>
+</section>
+<footer><span>2027-01-01 · 离线研究 · 未连接零售平板</span><span>官方 666fa2a1　/　TeslaZY 31e3dabf</span></footer>
+</main>
+<script>
+"use strict";
+const d=<!--DATA-->;
+const $=id=>document.getElementById(id), val=id=>$(id).value, set=(id,s)=>{$(id).textContent=s};
+const tabs=document.querySelectorAll("nav button");
+for(const tab of tabs)tab.onclick=()=>{for(const b of tabs){b.setAttribute("aria-pressed",String(tab===b));$(b.getAttribute("aria-controls")).hidden=tab!==b}};
+const selection=["guest","pref","history","kbase"];
+function update(){
+  const [g,p,h,k]=selection.map(val);
+  const row=d.matrix[[g,p,h,k].join(".")], options=row.order.split(">");
+  const names={system:"系统驱动",panvk:"PanVK",turnip:"Turnip"}, modes={full:"完整",small:"精简",adapt:"适配"};
+  set("total",options.length+" 个候选");
+  const list=$("order");
+  list.replaceChildren();
+  for(const [i,option] of options.entries()){
+    const [driver,mode,kind]=option.split("/");
+    const li=document.createElement("li"),num=document.createElement("span"),name=document.createElement("strong"),label=document.createElement("small");
+    num.className="num";num.textContent=String(i+1).padStart(2,"0");name.textContent=names[driver];
+    label.textContent=(i===0?"先试 · ":"")+modes[mode]+({YES:"",EXPERIMENTAL:" · 实验",APPS:" · 仅应用"}[kind]);
+    li.append(num,name,label); list.append(li);
+  }
+  let why="";
+  if(p==="TURNIP")why="这是手选 Turnip 时的排序。O3 使用 Mali，建议改回自动。";
+  else if(p==="PANVK")why="手选会让 PanVK 排到前面，即使看不到节点也会尝试。能否使用还取决于实际驱动。";
+  else if(p==="SYSTEM")why="手选系统驱动会优先试系统路径，仍保留失败后的备选。";
+  else if(h==="lost"&&g==="MAC")why="检测到上次系统驱动报设备丢失，macOS 会先试包里的 Turnip。这个顺序不代表它适合 Mali。";
+  else if(["update","ota","mode"].includes(h))why="应用更新、系统构建指纹改变或切换偏好后，旧记录会失效。此处重新从系统驱动开始。";
+  else if(k==="false")why="模拟应用看不到 Mali 设备节点的情况，自动列表会略过 PanVK。";
+  else if(h==="clean")why="第一次先用系统驱动。只要它能启动，后面的 Turnip 和 PanVK 就不需要你动手试。";
+  else if(h==="lost")why="iPadOS 不触发这一条 macOS 的设备丢失重排规则。";
+  else why="应用会优先尝试与当前版本、系统及偏好相符的可用记录。";
+  set("reason",why);
+  set("reader",row.reader?"如果首项成功，TeslaZY 版会在这台机型上优先用 Reader 把画面送到屏幕。这和选哪套驱动是两件事。":"首项未触发 TeslaZY 版的 Reader 优先规则。后续每次尝试会按各自条件判断。");
+  set("cap",row.cap?"首项在这个内存设置下触发自动刷新率的 60 Hz 限制。":"首项未触发本次检查的 60 Hz 限制。实际帧率还取决于具体场景、温度和图形负载。");
+}
+for(const id of selection)$(id).onchange=update;
+$("reset").onclick=()=>{for(const id of selection)$(id).selectedIndex=0;update()};
+function showGuide(){
+  const item=d.guides[val("system")+"-"+val("renderer")];
+  set("ver",item.system+" "+item.version); set("space",item.space); set("size",item.download);
+  set("verdict",item.ok?"GPU 检查通过 · 自动选中系统驱动":"GPU 检查未完成");
+  $("verdict").classList.toggle("warn",!item.ok);set("device",item.chip);
+  $("shot").hidden=!item.ok;$("missing").hidden=item.ok;
+  if(item.ok){$("picture").src=item.image;$("picture").alt=item.system+" 的 GPU 检查通过，测试盘可用空间不足"}
+  else $("picture").removeAttribute("src");
+}
+$("system").onchange=$("renderer").onchange=showGuide;
+function classify(s){
+  const ready=s.includes("gpu-host: listening on "),lost=s.includes("(rt-device-lost)"),
+        none=s.includes("gpu-host: no graphics device"),inc=s.includes("The GPU check could not finish");
+  const lines=s.split(/\r\n?|\n/).filter(l=>l.includes("below the runtime")&&l.includes("floor: it lacks"));
+  const floor=lines.length>0;
+  const code=lost?"lost":ready&&(none||inc||floor)?"mixed":ready?"ready":floor?"floor":none?"no_device":inc?"incomplete":"unknown";
+  const hints=d.features.filter(k=>lines.some(l=>l.includes(k))).sort();
+  const prefs=Array.from(new Set(Array.from(s.matchAll(/\bdisplay policy: (reader|auto)\b/g),m=>m[1]))).sort();
+  const row=s.split(/\r\n?|\n/).filter(l=>l.startsWith("- GPU driver:"));
+  let summary="";
+  if(row.length===1){
+    const m=row[0].match(/^- GPU driver: preference (AUTO|SYSTEM|PANVK|TURNIP), cached (?:(none|invalid)|(system|panvk|turnip)(?:\/(small|adapt))? \((stamp matches|stale)\))$/);
+    if(m){
+      const driver=({system:"系统驱动",panvk:"PanVK",turnip:"Turnip"})[m[3]];
+      const mode=({small:" · 精简模式",adapt:" · 适配模式"})[m[4]]||"";
+      const detail=m[2]?({none:"没有记录",invalid:"记录无效"})[m[2]]:driver+mode+(m[5]==="stale"?"（已过期）":"（版本及设置相符）");
+      summary="偏好为 "+m[1]+"。上次的驱动缓存为 "+detail+"。缓存不能确认当前驱动。";
+    }
+  }
+  const actual=Array.from(new Set(Array.from(s.matchAll(/\bthe display: delivered seq=[0-9]+ swap=[0-9]+ via (AImageReader|direct AHB)[ \t]*\r?$/gm),m=>m[1]))).sort();
+  return {code,hints,prefs,actual,summary};
+}
+function output(id,text){set(id,text);$(id).hidden=!text}
+function explainLog(){
+  const r=classify(val("log"));
+  const base=(r.code==="unknown"&&(r.summary||r.actual.length||r.prefs.length))?"":d.advice[r.code];
+  output("diagnosis",(base+(r.hints.length?"\n日志提到的能力包括 "+r.hints.join("、")+"。":"")+
+    (r.prefs.length?"\n显示策略记录为 "+r.prefs.join("、")+"。这条记录无法单独证明实际交付路径。":"")+
+    (r.actual.length?"\n日志中实际记录了画面交付路径 "+r.actual.join("、")+"。只能确认这些帧，无法据此推算帧率。":"")+
+    (r.summary?"\n"+r.summary:"")).trim());
+}
+$("analyze").onclick=explainLog;$("log").oninput=()=>output("diagnosis","");
+$("clear").onclick=()=>{$("log").value="";output("diagnosis","");$("log").focus()};
+$("example").onclick=()=>{$("log").value="- GPU driver: preference AUTO, cached system (stamp matches)\ngpu-host: display policy: reader\ngpu-host: the display: delivered seq=1 swap=1 via AImageReader";explainLog()};
+function n(s){
+  s=s.trim();
+  return /^(?:0x[0-9a-f]{1,8}|[0-9]{1,10})$/i.test(s)&&Number(s)<=4294967295?Number(s):null;
+}
+function profile(did,ver,info){
+  const id=["ARM_PROPRIETARY","VK_DRIVER_ID_ARM_PROPRIETARY"].includes(did)?9:n(did),v=n(ver);
+  const raw=info.split("\x00")[0];
+  const known=raw&&!(raw!==d.known&&d.known.startsWith(raw))&&!/(?:\.\.\.|…)$/.test(raw);
+  if((id!==null&&id!==9)||(v!==null&&v!==d.version)||(known&&raw!==d.known))return "different";
+  return id===null||v===null||!known?"unknown":"match";
+}
+function vkReport(obj){
+  if(!obj||!Array.isArray(obj.devices)||obj.devices.length<1||obj.devices.length>64)throw Error();
+  const parse=x=>typeof x==="string"?n(x):Number.isInteger(x)&&x>=0&&x<=4294967295?x:null;
+  return obj.devices.map((device,i)=>{
+    if(!device||typeof device!=="object"||Array.isArray(device))throw Error();
+    const ids=new Set(),versions=new Set();
+    const number=parse(device.properties?.driverVersion);
+    for(const entry of [device.driverProperties,device.core12?.properties,device.VK_KHR_driver_properties?.driverPropertiesKHR]){
+      if(!entry)continue;
+      const id=["ARM_PROPRIETARY","VK_DRIVER_ID_ARM_PROPRIETARY"].includes(entry.driverID)?9:parse(entry.driverID);
+      if(id!==null)ids.add(id);
+      if(typeof entry.driverInfo==="string"&&entry.driverInfo)versions.add(entry.driverInfo.split("\x00")[0]);
+    }
+    const did=ids.size===1?Array.from(ids)[0]:null;
+    const code=profile(did===null?"":String(did),number===null?"":String(number),Array.from(versions)[0]||"");
+    const text=ids.size>1||versions.size>1?"同一项里的驱动字段互相冲突，无法判断。":d.explain[code];
+    const v=number===null?"未知":"0x"+number.toString(16).padStart(8,"0");
+    return "设备 "+(i+1)+" 的驱动 ID 为 "+(did===null?"未知":did)+"，版本为 "+v+"。\n"+text;
+  }).join("\n\n");
+}
+let pending=0;
+$("vkfile").onchange=async()=>{
+  const token=++pending;
+  const file=$("vkfile").files[0];
+  output("vkout","");
+  if(!file)return;
+  try{
+    if(file.size>4*1024*1024)throw Error();
+    const result=vkReport(JSON.parse(await file.text()));
+    if(token===pending)output("vkout",result+"\n这里只检查系统列出的驱动，无法据此确认 iDroid 正在使用的驱动或帧率。");
+  }catch{
+    if(token===pending)output("vkout","没有读到有效的 Android GPU 信息。请选择包含 devices 列表的 JSON 文件，最多 4 MiB。");
+  }finally{if(token===pending)$("vkfile").value=""}
+};
+function clearFile(){++pending;$("vkfile").value="";output("vkout","")}
+$("vkreset").onclick=clearFile;
+function lookup(){output("match",d.explain[profile(val("did"),val("version"),val("info"))])}
+const fields=["did","version","info"];
+for(const id of fields)$(id).oninput=()=>output("match","");
+$("lookup").onclick=lookup;
+$("sample").onclick=()=>{$("did").value="9";$("version").value="0x0e000000";$("info").value=d.known;lookup()};
+$("forget").onclick=()=>{for(const id of fields)$(id).value="";output("match","")};
+window.addEventListener("pagehide",()=>{clearFile();for(const id of [...fields,"log"])$(id).value="";output("match","");output("diagnosis","")});
+window.addEventListener("pageshow",()=>{update();showGuide()});
+update();showGuide();
+</script>
+</body>
+</html>

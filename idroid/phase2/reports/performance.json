@@ -1,0 +1,89 @@
+{
+  "base": {
+    "total": 29,
+    "skipped": 0,
+    "failed": [],
+    "passed": 29,
+    "parser": "8b8e719536f038f454a6f41258c09c863987bdb76dee3027fd17b1295a43f02d",
+    "cases": [
+      "test_app_drag.py",
+      "test_boot_wait.py",
+      "test_cpu.py",
+      "test_drag.py",
+      "test_gaps.py",
+      "test_present.py"
+    ]
+  },
+  "t15": {
+    "total": 38,
+    "skipped": 0,
+    "failed": [],
+    "passed": 38,
+    "parser": "d8afdbe864ab506bdbf6e70fbfbdc5fa450f52187d23327bc03cb0d510128622",
+    "cases": [
+      "test_app_drag.py",
+      "test_boot_wait.py",
+      "test_cpu.py",
+      "test_drag.py",
+      "test_gaps.py",
+      "test_present.py",
+      "test_s7r_baseline.py",
+      "test_swap_intervals.py"
+    ]
+  },
+  "controls": {
+    "kind": "synthetic 12s, 120Hz, no tablet or thermal data",
+    "timing": {
+      "even": {
+        "frames": 720,
+        "fps": 60,
+        "low": 60,
+        "below60": 0,
+        "intervals": 719,
+        "over20": 0,
+        "p95": 16.666667,
+        "p99": 16.666667,
+        "worst": 16.666667
+      },
+      "uneven": {
+        "frames": 720,
+        "fps": 60,
+        "low": 60,
+        "below60": 0,
+        "intervals": 719,
+        "over20": 359,
+        "p95": 25.0,
+        "p99": 25.0,
+        "worst": 25.0
+      },
+      "repeated": {
+        "frames": 720,
+        "fps": 60,
+        "low": 60,
+        "below60": 0,
+        "intervals": 719,
+        "over20": 0,
+        "p95": 16.666667,
+        "p99": 16.666667,
+        "worst": 16.666667
+      },
+      "dynamic": {
+        "frames": 720,
+        "fps": 60,
+        "low": 60,
+        "below60": 0,
+        "intervals": 719,
+        "over20": 0,
+        "p95": 16.666667,
+        "p99": 16.666667,
+        "worst": 16.666667
+      }
+    },
+    "negative": {
+      "disjoint": "rejected",
+      "dynamic_in_fixed": "rejected",
+      "ends_early": "rejected"
+    },
+    "s7r": "efb73b304db97a6b9fe38dd4036bcbf0d3d1a2df7c3f25a41aba4e3bfba2f76a"
+  }
+}

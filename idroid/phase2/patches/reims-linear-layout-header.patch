@@ -1,0 +1,14 @@
+--- a/crates/reims-vgpu-c/include/reims_vgpu.h
++++ b/crates/reims-vgpu-c/include/reims_vgpu.h
+@@ -1317,6 +1317,11 @@
+ // and waits for no thread of the library's. Calls back: never.
+ void rvg_write_counts(void);
+ 
++// Writes the latest Vulkan device's linear plane layout to four uint32_t values:
++// alignment, size alignment, render-target tile bytes and header bytes.
++// Pass a writable array of four elements. A null pointer returns false.
++bool rvg_graphics_linear_plane_layout(uint32_t *out);
++
+ // Checks that the host's GPU and its driver compute, draw, sample, decode and read back right,
+ // and writes what each check says on stdout, a line at a time, each flushed: the library's build
+ // and the GPU with its driver, then a line a check: its name, which is written before the check

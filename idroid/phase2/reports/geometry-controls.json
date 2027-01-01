@@ -1,0 +1,165 @@
+{
+  "air": "499a9143804473109ef331819f98006ebdc44afe1a50014a6e932fc8c957d596",
+  "case": "graphics::decode::cmdbuf::mode8_vulkan::mode8_cached_surface_pixels_and_writer_refusal",
+  "runs": {
+    "geometry-copy": {
+      "fixture_patch": "31aa0b45e7ce399be4263bb309f0a09daeace644c3dd8a48ec3cc43010eddc81",
+      "kosmic": {
+        "decoder_forced_without_env": {
+          "exit": 101,
+          "passed": false,
+          "enabled": false,
+          "driver": "kosmic",
+          "failed_line": 397,
+          "checked_bounds": 0,
+          "pairs": 0,
+          "binary": "35a3d67399377a9ce15d4645147c9428d49f9b6c185e9f7dab2c3405d95ad064",
+          "traces": []
+        },
+        "aa": {
+          "exit": 0,
+          "passed": true,
+          "enabled": true,
+          "driver": "kosmic",
+          "failed_line": null,
+          "checked_bounds": 4,
+          "pairs": 40,
+          "binary": "35a3d67399377a9ce15d4645147c9428d49f9b6c185e9f7dab2c3405d95ad064",
+          "traces": []
+        },
+        "ab": {
+          "exit": 0,
+          "passed": true,
+          "enabled": true,
+          "driver": "kosmic",
+          "failed_line": null,
+          "checked_bounds": 4,
+          "pairs": 40,
+          "binary": "35a3d67399377a9ce15d4645147c9428d49f9b6c185e9f7dab2c3405d95ad064",
+          "traces": []
+        }
+      },
+      "lvp": {
+        "decoder_forced_without_env": {
+          "exit": 101,
+          "passed": false,
+          "enabled": false,
+          "driver": "lvp",
+          "failed_line": 397,
+          "checked_bounds": 0,
+          "pairs": 0,
+          "binary": "35a3d67399377a9ce15d4645147c9428d49f9b6c185e9f7dab2c3405d95ad064",
+          "traces": []
+        },
+        "aa": {
+          "exit": 0,
+          "passed": true,
+          "enabled": true,
+          "driver": "lvp",
+          "failed_line": null,
+          "checked_bounds": 4,
+          "pairs": 40,
+          "binary": "35a3d67399377a9ce15d4645147c9428d49f9b6c185e9f7dab2c3405d95ad064",
+          "traces": []
+        },
+        "ab": {
+          "exit": 0,
+          "passed": true,
+          "enabled": true,
+          "driver": "lvp",
+          "failed_line": null,
+          "checked_bounds": 4,
+          "pairs": 40,
+          "binary": "35a3d67399377a9ce15d4645147c9428d49f9b6c185e9f7dab2c3405d95ad064",
+          "traces": []
+        }
+      }
+    },
+    "geometry-eager": {
+      "fixture_patch": "31aa0b45e7ce399be4263bb309f0a09daeace644c3dd8a48ec3cc43010eddc81",
+      "experiment_patch": "6de0306510b61c717abf3da64d9785f78988a8583a270f063fcc4815594e3ae6",
+      "runtime": {
+        "exit": 0,
+        "complete": true,
+        "count": 524,
+        "passed": 524,
+        "failed": 0,
+        "skipped": 2,
+        "failed_names": [],
+        "binaries": {
+          "metal2vulkan_runtime-22568e7fa4eb7541": "83e0a073d58ca0e89bea4a62f6259fe40fef94e914feb9ac1d8de654dda70923"
+        }
+      },
+      "kosmic": {
+        "decoder_forced_without_env": {
+          "exit": 0,
+          "passed": true,
+          "enabled": false,
+          "driver": "kosmic",
+          "failed_line": null,
+          "checked_bounds": 4,
+          "pairs": 40,
+          "binary": "f2e4352d3b6103d5e507fd7c4f99d32a0fbc73289c090550880dda8d290130c9",
+          "traces": []
+        },
+        "aa": {
+          "exit": 0,
+          "passed": true,
+          "enabled": true,
+          "driver": "kosmic",
+          "failed_line": null,
+          "checked_bounds": 4,
+          "pairs": 40,
+          "binary": "f2e4352d3b6103d5e507fd7c4f99d32a0fbc73289c090550880dda8d290130c9",
+          "traces": []
+        },
+        "ab": {
+          "exit": 0,
+          "passed": true,
+          "enabled": true,
+          "driver": "kosmic",
+          "failed_line": null,
+          "checked_bounds": 4,
+          "pairs": 40,
+          "binary": "f2e4352d3b6103d5e507fd7c4f99d32a0fbc73289c090550880dda8d290130c9",
+          "traces": []
+        }
+      },
+      "lvp": {
+        "decoder_forced_without_env": {
+          "exit": 0,
+          "passed": true,
+          "enabled": false,
+          "driver": "lvp",
+          "failed_line": null,
+          "checked_bounds": 4,
+          "pairs": 40,
+          "binary": "f2e4352d3b6103d5e507fd7c4f99d32a0fbc73289c090550880dda8d290130c9",
+          "traces": []
+        },
+        "aa": {
+          "exit": 0,
+          "passed": true,
+          "enabled": true,
+          "driver": "lvp",
+          "failed_line": null,
+          "checked_bounds": 4,
+          "pairs": 40,
+          "binary": "f2e4352d3b6103d5e507fd7c4f99d32a0fbc73289c090550880dda8d290130c9",
+          "traces": []
+        },
+        "ab": {
+          "exit": 0,
+          "passed": true,
+          "enabled": true,
+          "driver": "lvp",
+          "failed_line": null,
+          "checked_bounds": 4,
+          "pairs": 40,
+          "binary": "f2e4352d3b6103d5e507fd7c4f99d32a0fbc73289c090550880dda8d290130c9",
+          "traces": []
+        }
+      }
+    }
+  }
+}

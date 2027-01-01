@@ -1,0 +1,125 @@
+{
+  "versions": {
+    "go": "go version go1.26.12 darwin/arm64",
+    "java": "openjdk version \"21.0.12.1\" 2026-08-18",
+    "rustc": "rustc 1.101.0-nightly (1c3a65069 2026-11-02)",
+    "cargo": "cargo 1.101.0-nightly (31d3246e0 2026-10-27)",
+    "nextest": "cargo-nextest 0.9.155 (2c82cc5b3 2026-12-29)",
+    "llvm-as": "LLVM version 21.0.0",
+    "spirv-val": "SPIRV-Tools v2026.5 unknown hash, 2026-11-24T15:16:05+00:00",
+    "metal-as": "Apple LLVM version 32023.928.1",
+    "metal": "Apple metal version 32023.928 (metalfe-32023.928.1)",
+    "clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "cmake": "cmake version 4.4.3",
+    "ninja": "1.13.2",
+    "python": "3.12.16",
+    "macos": "27.2",
+    "machine": "arm64",
+    "gradle": "9.9.4",
+    "agp": "9.5.3",
+    "platforms/android-37.2": "2",
+    "platforms/android-37.0": "2",
+    "build-tools/36.0.0": "36.0.0",
+    "build-tools/37.0.0": "37.0.0",
+    "platform-tools": "37.0.3",
+    "emulator": "37.3.10",
+    "system-images/android-37.2/default/arm64-v8a": "8",
+    "ndk29": "29.0.14206865",
+    "ndk30": "30.0.16248370"
+  },
+  "inputs": {
+    "android-ndk-r30-darwin.zip": {
+      "sha256": "d125634de97b26deb1e1bb1a562f9d839aa5803d1784a1e414485f5ccbe6739f",
+      "bytes": 974984488
+    },
+    "api370.zip": {
+      "sha256": "840b23e827f96e64aea4c89a1194aac3dc5f6bad37edb231c5c795d890330e8d",
+      "bytes": 67281901
+    },
+    "arm64-v8a-37.2_r08.zip": {
+      "sha256": "70c5c0b94e7955100b14afcf4ebf7e509f8c4f6cf04a5065ab62e51db9a2c104",
+      "bytes": 1079101570
+    },
+    "build-tools_r36_macosx.zip": {
+      "sha256": "04e7f3a72044de4926fa038fa0e251a37bba1e1c3fb8beab6f8401bfd9eb4bf3",
+      "bytes": 79121749
+    },
+    "build-tools_r37_macosx.zip": {
+      "sha256": "b5b1ac529028a49f11b596b89d9b34252e0f39388ee7dbd16ae3110f1c9c5722",
+      "bytes": 81933386
+    },
+    "cargo-nightly-aarch64-apple-darwin.tar.xz": {
+      "sha256": "98e7f339caf2ec7748ff2fbbd21445e990414b4bb8e505745552b928856e6d14",
+      "bytes": 8787448
+    },
+    "emulator-darwin_aarch64-16970787.zip": {
+      "sha256": "9824ef77c4319fe123e6446d9a8b88e49c51eea458ef85986f7fc309499ee3ac",
+      "bytes": 420629851
+    },
+    "gradle.zip": {
+      "sha256": "b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b",
+      "bytes": 135071037
+    },
+    "libadrenotools.tar.gz": {
+      "sha256": "ceffce971676d4cfdf348a082df06fc92a1dca6d95bea892a480d63f200961cb",
+      "bytes": 88816
+    },
+    "metal-27C47.dmg": {
+      "sha256": "013a6802befb40365dc2469928bf2c35d9dab90321f3393035368d01d466d2db",
+      "bytes": 908409169
+    },
+    "metal2vulkan.tar.gz": {
+      "sha256": "81d46ba3ed7cd4d43accab487a35321ca2358a42a46cecdaa0799f07086ad836",
+      "bytes": 78056413
+    },
+    "nextest.tar.gz": {
+      "sha256": "af610191a52cf5a939385b49f5bdb2eea2800235a19ec71ea2a0e4e34fe0fec2",
+      "bytes": 17369986
+    },
+    "official-v0.15.1.apk": {
+      "sha256": "70450952af10d33b318b9e22bfb71b3aa67a6378235a6089bab0df44dbc9384d",
+      "bytes": 44699164
+    },
+    "platform-37.2_r02.zip": {
+      "sha256": "17af98ec1427a1fed9ea278184aba71e53b87eca103655602f9fc64ef11ea4d3",
+      "bytes": 68094624
+    },
+    "platform-tools_r37.0.3-darwin.zip": {
+      "sha256": "df21339b9371fef9b19264404338dc686f59a88a1dce634b963da344909001d6",
+      "bytes": 16597626
+    },
+    "reims-vgpu.tar.gz": {
+      "sha256": "4bad5c475aaa24264a6e463b1a575d8e7cdbd2326ef102816fe8ad20dec3612b",
+      "bytes": 27370864
+    },
+    "rust-std-nightly-aarch64-apple-darwin.tar.xz": {
+      "sha256": "b0d5d859c5455b568362895d9f6f7ff11ff1e1321330af1cdef3ac6865ff47e2",
+      "bytes": 31112104
+    },
+    "rust-std-nightly-aarch64-linux-android.tar.xz": {
+      "sha256": "ba91c1a047fad516deafac5b65844abc0a02c0caa4be93d20d288c550a953c33",
+      "bytes": 30731776
+    },
+    "rustc-nightly-aarch64-apple-darwin.tar.xz": {
+      "sha256": "3bf92d3407f503aa300c90e21862b1ea633504bb5cb7325c72f2aff04c79e148",
+      "bytes": 51281852
+    },
+    "spv14.tar.gz": {
+      "sha256": "4307d253d7645408a3694cf0609bec605edf13225702f30db227c141479df77c",
+      "bytes": 2527318
+    },
+    "llvm-as": {
+      "sha256": "3d87fe8da0ec1ee5b8c34d83fe012f87f0b568358ff3914500253632ad7dca9f",
+      "bytes": 7120448
+    },
+    "spirv-val": {
+      "sha256": "ca4f8c806f55845680fe377ffa12ffa0582a82ff21487c0d76c42e734e64566b",
+      "bytes": 144072
+    },
+    "metal-as": {
+      "sha256": "2cb917e003898addf380daf0734a81f1f5756190b96dbfc7655f91649d1f0cfd",
+      "bytes": 238464
+    }
+  }
+}

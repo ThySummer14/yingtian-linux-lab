@@ -1,0 +1,53 @@
+{
+  "platform": {
+    "abi": "arm64-v8a",
+    "api": "37.2",
+    "page_bytes": 4096,
+    "variant": "userdebug",
+    "renderer": "lavapipe",
+    "ram_mib": 3072,
+    "memtotal_kib": 4008840,
+    "vulkan": [
+      [
+        "Goldfish GFXStream (llvmpipe (LLVM 21.1.8, 128 bits))",
+        "3",
+        "1.3.0",
+        "16384",
+        "1024"
+      ]
+    ],
+    "vulkan_exit": 0,
+    "kbase": false
+  },
+  "probes": {
+    "base": {
+      "full": {
+        "ready": true,
+        "reason": "listening",
+        "exit": 0,
+        "lacks": null
+      },
+      "small": {
+        "ready": true,
+        "reason": "listening",
+        "exit": 0,
+        "lacks": null
+      }
+    },
+    "t15": {
+      "full": {
+        "ready": true,
+        "reason": "listening",
+        "exit": 0,
+        "lacks": null
+      },
+      "small": {
+        "ready": true,
+        "reason": "listening",
+        "exit": 0,
+        "lacks": null
+      }
+    }
+  },
+  "tests": {}
+}

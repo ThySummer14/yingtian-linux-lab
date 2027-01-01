@@ -1,0 +1,36 @@
+{
+  "base": {
+    "exit": 100,
+    "complete": true,
+    "count": 3890,
+    "passed": 3887,
+    "failed": 3,
+    "skipped": 19,
+    "failed_names": [
+      "pipeline::compile::tests::the_interface_states_the_textures_read_at_the_fragments_own_pixel",
+      "tests::engine_fragment::own_pixel_reads_take_their_colours_input_where_the_word_says_so",
+      "tests::golden_hashes::golden_hashes_match_the_table"
+    ],
+    "binaries": {
+      "metal2vulkan_air-423e58faf84d3b60": "64c8aaec4f7f1c296d3812daea0f9f22676e5085de714c9feef2ba053cbb692f",
+      "metal2vulkan-bf56edbe353b0fe6": "80df9fed733a1bebfe8075f1f541a8da362dfc2f3f83d3bf24e05fe54be974e0"
+    }
+  },
+  "t15": {
+    "exit": 100,
+    "complete": true,
+    "count": 3891,
+    "passed": 3888,
+    "failed": 3,
+    "skipped": 19,
+    "failed_names": [
+      "pipeline::compile::tests::the_interface_states_the_textures_read_at_the_fragments_own_pixel",
+      "tests::engine_fragment::own_pixel_reads_take_their_colours_input_where_the_word_says_so",
+      "tests::golden_hashes::golden_hashes_match_the_table"
+    ],
+    "binaries": {
+      "metal2vulkan_air-423e58faf84d3b60": "64c8aaec4f7f1c296d3812daea0f9f22676e5085de714c9feef2ba053cbb692f",
+      "metal2vulkan-bf56edbe353b0fe6": "98159406b1b1053b5daf73b9f4774f274ca317776d1e1f7c96291202e45ac443"
+    }
+  }
+}

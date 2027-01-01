@@ -1,0 +1,45 @@
+{
+  "platform": {
+    "abi": "arm64-v8a",
+    "api": "37.2",
+    "page_bytes": 4096,
+    "variant": "userdebug",
+    "renderer": "swiftshader",
+    "ram_mib": 8192,
+    "memtotal_kib": 8123256,
+    "vulkan": [
+      "Goldfish GFXStream (SwiftShader Device (LLVM 10.0.0))",
+      "3",
+      "1.3.0",
+      "16384",
+      "256"
+    ],
+    "driver_id": 29,
+    "driver_version": 109060195,
+    "xring_match": false
+  },
+  "guest": "macOS",
+  "version": "27.2.1",
+  "page_download": "13.7 GB",
+  "page_free_required": "51.3 GB",
+  "check_text": [
+    "The GPU check could not finish. Try checking again."
+  ],
+  "last_action": "Start on welcome",
+  "apk_sha256": "70450952af10d33b318b9e22bfb71b3aa67a6378235a6089bab0df44dbc9384d",
+  "device_selected": true,
+  "check_page": true,
+  "log_present": true,
+  "page_title": "Checking this device",
+  "listening": false,
+  "missing_features": true,
+  "driver": null,
+  "cache_has_mode_row": false,
+  "mode": null,
+  "auto": false,
+  "gpu_ok": false,
+  "memory_block": false,
+  "cpu_block": false,
+  "kernel_block": false,
+  "download_clicked": false
+}
