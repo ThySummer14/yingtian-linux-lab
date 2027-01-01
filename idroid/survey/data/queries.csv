@@ -1,0 +1,120 @@
+﻿source,query,scope,observed
+GitHub repositories,"""Xiaomi Pad 9 Pro Max"" in:readme",,100
+GitHub repositories,"""yingtian"" Xiaomi in:readme",,100
+GitHub repositories,"""小米平板9ProMax"" in:readme",,0
+GitHub repositories,"""Xring"" ""XNU"" in:readme fork:true",,27
+GitHub repositories,"""Xring"" iDroid in:readme fork:true",,3
+GitHub repositories,"""M367FC"" in:readme",,41
+GitHub repositories,"""玄戒"" ""iDroid"" in:readme",,3
+GitHub repositories,"""UniXNU-XRING"" fork:true",,1
+GitHub repositories,"""xnulinux"" in:name",,100
+GitHub repositories,"""iDroid"" macOS in:name,description",,100
+GitHub repositories,"""UniXNU"" ""Mali"" in:readme",,100
+GitHub repositories,"""NativeMaliMetal"" in:readme",,28
+GitHub repositories,"""yingtian"" ""macOS"" in:readme fork:true",,100
+GitHub repositories,"""yingtian"" ""iPadOS"" in:readme fork:true",,70
+GitHub repositories,"""yingtian"" ""iDroid"" in:readme fork:true",,0
+GitHub repositories,"""XRING O3"" ""macOS"" in:readme fork:true",,10
+GitHub repositories,"""UniXNU"" ""Pad 9"" in:readme fork:true",,1
+GitHub repositories,"""iDroid"" ""Mali-G2"" in:readme fork:true",,4
+GitHub repositories,"""XRING"" ""macOS"" in:readme fork:true",,81
+GitHub repositories,"""Pad 9 Pro Max"" ""macOS"" in:readme fork:true",,41
+GitHub repositories,"""玄戒"" ""XNU"" in:readme fork:true",,15
+GitHub repositories,"""iDroid"" ""O3"" in:name,description fork:true",,3
+GitHub repositories,"""XRING"" ""xnulinux"" in:readme fork:true",,1
+GitHub repositories,"""Pad9PM"" ""macOS"" in:readme fork:true",,0
+GitHub repositories,"""M367FC"" ""iDroid"" in:readme fork:true",,0
+GitHub code,"""yingtian"" ""iDroid""",,14
+GitHub code,"""M367FC"" ""macOS""",,39
+GitHub code,"""yingtian"" ""uniXNU""",,1
+GitHub code,"""XRING O3"" ""metal2vulkan""",,10
+GitHub code,"""xring_o3_asic"" ""macOS""",,8
+GitHub code,"""Pad 9 Pro Max"" ""iPadOS""",,9
+GitHub code,"""Q81A"" ""macOS""",,70
+GitHub code,"""M367FC"" ""ikernel""",,5
+GitHub code,"""XRING O3"" ""xnulinux""",,0
+GitHub commits,M367FC,,28
+GitHub commits,"""PadDesk"" macOS",,0
+GitHub commits,"""XRing O3"" iDroid",,0
+GitHub commits,"""XRing O3"" macOS",,1
+GitHub commits,yingtian iDroid,,0
+GitHub commits,"""XRING"" m2v",,29
+GitHub commits,"""yingtian"" UniXNU",,0
+GitHub commits,"""Xiaomi Pad 9 Pro Max"" macOS",,0
+GitHub commits,"""xring"" repo:tiann/iDroid",,3
+GitHub commits,"""M367FC"" repo:tiann/iDroid",,2
+GitHub commits,"""Xring"" repo:UniXNU/UniXNU",,0
+GitHub commits,"""xring"" repo:AFK-surf/xnulinux",,0
+GitHub commits,"""玄戒"" iDroid",,0
+GitHub issues,"""M367FC""",,74
+GitHub issues,"""yingtian"" ""macOS""",,1
+GitHub issues,"""Pad 9 Pro Max"" macOS",,85
+GitHub issues,"""玄戒O3"" ""macOS""",,5
+GitHub issues,"""XRing O3"" ""MacOS""",,0
+GitHub issues,"""XRing O3"" ""iPadOS""",,2
+GitHub issues,"""Mali-G2-Ultra-NX MC16"" macOS",,0
+GitHub issues,"""Q81A"" ""UniXNU""",,0
+GitHub issues,"""iDroid"" ""yingtian""",,1
+GitHub issues,"""M367FC"" ""macOS""",,0
+GitHub issues,XRING,tiann/iDroid,7
+GitHub issues,yingtian,tiann/iDroid,1
+GitHub issues,"""玄戒""",tiann/iDroid,5
+GitHub issues,"""Mali-G2""",tiann/iDroid,22
+GitHub issues,"""Pad 9""",tiann/iDroid,7
+GitHub issues,"""macOS"" ""Mali""",tiann/iDroid,44
+GitHub issues,"""PadDesk""",,1
+GitHub issues,author:stephenwzl repo:tiann/iDroid,,0
+GitHub issues,"""M367FC"" repo:tiann/iDroid",,3
+GitHub issues,"""xiaomi pad"" repo:tiann/iDroid",,22
+GitHub issues,"""Pad 9 Pro Max"" repo:tiann/iDroid",,3
+GitHub issues,"""xring"" repo:stephenwzl/PadDesk",,0
+GitHub issues REST,"repo:tiann/iDroid is:pr ""M367FC""",,20
+GitHub issues REST,"repo:tiann/iDroid is:pr ""XRing""",,49
+GitHub issues REST,"repo:tiann/iDroid is:pr ""yingtian""",,2
+GitHub issues REST,"repo:tiann/iDroid is:pr ""Pad 9 Pro Max""",,21
+GitHub issues REST,"repo:tiann/iDroid is:pr ""PadDesk""",,0
+GitHub issues REST,"repo:tiann/iDroid is:pr ""r56p0""",,12
+GitHub issues REST,repo:tiann/iDroid is:pr author:TeslaZY,,22
+GitHub issues REST,repo:tiann/iDroid is:pr author:yk5fp2w9bf-commits,,2
+GitHub issues REST,repo:tiann/iDroid is:pr author:stephenwzl,,0
+GitHub issues REST,"repo:tiann/iDroid is:pr ""MC16""",,22
+GitHub issues REST,"repo:tiann/iDroid is:pr ""O3""",,25
+GitHub issues REST,"repo:tiann/iDroid is:pr ""小米平板9""",,0
+GitHub issues REST,"repo:tiann/iDroid is:pr ""玄戒""",,0
+GitHub issues REST,"repo:tiann/iDroid is:pr ""Xiaomi Pad""",,53
+GitHub issues REST,"""M367FC"" macOS is:pr",,18
+GitHub issues REST,"""yingtian"" iDroid is:pr",,2
+GitHub issues REST,"""XRing O3"" is:pr",,50
+GitHub issues REST,"""M367FC"" iDroid is:pr",,19
+GitHub issues REST,"""M367FC"" ""XNU""",,2
+GitHub issues REST,"""XRING"" repo:UniXNU/UniXNU",,0
+GitHub issues REST,"""O3"" repo:UniXNU/UniXNU",,0
+GitHub issues REST,"""Pad 9"" repo:UniXNU/UniXNU",,2
+GitHub issues REST,"""yingtian"" repo:UniXNU/UniXNU",,0
+GitHub discussions,"repo:tiann/iDroid ""M367FC""",,1
+GitHub discussions,"repo:tiann/iDroid ""Pad 9 Pro Max""",,2
+GitHub discussions,"repo:tiann/iDroid ""XRING O3""",,0
+GitHub discussions,"repo:tiann/iDroid ""O3""",,1
+GitHub discussions,"repo:tiann/iDroid ""小米平板9""",,1
+GitHub discussions,"repo:tiann/iDroid ""9pm""",,0
+GitHub discussions,"repo:tiann/iDroid ""yingtian""",,0
+GitHub discussions,"repo:tiann/iDroid ""小米平板 9""",,1
+GitHub discussions,"repo:tiann/iDroid ""r56p0""",,1
+GitHub discussions,"repo:tiann/iDroid ""玄戒""",,1
+GitHub discussions,"repo:tiann/iDroid ""Mali-G2""",,3
+GitHub discussions,repo:UniXNU/UniXNU XRING,,0
+GitHub discussions,"repo:UniXNU/UniXNU ""yingtian""",,0
+GitHub discussions,"""M367FC"" ""macOS""",,1
+GitHub discussions,"""PadDesk"" ""macOS""",,0
+GitHub discussions,"""O3"" ""iDroid"" ""Xiaomi""",,0
+GitHub discussions,"""yingtian"" ""iPadOS""",,0
+GitLab HTTP 200,yingtian,,3
+GitLab HTTP 200,UniXNU,,1
+GitLab HTTP 200,iDroid,,37
+GitLab HTTP 200,PadDesk,,0
+GitLab HTTP 200,XRING O3,,4
+GitLab HTTP 200,M367FC,,0
+GitLab HTTP 200,xnulinux,,0
+GitLab HTTP 200,小米平板9 Pro Max,,0
+Gitee HTTP 403,yingtian,,
+Codeberg HTTP 429,yingtian,,

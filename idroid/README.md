@@ -1,6 +1,6 @@
 # 小米平板 9 Pro Max 的 iDroid 离线实验
 
-[English](README.en.md) · [GPU 选择指南](phase2/README.md) · [完整结果](phase2/RESULTS.md) · [复现命令](phase2/REPRODUCE.md)
+[English](README.en.md) · [100 个仓库和社区证据](survey/README.md) · [GPU 选择指南](phase2/README.md) · [完整结果](phase2/RESULTS.md) · [复现命令](phase2/REPRODUCE.md)
 
 2027-01-01 · 在 Mac mini 上复现 · [8 个源码版本](evidence/matrix.csv) · [源码提交](experiments/versions.json) · [30 个 Foldora 标签](experiments/foldora-tags.json) · [选取的 8 个上游 PR](experiments/current-prs.json)
 

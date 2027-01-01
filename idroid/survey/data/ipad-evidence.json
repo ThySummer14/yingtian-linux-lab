@@ -1,0 +1,121 @@
+{
+ "archives": {
+  "5241": {
+   "size": 1830165,
+   "sha256": "aadf123a20dc163c71508171b56ed9c2965b78acf51b9a317215daf1d02e8e61",
+   "markers": {
+    "device.txt": [
+     "M367FC",
+     "yingtian",
+     "iPad14,1",
+     "27.2.1",
+     "24B156",
+     "1a7bdada"
+    ]
+   },
+   "icon_errors": {
+    "ikernel.log": 0,
+    "ikernel-icon-fault-session.log": 224
+   }
+  },
+  "5241-followup": {
+   "size": 58616,
+   "sha256": "4fddcf3b5372eb387bb5f8c8021db9697abc75b8343cea4f92a0dd529e53e0d8",
+   "markers": {},
+   "icon_errors": {}
+  },
+  "5637-a": {
+   "size": 17509,
+   "sha256": "4e473a62ec3ad202f826ad6db91df16da829c91e9bbfb1995859c59797d2a009",
+   "markers": {
+    "device.txt": [
+     "M367FC",
+     "yingtian",
+     "0.13.0"
+    ],
+    "guest.ips": [
+     "iPad14,1",
+     "27.2.1",
+     "24B156"
+    ]
+   },
+   "icon_errors": {
+    "ikernel.log": 0
+   }
+  },
+  "5637-b": {
+   "size": 17509,
+   "sha256": "4e473a62ec3ad202f826ad6db91df16da829c91e9bbfb1995859c59797d2a009",
+   "markers": {
+    "device.txt": [
+     "M367FC",
+     "yingtian",
+     "0.13.0"
+    ],
+    "guest.ips": [
+     "iPad14,1",
+     "27.2.1",
+     "24B156"
+    ]
+   },
+   "icon_errors": {
+    "ikernel.log": 0
+   }
+  }
+ },
+ "same_5637_attachment": true,
+ "full_starts_with_baseline": true,
+ "full_starts_with_early": true,
+ "columns": [
+  "app_frames",
+  "duration_seconds",
+  "presents_requested",
+  "released",
+  "dropped"
+ ],
+ "5241_initial": {
+  "summary_lines": 623,
+  "parsed": 623,
+  "max_rate_all": 107.0,
+  "near_one_second": 308,
+  "near_one_second_at_least_60": 12,
+  "near_one_second_at_least_90": 2,
+  "near_one_second_median": 13.0,
+  "near_one_second_max": 107.0,
+  "snapshots": 11,
+  "last_snapshot": {
+   "decode-refused": 4737,
+   "command-buffers-failed-invalid-resource": 8217
+  }
+ },
+ "5241_full": {
+  "summary_lines": 2440,
+  "parsed": 2440,
+  "max_rate_all": 117.0,
+  "near_one_second": 1347,
+  "near_one_second_at_least_60": 55,
+  "near_one_second_at_least_90": 23,
+  "near_one_second_median": 13.592,
+  "near_one_second_max": 117.0,
+  "snapshots": 43,
+  "last_snapshot": {
+   "decode-refused": 125435,
+   "command-buffers-failed-invalid-resource": 48798
+  }
+ },
+ "5637": {
+  "summary_lines": 120,
+  "parsed": 120,
+  "max_rate_all": 121.0,
+  "near_one_second": 56,
+  "near_one_second_at_least_60": 19,
+  "near_one_second_at_least_90": 11,
+  "near_one_second_median": 21.223,
+  "near_one_second_max": 121.0,
+  "snapshots": 3,
+  "last_snapshot": {
+   "decode-refused": 8266,
+   "command-buffers-failed-invalid-resource": 2700
+  }
+ }
+}

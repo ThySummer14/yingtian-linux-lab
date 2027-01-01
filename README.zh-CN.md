@@ -30,12 +30,13 @@ python3 -m unittest discover -s tests
 
 ```sh
 python3 -B idroid/verify.py
+python3 -B idroid/survey/verify.py
 python3 -B idroid/phase2/verify.py
 # 可选，使用 JDK 21 离线重算
 python3 -B idroid/phase2/replay_matrix.py
 ```
 
-[驱动选择与交互指南](idroid/phase2/README.md) · [8 个版本筛查](idroid/README.md) · [实测与已知失败](idroid/phase2/RESULTS.md) · [复现实验](idroid/phase2/REPRODUCE.md)
+[100 个相关仓库](idroid/survey/README.md) · [驱动选择与交互指南](idroid/phase2/README.md) · [8 个版本筛查](idroid/README.md) · [实测与已知失败](idroid/phase2/RESULTS.md) · [复现实验](idroid/phase2/REPRODUCE.md)
 
 ## 休眠后，同一个窗口还能显示和点按吗？
 

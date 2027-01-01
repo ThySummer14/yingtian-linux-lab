@@ -1,0 +1,16 @@
+﻿test,scene,build,duration_seconds,frames,mean_fps,p95_ms,longest_ms,url,qualification
+显示页对照,QQ 音乐拖窗，改动前,60 Hz 对照,22,,33.05,,,https://github.com/tiann/iDroid/pull/4850,同机同场景，仅改显示页偏好
+显示页对照,QQ 音乐拖窗，改动后,60 Hz 对照,22,,60.0,,,https://github.com/tiann/iDroid/pull/4850,单项设置的早期对照。独立全屏清除从 732 次降至 0
+固定 120 Hz,拖动暂停的 QQ 音乐唱片窗口,本地构建,66,7705,116.74,8.49,,https://github.com/tiann/iDroid/discussions/4723,测试窗口拖动，不能推断音频、游戏或其他应用性能
+v0.13 定制版,Safari 上方拖 Finder,a3b4ed7d,24,2272,94.67,16.7,50.0,https://github.com/TeslaZY/iDroid/blob/595a6b50062eaae84825f508bcba97b9d4be811c/docs/gpu/xring-o3-v0.13.0-baseline.md,两段各 12 秒。最慢一秒 73 帧，最快一秒 108 帧
+v0.13 定制版,最小化 Safari 后拖终端,a3b4ed7d,12,1237,103.08,16.67,58.31,https://github.com/TeslaZY/iDroid/blob/595a6b50062eaae84825f508bcba97b9d4be811c/docs/gpu/xring-o3-v0.13.0-baseline.md,本地回放 120 Hz 指针移动，不测触控板输入延迟
+v0.14 定制版,Safari 空白页拖窗,A · beb1d073,16,,101.19,16.68,,https://github.com/TeslaZY/iDroid/blob/595a6b50062eaae84825f508bcba97b9d4be811c/docs/gpu/xring-o3-s12-v014.md,内屏实际 120 Hz。预热 4 秒，截取 18 秒拖动的中间 16 秒
+v0.14 定制版,科学型计算器拖窗,A · beb1d073,16,,27.88,50.01,,https://github.com/TeslaZY/iDroid/blob/595a6b50062eaae84825f508bcba97b9d4be811c/docs/gpu/xring-o3-s12-v014.md,同一 macOS 副本，实际 60 Hz。保留 Finder 和 Safari 背景
+v0.14 定制版,Safari 空白页拖窗,B · cd45bf26,16,,104.25,16.67,,https://github.com/TeslaZY/iDroid/blob/595a6b50062eaae84825f508bcba97b9d4be811c/docs/gpu/xring-o3-s12-v014.md,仅调整调度库。固定先 A 后 B，温度和缓存会影响比较
+v0.14 定制版,科学型计算器拖窗,B · cd45bf26,16,,25.44,50.01,,https://github.com/TeslaZY/iDroid/blob/595a6b50062eaae84825f508bcba97b9d4be811c/docs/gpu/xring-o3-s12-v014.md,实际 60 / 120 Hz。与基线相比少呈现 39 帧
+复杂背景,地图、计算器上方拖 Safari,S11 Reader,48,2790,58.125,25.03,83.35,https://github.com/TeslaZY/iDroid/blob/595a6b50062eaae84825f508bcba97b9d4be811c/docs/gpu/xring-o3-s11.md,水平与跨窗各 24 秒
+复杂背景,科学型计算器拖窗,S11 Reader,6,,16.33,83.34,99.99,https://github.com/TeslaZY/iDroid/blob/595a6b50062eaae84825f508bcba97b9d4be811c/docs/gpu/xring-o3-s11.md,6 秒短测。与 v0.14 场景不同
+S10 同包对照,Safari 水平和跨窗口,Reader,96,5543,57.74,25.03,99.79,https://github.com/TeslaZY/iDroid/blob/595a6b50062eaae84825f508bcba97b9d4be811c/docs/gpu/xring-o3-reader-comparison.md,两轮合计。超过 20 ms 的帧间隔占 11.07%
+S10 同包对照,Safari 水平和跨窗口,AHB 直送,96,5373,55.97,33.3,100.03,https://github.com/TeslaZY/iDroid/blob/595a6b50062eaae84825f508bcba97b9d4be811c/docs/gpu/xring-o3-reader-comparison.md,两轮合计。超过 20 ms 的帧间隔占 18.38%
+S7 对照,内屏混合拖窗,S7,48,3305,68.85,17.03,50.01,https://github.com/TeslaZY/iDroid/blob/595a6b50062eaae84825f508bcba97b9d4be811c/docs/gpu/xring-o3-s7r-baseline.md,同一台设备原位升级前
+S7 对照,内屏混合拖窗,S7R,48,3444,71.75,17.08,34.11,https://github.com/TeslaZY/iDroid/blob/595a6b50062eaae84825f508bcba97b9d4be811c/docs/gpu/xring-o3-s7r-baseline.md,升级后均值增加，P95 稍长

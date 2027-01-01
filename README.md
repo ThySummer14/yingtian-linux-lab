@@ -28,12 +28,13 @@ The [iDroid lab](idroid/README.en.md) compares the official release with TeslaZY
 
 ```sh
 python3 -B idroid/verify.py
+python3 -B idroid/survey/verify.py
 python3 -B idroid/phase2/verify.py
 # Optional offline replay with JDK 21
 python3 -B idroid/phase2/replay_matrix.py
 ```
 
-[Results and open failures](idroid/phase2/RESULTS.md) · [Reproduction guide](idroid/phase2/REPRODUCE.md) · [Source credits](idroid/phase2/vendor/README.md)
+[100-repository survey](idroid/survey/README.md) · [Results and open failures](idroid/phase2/RESULTS.md) · [Reproduction guide](idroid/phase2/REPRODUCE.md) · [Source credits](idroid/phase2/vendor/README.md)
 
 ## Does a running window survive suspend?
 

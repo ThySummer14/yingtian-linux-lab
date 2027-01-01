@@ -1,0 +1,556 @@
+﻿codename,device,soc,repo,url,catalog_revision
+sheng,小米平板 6S Pro（sheng）,SM8550,UniXNU/UniXNU-sheng,https://github.com/UniXNU/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+a04br3,Benesse TAB-A04-BR3（a04br3）,MT8167,mouseos/UniXNU-a04br3,https://github.com/mouseos/UniXNU-a04br3,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+a31pro,"ZTE A31 Pro (A2022H / P875A02), Qualcomm SM8350 / Lahaina",SM8350,guojunc3/UniXNU-zte-a31pro,https://github.com/guojunc3/UniXNU-zte-a31pro,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+ace3v,OnePlus Ace 3V (PJF110),SM7675,ymnb444/UniXNU-ace3v,https://github.com/ymnb444/UniXNU-ace3v,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+ace6,"OnePlus Ace 6 PLQ110 (OP6113L1): SM8750 Sun v1, 12 GiB, AA605 panel, S3910 touch",SM8750,xiaoan919/UniXNU-ace6,https://github.com/xiaoan919/UniXNU-ace6,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+ace6t,OnePlus Ace 6T PLR110 / alor; XNU owner-root userland bring-up,SM8845,zhangxucheng018/UniXNU-ace6t,https://github.com/zhangxucheng018/UniXNU-ace6t,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+alioth,Redmi K40（alioth）,SM8250,FFT-infra/UniXNU-alioth,https://github.com/FFT-infra/UniXNU-alioth,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+alioth-bangbang0822,"Xiaomi Redmi K40 (alioth, M2012K11AC) (bangbang0822)",SM8250,bangbang0822/UniXNU-alioth,https://github.com/bangbang0822/UniXNU-alioth,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+alioth-fjcx555,"Xiaomi Redmi K40 (alioth, M2012K11AC) (fjcx555)",SM8250,fjcx555/UniXNU-alioth,https://github.com/fjcx555/UniXNU-alioth,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+alioth-songchiyu,"Xiaomi Redmi K40 (alioth, M2012K11AC) (songchiyu)",SM8250,songchiyu/UniXNU-alioth,https://github.com/songchiyu/UniXNU-alioth,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+alioth-taishang1024,"Xiaomi Redmi K40 (alioth, M2012K11AC) (Taishang1024)",SM8250,Taishang1024/UniXNU-alioth,https://github.com/Taishang1024/UniXNU-alioth,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+alioth-yang232138,"Xiaomi Redmi K40 (alioth, M2012K11AC) (yang232138)",SM8250,yang232138/UniXNU-alioth,https://github.com/yang232138/UniXNU-alioth,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+alphaplus,"LG G8 ThinQ (LM-G820, alphalm)",SM8150,cocopaim15/UniXNU-alphaplus,https://github.com/cocopaim15/UniXNU-alphaplus,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+amethyst,Redmi Note 14 Pro+ 5G（amethyst）,SM7635,andr0d1v/UniXNU-amethyst,https://github.com/andr0d1v/UniXNU-amethyst,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+amethyst-bluedmc-amethyst,Xiaomi Redmi Note 14 Pro+ 5G (BluedMC-Amethyst) (IOS4Amethyst),SM7635,IOS4Amethyst/UniXNU-amethyst,https://github.com/IOS4Amethyst/UniXNU-amethyst,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+andromeda,Xiaomi Mi Mix 3 5G (andromeda),SM8150,giannoccarol/UniXNU-andromeda,https://github.com/giannoccarol/UniXNU-andromeda,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+andromeda-giannoccarol,Xiaomi Mi Mix 3 5G (andromeda) (giannoccarol),SM8150,giannoccarol/UniXNU-cepheus,https://github.com/giannoccarol/UniXNU-cepheus,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+annibale,"REDMI K90 (annibale, SM8750, Adreno 830) UniXNU bring-up targeting iOS 27.2.1 (24B156); repository scaffold, not bootable yet",SM8750,AnnibaleK90-RunIOS/UniXNU-annibale,https://github.com/AnnibaleK90-RunIOS/UniXNU-annibale,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+apollo,"Xiaomi Mi 10T / Mi 10T Pro / Redmi K30S Ultra (apollo), SM8250",SM8250,Pistachio-Project/UniXNU-apollo,https://github.com/Pistachio-Project/UniXNU-apollo,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+apollo-ehgemus,"Xiaomi Mi 10T / Mi 10T Pro / Redmi K30S Ultra (apollo), SM8250 (Ehgemus)",SM8250,Ehgemus/UniXNU-apollo,https://github.com/Ehgemus/UniXNU-apollo,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+asphalt,"Lenovo Legion Y700 Gen 2 (2023, TB320FC)",SM8475,epiloguess/UniXNU-asphalt,https://github.com/epiloguess/UniXNU-asphalt,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+asteroids,Nothing Phone (3a)（asteroids）,SM7635,rootstockos/UniXNU-asteroids,https://github.com/rootstockos/UniXNU-asteroids,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+asteroids-filipnavara,Nothing Phone (3a) (filipnavara),SM7635,filipnavara/UniXNU-asteroids,https://github.com/filipnavara/UniXNU-asteroids,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+aston,OnePlus Ace 3 PJE110,SM8550,MoyuZJ912/UniXNU-aston,https://github.com/MoyuZJ912/UniXNU-aston,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+aston-bak959599-commits,OnePlus Ace 2 Pro PJA110 (Ace 3 board files) (bak959599-commits),SM8550,bak959599-commits/UniXNU-xigua,https://github.com/bak959599-commits/UniXNU-xigua,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+aston-paic41,"OnePlus Ace 3 (PJE110) / OnePlus 12R - Snapdragon 8 Gen 2, Adreno 740, 12 GiB (PAIC41)",SM8550,PAIC41/UniXNU-aston,https://github.com/PAIC41/UniXNU-aston,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+axrpuck,"XREAL Android XR Puck (Aura), Qualcomm SXR2330P",niobe,shinyquagsire23/UniXNU-axrpuck,https://github.com/shinyquagsire23/UniXNU-axrpuck,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+babylon,Xiaomi MIX Fold 3,SM8550,NougatNeo/UniXNU-sheng,https://github.com/NougatNeo/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+babylon-j3n5en,Xiaomi MIX Fold 3 (J3n5en),SM8550,J3n5en/UniXNU-babylon,https://github.com/J3n5en/UniXNU-babylon,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+baldur,"Lenovo Legion Tab Y700 Gen 5 (TB323FU / baldur, SM8850P): iPadOS 27.0.1 bring-up merging y700g5-macos UEFI/storage with UniXNU-wuji iPadOS 27 support",SM8850P,PiPiGaui/UniXNU-baldur,https://github.com/PiPiGaui/UniXNU-baldur,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+bbk-a2,"BBK/EEBBK A2, X2 and X2P tablet (ums512_1h190, Unisoc T610 / UMS512 SharkL5Pro)",UMS512,woshimaniubi8/unixnu-eebbk-a2_x2-ums512,https://github.com/woshimaniubi8/unixnu-eebbk-a2_x2-ums512,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+beryl,Legion Y900 11 — single-core XNU early boot,MT6991,peiyu7921/UniXNU-Beryl,https://github.com/peiyu7921/UniXNU-Beryl,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+beryl-wtwangshu108-cmyk,Legion Y900 11 鈥?single-core XNU early boot (wtwangshu108-cmyk),MT6991,wtwangshu108-cmyk/UniXNU-Beryl,https://github.com/wtwangshu108-cmyk/UniXNU-Beryl,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+bitra,"realme GT Neo2 (bitra, RMX3370, SM8250-AC / Snapdragon 870)",SM8250,mybear123/UniXNU_Bitra,https://github.com/mybear123/UniXNU_Bitra,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+bluejay,Google Pixel 6a (Tensor G1),GS101,tuxmanxd/UniXNU-bluejay,https://github.com/tuxmanxd/UniXNU-bluejay,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+blueline,Google Pixel 3,SDM845,Soneoylys/UniXNU-blueline,https://github.com/Soneoylys/UniXNU-blueline,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+braveark,Brave Ark 平板（braveark）,SM8635,tattwamashi/UniXNU-braveark,https://github.com/tattwamashi/UniXNU-braveark,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+caihong,一加平板 Pro（caihong）,SM8650,Axiang-dev/UniXNU-caihong,https://github.com/Axiang-dev/UniXNU-caihong,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+caihong-huohua135,"OnePlus Pad Pro (OPD2404), Snapdragon 8 Gen 3 (huohua135)",SM8650,huohua135/UniXNU-caihong,https://github.com/huohua135/UniXNU-caihong,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+caihong-tenku-png,"OnePlus Pad Pro (OPD2404), Snapdragon 8 Gen 3 (tenku-png)",SM8650,tenku-png/UniXNU-caihong,https://github.com/tenku-png/UniXNU-caihong,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+camellia,Redmi Note 10 5G（camellia）,MT6833,stanveyjiang/UniXNU-camellia,https://github.com/stanveyjiang/UniXNU-camellia,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+cas,小米 10 Ultra（cas）,SM8250,ht94911/UniXNU-cas,https://github.com/ht94911/UniXNU-cas,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+cas-pxl777806,Xiaomi Mi 10 Ultra (pxl777806),SM8250,pxl777806/UniXNU-cas,https://github.com/pxl777806/UniXNU-cas,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+cepheus,小米 9（cepheus）,SM8150,sxl47/UniXNU-cepheus,https://github.com/sxl47/UniXNU-cepheus,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+cepheus-c0der88,Xiaomi Mi 9 (c0der88),SM8150,c0der88/UniXNU-cepheus,https://github.com/c0der88/UniXNU-cepheus,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+cepheus-didazhiqian,Xiaomi Mi 9 (cepheus) (didazhiqian),SM8150,didazhiqian/UniXNU-cepheus1,https://github.com/didazhiqian/UniXNU-cepheus1,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+cepheus-yangqi0408,Xiaomi Mi 9 (cepheus) (YangQi0408),SM8150,YangQi0408/UniXNU-cepheus,https://github.com/YangQi0408/UniXNU-cepheus,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+cheeseburger,一加 5（cheeseburger）,MSM8998,DinnerABC/UniXNU-cheeseburger,https://github.com/DinnerABC/UniXNU-cheeseburger,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+cheeseburger-lss717,OnePlus 5 (lss717),MSM8998,lss717/UniXNU-Cheeseburger,https://github.com/lss717/UniXNU-Cheeseburger,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+cheeseburger-maozedongae,OnePlus 5 (maozedongae),MSM8998,maozedongae/UniXNU-cheeseburger,https://github.com/maozedongae/UniXNU-cheeseburger,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+chiron,小米 MIX 2（chiron）,MSM8998,to-mid/ios-party,https://github.com/to-mid/ios-party,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+chiron-sbccc1888,"Xiaomi Mi MIX 2, 6 GB / 128 GB; measured revision 2.1 (sbccc1888)",MSM8998,sbccc1888/ios-party,https://github.com/sbccc1888/ios-party,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+clover,小米平板 4 LTE（clover）,SDM660,qine233/UniXNU-clover,https://github.com/qine233/UniXNU-clover,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+clover-doufujun,"Xiaomi Mi Pad 4 8\"" LTE (2018) (doufujun)",SDM660,doufujun/UniXNU-clover,https://github.com/doufujun/UniXNU-clover,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+cmi,Xiaomi Mi 10 Pro (cmi) / SM8250,SM8250,wangjiaxue001/UniXNU-cmi,https://github.com/wangjiaxue001/UniXNU-cmi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+cmi-daipeng888-byte,Xiaomi Mi 10 Pro (cmi) / SM8250 (daipeng888-byte),SM8250,daipeng888-byte/UniXNU-cmi,https://github.com/daipeng888-byte/UniXNU-cmi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+cupid,Xiaomi 12 (cupid),SM8450,obaosp/UniXNU-cupid,https://github.com/obaosp/UniXNU-cupid,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+cupid-lengcece,Xiaomi 12 (cupid) (lengcece),SM8450,lengcece/UniXNU-cupid,https://github.com/lengcece/UniXNU-cupid,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+d1x,"Samsung Galaxy Note10 5G (SM-N971N, d1x, Exynos 9825), 12 GB / 256 GB",exynos9825,KosugiYukina/UniXNU-d1x,https://github.com/KosugiYukina/UniXNU-d1x,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+d2xq,Samsung Galaxy Note10+ 5G (SM-N9760),SM8150,awacomplex/UniXNU-d2xq,https://github.com/awacomplex/UniXNU-d2xq,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+dada,小米 15（dada）,SM8750,7Night-kqx/UniXNU-dada,https://github.com/7Night-kqx/UniXNU-dada,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+dada-ios27,"Xiaomi 15 (dada, SM8750) iOS 27.0.1 arm64e bring-up",SM8750,AizawaHikaru233/UniXNU-dada-ios27,https://github.com/AizawaHikaru233/UniXNU-dada-ios27,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+dada2,Redmi K80 Pro,SM8750,Nanawwa/UniXNU-dada2,https://github.com/Nanawwa/UniXNU-dada2,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+dada2-moeshin,Redmi K80 Pro (moeshin),SM8750,moeshin/UniXNU-dada2,https://github.com/moeshin/UniXNU-dada2,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+dagu,"Xiaomi Pad 5 Pro 12.4 (dagu), China-region Wi-Fi model 22081281AC, SM8250-AC, iPadOS 17.7.11 / arm64 target",SM8250-AC,wayyoungboy/UniXNU-dagu,https://github.com/wayyoungboy/UniXNU-dagu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+dagu-moechan-x,"Xiaomi Pad 5 Pro 12.4 (dagu), China-region Wi-Fi model 22081281AC, SM8250-AC, iPadOS 17.7.11 / arm64 target (Moechan-X)",SM8250-AC,Moechan-X/UniXNU-dagu,https://github.com/Moechan-X/UniXNU-dagu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+dagu-xiyveyveyve,"Xiaomi Pad 5 Pro 12.4 (dagu), China-region Wi-Fi model 22081281AC, SM8250-AC, iPadOS 17.7.11 / arm64 target (xiyveyveyve)",SM8250-AC,xiyveyveyve/UniXNU-dagu,https://github.com/xiyveyveyve/UniXNU-dagu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+dali,Redmi K80 Ultra（dali）,MT6991,localhosts-A/UniXNU-Dali,https://github.com/localhosts-A/UniXNU-Dali,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+dali-emptinens,REDMI K80 Ultra — single-core XNU early boot (emptinens),MT6991,emptinens/UniXNU-klimt,https://github.com/emptinens/UniXNU-klimt,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+dandelion,Redmi 9A（dandelion）,MT6765,licg89/UniXNU-dandelion,https://github.com/licg89/UniXNU-dandelion,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+dby-w09,Huawei MatePad 11,SM8250,WQSQW/UniXNU-dby_w09,https://github.com/WQSQW/UniXNU-dby_w09,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+dby-w09-xuanmotang-fe,Huawei MatePad 11 (Xuanmotang-Fe),SM8250,Xuanmotang-Fe/dby-build,https://github.com/Xuanmotang-Fe/dby-build,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+dijun,"Xiaomi 15S Pro (O2S, XRING O1)",XRING O1,ayyy7128/UniXNU-dijun,https://github.com/ayyy7128/UniXNU-dijun,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+dijun-lw5959,"Xiaomi 15S Pro (dijun, XRING O1) (Lw5959)",XRING O1,Lw5959/UniXNU-dijun,https://github.com/Lw5959/UniXNU-dijun,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+dipper,小米 8（dipper）,SDM845,hanyaa380/UniXNU-dipper,https://github.com/hanyaa380/UniXNU-dipper,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+diting,Redmi K50 Ultra (diting/SM8475): UniXNU bring-up from the Pong baseline,SM8475,nagatoquin33/UniXNU-diting,https://github.com/nagatoquin33/UniXNU-diting,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+diting-chsjvqhcb,Redmi K50 Ultra (diting/SM8475): UniXNU bring-up from the Diting baseline (chsjvqhcb),SM8475,chsjvqhcb/Redmi-K50-Ultra,https://github.com/chsjvqhcb/Redmi-K50-Ultra,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+diting-dddqmmx,Redmi K50 Ultra (diting/SM8475): UniXNU bring-up from the Pong baseline (dddqmmx),SM8475,dddqmmx/UniXNU-diting,https://github.com/dddqmmx/UniXNU-diting,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+diting-hh233z,Redmi K50 Ultra (diting/SM8475): UniXNU bring-up from the Diting baseline (hh233z),SM8475,hh233z/UniXNU-diting,https://github.com/hh233z/UniXNU-diting,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+diting-wang2857,Redmi K50 Ultra (diting/SM8475): UniXNU bring-up from the Diting baseline (wang2857),SM8475,wang2857/UniXNU-diting,https://github.com/wang2857/UniXNU-diting,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+divo,realme GT6 RMX3800,SM8650,hdugdttfbky/UniXNU-divo,https://github.com/hdugdttfbky/UniXNU-divo,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+dizi,Xiaomi Redmi Pad Pro (dizi); ruan unverified,SM7435,vildangil/UniXNU-Dizi-Ruan,https://github.com/vildangil/UniXNU-Dizi-Ruan,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+dizi-rchen14b,Xiaomi Redmi Pad Pro (rchen14b),SM7435,rchen14b/UniXNU-boston,https://github.com/rchen14b/UniXNU-boston,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+dodge,OnePlus 13 CPH2653: iPhone iOS 16 source preparation,SM8750,lihenggui/UniXNU_dodge_SM8750,https://github.com/lihenggui/UniXNU_dodge_SM8750,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+dodge-biaogo,OnePlus 13 / dodge / PJZ110: format 2 port (Biaogo),SM8750,Biaogo/UniXNU-dodge,https://github.com/Biaogo/UniXNU-dodge,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+droidvm,DroidVM 客户机（Gunyah 上的 crosvm）,crosvm-gunyah,Droid-VM-UniXNU/UniXNU-droidvm,https://github.com/Droid-VM-UniXNU/UniXNU-droidvm,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+droidvm-lateautumn233,DroidVM guest (crosvm on Gunyah) (lateautumn233),crosvm-gunyah,lateautumn233/UniXNU-droidvm,https://github.com/lateautumn233/UniXNU-droidvm,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+droidvm-neko17awa,DroidVM guest (crosvm on Gunyah) (Neko17awa),crosvm-gunyah,Neko17awa/UniXNU-droidvm,https://github.com/Neko17awa/UniXNU-droidvm,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+dumpling,OnePlus 5T,MSM8998,The-Sunder-islands/UniXNU-dumpling,https://github.com/The-Sunder-islands/UniXNU-dumpling,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+e5,Rongyue E5（e5）,UMS9621,Enceka/UniXNU-e5,https://github.com/Enceka/UniXNU-e5,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+elden,联想拯救者 Y700 四代（elden）,SM8750P,jerry-2009/UNIXNU_elden,https://github.com/jerry-2009/UNIXNU_elden,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+elden-tay0123,Lenovo Legion Y700 Gen 4 (TAY0123),SM8750P,TAY0123/UNIXNU_elden,https://github.com/TAY0123/UNIXNU_elden,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+elden-zenkernelsam,Lenovo Legion Y700 Gen 4 (zenkernelsam),SM8750P,zenkernelsam/UniXNU_elden,https://github.com/zenkernelsam/UniXNU_elden,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+elish,小米平板 5 Pro Wi-Fi（elish）,SM8250-AC,hpadmx/UniXNU-elish,https://github.com/hpadmx/UniXNU-elish,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+elish-crystalwinter666,Xiaomi Pad 5 Pro Wi-Fi (M2105K81AC) (crystalWinter666),SM8250-AC,crystalWinter666/UniXNU-elish,https://github.com/crystalWinter666/UniXNU-elish,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+elish-elish-xnu,Xiaomi Pad 5 Pro (Wi-Fi) (elish-XNU),SM8250-AC,elish-XNU/UniXNU-elish,https://github.com/elish-XNU/UniXNU-elish,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+elish-yifeplayte,Xiaomi Pad 5 Pro Wi-Fi (M2105K81AC) (YifePlayte),SM8250-AC,YifePlayte/UniXNU-elish,https://github.com/YifePlayte/UniXNU-elish,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+enchilada,一加 6（enchilada）,SDM845,keyfan/UniXNU-enchilada,https://github.com/keyfan/UniXNU-enchilada,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+enchilada-dragon120820,"OnePlus 6 (A6003), 8 GB RAM / 128 GB storage, arm64 only (no FEAT_PAuth) (dragon120820)",SDM845,dragon120820/UniXNU-enchilada,https://github.com/dragon120820/UniXNU-enchilada,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+enchilada-keyfan,OnePlus 6 (keyfan),SDM845,keyfan/UniXNU-enchilada-bringup,https://github.com/keyfan/UniXNU-enchilada-bringup,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+enchilada-rou2ter,OnePlus 6 (rou2ter),SDM845,rou2ter/UniXNU-enchilada-bringup,https://github.com/rou2ter/UniXNU-enchilada-bringup,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+enchilada-wangshaofan82-png,OnePlus 6 (wangshaofan82-png),SDM845,wangshaofan82-png/UniXNU-enchilada-port,https://github.com/wangshaofan82-png/UniXNU-enchilada-port,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+enuma,小米平板 5 Pro 5G（enuma）,SM8250-AC,wh1stl3/UniXNU-enuma,https://github.com/wh1stl3/UniXNU-enuma,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+enuma-alghiffaryfa19,Xiaomi Pad 5 Pro 5G / iPadOS 17.7.11 bring-up (alghiffaryfa19),SM8250,alghiffaryfa19/UniXNU-enuma-5g,https://github.com/alghiffaryfa19/UniXNU-enuma-5g,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+enuma-tlrenhb,Xiaomi Pad 5 Pro 5G (Tlrenhb),SM8250-AC,Tlrenhb/UniXNU-enuma,https://github.com/Tlrenhb/UniXNU-enuma,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+erhai,一加平板 2 Pro（erhai）,SM8750,wally001012-cyber/UniXNU-erhai,https://github.com/wally001012-cyber/UniXNU-erhai,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+erhai-fengci0,"OnePlus Pad 2 Pro (OPD2413, SM8750 / Snapdragon 8 Elite) (FengCi0)",SM8750,FengCi0/UniXNU-erhai-ipados,https://github.com/FengCi0/UniXNU-erhai-ipados,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+erhai-linux0922,"OnePlus Pad 2 Pro OPD2413: iPad7,1 userland bring-up (linux0922)",SM8750,linux0922/UniXNU-erhai,https://github.com/linux0922/UniXNU-erhai,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+erhai-lsm-cn,OnePlus Pad 2 Pro: XNU from a RAM payload (Lsm-cn),SM8750,Lsm-cn/UniXNU-erhai,https://github.com/Lsm-cn/UniXNU-erhai,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+erhai-xingxing19035,OnePlus Pad 2 Pro (OPD2413) (xingxing19035),SM8750,xingxing19035/UniXNU-erhai,https://github.com/xingxing19035/UniXNU-erhai,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+erhai-zczyh0922,"OnePlus Pad 2 Pro OPD2413: iPad7,1 userland bring-up (zczyh0922)",SM8750,zczyh0922/UniXNU-erhai,https://github.com/zczyh0922/UniXNU-erhai,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+evb10,Rockchip RK3588 EVB10 V10,RK3588,Ken-u/UniXNU-evb10,https://github.com/Ken-u/UniXNU-evb10,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+fairlady,一加 15T（fairlady）,SM8850,Osilvfe/UniXNU-fairlady,https://github.com/Osilvfe/UniXNU-fairlady,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+fajita,一加 6T（fajita）,SDM845,johnpanos/UniXNU-fajita,https://github.com/johnpanos/UniXNU-fajita,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+fajita-stesen,OnePlus 6T (stesen),SDM845,stesen/UniXNU-fajita,https://github.com/stesen/UniXNU-fajita,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+flashlm,"LG V50 ThinQ (LM-V500, flashlm)",SM8150,drx1x2/UniXNU-flashlm,https://github.com/drx1x2/UniXNU-flashlm,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+fuxi,小米 13（fuxi）,SM8550,matejkoo217/UniXNU-fuxi,https://github.com/matejkoo217/UniXNU-fuxi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+fuxi-0721gpt,Xiaomi 13 (0721GPT),SM8550,0721GPT/UniXNU-fuxi,https://github.com/0721GPT/UniXNU-fuxi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+fuxi-chipppppppps,Xiaomi 13 (chipppppppps),SM8550,chipppppppps/unixnu-fuxi,https://github.com/chipppppppps/unixnu-fuxi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+fuxi-dogharness,"Xiaomi 13 (fuxi, SM8550) - personal dual-boot port (Dogharness)",SM8550,Dogharness/UniXNU-fuxi,https://github.com/Dogharness/UniXNU-fuxi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+fuxi-excuted-ex,Xiaomi 13 (fuxi) SM8550 (excuted-ex),SM8550,excuted-ex/xiaomi-13-fuxi-sm8550-ios-27,https://github.com/excuted-ex/xiaomi-13-fuxi-sm8550-ios-27,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+fuxi-hannana-26,Xiaomi 13 (hannana-26),SM8550,hannana-26/unixnu-fuxi,https://github.com/hannana-26/unixnu-fuxi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+fuxi-hanzi123-bilp,Xiaomi 13 (hanzi123-bilp),SM8550,hanzi123-bilp/unixnu-fuxi,https://github.com/hanzi123-bilp/unixnu-fuxi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+fuxi-kashewaro,Xiaomi 13 (kashewaro),SM8550,kashewaro/UniXNU-fuxi,https://github.com/kashewaro/UniXNU-fuxi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+fuxi-kerfand,Xiaomi 13 (Kerfand),SM8550,Kerfand/UniXNU-fuxi,https://github.com/Kerfand/UniXNU-fuxi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+fuxi-kkkpc,Xiaomi 13 (kkkpc),SM8550,kkkpc/UniXNU-fuxi,https://github.com/kkkpc/UniXNU-fuxi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+fuxi-ljhhkx529,Xiaomi 13 (ljhhkx529),SM8550,ljhhkx529/unixnu-fuxi,https://github.com/ljhhkx529/unixnu-fuxi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+fuxi-minecraftvm,Xiaomi 13 (MinecraftVM),SM8550,MinecraftVM/UniXNU-fuxi,https://github.com/MinecraftVM/UniXNU-fuxi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+fuxi-mjq-3,Xiaomi 13 (fuxi) SM8550 bring-up (mjq-3),SM8550,mjq-3/unixnu-fuxi,https://github.com/mjq-3/unixnu-fuxi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+fuxi-mouse233,Xiaomi 13 (mouse233),SM8550,mouse233/unixnu-fuxi,https://github.com/mouse233/unixnu-fuxi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+fuxi-mpcnature,Xiaomi 13 (mpcnature),SM8550,mpcnature/unixnu-fuxi,https://github.com/mpcnature/unixnu-fuxi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+fuxi-mrioosts,Xiaomi 13 (fuxi) SM8550 bring-up (Mrioosts),SM8550,Mrioosts/UniXNU-fuxi,https://github.com/Mrioosts/UniXNU-fuxi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+fuxi-oddlylabs,Xiaomi 13 (OddlyLabs),SM8550,OddlyLabs/unixnu-fuxi,https://github.com/OddlyLabs/unixnu-fuxi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+fuxi-sadnutwall,Xiaomi 13 (SadNutWall),SM8550,SadNutWall/UniXNU-fuxi,https://github.com/SadNutWall/UniXNU-fuxi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+fuxi-sohytrs,Xiaomi 13 (Sohytrs),SM8550,Sohytrs/UniXNU-fuxi,https://github.com/Sohytrs/UniXNU-fuxi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+fuxi-star-mailaz,Xiaomi 13 (Star-mailaz),SM8550,Star-mailaz/fuxi-ios16-device,https://github.com/Star-mailaz/fuxi-ios16-device,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+fuxi-unixnu,Xiaomi 13 (fuxi) SM8550 (UniXNU),SM8550,UniXNU/UniXNU-fuxi,https://github.com/UniXNU/UniXNU-fuxi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+fuxi-unixnu-fuxi,Xiaomi 13 (UNIXNU-FUXI),SM8550,UNIXNU-FUXI/unixnu-fuxi,https://github.com/UNIXNU-FUXI/unixnu-fuxi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+fuxi-xrc111,Xiaomi 13 (XRC111),SM8550,XRC111/unixnu-fuxi,https://github.com/XRC111/unixnu-fuxi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+fuxi-xyvern08371,Xiaomi 13 (SM8550) (Xyvern08371),SM8550,Xyvern08371/UniXNU-sheng,https://github.com/Xyvern08371/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+fuxi-yigezhong011-ops,Xiaomi 13 (yigezhong011-ops),SM8550,yigezhong011-ops/unixnu-fuxi,https://github.com/yigezhong011-ops/unixnu-fuxi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+g0245d,Gree G0245D (格力手机·色界),msm8996,midopix/UniXNU-g0245d,https://github.com/midopix/UniXNU-g0245d,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+g0245d-midopix,Gree G0245D (格力手机·色界) (midopix),msm8996,midopix/UniXNU-g0245d-ios,https://github.com/midopix/UniXNU-g0245d-ios,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+g0345d,Gree G0345D (格力手机 G3),msm8996,Yuanchu000I/UniXUN-g0345d,https://github.com/Yuanchu000I/UniXUN-g0345d,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+garnet,Preliminary garnet bring-up; not bootable,SM7435,Scarpy19/UniXNU-garnet,https://github.com/Scarpy19/UniXNU-garnet,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+gauguin,摩托罗拉 Moto G 5G（gauguin）,SM7225,lvyufeng/UniXNU-gauguin,https://github.com/lvyufeng/UniXNU-gauguin,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+gem,Lenovo ThinkBook Plus Gen 5 Hybrid Tab (TB610FU),SM8475,wanweiyang/UniXNU-gem,https://github.com/wanweiyang/UniXNU-gem,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+ginkgo,"Xiaomi Redmi Note 8 (ginkgo, SM6125, Tianma NT36672A, 4GB/64GB eMMC)",SM6125,redmagikarp13/UniXNU-ginkgo,https://github.com/redmagikarp13/UniXNU-ginkgo,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+giulia,一加 Ace 5（giulia）,SM8650,tycykp/UniXNU-OnePlus-Ace5,https://github.com/tycykp/UniXNU-OnePlus-Ace5,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+giulia-349942669lh-art,OnePlus Ace 5 PKG110 (349942669lh-art),SM8650,349942669lh-art/UniXNU-OnePlus-Ace5,https://github.com/349942669lh-art/UniXNU-OnePlus-Ace5,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+grus,Xiaomi Mi 9 SE,SDM710,liuyangsenliu/UniXNU-grus,https://github.com/liuyangsenliu/UniXNU-grus,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+gta4l,三星 Galaxy Tab A7 10.4（gta4l）,SM6115,NoNameBuilder/UniXNU-gta4l,https://github.com/NoNameBuilder/UniXNU-gta4l,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+gta4l-gta4lunix,Samsung Galaxy Tab A7 10.4 (2020) (gta4lunix),SM6115,gta4lunix/UniXNU-gta4l,https://github.com/gta4lunix/UniXNU-gta4l,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+gta4l-ilovemykedi,Samsung Galaxy Tab A7 10.4 (2020) (ilovemykedi),SM6115,ilovemykedi/UniXNU-gta4l,https://github.com/ilovemykedi/UniXNU-gta4l,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+gtaxllte,Samsung Galaxy Tab A 10.1 (2016) LTE (SM-T585),Exynos 7870,ahmedraafat-official/UniXNU-gtaxllte,https://github.com/ahmedraafat-official/UniXNU-gtaxllte,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+gts7xlwifi,"Samsung Galaxy Tab S7+ Wi-Fi (SM-T970, gts7xlwifi): iPadOS desktop, 8 cores, GPU, touch, USB console, battery",SM8250,rui12366B/UniXNU-gts7xlwifi,https://github.com/rui12366B/UniXNU-gts7xlwifi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+gts7xlwifi-akhilraghav0,"Samsung Galaxy Tab S7+ Wi-Fi (SM-T970, gts7xlwifi): iPadOS desktop, 8 cores, 6.7 GB RAM, GPU, touch, S Pen (Apple Pencil), Wi-Fi, Bluetooth, audio + mic, USB (F (AKhilRaghav0)",SM8250,AKhilRaghav0/UniXNU-gts7xlwifi-ipados27,https://github.com/AKhilRaghav0/UniXNU-gts7xlwifi-ipados27,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+gts8wifi,"Samsung Galaxy Tab S8 Wi-Fi (SM-X700, gts8wifi)",SM8450,Jakjjeong/UniXNU-gts8wifi,https://github.com/Jakjjeong/UniXNU-gts8wifi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+gts9u,Samsung Galaxy Tab S9 Ultra 5G,SM8550,CyberK1911/UniXNU-gts9u,https://github.com/CyberK1911/UniXNU-gts9u,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+gts9uwifi,三星 Galaxy Tab S9 Ultra Wi-Fi（gts9uwifi）,SM8550,Zc4777/UniXNU-gts9uwifi,https://github.com/Zc4777/UniXNU-gts9uwifi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+guacamole,OnePlus 7 Pro（guacamole）,SM8150,wochgn/UniXNU-guacamole,https://github.com/wochgn/UniXNU-guacamole,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+guamp,摩托罗拉 Moto G9 Play（guamp）,SM6115,itsChris122/UniXNU-guamp,https://github.com/itsChris122/UniXNU-guamp,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+h7000,BBK S5 (h7000),SDM660,CHmojin/h7000-unixnu,https://github.com/CHmojin/h7000-unixnu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+hawaii,"Motorola Moto E32 (XT2227-1), Unisoc UMS9230 / Tiger T606",UMS9230,lu4nn3ry/hawaii-unixnu,https://github.com/lu4nn3ry/hawaii-unixnu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+haydn,Redmi K40 Pro（haydn）,SM8350,xiaomi-haydn-dev/UniXNU-haydn,https://github.com/xiaomi-haydn-dev/UniXNU-haydn,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+haydn-iamojz,"Xiaomi Redmi K40 Pro / K40 Pro+ / Mi 11i (haydn), SM8350 (iamOJZ)",SM8350,iamOJZ/UniXNU-haydn,https://github.com/iamOJZ/UniXNU-haydn,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+haydn-xiaomi-haydn-dev,Xiaomi K40 Pro (xiaomi-haydn-dev),SM8350,xiaomi-haydn-dev/UniXNU-haydn4,https://github.com/xiaomi-haydn-dev/UniXNU-haydn4,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+hero2lte,三星 Galaxy S7 Edge（hero2lte）,Exynos 8890,DokuroMitsukai/UniXNU-hero2lte,https://github.com/DokuroMitsukai/UniXNU-hero2lte,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+hotdog,OnePlus 7T Pro (HD1910/HD1911/HD1913),SM8150,ampekk/UniXNU-hotdog,https://github.com/ampekk/UniXNU-hotdog,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+houji,小米 14（houji）,SM8650,lonzzi/UniXNU-houji,https://github.com/lonzzi/UniXNU-houji,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+houji-hannana-26,Xiaomi 14 23127PN0CC (houji) (hannana-26),SM8650,hannana-26/UniXNU-houji-ios27,https://github.com/hannana-26/UniXNU-houji-ios27,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+houji-kizashi3,Xiaomi 14 houji SM8650 (Kizashi3),SM8650,Kizashi3/UniXNU-houji,https://github.com/Kizashi3/UniXNU-houji,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+houji-sakayorilroha,Xiaomi 14 houji SM8650 (SAKAYORILROHA),SM8650,SAKAYORILROHA/unixnu-houji,https://github.com/SAKAYORILROHA/unixnu-houji,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+houji-y344775637,"Xiaomi 14 23127PN0CC (houji, SM8650) (Y344775637)",SM8650,Y344775637/UniXNU-houji,https://github.com/Y344775637/UniXNU-houji,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+hummer,一加 Ace 5 Pro（hummer）,SM8750,2426120557/UniXNU-hummer,https://github.com/2426120557/UniXNU-hummer,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+hummer-lengxi233,OnePlus Ace 5 Pro (SM8750) - full port from OnePlus 13T (lengxi233),SM8750,lengxi233/UniXNU-hummer,https://github.com/lengxi233/UniXNU-hummer,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+iceland,"OnePlus Pad 3 Pro (OPD2513 / OP6547L1, SM8850P, 12 GB RAM, 256 GB SAMSUNG UFS, 3392x2400) [12GB+256GB adaptation]",SM8850P,KMUIPRO/UniXNU-iceland,https://github.com/KMUIPRO/UniXNU-iceland,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+iceland-liuliujustin8-ly,"OnePlus Pad 3 Pro (OPD2513 / OP6547L1, SM8850P, 12 GB RAM, 256 GB SAMSUNG UFS, 3392x2400) [12GB+256GB adaptation] (liuliujustin8-ly)",SM8850P,liuliujustin8-ly/UniXNU-iceland,https://github.com/liuliujustin8-ly/UniXNU-iceland,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+iceland-zhangxucheng018,"OnePlus Pad 3 Pro (OPD2513 / OP6547L1, SM8850P, 16 GB RAM, 3392x2400) (zhangxucheng018) (UniXNU)",SM8850P,UniXNU/UniXNU-iceland,https://github.com/UniXNU/UniXNU-iceland,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+infiniti,"OnePlus 15 (Infiniti, SM8850 / Canoe) — hardware source preview",SM8850,wanwei1028/UniXNU-infiniti,https://github.com/wanwei1028/UniXNU-infiniti,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+instantnoodle,"OnePlus 8 (instantnoodle / IN2010, SM8250 kona, Adreno 650, QCA6390 Wi-Fi/BT, 1080x2400 panel, A/B slots): UniXNU with the self-built Kebab kernel patch stack o",SM8250,HansLake18/oneplus8-ios16,https://github.com/HansLake18/oneplus8-ios16,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+instantnoodlep,一加 8 Pro（instantnoodlep）,SM8250,zhangp996/UniXNU-instantnoodlep,https://github.com/zhangp996/UniXNU-instantnoodlep,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+instantnoodlep-ye3912,OnePlus 8 Pro (IN2020) (ye3912),SM8250,ye3912/unixnu-oneplus-8-pro,https://github.com/ye3912/unixnu-oneplus-8-pro,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+instantnoodlep-zhangp996,"OnePlus 8 Pro IN2020, 8 GiB, 1080x2376, UFS root (zhangp996)",SM8250,zhangp996/UniXNU-instantnoodlep-own,https://github.com/zhangp996/UniXNU-instantnoodlep-own,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+ishtar,小米 13 Ultra（ishtar）,SM8550,peter8889/UniXNU-ishtar,https://github.com/peter8889/UniXNU-ishtar,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+ishtar-markakash,Xiaomi 13 Ultra - XNU (iOS 18) (markakash),SM8550,markakash/UniXNU-ishtar-old,https://github.com/markakash/UniXNU-ishtar-old,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+ishtar-peter8889,Xiaomi 13 Ultra - XNU (iOS 18) (peter8889),SM8550,peter8889/UniXNU-ishtar-1,https://github.com/peter8889/UniXNU-ishtar-1,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+j606f,Lenovo Tab P11 (TB-J606F),SM6115,fenghualu/UniXNU-j606f,https://github.com/fenghualu/UniXNU-j606f,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+j716f,联想小新 Pad Pro 2021（j716f）,SM8250,Denis0x00/UniXNU-j716f,https://github.com/Denis0x00/UniXNU-j716f,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+j716f-emptyghost,Lenovo Xiaoxin Pad Pro 2021 TB-J716F UniXNU bring-up (EmptyGhost),SM8250,EmptyGhost/UniXNU-j716f,https://github.com/EmptyGhost/UniXNU-j716f,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+jinghu,Xiaomi Pad 7 Ultra O80 12 GiB - host validation only,XRING O1,yanghoalin/UniXNU-jinghu,https://github.com/yanghoalin/UniXNU-jinghu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+jinghu-ayyy7128,"Xiaomi Pad 7 Ultra (O80, XRING O1) (ayyy7128)",XRING O1,ayyy7128/UniXNU-jinghu,https://github.com/ayyy7128/UniXNU-jinghu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+jln,"Huawei nova 9 SE (JLN-AL00, SM6225)",SM6225,gdwrts-afk/UniXNU-jln,https://github.com/gdwrts-afk/UniXNU-jln,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+judyp,LG V35 ThinQ,SDM845,geeeeeeeeeeeeeeeek/lgv35-unixnu-judyp,https://github.com/geeeeeeeeeeeeeeeek/lgv35-unixnu-judyp,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+kebab,一加 8T（kebab）,SM8250,GFander/UniXNU-kebab,https://github.com/GFander/UniXNU-kebab,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+kebab-stevedang67889,OnePlus 8T (stevedang67889) (chizuki67889),SM8250,chizuki67889/UniXNU-kebab,https://github.com/chizuki67889/UniXNU-kebab,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+kebab-yecw,OnePlus 8T (yecw),SM8250,yecw/UniXNU-kebab,https://github.com/yecw/UniXNU-kebab,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+kenzo,Xiaomi Redmi Note 3 (Kenzo) Snapdragon 650,MSM8956,CodeDevB7/UniXNU-kenzo,https://github.com/CodeDevB7/UniXNU-kenzo,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+komodo,Google Pixel 9 Pro XL（komodo）,zumapro,Trijal08/UniXNU-komodo,https://github.com/Trijal08/UniXNU-komodo,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+ktm,OnePlus Ace 6 (ktm),SM8750,int57214152/UniXNU-ktm,https://github.com/int57214152/UniXNU-ktm,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+lafa,realme GT8 Pro (lafa) RMX5200: UniXNU bring-up,SM8850,ky554640/UniXNU-lafa,https://github.com/ky554640/UniXNU-lafa,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+latitude-7455,"Dell Latitude 7455 (Snapdragon X Elite X1E-80-100, Adreno X1-85): native EL1 4 KiB macOS 27.3 bring-up via stock ARM64 UEFI",X1E-80-100,haol666/UniXNU-latitude-7455,https://github.com/haol666/UniXNU-latitude-7455,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+lavender,"Xiaomi Redmi Note 7 (eMMC, 4 GB DRAM, 1080x2340 panel)",SDM660,Chromitsune/UniXNU-Lavender,https://github.com/Chromitsune/UniXNU-Lavender,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+lemonades,一加 9R（lemonades）,SM8250,soooink/UniXNU-lemonades,https://github.com/soooink/UniXNU-lemonades,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+liuqin,小米平板 6 Pro（liuqin）,SM8475,1696108518/UniXNU-liuqin,https://github.com/1696108518/UniXNU-liuqin,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+liuqin-afrior,"Xiaomi Pad 6 Pro (liuqin, SM8475): UniXNU device repository (AFRIOR)",SM8475,AFRIOR/UniXNU-liuqin,https://github.com/AFRIOR/UniXNU-liuqin,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+liuqin-document97,Xiaomi Pad 6 Pro (liuqin): UniXNU first boot on the SM8475 pong stack (document97),SM8475,document97/UniXNU-liuqin,https://github.com/document97/UniXNU-liuqin,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+liuqin-hhyygg2009,Xiaomi Pad 6 Pro (hhyygg2009),SM8475,hhyygg2009/UniXNU-liuqin,https://github.com/hhyygg2009/UniXNU-liuqin,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+liuqin-jcs66,"Xiaomi Pad 6 Pro (liuqin, SM8475, 8GB/256GB) (jcs66)",SM8475,jcs66/UniXNU-liuqin-ipados27,https://github.com/jcs66/UniXNU-liuqin-ipados27,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+liuqin-menglilongxia,"Xiaomi Pad 6 Pro (liuqin, SM8475, 12GB/512GB) (menglilongxia)",SM8475,menglilongxia/UniXNU-liuqin-ipados27,https://github.com/menglilongxia/UniXNU-liuqin-ipados27,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+liuqin-shadowjavis,"Xiaomi Pad 6 Pro (liuqin, SM8475, 12GB/256GB, CSOT panel) - iPadOS 17.7.11 (Shadowjavis)",SM8475,Shadowjavis/UniXNU-liuqin,https://github.com/Shadowjavis/UniXNU-liuqin,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+liuqin-tunjinshou050608,"Xiaomi Pad 6 Pro (liuqin, SM8475): native macOS 27.3 port (TunJinshou050608)",SM8475,TunJinshou050608/UniXNU-liuqin,https://github.com/TunJinshou050608/UniXNU-liuqin,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+liuqin-unixnu,"Xiaomi Pad 6 Pro (liuqin, SM8475, 12GB/512GB) (UniXNU)",SM8475,UniXNU/liuqin-ipados27-build,https://github.com/UniXNU/liuqin-ipados27-build,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+lmipro,Redmi K30 Pro 变焦版（lmipro）,SM8250,yang232138/UniXNU-lmipro-v2,https://github.com/yang232138/UniXNU-lmipro-v2,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+lmipro-yang232138,"Redmi K30 Pro Zoom Edition (lmipro, SM8250) (yang232138)",SM8250,yang232138/UniXNU-lmipro,https://github.com/yang232138/UniXNU-lmipro,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+lumia950,Microsoft Lumia 950,MSM8992,ManGuy-Legend/UniXNU-lumia950,https://github.com/ManGuy-Legend/UniXNU-lumia950,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+lumia950-dankpeng420,Microsoft Lumia 950 — P1 build research (DankPeng420),MSM8992,DankPeng420/UniXNU-suzuran,https://github.com/DankPeng420/UniXNU-suzuran,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+lumia950-shrimpapplepro,Microsoft Lumia 950 — P1 build research (shrimpapplepro),MSM8992,shrimpapplepro/UniXNU-lumia950xl,https://github.com/shrimpapplepro/UniXNU-lumia950xl,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+lumia950-twisstedtoast,Microsoft Lumia 950 — P1 build research (TwisstedToast),MSM8992,TwisstedToast/UniXNU-lumia950,https://github.com/TwisstedToast/UniXNU-lumia950,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+luming,小米 Civi 5 Pro（luming）,SM8735,infinityEX-RSXQ/-UniXNU-luming,https://github.com/infinityEX-RSXQ/-UniXNU-luming,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+luming-infinityex-rsxq,"Xiaomi Civi 5 Pro (SM8735; format-2 bring-up, iPadOS 17.7.11 profile) (infinityEX-RSXQ)",SM8735,infinityEX-RSXQ/UniXNU-luming-f2-ci,https://github.com/infinityEX-RSXQ/UniXNU-luming-f2-ci,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+m2381,魅族 20 Classic（m2381）,SM8550,RiverKawa271828/ios-m2381-unixnu,https://github.com/RiverKawa271828/ios-m2381-unixnu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+m2381-riverkawa271828,Meizu 20 Classic (RiverKawa271828),SM8550,RiverKawa271828/UniXNU-m2381,https://github.com/RiverKawa271828/UniXNU-m2381,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+m2468,Meizu 21 Note (M468Q): macOS 27.3 through UniXNU on a Mu-Silicium UEFI; Flyme stays on slot a,SM8550,CathyOnMoon/Meizu21Note2MacOS,https://github.com/CathyOnMoon/Meizu21Note2MacOS,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+m2582,"Meizu 22 (M2582, SM8735 Tuna, Adreno 825)",SM8735,MEIZU-22-SM8735-Development/UniXNU-MEIZU-22,https://github.com/MEIZU-22-SM8735-Development/UniXNU-MEIZU-22,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+madrid,"Xiaomi 18 Pro Max, offline hardware survey",SM8975,Logic-Studio/UniXNU-madrid,https://github.com/Logic-Studio/UniXNU-madrid,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+malachite,POCO X7 / Redmi Note 14 Pro 5G（malachite）,MT6878,ghidgdsr/uefi-malachite,https://github.com/ghidgdsr/uefi-malachite,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+marble,Redmi Note 12 Turbo / POCO F5（marble）,SM7475,sing0626/UniXNU-marble,https://github.com/sing0626/UniXNU-marble,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+marble-foxlinne,Redmi Note 12 Turbo (FoXLinne) (UniXNU),SM7475,UniXNU/UniXNU-marble,https://github.com/UniXNU/UniXNU-marble,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+marble-iltanaka,"Xiaomi Redmi Note 12 Turbo / POCO F5, iOS 27 bring-up as iPhone 16 Pro (iPhone17,1) (iLtanaka)",SM7475,iLtanaka/UniXNU-marble,https://github.com/iLtanaka/UniXNU-marble,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+marble-milacy,"Redmi Note 12 Turbo / POCO F5 (marble), Qualcomm SM7475 (Snapdragon 7+ Gen 2) (MiLacy)",SM7475,MiLacy/UniXNU-marble,https://github.com/MiLacy/UniXNU-marble,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+marble-sing0626,Redmi Note 12 Turbo (sing0626),SM7475,sing0626/UniXNU-marble-ios18,https://github.com/sing0626/UniXNU-marble-ios18,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+meizu15,"Meizu 15 (M8810, eMMC, 4 GB DRAM, 1080x1920 AMOLED panel)",SDM660,1359352487-droid/meizu15-unixnu,https://github.com/1359352487-droid/meizu15-unixnu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+meizu21,Meizu 21 (M461Q),SM8650,loolooc/UniXNU-meizu21,https://github.com/loolooc/UniXNU-meizu21,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+meizu21-xiaochen8371,Meizu 21: UniXNU transition with retained Darwin22 kernel and protected APFS root (XiaoChen8371),SM8650,XiaoChen8371/unixnu-meizu21,https://github.com/XiaoChen8371/unixnu-meizu21,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+meizu21-yish1,"Meizu 21 (M2461 panel), 12 GB, Flyme 12.6.0.0A firmware (Yish1)",SM8650,Yish1/UniXNU-meizu21,https://github.com/Yish1/UniXNU-meizu21,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+merlinx,Redmi Note 9（merlinx）,MT6768,Dracen-W/UniXNU-merlinx,https://github.com/Dracen-W/UniXNU-merlinx,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+merlinx-gytis283123,Xiaomi Redmi Note 9 (Gytis283123),MT6768,Gytis283123/UniXNU-merlinx,https://github.com/Gytis283123/UniXNU-merlinx,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+mh2lm,"LG G8X ThinQ (LM-G850, mh2lm)",SM8150,shenli99/UniXNU-mh2lm,https://github.com/shenli99/UniXNU-mh2lm,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+miatoll,Xiaomi Redmi Note 9S / 9 Pro / Note 10 Lite / POCO M2 Pro,SM7125,qdizax-w/UniXNU-miatoll,https://github.com/qdizax-w/UniXNU-miatoll,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+miro,Redmi K80 Pro,SM8750,Nanawwa/UniXNU-miro,https://github.com/Nanawwa/UniXNU-miro,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+miro-fangliyan473-svg,"REDMI K80 Pro (miro, SM8750): XNU bring-up on iPadOS 17.7.11 (21H461). The iOS 26 skeleton is kept separately in board-26.toml. (fangliyan473-svg)",SM8750,fangliyan473-svg/UniXNU-miro-ios17,https://github.com/fangliyan473-svg/UniXNU-miro-ios17,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+mondrian,Redmi K60 (mondrian/SM8475): UniXNU UEFI bring-up,SM8475,Emilelu/UniXNU-mondrian,https://github.com/Emilelu/UniXNU-mondrian,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+mondrian-lwhhz,Redmi K60 (mondrian/SM8475): UniXNU UEFI bring-up (lwhhz),SM8475,lwhhz/UniXNU-mondrian,https://github.com/lwhhz/UniXNU-mondrian,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+mondrian-mzyxsl,Redmi K60 (mondrian/SM8475): UniXNU UEFI bring-up (mzyxsl),SM8475,mzyxsl/UniXNU-mondrian,https://github.com/mzyxsl/UniXNU-mondrian,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+mondrian-rsarigul15-commits,Redmi K60 (mondrian/SM8475): UniXNU UEFI bring-up (rsarigul15-commits),SM8475,rsarigul15-commits/UniXNU-mondrian,https://github.com/rsarigul15-commits/UniXNU-mondrian,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+mondrian-wohusaixing,Redmi K60 (mondrian/SM8475): UniXNU UEFI bring-up (wohusaixing),SM8475,wohusaixing/UniXNU-mondrian,https://github.com/wohusaixing/UniXNU-mondrian,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+mondrian-xtom0706,Redmi K60 (mondrian/SM8475): UniXNU UEFI bring-up (XTOM0706),SM8475,XTOM0706/UniXNU-mondrian,https://github.com/XTOM0706/UniXNU-mondrian,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+mondrian-zxbmsl160918,Redmi K60 (mondrian/SM8475): UniXNU UEFI bring-up (ZxbMsl160918),SM8475,ZxbMsl160918/UniXNU-mondrian,https://github.com/ZxbMsl160918/UniXNU-mondrian,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+munch,"Xiaomi Redmi K40S (munch, 22021211RC)",SM8250,WuBarlynn/unixnu-munch,https://github.com/WuBarlynn/unixnu-munch,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+munch-erodenine,"Xiaomi Redmi K40S (munch, 22021211RC) (ErodeNine)",SM8250,ErodeNine/unixnu-munch,https://github.com/ErodeNine/unixnu-munch,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+munch-mikelikexiaoyezi,"Xiaomi Redmi K40S / POCO F4 (munch, 22021211RC), iOS 16.7.16 iPhone X personality, edk2-msm UEFI, ESP payload (MikelikeXiaoyezi)",SM8250,MikelikeXiaoyezi/UniXNU-munch,https://github.com/MikelikeXiaoyezi/UniXNU-munch,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+munch-upcry,"Xiaomi Redmi K40S (munch, 22021211RC), SM8250-AC Snapdragon 870, iOS 16.7.16 iPhone X (D22AP) personality (Upcry)",SM8250,Upcry/UniXNU-munch,https://github.com/Upcry/UniXNU-munch,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+muyu,Xiaomi Pad 7 Pro,SM8635,yehua123-oos/UniXNU-muyu,https://github.com/yehua123-oos/UniXNU-muyu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+muyu-bozibz,Xiaomi Pad 7 Pro (bozibz),SM8635,bozibz/UniXNU-muyu-17-build,https://github.com/bozibz/UniXNU-muyu-17-build,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+muyu-echo76945,Xiaomi Pad 7 Pro (Echo76945),SM8635,Echo76945/unixnu-for-muyu,https://github.com/Echo76945/unixnu-for-muyu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+muyu-is-qian,Xiaomi Pad 7 Pro (is-qian),SM8635,is-qian/UniXNU-muyu,https://github.com/is-qian/UniXNU-muyu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+muyu-ottocsb,Xiaomi Pad 7 Pro (ottocsb),SM8635,ottocsb/UniXNU-muyu-macos,https://github.com/ottocsb/UniXNU-muyu-macos,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+muyu-yehua123-oos,Xiaomi Pad 7 Pro (yehua123-oos),SM8635,yehua123-oos/UniXNU-muyu-pad7pro-verynew,https://github.com/yehua123-oos/UniXNU-muyu-pad7pro-verynew,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+myron,Redmi K90 Pro Max / Poco F8 Ultra（myron）,SM8850,zg7681/UniXNU-myron,https://github.com/zg7681/UniXNU-myron,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+myron-typeun,Redmi K90 Pro Max (Typeun),SM8850,Typeun/myron-device,https://github.com/Typeun/myron-device,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+nabu,小米平板 5（nabu）,SM8150,Lux12138/unixnu-nabu,https://github.com/Lux12138/unixnu-nabu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+nabu-3214791900-del,Xiaomi Pad 5 (3214791900-del),SM8150,3214791900-del/unixnu-nabu-build,https://github.com/3214791900-del/unixnu-nabu-build,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+nabu-4545189wj,Xiaomi Pad 5 (4545189wj),SM8150,4545189wj/unixnu-nabu,https://github.com/4545189wj/unixnu-nabu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+nabu-hanqioopp-lab,Xiaomi Pad 5 (nabu) (hanqioopp-lab),SM8150,hanqioopp-lab/unixnu-nabu,https://github.com/hanqioopp-lab/unixnu-nabu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+nabu-lee-kenneth,Xiaomi Pad 5 (lee-kenneth),SM8150,lee-kenneth/unixnu-nabu,https://github.com/lee-kenneth/unixnu-nabu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+nabu-mytiantian001,Xiaomi Pad 5 (mytiantian001),SM8150,mytiantian001/UniXNU-nabu,https://github.com/mytiantian001/UniXNU-nabu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+nabu-xingjiaostudio,Xiaomi Pad 5 (nabu) (XingJiaoStudio),SM8150,XingJiaoStudio/unixnu-nabu-sweet,https://github.com/XingJiaoStudio/unixnu-nabu-sweet,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+nabu-zzc775,Xiaomi Pad 5 (zzc775),SM8150,zzc775/unixnu-nabu,https://github.com/zzc775/unixnu-nabu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+nabu-zzweiqing,Xiaomi Pad 5 (zzweiqing),SM8150,zzweiqing/UniXNU-nabu,https://github.com/zzweiqing/UniXNU-nabu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+nash,摩托罗拉 Moto Z2 Force（nash）,MSM8998,fcxuhaq3/UniXNU-nash,https://github.com/fcxuhaq3/UniXNU-nash,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+negroni,一加 10 Pro 5G（negroni）,SM8450,pawlickerr/UniXNU-negroni,https://github.com/pawlickerr/UniXNU-negroni,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+nezha,Xiaomi 17 Ultra,SM8850,ht94911/UniXNU-nezha,https://github.com/ht94911/UniXNU-nezha,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+nio,MOTO Edge S (XT2125-4) / SM8250-AC UniXNU bring-up,SM8250,18178786617/UniXNU-nio,https://github.com/18178786617/UniXNU-nio,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+nt01,"nubia Pad Pro (NT01 / PQ83P02 / qvanise, SM8650)",SM8650,kaoyu726-alt/UniXNU-nt01,https://github.com/kaoyu726-alt/UniXNU-nt01,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+nuwa,小米 13 Pro（nuwa）,SM8550,wh1stl3/UniXNU-nuwa,https://github.com/wh1stl3/UniXNU-nuwa,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+nuwa-alex-enix,Xiaomi 13 Pro (nuwa) (Alex-Enix),SM8550,Alex-Enix/nuwa-dev,https://github.com/Alex-Enix/nuwa-dev,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+nuwa-lifengfeng05-code,Xiaomi 13 Pro (lifengfeng05-code),SM8550,lifengfeng05-code/UniXNU-nuwa,https://github.com/lifengfeng05-code/UniXNU-nuwa,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+nuwa-pubglite55,Xiaomi 13 Pro (pubglite55),SM8550,pubglite55/UniXNU-nuwa,https://github.com/pubglite55/UniXNU-nuwa,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+nuwa-unixnu,Xiaomi 13 Pro (nuwa) SM8550 (24GB/512GB) (UniXNU),SM8550,UniXNU/UniXNU-nuwa,https://github.com/UniXNU/UniXNU-nuwa,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+nuwa-wuuuweiii,Xiaomi 13 Pro (WuuuWeiii),SM8550,WuuuWeiii/UniXNU-nuwa,https://github.com/WuuuWeiii/UniXNU-nuwa,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+nx721j,中兴努比亚 Z60 Ultra（nx721j）,Pineapple,SangLuoCN/UniXNU-Nubia-Z60U,https://github.com/SangLuoCN/UniXNU-Nubia-Z60U,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+nx729j,努比亚红魔 8 Pro / 8 Pro+（nx729j）,SM8550,2713385115/UniXNU-nx729j,https://github.com/2713385115/UniXNU-nx729j,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+nx729j-celebrative,RedMagic 8 Pro (NX729J) (Celebrative),SM8550,Celebrative/NX729J,https://github.com/Celebrative/NX729J,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+nx769j,nubia RedMagic 9 Pro / 9 Pro+ / 9S Pro / 9S Pro+ (NX769J),SM8650,Asultop/UniXNU-NX769J,https://github.com/Asultop/UniXNU-NX769J,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+nx769j-orange381,nubia RedMagic 9 Pro / 9 Pro+ / 9S Pro / 9S Pro+ (NX769J) (Orange381),SM8650,Orange381/UniXNU-nx769j,https://github.com/Orange381/UniXNU-nx769j,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+nx769j-xwsjjctz,nubia RedMagic 9 Pro / 9 Pro+ / 9S Pro / 9S Pro+ (NX769J) (xwsjjctz),SM8650,xwsjjctz/UniXNU-NX769J,https://github.com/xwsjjctz/UniXNU-NX769J,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+odin,"Xiaomi Mi MIX 4 (odin, Snapdragon 888+ / SM8350)",SM8350,qine233/UniXNU-odin,https://github.com/qine233/UniXNU-odin,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+odin-3364789753,"Xiaomi Mi MIX 4 (odin, Snapdragon 888+ / SM8350) (3364789753)",SM8350,3364789753/UniXNU-odin,https://github.com/3364789753/UniXNU-odin,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+odin-chenmingjie1,MIX 4 native UniXNU core/platform candidate; hardware qualification pending (chenmingjie1),SM8350,chenmingjie1/UniXNU-odin,https://github.com/chenmingjie1/UniXNU-odin,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+odin3,"AYN Odin 3 (Dragonwing Q8, SM8750), 16 GiB",SM8750,darkplace/UniXNU-Odin3,https://github.com/darkplace/UniXNU-Odin3,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+onclite,"Xiaomi Redmi 7 / Redmi Y3 (onclite), Qualcomm MSM8953 Snapdragon 632, 3 GiB RAM",MSM8953,bodammadob/UniXNU-onclite,https://github.com/bodammadob/UniXNU-onclite,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+oneplus13t,一加 13T（oneplus13t）,SM8750,IssacL04/UniXNU-Pagani_SM8750,https://github.com/IssacL04/UniXNU-Pagani_SM8750,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+oneplus13t-shad0w23333,OnePlus 13T PKX110 with the native Adreno 830 GPU (Shad0w23333),SM8750,Shad0w23333/UniXNU-Pagani_SM8750,https://github.com/Shad0w23333/UniXNU-Pagani_SM8750,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+onyx,Redmi Turbo 4 Pro,SM8735,Firef1yfly/UniXNU-onyx,https://github.com/Firef1yfly/UniXNU-onyx,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+onyx-cpaht,Redmi Turbo 4 Pro (CPAht),SM8735,CPAht/Unixnu-onyx-ios27,https://github.com/CPAht/Unixnu-onyx-ios27,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+opd2404,"OnePlus Pad Pro OPD2404 / OP5D77L1, native 16 KiB macOS port",SM8650,breezeczz/UniXNU-caihong,https://github.com/breezeczz/UniXNU-caihong,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+opd2404-xiaoyuyu6420,"OnePlus Pad Pro OPD2404 12 GB / OP5D77L1, native 16 KiB bring-up (xiaoyuyu6420)",SM8650,xiaoyuyu6420/OnePluspadpro-macOS,https://github.com/xiaoyuyu6420/OnePluspadpro-macOS,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+opd2404-xin1104,"OnePlus Pad Pro OPD2404 / OP5D77L1, native 16 KiB macOS port (xin1104)",SM8650,xin1104/oneplus-pad-pro-macos,https://github.com/xin1104/oneplus-pad-pro-macos,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+opd2511,"OPPO Pad 5 Pro (OPD2511, OP6546L1, canoe): UniXNU bring-up",SM8850P,zhang1240/UniXNU-opd2511,https://github.com/zhang1240/UniXNU-opd2511,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+opd2512,"OPPO Pad 5 Pro (OPD2512, SM8850P, 16 GB RAM baseline, 3392x2400) (zhangxucheng018)",SM8850P,zhangxucheng018/UniXNU-opd2511,https://github.com/zhangxucheng018/UniXNU-opd2511,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+opd2515,"OPPO Pad mini 5G (OPD2515, SM8845P / Alor)",SM8845,Axiang-dev/UniXNU-opd2515,https://github.com/Axiang-dev/UniXNU-opd2515,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+opd2515-max1ne-caulfield,"OPPO Pad mini (OPD2515 / OP6548L1, SM8845P Alor, 12 GiB / 256 GiB) (Max1ne-Caulfield)",SM8845,Max1ne-Caulfield/opd2515-ipados27,https://github.com/Max1ne-Caulfield/opd2515-ipados27,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+opd2515-nansi00,"OPPO Pad mini (OPD2515 / OP6548L1, SM8845P Alor, 12 GiB / 256 GiB) (nansi00)",SM8845,nansi00/UniXNU-opd2515,https://github.com/nansi00/UniXNU-opd2515,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+opi5plus,"Orange Pi 5 Plus (RK3588, 8 GB, SD only, HDMI only)",RK3588,Hange777/UniXNU-opi5plus,https://github.com/Hange777/UniXNU-opi5plus,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+orangepi5,Orange Pi 5 (Rockchip RK3588S),RK3588,Ken-u/UniXNU-orangepi5,https://github.com/Ken-u/UniXNU-orangepi5,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+pandora,小米 17 Pro（pandora）,SM8850,ShueiTsuki/data-a-live,https://github.com/ShueiTsuki/data-a-live,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+pandora-lifengfeng05-code,"Xiaomi 17 Pro (pandora, SM8850) (lifengfeng05-code)",SM8850,lifengfeng05-code/UniXNU,https://github.com/lifengfeng05-code/UniXNU,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+panther,Google Pixel 7 (Tensor G2),gs201,jiracipika/UniXNU-panther,https://github.com/jiracipika/UniXNU-panther,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+pbam00,"OPPO A5 (PBAM00 / Qualcomm SDM450, 8x Cortex-A53, 4 GiB RAM)",SDM450,peiyuesheng666/OPPOA5-UniXNU,https://github.com/peiyuesheng666/OPPOA5-UniXNU,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+pclm10,"OPPO Reno Ace (PCLM10 / Project 19081, Snapdragon 855+ SM8150-AC)",SM8150,shmilylee409-a11y/UniXNU-pclm10,https://github.com/shmilylee409-a11y/UniXNU-pclm10,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+pd1936,"vivo iQOO Neo 855 (V1936A, PD1936), SM8150 v2, 1080x2340 AMOLED @62Hz, UFS 3.x",SM8150,DrrrrrrZM/UniXNU-pd1936,https://github.com/DrrrrrrZM/UniXNU-pd1936,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+pd2049,vivo iQOO 7 V2049A early XNU bring-up,SM8350,Kaurisss/UniXNU-PD2049,https://github.com/Kaurisss/UniXNU-PD2049,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+pd2301,"iQOO Neo8 (PD2301, SM8475): UniXNU bring-up derived from Pong/zizhan",SM8475,QDYNPC/pd2301-unixnu,https://github.com/QDYNPC/pd2301-unixnu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+pdx203,Sony Xperia 1 II（pdx203）,SM8250,chardidathing/UniXNU-pdx203,https://github.com/chardidathing/UniXNU-pdx203,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+pdx203-shinyquagsire23,Sony Xperia 1 II (shinyquagsire23),SM8250,shinyquagsire23/UniXNU-pdx203,https://github.com/shinyquagsire23/UniXNU-pdx203,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+pdx234,"Sony XQ-DQ72 / PDX-234: Android-preserving UEFI candidate, menu/root deployment not yet qualified",SM8550,Sulee7z/UniXNU-pdx234-public,https://github.com/Sulee7z/UniXNU-pdx234-public,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+penang,"Motorola moto g53 5G (XT2335, SM4350 holi): iOS 26 without PAC",SM4350,Peticali/UniXNU-penang,https://github.com/Peticali/UniXNU-penang,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+peridot,Redmi Turbo 3 / Poco F6（peridot）,SM8635,kvfsrl/UniXNU-peridot,https://github.com/kvfsrl/UniXNU-peridot,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+peridot-cheesemashiro,Xiaomi Poco F6 / Redmi Turbo 3 (CheeseMashiro),SM8635,CheeseMashiro/UniXNU-peridot,https://github.com/CheeseMashiro/UniXNU-peridot,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+peridot-hoshikv,Xiaomi Poco F6 / Redmi Turbo 3 (hoshikv),SM8635,hoshikv/UniXNU-peridot,https://github.com/hoshikv/UniXNU-peridot,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+peridot-sypw233,Xiaomi Poco F6 / Redmi Turbo 3 (sypw233),SM8635,sypw233/UniXNU-peridot,https://github.com/sypw233/UniXNU-peridot,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+peridot-walymt,Redmi Turbo 3 / POCO F6 (WaLymT),SM8635,WaLymT/UniXNU-peridot,https://github.com/WaLymT/UniXNU-peridot,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+peridot-wzy114514sb,Poco F6 / Redmi Turbo 3 (wzy114514sb),SM8635,wzy114514sb/UniXNU-peridot,https://github.com/wzy114514sb/UniXNU-peridot,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+perseus,"Xiaomi Mi MIX 3 Palace Museum Edition (perseus), SDM845, 10 GB RAM, 1080x2340",SDM845,likeulike/UniXNU-perseus,https://github.com/likeulike/UniXNU-perseus,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+pgp110,OnePlus Ace Pro (PGP110/SM8475): UniXNU bring-up,SM8475,qcater/unixnu-pgp110,https://github.com/qcater/unixnu-pgp110,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+phy120,OPPO Find X7 Ultra（PHY120）,SM8650,peiyuesheng666/UniXNU-PHY120,https://github.com/peiyuesheng666/UniXNU-PHY120,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+piano,小米平板 8 Pro（piano）,SM8750,code002-2/UniXNU-piano,https://github.com/code002-2/UniXNU-piano,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+piano-code002-2,Xiaomi Pad 8 Pro: first XNU boot from RAM (code002-2),SM8750,code002-2/piano-macos-unixnu,https://github.com/code002-2/piano-macos-unixnu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+piano-donyanchen,Xiaomi Pad 8 Pro: first XNU boot from RAM (OnePlus 13T base) (donyanchen) (dongyanchen-dev),SM8750,dongyanchen-dev/UniXNU-piano,https://github.com/dongyanchen-dev/UniXNU-piano,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+piano-lenzhang,Xiaomi Pad 8 Pro (lenzhang),SM8750,lenzhang/UniXNU-xiaomipad8pro,https://github.com/lenzhang/UniXNU-xiaomipad8pro,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+piano-xiaomi-pad-8-pro-development,Xiaomi Pad 8 Pro: first XNU boot from RAM (OnePlus 13T base) (xiaomi-pad-8-pro-development),SM8750,xiaomi-pad-8-pro-development/android_device_xiaomi_piano-unixnu,https://github.com/xiaomi-pad-8-pro-development/android_device_xiaomi_piano-unixnu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+picasso,Redmi K30 5G（picasso）,SM7250,YinCQL/UniXNU-picasso,https://github.com/YinCQL/UniXNU-picasso,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+picasso-18629006835,Redmi K30 5G (18629006835),SM7250,18629006835/UniXNU-picasso,https://github.com/18629006835/UniXNU-picasso,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+picasso-ahu865,Redmi K30 5G (ahu865),SM7250,ahu865/UniXNU-picasso,https://github.com/ahu865/UniXNU-picasso,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+picasso-huydre,Redmi K30 5G (huydre),SM7250,huydre/UniXNU-picasso,https://github.com/huydre/UniXNU-picasso,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+picasso-minhtritt1996,Redmi K30 5G (minhtritt1996),SM7250,minhtritt1996/UniXNU-picasso,https://github.com/minhtritt1996/UniXNU-picasso,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+picasso-silenzio111,Redmi K30 5G (silenzio111),SM7250,silenzio111/UniXNU-picasso,https://github.com/silenzio111/UniXNU-picasso,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+picasso-suzukir1n,Redmi K30 5G targeting iPhone X iOS 16; Darwin 22 ABI and firmware pending (SuzukiR1n),SM7250,SuzukiR1n/UniXNU-Picasso,https://github.com/SuzukiR1n/UniXNU-Picasso,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+picasso-tangpeiyao123,Redmi K30 5G (tangpeiyao123),SM7250,tangpeiyao123/UniXNU-picasso,https://github.com/tangpeiyao123/UniXNU-picasso,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+picasso-tselongson,Redmi K30 5G (tselongson),SM7250,tselongson/UniXNU-picasso,https://github.com/tselongson/UniXNU-picasso,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+pipa,小米平板 6（pipa）,SM8250,xVanTuring/uefi-pipa,https://github.com/xVanTuring/uefi-pipa,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+pipa-7he-w0r1d,"Xiaomi Pad 6 (pipa, SM8250-AC) (7HE-W0R1D)",SM8250,7HE-W0R1D/UniXNU-pipa-macos27,https://github.com/7HE-W0R1D/UniXNU-pipa-macos27,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+pipa-bxiidn,"Xiaomi Pad 6 (pipa, SM8250-AC) UniXNU bring-up (BxiiDN)",SM8250,BxiiDN/UniXNU-pipa,https://github.com/BxiiDN/UniXNU-pipa,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+pipa-deveslam1,"Xiaomi Pad 6 (pipa, SM8250-AC) (DevEslam1)",SM8250,DevEslam1/UniXNU-pipa-macos27,https://github.com/DevEslam1/UniXNU-pipa-macos27,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+pipa-esaijj,"Xiaomi Pad 6 (pipa, SM8250-AC) UniXNU bring-up (EsaiJJ)",SM8250,EsaiJJ/UniXNU-pipa,https://github.com/EsaiJJ/UniXNU-pipa,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+pipa-fft-infra,Xiaomi Pad 6 (FFT-infra),SM8250,FFT-infra/UniXNU-alioth-ARCHIVE,https://github.com/FFT-infra/UniXNU-alioth-ARCHIVE,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+pipa-lyon-heng,"Xiaomi Pad 6 (pipa, SM8250-AC) (Lyon-heng)",SM8250,Lyon-heng/UniXNU-pipa-macos27,https://github.com/Lyon-heng/UniXNU-pipa-macos27,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+pipa-xvanturing,Xiaomi Pad 6 (xVanTuring),SM8250,xVanTuring/UniXNU-pipa,https://github.com/xVanTuring/UniXNU-pipa,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+pje110,一加 Ace 3（PJE110）,未列出,ledgerliu/UniXNU-pje110,https://github.com/ledgerliu/UniXNU-pje110,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+pjh110,"OPPO Reno11 5G (PJH110, MediaTek MT6896 / Dimensity 8200) UniXNU bring-up",MT6896,daoli886/UniXNU-pjh110,https://github.com/daoli886/UniXNU-pjh110,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+planck,HUAWEI MateBook E 2019 (SDM850),SDM845,hacksynth/UniXNU-planck,https://github.com/hacksynth/UniXNU-planck,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+pma120,OPPO Find X9 Ultra,SM8850,Sunshineix/UniXNU-pma120,https://github.com/Sunshineix/UniXNU-pma120,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+poipu,"Microsoft Surface Pro X (poipu, SQ1/SQ2 SC8180X ARMv8.2-A, Adreno 680.1) native UEFI bare-metal macOS 27.3",SC8180X,lhf1a/UniXNU-poipu,https://github.com/lhf1a/UniXNU-poipu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+polaris,小米 MIX 2S（polaris）,SDM845,luuu20309/UniXNU-polaris,https://github.com/luuu20309/UniXNU-polaris,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+polaris-lxsc-zk,Xiaomi Mi MIX 2S (lxsc-zk),SDM845,lxsc-zk/UniXNU-polaris,https://github.com/lxsc-zk/UniXNU-polaris,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+polaris-puszekreksio,Xiaomi Mi MIX 2S (PuszekReksio),SDM845,PuszekReksio/UniXNU-judyln,https://github.com/PuszekReksio/UniXNU-judyln,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+polaris-sprmd,Xiaomi Mi MIX 2S (SPRMD),SDM845,SPRMD/UniXNU-polaris,https://github.com/SPRMD/UniXNU-polaris,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+pong,Nothing Phone (2)（pong）,SM8475,Chengdong-Yu/UniXNU-pong,https://github.com/Chengdong-Yu/UniXNU-pong,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+pong-agxmx666,Nothing Phone (2): UniXNU UEFI bring-up (AGXMX666),SM8475,AGXMX666/UniXNU-pong,https://github.com/AGXMX666/UniXNU-pong,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+pong-hxzbaka,Nothing Phone (2): UniXNU UEFI bring-up (hxzbaka),SM8475,hxzbaka/UniXNU-pong,https://github.com/hxzbaka/UniXNU-pong,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+pong-kmu1757,Galaxy Tab S7+ (SM-T970) / S20+ (SM-G986N) SM8250 bring-up (kmu1757),SM8250,kmu1757/UniXNU-t970,https://github.com/kmu1757/UniXNU-t970,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+pong-xz1c,Nothing Phone (2): UniXNU UEFI bring-up (xz1c),SM8475,xz1c/UniXNU-pong,https://github.com/xz1c/UniXNU-pong,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+pong-y3d4,Nothing Phone (2): UniXNU UEFI bring-up (Y3d4),SM8475,Y3d4/UniXNU-pong-clean,https://github.com/Y3d4/UniXNU-pong-clean,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+psyche,"Xiaomi 12X (psyche, 2112123AC / 2112123AG)",SM8250,C4i-0825/UniXNU-psyche,https://github.com/C4i-0825/UniXNU-psyche,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+pudding,"Xiaomi 17 (pudding, qcom,canoe, SM8850)",SM8850,daisukiKaffuChino/UniXNU-pudding,https://github.com/daisukiKaffuChino/UniXNU-pudding,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+pyxis,Xiaomi Mi 9 Lite,SDM710,qliazar/UniXNU-pyxis,https://github.com/qliazar/UniXNU-pyxis,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+q2q,Galaxy Z Fold3（q2q）,SM8350,agcarbajo/UniXNU-q2q,https://github.com/agcarbajo/UniXNU-q2q,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+qemu,QEMU virt,QEMU virt,xVanTuring/UniXNU-qemu,https://github.com/xVanTuring/UniXNU-qemu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+qemu-yyx2025,QEMU AArch64 virt machine (yyx2025),QEMU virt,yyx2025/UniXNU-qemu,https://github.com/yyx2025/UniXNU-qemu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+r11,OPPO R11（r11）,SDM660,huhaitao1136-cpu/unixnu-r11,https://github.com/huhaitao1136-cpu/unixnu-r11,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+r11-appleipodtouch4,"OPPO R11 (CPH1707): SDM660, PM660/PM660L, 1080x1920 AMOLED, 64 GiB eMMC (appleiPodTouch4)",SDM660,appleiPodTouch4/unixnu-r11,https://github.com/appleiPodTouch4/unixnu-r11,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+r8q,Samsung Galaxy S20 FE,SM8250,Camgobeg/Unixnu-r8q,https://github.com/Camgobeg/Unixnu-r8q,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+raphael,Redmi K20 Pro / Mi 9T Pro（raphael）,SM8150,penYo22/UniXNU-raphael,https://github.com/penYo22/UniXNU-raphael,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+raphael-aruvelut-123,"Redmi K20 Pro / Mi 9T Pro (raphael, SM8150) - arm64 port of iPadOS 18.7.12 (22H390). Kernel from the arm64 iPadOS restore, root image from the iOS 18.7.12 paylo (Aruvelut-123)",SM8150,Aruvelut-123/UniXNU-raphael,https://github.com/Aruvelut-123/UniXNU-raphael,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+raphael-gsjsjzhznsz,Independent Redmi K20 Pro port; compile-only default with separately gated native handset bring-up (Gsjsjzhznsz),SM8150,Gsjsjzhznsz/UniXNU-raphael,https://github.com/Gsjsjzhznsz/UniXNU-raphael,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+raphael-guowenye,Independent Redmi K20 Pro port; compile-only default with separately gated native handset bring-up (guowenye),SM8150,guowenye/UniXNU-raphael,https://github.com/guowenye/UniXNU-raphael,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+raphael-jackyhowh,Redmi K20 Pro / Mi 9T Pro (raphael) (jackyhowh),SM8150,jackyhowh/UniXNU-raphael,https://github.com/jackyhowh/UniXNU-raphael,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+raphael-johnleeeeeee678,Redmi K20 Pro / Mi 9T Pro (raphael) (JohnLeeeeeee678),SM8150,JohnLeeeeeee678/UniXNU-raphael,https://github.com/JohnLeeeeeee678/UniXNU-raphael,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+raphael-wazihenduan,Redmi K20 Pro / Mi 9T Pro (raphael) (wazihenduan),SM8150,wazihenduan/UniXNU-raphael,https://github.com/wazihenduan/UniXNU-raphael,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+rmx1901,"realme X (RMX1901), Snapdragon 710, 2x Cortex-A75 + 6x Cortex-A55",SDM710,SevenStar77777/UniXNU-rmx1901-clean,https://github.com/SevenStar77777/UniXNU-rmx1901-clean,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+rmx1971,Realme 5 Pro,SDM710,AppleCampus/UniXNU-rmx1971,https://github.com/AppleCampus/UniXNU-rmx1971,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+rmx3551,realme GT2 Master Explorer (RMX3551): UniXNU UEFI bring-up,SM8475,Axiang-dev/UniXNU-rmx3551,https://github.com/Axiang-dev/UniXNU-rmx3551,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+rmx3823,"realme GT5 240W (RMX3823), kalama, 24 GiB, 1240x2772 AMOLED",SM8550,Janit8r/UniXNU-rmx3823-new,https://github.com/Janit8r/UniXNU-rmx3823-new,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+rodin,"Redmi Turbo 4 / POCO X7 Pro (rodin): Dimensity 8400-Ultra, 8/12/16 GiB LPDDR5X, 6.67\"" AMOLED 1220x2712, UFS",mt6899,dianjianhang/UniXNU-rodin,https://github.com/dianjianhang/UniXNU-rodin,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+rodin-nvhv460-sketch,"Xiaomi Redmi Turbo 4 (rodin, MediaTek Dimensity 8400-Ultra / MT6899) (nvhv460-sketch)",MT6899,nvhv460-sketch/UniXNU-rodin,https://github.com/nvhv460-sketch/UniXNU-rodin,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+rothko,"Xiaomi Redmi K70 Ultra (rothko, MediaTek Dimensity 9300)",MT6989,woaphone/UniXNU-rothko,https://github.com/woaphone/UniXNU-rothko,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+rothko-ikun514,Redmi K70 Ultra / Dimensity 9300+ | iPhone iOS 27.2.1 candidate (ikun514),MT6989,ikun514/K70U-UniXNU-Port,https://github.com/ikun514/K70U-UniXNU-Port,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+ruby,"Xiaomi Redmi Note 12 Pro 5G (ruby, MediaTek Dimensity 1080 / MT6877)",MT6877,lky005/UniXNU-ruby,https://github.com/lky005/UniXNU-ruby,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+ruyi,小米 MIX Flip（ruyi）,SM8650,ArnoDorian123/UniXNU-ruyi,https://github.com/ArnoDorian123/UniXNU-ruyi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+ruyi-arnodorian123,Xiaomi MIX Flip (ArnoDorian123),SM8650,ArnoDorian123/UniXNU-ruyi-min,https://github.com/ArnoDorian123/UniXNU-ruyi-min,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+ruyi-ehunshuaige,Xiaomi MIX Flip (ehunshuaige),SM8650,ehunshuaige/UniXNU-ruyi,https://github.com/ehunshuaige/UniXNU-ruyi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+ruyi-shengeng03-hub,Xiaomi MIX Flip (shengeng03-hub),SM8650,shengeng03-hub/unixnu-ruyi,https://github.com/shengeng03-hub/unixnu-ruyi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sagit,小米 6（sagit）,MSM8998,dmnakzkahziamnk-a11y/UniXNU-sagit,https://github.com/dmnakzkahziamnk-a11y/UniXNU-sagit,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sagit-ilertnost,"Xiaomi Mi 6 (sagit), Snapdragon 835, 4 or 6 GB (ilertnost)",MSM8998,ilertnost/unixnu-sagit,https://github.com/ilertnost/unixnu-sagit,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sagit-xiahaor,"Xiaomi Mi 6 (sagit), Snapdragon 835, 4 or 6 GB (xiahaor)",MSM8998,xiahaor/unixnu-sagit,https://github.com/xiahaor/unixnu-sagit,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+salami,OnePlus 11 5G CPH2451,SM8550,justinthebergejr/UniXNU-salami,https://github.com/justinthebergejr/UniXNU-salami,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-111027866,Xiaomi Pad 6S Pro (111027866),SM8550,111027866/UniXNU-sheng,https://github.com/111027866/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-16crow,Xiaomi Pad 6S Pro (16Crow),SM8550,16Crow/UniXNU-sheng,https://github.com/16Crow/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-3364789753,Xiaomi Pad 6S Pro (3364789753),SM8550,3364789753/UniXNU-sheng,https://github.com/3364789753/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-4545189wj,Xiaomi Pad 6S Pro (4545189wj),SM8550,4545189wj/unixnu-sheng,https://github.com/4545189wj/unixnu-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-abdulfarizi,Xiaomi Pad 6S Pro (abdulfarizi),SM8550,abdulfarizi/UniXNU-sheng,https://github.com/abdulfarizi/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-ad1095445,Xiaomi Pad 6S Pro (ad1095445),SM8550,ad1095445/UniXNU-sheng_bk,https://github.com/ad1095445/UniXNU-sheng_bk,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-aipxu7xs,Xiaomi Pad 6S Pro (aipxu7xs),SM8550,aipxu7xs/UniXNU-sheng-dnuya,https://github.com/aipxu7xs/UniXNU-sheng-dnuya,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-airalex002,Xiaomi Pad 6S Pro (airalex002),SM8550,airalex002/UniXNU-sheng,https://github.com/airalex002/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-alghiffaryfa19,Xiaomi Pad 6S Pro (alghiffaryfa19),SM8550,alghiffaryfa19/UniXNU-sheng,https://github.com/alghiffaryfa19/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-arlong8823,Xiaomi Pad 6S Pro (Arlong8823),SM8550,Arlong8823/UniXNU-sheng,https://github.com/Arlong8823/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-ason-74,Xiaomi Pad 6S Pro (Ason-74),SM8550,Ason-74/unixnu-sheng,https://github.com/Ason-74/unixnu-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-bai805,Xiaomi Pad 6S Pro (bai805),SM8550,bai805/UniXNU-sheng,https://github.com/bai805/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-bingjiling-123,Xiaomi Pad 6S Pro (Bingjiling-123),SM8550,Bingjiling-123/UniXNU-sheng,https://github.com/Bingjiling-123/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-chenjin1494,Xiaomi Pad 6S Pro (chenjin1494),SM8550,chenjin1494/UniXNU-sheng,https://github.com/chenjin1494/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-chrndianjidakai-collab,Xiaomi Pad 6S Pro (chrndianjidakai-collab),SM8550,chrndianjidakai-collab/UniXNU-sheng,https://github.com/chrndianjidakai-collab/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-daniel-lili,Xiaomi Pad 6S Pro (daniel-lili),SM8550,daniel-lili/UniXNU-sheng,https://github.com/daniel-lili/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-dlc16,Xiaomi Pad 6S Pro (dlc16),SM8550,dlc16/UniXNU-sheng,https://github.com/dlc16/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-dnuyasha,Xiaomi Pad 6S Pro (DnuyaSha),SM8550,DnuyaSha/UniXNU-sheng,https://github.com/DnuyaSha/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-dong666-yantong,Xiaomi Pad 6S Pro (Dong666-yantong),SM8550,Dong666-yantong/UniXNU-sheng,https://github.com/Dong666-yantong/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-donglc16,Xiaomi Pad 6S Pro (donglc16),SM8550,donglc16/UniXNU-sheng,https://github.com/donglc16/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-doubleloves,Xiaomi Pad 6S Pro (doubleloves),SM8550,doubleloves/UniXNU-sheng,https://github.com/doubleloves/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-enlixk,Xiaomi Pad 6S Pro (Enlixk),SM8550,Enlixk/UniXNU-sheng,https://github.com/Enlixk/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-ezhycc,Xiaomi Pad 6S Pro (EzhyCc),SM8550,EzhyCc/unixnu-sheng-lab,https://github.com/EzhyCc/unixnu-sheng-lab,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-fan-ziqi,Xiaomi Pad 6S Pro (fan-ziqi),SM8550,fan-ziqi/UniXNU-sheng,https://github.com/fan-ziqi/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-fandakuan,Xiaomi Pad 6S Pro (fandakuan),SM8550,fandakuan/UniXNU-sheng,https://github.com/fandakuan/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-fft-infra,Xiaomi Pad 6S Pro (FFT-infra),SM8550,FFT-infra/UniXNU-alioth-sheng-template,https://github.com/FFT-infra/UniXNU-alioth-sheng-template,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-ghjkjgddf,Xiaomi Pad 6S Pro (ghjkjgddf),SM8550,ghjkjgddf/UniXNU-sheng,https://github.com/ghjkjgddf/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-gkxqh,Xiaomi Pad 6S Pro (gkxqh),SM8550,gkxqh/UniXNU-sheng,https://github.com/gkxqh/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-gnimaijil11,Xiaomi Pad 6S Pro (gnimaijil11),SM8550,gnimaijil11/UniXNU-sheng-build,https://github.com/gnimaijil11/UniXNU-sheng-build,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-ht94911,Xiaomi Pad 6S Pro (ht94911),SM8550,ht94911/UniXNU-sheng,https://github.com/ht94911/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-hxzbaka,Xiaomi Pad 6S Pro (hxzbaka),SM8550,hxzbaka/UniXNU-sheng,https://github.com/hxzbaka/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-hyl0924,Xiaomi Pad 6S Pro (HYL0924),SM8550,HYL0924/UniXNU-sheng,https://github.com/HYL0924/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-jinshuling606-crypto,Xiaomi Pad 6S Pro (jinshuling606-crypto),SM8550,jinshuling606-crypto/sheng-macos,https://github.com/jinshuling606-crypto/sheng-macos,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-jn7163,Xiaomi Pad 6S Pro (jn7163),SM8550,jn7163/UniXNU-sheng,https://github.com/jn7163/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-jsongmax,Xiaomi Pad 6S Pro (jsongmax),SM8550,jsongmax/UniXNU-sheng,https://github.com/jsongmax/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-kkkpc,Xiaomi Pad 6S Pro (kkkpc),SM8550,kkkpc/UniXNU-fuxi-xiaomi13-forked-bypass-sheng,https://github.com/kkkpc/UniXNU-fuxi-xiaomi13-forked-bypass-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-ks114514,Xiaomi Pad 6S Pro (ks114514),SM8550,ks114514/UniXNU-sheng,https://github.com/ks114514/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-kuriyamamirai08,Xiaomi Pad 6S Pro (KuriyamaMirai08),SM8550,KuriyamaMirai08/UniXNU-sheng,https://github.com/KuriyamaMirai08/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-liangkam,Xiaomi Pad 6S Pro (LiangKam),SM8550,LiangKam/UniXNU-sheng,https://github.com/LiangKam/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-lilinnan,Xiaomi Pad 6S Pro (lilinnan),SM8550,lilinnan/UniXNU-sheng,https://github.com/lilinnan/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-lithosss,Xiaomi Pad 6S Pro (Lithosss),SM8550,Lithosss/UniXNU-sheng,https://github.com/Lithosss/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-liushuaifeng,Xiaomi Pad 6S Pro (liushuaifeng) (ssshian),SM8550,ssshian/UniXNU-sheng,https://github.com/ssshian/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-loadinghtml,Xiaomi Pad 6S Pro (loadinghtml),SM8550,loadinghtml/UniXNU-sheng,https://github.com/loadinghtml/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-macos,小米平板 6S Pro（macOS）,SM8550,CrossDarwin/macOS-ForSheng,https://github.com/CrossDarwin/macOS-ForSheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-mataht,Xiaomi Pad 6S Pro (sheng): macOS 26.5 port with its own kernel and drivers; the full system reaches the desktop with CPU rendering (mataht),SM8550,mataht/sheng-macos-link-lab,https://github.com/mataht/sheng-macos-link-lab,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-murderd1,Xiaomi Pad 6S Pro (Murderd1),SM8550,Murderd1/UniXNU-sheng,https://github.com/Murderd1/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-qianfengmax,Xiaomi Pad 6S Pro (QianFengMax),SM8550,QianFengMax/UniXNU-sheng-fresh,https://github.com/QianFengMax/UniXNU-sheng-fresh,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-ramstorageai,Xiaomi Pad 6S Pro (RamstorageAI),SM8550,RamstorageAI/UniXNU-sheng,https://github.com/RamstorageAI/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-shanggeshijidefeng,Xiaomi Pad 6S Pro (shanggeshijidefeng),SM8550,shanggeshijidefeng/UniXNU-sheng,https://github.com/shanggeshijidefeng/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-soneoylys,Xiaomi Pad 6S Pro (Soneoylys),SM8550,Soneoylys/UniXNU-sheng,https://github.com/Soneoylys/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-sunnyhui47,Xiaomi Pad 6S Pro (SunnyHui47),SM8550,SunnyHui47/UniXNU-sheng,https://github.com/SunnyHui47/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-thearchitectengineer,Xiaomi Pad 6S Pro (TheArchitectEngineer),SM8550,TheArchitectEngineer/UniXNU-sheng,https://github.com/TheArchitectEngineer/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-tkings4chan,Xiaomi Pad 6S Pro (tkings4chan),SM8550,tkings4chan/UniXNU-sheng,https://github.com/tkings4chan/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-trfyz7cb6z-cpu,Xiaomi Pad 6S Pro (trfyz7cb6z-cpu),SM8550,trfyz7cb6z-cpu/unixnu-sheng-build,https://github.com/trfyz7cb6z-cpu/unixnu-sheng-build,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-v1-727,Xiaomi Pad 6S Pro (v1-727),SM8550,v1-727/UniXNU-sheng,https://github.com/v1-727/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-vanzhang13,Xiaomi Pad 6S Pro (vanzhang13),SM8550,vanzhang13/UniXNU-sheng,https://github.com/vanzhang13/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-vanzhang329,Xiaomi Pad 6S Pro (vanzhang329),SM8550,vanzhang329/UniXNU-sheng,https://github.com/vanzhang329/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-wzc35418,Xiaomi Pad 6S Pro (wzc35418),SM8550,wzc35418/UniXNU-sheng,https://github.com/wzc35418/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-yeyingjun-codes,Xiaomi Pad 6S Pro (yeyingjun-codes),SM8550,yeyingjun-codes/UniXNU-sheng,https://github.com/yeyingjun-codes/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-yuchengl326-ship-it,Xiaomi Pad 6S Pro (yuchengl326-ship-it),SM8550,yuchengl326-ship-it/UniXNU-sheng,https://github.com/yuchengl326-ship-it/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-yuyaukong,Xiaomi Pad 6S Pro (yuyaukong),SM8550,yuyaukong/UniXNU-sheng,https://github.com/yuyaukong/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-yuyu12138-117,Xiaomi Pad 6S Pro (YuYu12138-117),SM8550,YuYu12138-117/UniXNU-sheng-build,https://github.com/YuYu12138-117/UniXNU-sheng-build,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sheng-zy-xyz,Xiaomi Pad 6S Pro (zy-xyz),SM8550,zy-xyz/UniXNU-sheng,https://github.com/zy-xyz/UniXNU-sheng,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+shennong,Xiaomi 14 Pro 23116PN5BC,SM8650,YX2748198202-lab/UniXNU-shennong,https://github.com/YX2748198202-lab/UniXNU-shennong,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+shennong-baihem,Xiaomi 14 Pro 23116PN5BC (baihem),SM8650,baihem/UniXNU-shennong,https://github.com/baihem/UniXNU-shennong,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+shennong-fearless743,Xiaomi 14 Pro 23116PN5BC (Fearless743),SM8650,Fearless743/UniXNU-shennong,https://github.com/Fearless743/UniXNU-shennong,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+shennong-sleep1234,Xiaomi 14 Pro 23116PN5BC (sleep1234),SM8650,sleep1234/UniXNU-shennong,https://github.com/sleep1234/UniXNU-shennong,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sirius,小米 8 SE（sirius）,SDM710,57UU/UniXNU-sirius,https://github.com/57UU/UniXNU-sirius,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sirius-dddqmmx,Xiaomi Mi 8 SE (dddqmmx),SDM710,dddqmmx/UniXNU-sirius,https://github.com/dddqmmx/UniXNU-sirius,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sirius-huajifruit,Xiaomi Mi 8 SE (HuajiFruit),SDM710,HuajiFruit/UniXNU-sirius,https://github.com/HuajiFruit/UniXNU-sirius,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sirius-yooglery,Xiaomi Mi 8 SE (Yooglery),SDM710,Yooglery/UniXNU-sirius,https://github.com/Yooglery/UniXNU-sirius,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sm-t733,三星 Galaxy Tab S7 FE Wi-Fi（SM-T733）,SM7325,RigoLigoRLC/unixnu-sm-t733,https://github.com/RigoLigoRLC/unixnu-sm-t733,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sm-t970,"Samsung Galaxy Tab S7+ Wi-Fi (SM-T970, gts7xlwifi), single-core platform bootstrap",SM8250,CakeAL/UniXNU-sm-t970,https://github.com/CakeAL/UniXNU-sm-t970,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+socrates,Redmi K60 Pro (socrates) SM8550 bring-up,SM8550,xiayiyuan/UniXNU-socrates,https://github.com/xiayiyuan/UniXNU-socrates,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+socrates-huoxk,Xiaomi Redmi K60 Pro (huoxk),SM8550,huoxk/UniXNU-socrates,https://github.com/huoxk/UniXNU-socrates,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+songyuan,"REDMI K100 Pro Max (songyuan, SM8850 Canoe)",SM8850,WUKAWL/songyuan-unixnu,https://github.com/WUKAWL/songyuan-unixnu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+songyuan-aogg2023,Redmi K90 Pro Max (songyuan) (aogg2023),SM8850,aogg2023/songyuan-device,https://github.com/aogg2023/songyuan-device,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+songyuan-niandenian,Redmi K100 Pro Max (NiandeNian),SM8850,NiandeNian/songyuan-device,https://github.com/NiandeNian/songyuan-device,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+songyuan-wukawl,Redmi K90 Pro Max (songyuan) (WUKAWL),SM8850,WUKAWL/songyuan-device,https://github.com/WUKAWL/songyuan-device,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+star,"Xiaomi 11 Ultra (M2102K1C, SM8350/Lahaina, 12 GB RAM, 1440x3200)",SM8350,lsqgg/UniXNU-star,https://github.com/lsqgg/UniXNU-star,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+starlte,"Samsung Galaxy S9 (starlte, SM-G960F, Exynos 9810): HakiOS, iOS 16.5 on XNU; not built on the UniXNU tree",Exynos 9810,Scion-Project/scion-starlte,https://github.com/Scion-Project/scion-starlte,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sweet,Redmi Note 10 Pro（sweet）,SM7150,CrackerCat/UniXNU-sweet,https://github.com/CrackerCat/UniXNU-sweet,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+sweet-zeroninevibedslop,Xiaomi Redmi Note 10 Pro (zeroninevibedslop),SM7150,zeroninevibedslop/UniXNU-sweet,https://github.com/zeroninevibedslop/UniXNU-sweet,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+t610yp,Unisoc UMS512 / T610YP,unisoc-ums512-sharkl5pro-t610yp,hxzbaka/UniXNU-t610yp,https://github.com/hxzbaka/UniXNU-t610yp,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+tb128fu,联想小新 Pad 2022（tb128fu）,SM6225,xVanTuring/UniXNU-tb128fu,https://github.com/xVanTuring/UniXNU-tb128fu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+tb128fu-riceneeder,Lenovo Xiaoxin Pad 2022 (TB128FU) (Riceneeder),SM6225,Riceneeder/UniXNU-tb128fu,https://github.com/Riceneeder/UniXNU-tb128fu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+tb321fu,"Lenovo Legion Y700 Gen 3 (2025 / TB321FU / kirby), SM8650P (PineappleP v2), Adreno 750v2 (0x43051401), 16GB RAM, 512GB UFS 4.0",SM8650,Nothing1024/y700-gen3-macos,https://github.com/Nothing1024/y700-gen3-macos,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+tb321fu-nothing1024,"Lenovo Legion Y700 Gen 3 (2025 / TB321FU / kirby), SM8650P (PineappleP v2), Adreno 750v2 (0x43051401), 16GB RAM, 512GB UFS 4.0 [iPadOS 27.0.1 Experimental WIP] (Nothing1024)",SM8650,Nothing1024/y700-gen3-ipados,https://github.com/Nothing1024/y700-gen3-ipados,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+tb321fu-polcpp,Lenovo Legion Tab Y700 Gen 3 (TB321FU): macOS 27.3 desktop (PolCPP),SM8650,PolCPP/unixnu-y700-gen3,https://github.com/PolCPP/unixnu-y700-gen3,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+tb321fu-seilent,"Lenovo Legion Y700 (2025), UEFI bring-up (seilent)",SM8650,seilent/UniXNU-tb321fu,https://github.com/seilent/UniXNU-tb321fu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+tb321fu-ttabouch12,"Lenovo Legion Y700 (2025), iPadOS 27.0.1 bring-up (ttabouch12)",SM8650,ttabouch12/iPadOS-27-Lenovo-Legion-Y700-Gen3-TB321FU,https://github.com/ttabouch12/iPadOS-27-Lenovo-Legion-Y700-Gen3-TB321FU,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+tb321fu-wzfh001,"Lenovo Legion Y700 (2025), UEFI bring-up (wzfh001)",SM8650,wzfh001/unixnu-y700-gen3,https://github.com/wzfh001/unixnu-y700-gen3,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+tb322fc,"Lenovo Legion Tab Y700 Gen 4 (TB322FC / elden, SM8750P): clean-room macOS 27.3 bring-up",SM8750P,5aaee9/tb322fc-unixnu-macos,https://github.com/5aaee9/tb322fc-unixnu-macos,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+tb322fc-1601828881,"Lenovo Legion Y900 13 (TB522FU / mojito, SM8750P): clean-room macOS 27.3 bring-up (1601828881)",SM8750P,1601828881/UniXNU-tb522fu,https://github.com/1601828881/UniXNU-tb522fu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+tb365fc,"Lenovo Xiaoxin Pad 12.1 (2025), Lenovo TB365FC (board cava_prc_consumer_wifi)",MT6835,LittleStar-OuO/UniXNU-tb365fc,https://github.com/LittleStar-OuO/UniXNU-tb365fc,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+tb371fc,Lenovo Xiaoxin Pad Pro 12.7 (2023) / TB371FC,SM8250,xiuyityer/UniXNU-tb371fc,https://github.com/xiuyityer/UniXNU-tb371fc,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+tb375fc,Lenovo TB375FC (MT6897 / MT8792),MT6897,billyham07/UniXNU-tb375fc,https://github.com/billyham07/UniXNU-tb375fc,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+tb375fc-liimagination,tb375fc (liimagination),mt6897,liimagination/UniXNU-tb375fc,https://github.com/liimagination/UniXNU-tb375fc,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+tb375fc-yuannengliang,Lenovo TB375FC (MT6897 / MT8792) (yuannengliang),MT6897,yuannengliang/xiaoxin-pad-pro-12.7-2025-ipados27,https://github.com/yuannengliang/xiaoxin-pad-pro-12.7-2025-ipados27,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+tb376fc,Lenovo Xiaoxin Pad Pro 13 (TB376FC),SM8735P,KremeCN/UniXNU-tb376fc,https://github.com/KremeCN/UniXNU-tb376fc,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+tb520fu,"Lenovo TB520FU (lapis, SM8650): clean Format 2 macOS 27.3 bring-up",SM8650,nfe613920-cmyk/UniXNU-tb520fu-device,https://github.com/nfe613920-cmyk/UniXNU-tb520fu-device,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+tb710fu,Lenovo Xiaoxin Pad Pro GT (TB710FU),SM8650,bmk-keyeast/UniXNU-tb710fu,https://github.com/bmk-keyeast/UniXNU-tb710fu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+tb710fu-jerkgpf,Lenovo TB710FU: iPadOS 27.0.1 (24A446) M1 bring-up (UFS APFS + CDC console + Legacy GOP) (JerkGPF),SM8650Q-AB,JerkGPF/UniXNU-tb710fu-ipados,https://github.com/JerkGPF/UniXNU-tb710fu-ipados,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+tb710fu-limingerf,"Lenovo TB710FU: minimal macOS 27 kernel bring-up, storage and hardware boot unqualified (limingerf)",SM8650Q-AB,limingerf/UniXNU-tb710fu,https://github.com/limingerf/UniXNU-tb710fu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+tb9707f,"Lenovo Legion Y700 (TB-9707F), SM8250-AB, 8.8in 2560x1600 LCD",SM8250,Atu12138/UniXNU-tb9707f,https://github.com/Atu12138/UniXNU-tb9707f,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+thor,Xiaomi 12S Ultra (thor): UniXNU UEFI bring-up,SM8475,SFZ97/UniXNU-thor,https://github.com/SFZ97/UniXNU-thor,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+thyme,小米 10S（thyme）,SM8250,tobyfox1640/UniXNU-thyme,https://github.com/tobyfox1640/UniXNU-thyme,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+thyme-coryyi,Xiaomi Mi 10S / SM8250-AC UniXNU bring-up (measured 2026-10-24) (Coryyi),SM8250,Coryyi/UniXNU-thyme,https://github.com/Coryyi/UniXNU-thyme,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+tundra,Motorola moto s30 pro (tundra),SM8350,Meltemi-9264/unixnu-tundra,https://github.com/Meltemi-9264/unixnu-tundra,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+turner,REDMI K Pad — single-core XNU early boot,MT6991,neilxie222/UniXNU-Turner,https://github.com/neilxie222/UniXNU-Turner,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+udon,一加 Ace 2 / 11R（udon）,SM8475,takasugl/UniXNU-udon,https://github.com/takasugl/UniXNU-udon,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+uke,小米平板 7 / POCO Pad X1（uke）,SM7675,Allenwdk/UniXNU-uke,https://github.com/Allenwdk/UniXNU-uke,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+uke-imposterissus13,Xiaomi Pad 7 (IMPOSTERiSSUS13),SM7675,IMPOSTERiSSUS13/UniXNU-uke,https://github.com/IMPOSTERiSSUS13/UniXNU-uke,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+uke-iosnjbrepo,Xiaomi Pad 7 (iOSNJBrepo),SM7675,iOSNJBrepo/UniXNU-uke,https://github.com/iOSNJBrepo/UniXNU-uke,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+uke-lining520ni,Xiaomi Pad 7 (lining520ni),SM7675,lining520ni/UniXNU-uke,https://github.com/lining520ni/UniXNU-uke,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+uke-nsr-xine,Xiaomi Pad 7 (NSR-XINE),SM7675,NSR-XINE/UniXNU-uke,https://github.com/NSR-XINE/UniXNU-uke,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+uke-suranhf,Xiaomi Pad 7 Pro (muyu) (SuRanHF),SM8635,SuRanHF/UniXNU-muyu,https://github.com/SuRanHF/UniXNU-muyu,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+uke-tonghuaqwq,Xiaomi Pad 7 (TongHuaQWQ),SM7675,TongHuaQWQ/UniXNU-uke,https://github.com/TongHuaQWQ/UniXNU-uke,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+uke-wuhaoran956-cyber,Xiaomi Pad 7 (wuhaoran956-cyber),SM7675,wuhaoran956-cyber/UniXNU-uke,https://github.com/wuhaoran956-cyber/UniXNU-uke,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+uke-zz324,Xiaomi Pad 7 (zz324),SM7675,zz324/UniXNU-uke-clean-16k,https://github.com/zz324/UniXNU-uke-clean-16k,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+umi,小米 10（umi）,SM8250,reAAAq/UniXNU-umi,https://github.com/reAAAq/UniXNU-umi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+umi-agxmx666,Xiaomi Mi 10 / SM8250 UniXNU bring-up (AGXMX666),SM8250,AGXMX666/UniXNU-umi,https://github.com/AGXMX666/UniXNU-umi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+umi-jopangjovan,Xiaomi Mi 10 standalone UniXNU bring-up (JopangJovan),SM8250,JopangJovan/UniXNU-umi,https://github.com/JopangJovan/UniXNU-umi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+umi-mouya-q,Xiaomi Mi 10 / SM8250 UniXNU bring-up (mouya-q),SM8250,mouya-q/UniXNU-umi,https://github.com/mouya-q/UniXNU-umi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+umi-neowiseq,Xiaomi Mi 10 / SM8250 UniXNU bring-up (neowiseq),SM8250,neowiseq/UniXNU-umi,https://github.com/neowiseq/UniXNU-umi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+unicorn,"Xiaomi 12S Pro (unicorn, SM8475): UniXNU UEFI bring-up",SM8475,zhouzhoublm/UniXNU-unicorn,https://github.com/zhouzhoublm/UniXNU-unicorn,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+unicorn-luorogers,"Xiaomi 12S Pro (unicorn, SM8475): UniXNU UEFI bring-up (LuoRogers)",SM8475,LuoRogers/UniXNU-unicorn,https://github.com/LuoRogers/UniXNU-unicorn,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+unisoc,Unisoc 设备,Unisoc,hxzbaka/UniXNU-Unisoc,https://github.com/hxzbaka/UniXNU-Unisoc,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+unixnu-build,构建配置（设备未注明）,build tree,iskssksjjsjjzjs/unixnu-build,https://github.com/iskssksjjsjjzjs/unixnu-build,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+venus,Xiaomi Mi 11 M2011K2C: single-CPU platform bring-up,SM8350,Sulee7z/UniXNU-venus,https://github.com/Sulee7z/UniXNU-venus,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+vermeer,Redmi K70（vermeer）,SM8550,mansar1337/UniXNU-vermeer,https://github.com/mansar1337/UniXNU-vermeer,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+vermeer-ahzcpp,Redmi K70 (ahzcpp),SM8550,ahzcpp/UniXNU-vermeer,https://github.com/ahzcpp/UniXNU-vermeer,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+vermeer-qusno1,Redmi K70 (qusno1),SM8550,qusno1/UniXNU-vermeer,https://github.com/qusno1/UniXNU-vermeer,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+vermeer-xyyyds0106,Redmi K70 (xyyyds0106),SM8550,xyyyds0106/UniXNU-vermeer,https://github.com/xyyyds0106/UniXNU-vermeer,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+vermeer-yalei16,Redmi K70 (yalei16),SM8550,yalei16/UniXNU-vermeer,https://github.com/yalei16/UniXNU-vermeer,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+vermeer-yyx2025,Redmi K70 (yyx2025),SM8550,yyx2025/UniXNU-vermeer,https://github.com/yyx2025/UniXNU-vermeer,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+vermeer-zhangfan0721,Redmi K70 (zhangfan0721),SM8550,zhangfan0721/UniXNU-vermeer,https://github.com/zhangfan0721/UniXNU-vermeer,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+vili,"Xiaomi 11T Pro (vili, 2107113SG), SM8350 / Snapdragon 888",SM8350,LittleBlue7577/UniXNU-vili,https://github.com/LittleBlue7577/UniXNU-vili,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+vince,"Xiaomi Redmi 5 Plus (vince, Snapdragon 625, 8x Cortex-A53)",MSM8953,zjh3215588/unixnu-vince,https://github.com/zjh3215588/unixnu-vince,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+violin,"Xiaomi Pad 7S Pro (O81A, XRING O1)",XRING O1,liang1228/UniXNU-violin,https://github.com/liang1228/UniXNU-violin,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+violin-ayyy7128,"Xiaomi Pad 7S Pro 12.5 (O81A, XRING O1) (ayyy7128)",XRING O1,ayyy7128/UniXNU-violin,https://github.com/ayyy7128/UniXNU-violin,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+wayne,Xiaomi Mi 6X (2018),SDM660,gs240333/UniXNU-wayne,https://github.com/gs240333/UniXNU-wayne,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+wayne-nijika-529,"Xiaomi Mi 6X (wayne): 4x Cortex-A73 + 4x Cortex-A53, SDM660, eMMC 3V6CMB, panel NT36672 tianma 1080x2160, touch NVT-ts @1-0062 (NIJIKA-529)",SDM660,NIJIKA-529/UniXNU-wayne,https://github.com/NIJIKA-529/UniXNU-wayne,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+whyred,Xiaomi Redmi Note 5 (whyred),SDM636,N1709/UniXNU-whyred,https://github.com/N1709/UniXNU-whyred,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+wuji,"Lenovo Legion Y700 Wuji (TB324ZC, qcom,canoe, SM8850, 12 GiB)",SM8850,K1ym/UniXNU-wuji,https://github.com/K1ym/UniXNU-wuji,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+wuji-k1ym,"Lenovo Legion Y700 Gen 5 Wuji (TB324ZC, qcom,canoe, SM8850, 12 GiB) — macOS 27.3 (K1ym)",SM8850,K1ym/UniXNU-wuji-macos,https://github.com/K1ym/UniXNU-wuji-macos,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+x1s,Samsung Galaxy S20 5G (SM-G981B): experimental iOS 27 port (iPhone 14 Pro identity),Exynos990,steadyakh/unixnu-x1s,https://github.com/steadyakh/unixnu-x1s,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+x9,OPPO Find X9（x9）,MT6993,tosasitill/unixnu_x9,https://github.com/tosasitill/unixnu_x9,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+xuanyuan,Xiaomi 15 Ultra native arm64e kernel bring-up,SM8750,Chiron525/UniXNU-xuanyuan,https://github.com/Chiron525/UniXNU-xuanyuan,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+xun,"Xiaomi Redmi Pad SE 11\"" (xun)",SM6225,losthappines/UniXNU-xun,https://github.com/losthappines/UniXNU-xun,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+yoga-slim7x,"Lenovo Yoga Slim 7x (Snapdragon X Elite X1E-78-100, Adreno X1-85): native EL1 4 KiB macOS 27.3 bring-up via stock ARM64 UEFI",X1E-78-100,ccmd16/UniXNU-yoga-slim7x,https://github.com/ccmd16/UniXNU-yoga-slim7x,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+yudi,Xiaomi Pad 6 Max 14,SM8475,Jones119/UniXNU-yudi,https://github.com/Jones119/UniXNU-yudi,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+yunluo,Redmi Pad format-2 qualification candidate; boot Mu and cust UniXNU must remain separate,MT6789,woaphone/UniXNU-yunluo,https://github.com/woaphone/UniXNU-yunluo,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+zenbook-a14,"ASUS Zenbook A14 UX3407QA (Snapdragon X Plus X1P42100, Adreno X1-45)",X1P42100,Ozymadias878/UniXNU-Zenbook,https://github.com/Ozymadias878/UniXNU-Zenbook,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+zeta,Microsoft Surface Duo 2（zeta）,SM8350,none24smu/UniXNU-zeta,https://github.com/none24smu/UniXNU-zeta,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+zeus,Xiaomi 12 Pro (zeus),SM8450,amethyst8118/UniXNU-zeus,https://github.com/amethyst8118/UniXNU-zeus,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+zizhan,"Xiaomi MIX Fold 2 (zizhan, SM8475): UniXNU bring-up derived from Pong",SM8475,qiumochen/UniXNU-zizhan,https://github.com/qiumochen/UniXNU-zizhan,259c9acd044f58fecffc9ff9d530de89bfdf34a5
+zorn,Redmi K80（zorn）,SM8650,kerrinz/UniXNU-zorn,https://github.com/kerrinz/UniXNU-zorn,259c9acd044f58fecffc9ff9d530de89bfdf34a5

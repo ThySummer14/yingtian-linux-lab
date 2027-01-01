@@ -1,0 +1,345 @@
+{
+ "date_cst": "2027-01-01",
+ "fork_roots": {
+  "AFK-surf/xnulinux": {
+   "api": "https://api.github.com/repos/AFK-surf/xnulinux/forks",
+   "at_utc": "2027-01-01T03:17:59+00:00",
+   "github_fork_count": 438,
+   "rest_observed": 425,
+   "graphql_paged": 5,
+   "graphql_observed": 423,
+   "branches": 2037,
+   "extra_branch_lists": 18,
+   "skipped": 0,
+   "rest_only_unreadable": 2
+  },
+  "Iristar16/UniXNU-XRING": {
+   "api": "https://api.github.com/repos/Iristar16/UniXNU-XRING/forks",
+   "at_utc": "2027-01-01T03:18:19+00:00",
+   "github_fork_count": 0,
+   "rest_observed": 0,
+   "graphql_paged": 1,
+   "graphql_observed": 0,
+   "branches": 0,
+   "extra_branch_lists": 0,
+   "skipped": 0,
+   "rest_only_unreadable": 0
+  },
+  "JimVulkan/mali-panvk": {
+   "api": "https://api.github.com/repos/JimVulkan/mali-panvk/forks",
+   "at_utc": "2027-01-01T03:18:23+00:00",
+   "github_fork_count": 56,
+   "rest_observed": 54,
+   "graphql_paged": 1,
+   "graphql_observed": 54,
+   "branches": 105,
+   "extra_branch_lists": 0,
+   "skipped": 0,
+   "rest_only_unreadable": 0
+  },
+  "UniXNU/NativeMetal": {
+   "api": "https://api.github.com/repos/UniXNU/NativeMetal/forks",
+   "at_utc": "2027-01-01T03:18:30+00:00",
+   "github_fork_count": 71,
+   "rest_observed": 60,
+   "graphql_paged": 1,
+   "graphql_observed": 59,
+   "branches": 444,
+   "extra_branch_lists": 3,
+   "skipped": 0,
+   "rest_only_unreadable": 1
+  },
+  "UniXNU/UniXNU": {
+   "api": "https://api.github.com/repos/UniXNU/UniXNU/forks",
+   "at_utc": "2027-01-01T03:17:13+00:00",
+   "github_fork_count": 780,
+   "rest_observed": 709,
+   "graphql_paged": 9,
+   "graphql_observed": 703,
+   "branches": 6977,
+   "extra_branch_lists": 79,
+   "skipped": 0,
+   "rest_only_unreadable": 6
+  },
+  "liang1228/NativeMaliMetal": {
+   "api": "https://api.github.com/repos/liang1228/NativeMaliMetal/forks",
+   "at_utc": "2027-01-01T03:18:18+00:00",
+   "github_fork_count": 0,
+   "rest_observed": 0,
+   "graphql_paged": 1,
+   "graphql_observed": 0,
+   "branches": 0,
+   "extra_branch_lists": 0,
+   "skipped": 0,
+   "rest_only_unreadable": 0
+  },
+  "liang1228/UniXNU-xring-o1-common": {
+   "api": "https://api.github.com/repos/liang1228/UniXNU-xring-o1-common/forks",
+   "at_utc": "2027-01-01T03:15:30+00:00",
+   "github_fork_count": 0,
+   "rest_observed": 0,
+   "graphql_paged": 1,
+   "graphql_observed": 0,
+   "branches": 0,
+   "extra_branch_lists": 0,
+   "skipped": 0,
+   "rest_only_unreadable": 0
+  },
+  "steelbrain/metal2vulkan": {
+   "api": "https://api.github.com/repos/steelbrain/metal2vulkan/forks",
+   "at_utc": "2027-01-01T03:15:29+00:00",
+   "github_fork_count": 133,
+   "rest_observed": 101,
+   "graphql_paged": 2,
+   "graphql_observed": 101,
+   "branches": 544,
+   "extra_branch_lists": 3,
+   "skipped": 0,
+   "rest_only_unreadable": 0
+  },
+  "steelbrain/reims-vgpu": {
+   "api": "https://api.github.com/repos/steelbrain/reims-vgpu/forks",
+   "at_utc": "2027-01-01T03:18:16+00:00",
+   "github_fork_count": 219,
+   "rest_observed": 188,
+   "graphql_paged": 3,
+   "graphql_observed": 188,
+   "branches": 687,
+   "extra_branch_lists": 2,
+   "skipped": 0,
+   "rest_only_unreadable": 0
+  },
+  "stephenwzl/PadDesk": {
+   "api": "https://api.github.com/repos/stephenwzl/PadDesk/forks",
+   "at_utc": "2027-01-01T03:18:00+00:00",
+   "github_fork_count": 0,
+   "rest_observed": 0,
+   "graphql_paged": 1,
+   "graphql_observed": 0,
+   "branches": 0,
+   "extra_branch_lists": 0,
+   "skipped": 0,
+   "rest_only_unreadable": 0
+  },
+  "tiann/iDroid": {
+   "api": "https://api.github.com/repos/tiann/iDroid/forks",
+   "at_utc": "2027-01-01T03:15:08+00:00",
+   "github_fork_count": 2703,
+   "rest_observed": 2611,
+   "graphql_paged": 31,
+   "graphql_observed": 2602,
+   "branches": 20524,
+   "extra_branch_lists": 420,
+   "skipped": 0,
+   "rest_only_unreadable": 9
+  },
+  "zygame/iDroid_o3": {
+   "api": "https://api.github.com/repos/zygame/iDroid_o3/forks",
+   "at_utc": "2027-01-01T03:18:17+00:00",
+   "github_fork_count": 2,
+   "rest_observed": 2,
+   "graphql_paged": 1,
+   "graphql_observed": 2,
+   "branches": 5,
+   "extra_branch_lists": 0,
+   "skipped": 0,
+   "rest_only_unreadable": 0
+  }
+ },
+ "forks_observed": 4132,
+ "branches_observed": 31323,
+ "branch_name_pattern": "yingtian|M367FC|[Qq]81[Aa]|(^|[^a-z])x[ -_]?ring|(?:^|[^a-z0-9])o3(?:[^a-z0-9]|$)|[Pp]ad[-_ ]?9|9p[rm]|米板|玄[戒界]|小米平板9|mali[-_ ]?g2|foldora|paddesk|xbmcnxm|18[-_ ]?fold",
+ "branch_candidates": {
+  "llkongs/iDroid": [
+   "ref/xring-o3-mali-copy-deferral"
+  ],
+  "1209273749fs-ui/iDroid": [
+   "iphone-duo-xring"
+  ],
+  "TeslaZY/iDroid": [
+   "pr/m367fc-detachable-keyboard",
+   "xring-o3-mi-pad-v0.12.0",
+   "xring-o3-mi-pad-v0.14.0",
+   "xring-o3-next",
+   "xring-o3-s11",
+   "xring-o3-s12"
+  ],
+  "slddh/iDroid": [
+   "test/xring-o1-pad7ultra",
+   "xring-o1-pad7ultra"
+  ],
+  "zygame/iDroid_o3": [
+   "diag/o3-15-stall",
+   "diag/o3-1535-frame-stalls",
+   "fix/apk-version-o3-tags",
+   "fix/o3-1536-stability",
+   "fix/o3-upstream-recovery",
+   "fix/xring-o3-1500",
+   "fix/xring-o3-1503-full",
+   "fix/xring-o3-1503",
+   "fix/xring-o3-1504",
+   "fix/xring-o3-1505",
+   "fix/xring-o3-1506",
+   "fix/xring-o3-1507",
+   "fix/xring-o3-1508",
+   "fix/xring-o3-1509",
+   "fix/xring-o3-1510",
+   "fix/xring-o3-1511",
+   "fix/xring-o3-1512",
+   "fix/xring-o3-1513",
+   "fix/xring-o3-1514",
+   "fix/xring-o3-1515",
+   "fix/xring-o3-1516",
+   "fix/xring-o3-1517",
+   "fix/xring-o3-1518",
+   "fix/xring-o3-1519",
+   "fix/xring-o3-1520",
+   "fix/xring-o3-1521",
+   "fix/xring-o3-1522",
+   "fix/xring-o3-1523",
+   "fix/xring-o3-1524",
+   "fix/xring-o3-1525",
+   "fix/xring-o3-1526",
+   "fix/xring-o3-1527",
+   "fix/xring-o3-1528",
+   "fix/xring-o3-1529",
+   "fix/xring-o3-1530",
+   "fix/xring-o3-1531",
+   "fix/xring-o3-1532",
+   "fix/xring-o3-1533",
+   "fix/xring-o3-1534",
+   "fix/xring-o3-disjoint-image-memory",
+   "fix/xring-o3-disjoint-image-memory-v2",
+   "opt/xring-o3-perf",
+   "perf/o3-1536-system",
+   "perf/o3-duo-tap-frame-pacing",
+   "perf/o3-duo-tap-resource-boost",
+   "perf/o3-g2-r3",
+   "perf/o3-g2-r4",
+   "perf/o3-g2-r5",
+   "perf/o3-g2-r6",
+   "perf/o3-g2-r7",
+   "perf/o3-g2-r8",
+   "perf/o3-g2-r9",
+   "perf/o3-g2-r10",
+   "perf/o3-g2-r11",
+   "test/o3-1536-panvk",
+   "test/o3-vulkan-probe",
+   "transfer/o3-1536"
+  ],
+  "stephenwzl/PadDesk": [
+   "codex/xring-o3-macos"
+  ],
+  "FollowVocal/F18droid": [
+   "mali-g2"
+  ],
+  "Huang-LM/iDroid_o3": [
+   "pr/o3-duo-isp",
+   "pr/o3-duo-preview-1530",
+   "pr/o3-home-affinity"
+  ]
+ },
+ "inspected_readme_headers": 101,
+ "selected_github_repos": 100,
+ "xring_unique_notes": 58,
+ "unixnu": {
+  "repo": "UniXNU/UniXNU",
+  "path": "devices.toml",
+  "commit": "259c9acd044f58fecffc9ff9d530de89bfdf34a5",
+  "entries": 555,
+  "distinct_repositories": 555,
+  "xring_o1": [
+   "ayyy7128/UniXNU-dijun",
+   "Lw5959/UniXNU-dijun",
+   "yanghoalin/UniXNU-jinghu",
+   "ayyy7128/UniXNU-jinghu",
+   "liang1228/UniXNU-violin",
+   "ayyy7128/UniXNU-violin"
+  ],
+  "target_entries": 0
+ },
+ "forge_lookups": [
+  {
+   "site": "GitLab",
+   "term": "yingtian",
+   "url": "https://gitlab.com/api/v4/projects?visibility=public&per_page=80&search=yingtian",
+   "checked_at": "2027-01-01T03:18:23+00:00",
+   "status": "200",
+   "found": 3
+  },
+  {
+   "site": "GitLab",
+   "term": "UniXNU",
+   "url": "https://gitlab.com/api/v4/projects?visibility=public&per_page=80&search=UniXNU",
+   "checked_at": "2027-01-01T03:18:24+00:00",
+   "status": "200",
+   "found": 1
+  },
+  {
+   "site": "GitLab",
+   "term": "iDroid",
+   "url": "https://gitlab.com/api/v4/projects?visibility=public&per_page=80&search=iDroid",
+   "checked_at": "2027-01-01T03:18:26+00:00",
+   "status": "200",
+   "found": 37
+  },
+  {
+   "site": "GitLab",
+   "term": "PadDesk",
+   "url": "https://gitlab.com/api/v4/projects?visibility=public&per_page=80&search=PadDesk",
+   "checked_at": "2027-01-01T03:18:28+00:00",
+   "status": "200",
+   "found": 0
+  },
+  {
+   "site": "GitLab",
+   "term": "XRING O3",
+   "url": "https://gitlab.com/api/v4/projects?visibility=public&per_page=80&search=XRING%20O3",
+   "checked_at": "2027-01-01T03:18:29+00:00",
+   "status": "200",
+   "found": 4
+  },
+  {
+   "site": "GitLab",
+   "term": "M367FC",
+   "url": "https://gitlab.com/api/v4/projects?visibility=public&per_page=80&search=M367FC",
+   "checked_at": "2027-01-01T03:18:31+00:00",
+   "status": "200",
+   "found": 0
+  },
+  {
+   "site": "GitLab",
+   "term": "xnulinux",
+   "url": "https://gitlab.com/api/v4/projects?visibility=public&per_page=80&search=xnulinux",
+   "checked_at": "2027-01-01T03:18:33+00:00",
+   "status": "200",
+   "found": 0
+  },
+  {
+   "site": "GitLab",
+   "term": "小米平板9 Pro Max",
+   "url": "https://gitlab.com/api/v4/projects?visibility=public&per_page=80&search=%E5%B0%8F%E7%B1%B3%E5%B9%B3%E6%9D%BF9%20Pro%20Max",
+   "checked_at": "2027-01-01T03:18:34+00:00",
+   "status": "200",
+   "found": 0
+  },
+  {
+   "site": "Gitee",
+   "term": "yingtian",
+   "url": "https://gitee.com/api/v5/search/repositories?per_page=50&q=yingtian",
+   "checked_at": "2027-01-01T03:18:23+00:00",
+   "status": "403",
+   "found": null
+  },
+  {
+   "site": "Codeberg",
+   "term": "yingtian",
+   "url": "https://codeberg.org/api/v1/repos/search?limit=50&q=yingtian",
+   "checked_at": "2027-01-01T03:18:23+00:00",
+   "status": "429",
+   "found": null
+  }
+ ],
+ "current_pr_lookup": "2027-01-01T06:34:00+00:00",
+ "supplemental_searches": "supplemental-searches.csv"
+}

@@ -1,0 +1,9 @@
+﻿number,topic,status,created_at,repo,branch,commit,verified_files,host_scope,device_tested_here,url
+6281,内屏 Native 分辨率,open,2026-12-31T17:01:42Z,qianwanbie/iDroid,feat/mac-native-local-resolution,ae424691b1dee9f40c36282243f315b4b9a9d4ac,5,Java、Go 与 3408 × 2272 模拟,False,https://github.com/tiann/iDroid/pull/6281
+6338,平板 macOS 自动优先 Reader,open,2027-01-01T05:10:47Z,TeslaZY/iDroid,pr/m367fc-reader-default,15dae1f757c5991162aa1a9c15cf6adc305ede4d,3,抽取纯策略，1512 组模拟，3 组命中,False,https://github.com/tiann/iDroid/pull/6338
+6339,内屏空闲时降低刷新率请求,open,2027-01-01T05:39:14Z,TeslaZY/iDroid,pr/mac-refresh,795cdeb584eba013e2851db33d7aedc1a055199b,2,Java 与刷新请求模拟,False,https://github.com/tiann/iDroid/pull/6339
+6340,缩小部分绘制范围,open,2027-01-01T05:39:16Z,TeslaZY/iDroid,pr/s12-scissor,ac5805e6791351b990fc5765979aebfe9f04c2ca,1,补丁静态核对,False,https://github.com/tiann/iDroid/pull/6340
+6341,实体触控板焦点与三指手势,open,2027-01-01T05:42:38Z,TeslaZY/iDroid,pr/mac-trackpad-gestures,11e2251ac1b531da1f02e666aa43b9be231aeb8b,4,焦点与动作测试,False,https://github.com/tiann/iDroid/pull/6341
+6342,独立外屏与内屏 HiDPI,open,2027-01-01T05:42:40Z,TeslaZY/iDroid,pr/mac-external-display,4de4831bb2c03b2ef21724e57fb47ba6d4c25116,5,Java、Go 与 3408 × 2272 模拟,False,https://github.com/tiann/iDroid/pull/6342
+6343,IOSurface 的读写次序,open,2027-01-01T05:43:16Z,TeslaZY/iDroid,pr/iosurface-write-order,8adfd849c9955a5249e666018f68f7fea1a560fc,1,补丁静态核对,False,https://github.com/tiann/iDroid/pull/6343
+6344,键盘状态和重连,open,2027-01-01T05:48:10Z,TeslaZY/iDroid,pr/mac-keyboard-status,8ecfd780ad175f3fb7d0a6bddf0f27a9f41d2c18,2,键盘状态测试,False,https://github.com/tiann/iDroid/pull/6344

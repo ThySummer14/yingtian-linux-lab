@@ -1,6 +1,6 @@
 # iDroid on the Xiaomi Pad 9 Pro Max
 
-[中文](README.md) · [GPU guide](phase2/README.md) · [Full results](phase2/RESULTS.md) · [Reproduction notes](phase2/REPRODUCE.md) · [Patches](phase2/patches/README.md)
+[中文](README.md) · [100-repository survey](survey/README.md) · [GPU guide](phase2/README.md) · [Full results](phase2/RESULTS.md) · [Reproduction notes](phase2/REPRODUCE.md) · [Patches](phase2/patches/README.md)
 
 **Start with Auto.** At the pinned revisions, a fresh O3 configuration tries the system Vulkan driver first. The automatic check stops at a working graphics host. It cannot tell which driver will deliver the smoothest desktop. Turnip targets Adreno. PanVK is an experimental alternative whose availability depends on the package and the Mali kernel interface.
 
@@ -10,16 +10,17 @@ iDroid runs inside Android. Its [architecture](https://github.com/tiann/iDroid/b
 
 ## Reproduce without a device
 
-Run from the repository root. The first three commands work offline with Python 3.9+ and the standard library. The last one needs a JDK. We used JDK 21.
+Run from the repository root. The first four commands work offline with Python 3.9+ and the standard library. The last one needs a JDK. We used JDK 21.
 
 ```sh
 python3 -B idroid/verify.py
+python3 -B idroid/survey/verify.py
 python3 -B idroid/phase2/verify.py
 python3 -B idroid/phase2/frame_check.py --demo
 python3 -B idroid/phase2/replay_matrix.py
 ```
 
-The two verifiers cross-check stored evidence, including known failures. The Java replay compiles extracted source methods and compares their output, line by line, with the full Android application classes. For two newly fetched source trees, run the optional extraction check from the repository root.
+The three verifiers cross-check stored evidence, including known failures. The Java replay compiles extracted source methods and compares their output, line by line, with the full Android application classes. For two newly fetched source trees, run the optional extraction check from the repository root.
 
 ```sh
 cd idroid

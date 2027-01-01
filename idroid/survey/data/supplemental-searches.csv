@@ -1,0 +1,25 @@
+﻿source,query,scope,observed
+GitHub connector issues,"""dev.idroid.o3"" ""M367FC""",,0
+GitHub connector issues,"""Foldora"" ""yingtian""",,0
+GitHub connector issues,"""Foldora"" ""平板""",,0
+GitHub connector issues,"""zygame/iDroid_o3"" ""Pad 9""",,22
+GitHub connector issues,"""iDroid_o3"" ""M367FC""",,0
+GitHub connector issues,"""dev.idroid.o3"" ""macOS""",,0
+GitHub connector issues,"""Foldora"" ""iPadOS""",,0
+GitHub connector repos,"""Foldora"" ""Pad 9"" in:readme fork:true",,0
+GitHub connector repos,"""zygame/iDroid_o3"" fork:true ""yingtian"" in:readme",,0
+GitHub connector commits,"""Foldora"" ""M367FC""",,0
+GitHub connector code,"""dev.idroid.o3"" ""yingtian""",,0
+GitHub connector code,"""dev.idroid.o3"" ""M367FC""",,0
+GitHub issue search REST,"repo:tiann/iDroid is:pr ""macScaleResolutions""",tiann/iDroid,1
+GitHub issue search REST,"repo:tiann/iDroid is:pr ""3408""",tiann/iDroid,7
+GitHub issue search REST,"repo:tiann/iDroid is:pr ""1704""",tiann/iDroid,14
+GitHub issue search REST,repo:tiann/iDroid is:pr author:TeslaZY display,tiann/iDroid,5
+GitHub issue search REST,"repo:tiann/iDroid is:pr ""3:2"" HiDPI",tiann/iDroid,3
+GitHub issue search REST,"repo:tiann/iDroid is:pr ""scale-resolutions""",tiann/iDroid,4
+GitHub issue search REST,"repo:tiann/iDroid is:pr ""native"" HiDPI",tiann/iDroid,7
+GitHub issue search REST,"repo:tiann/iDroid is:pr ""linear"" WindowServer",tiann/iDroid,5
+GitHub issue search REST,"repo:tiann/iDroid is:pr ""M367FC""",tiann/iDroid,21
+GitHub issue search REST,repo:tiann/iDroid is:pr author:TeslaZY,tiann/iDroid,29
+GitHub issue search REST,"repo:tiann/iDroid is:pr ""yingtian""",tiann/iDroid,3
+GitHub issue search REST,"repo:tiann/iDroid is:pr ""XRing O3""",tiann/iDroid,23
