@@ -1,0 +1,205 @@
+{
+  "cases": {
+    "before": {
+      "export": "matched",
+      "network_required": false,
+      "ready": true,
+      "samples": [
+        {
+          "awake": true,
+          "display": true,
+          "input": true,
+          "network": "none",
+          "owner": true,
+          "services": true,
+          "storage": true,
+          "unlocked": true
+        },
+        {
+          "awake": true,
+          "display": true,
+          "input": true,
+          "network": "unvalidated",
+          "owner": true,
+          "services": true,
+          "storage": true,
+          "unlocked": true
+        },
+        {
+          "awake": true,
+          "display": true,
+          "input": true,
+          "network": "unvalidated",
+          "owner": true,
+          "services": true,
+          "storage": true,
+          "unlocked": true
+        }
+      ],
+      "schema": 1
+    },
+    "one_byte_difference": {
+      "export": "different",
+      "network_required": false,
+      "ready": false,
+      "samples": [
+        {
+          "awake": true,
+          "display": true,
+          "input": true,
+          "network": "unvalidated",
+          "owner": true,
+          "services": true,
+          "storage": true,
+          "unlocked": true
+        },
+        {
+          "awake": true,
+          "display": true,
+          "input": true,
+          "network": "unvalidated",
+          "owner": true,
+          "services": true,
+          "storage": true,
+          "unlocked": true
+        },
+        {
+          "awake": true,
+          "display": true,
+          "input": true,
+          "network": "unvalidated",
+          "owner": true,
+          "services": true,
+          "storage": true,
+          "unlocked": true
+        }
+      ],
+      "schema": 1
+    },
+    "reboot": {
+      "export": "matched",
+      "network_required": false,
+      "ready": true,
+      "samples": [
+        {
+          "awake": true,
+          "display": true,
+          "input": true,
+          "network": "none",
+          "owner": true,
+          "services": true,
+          "storage": true,
+          "unlocked": true
+        },
+        {
+          "awake": true,
+          "display": true,
+          "input": true,
+          "network": "unvalidated",
+          "owner": true,
+          "services": true,
+          "storage": true,
+          "unlocked": true
+        },
+        {
+          "awake": true,
+          "display": true,
+          "input": true,
+          "network": "unvalidated",
+          "owner": true,
+          "services": true,
+          "storage": true,
+          "unlocked": true
+        }
+      ],
+      "schema": 1
+    },
+    "sleep": {
+      "export": "skipped",
+      "network_required": false,
+      "ready": false,
+      "samples": [
+        {
+          "awake": false,
+          "display": false,
+          "input": true,
+          "network": "unvalidated",
+          "owner": true,
+          "services": true,
+          "storage": true,
+          "unlocked": false
+        },
+        {
+          "awake": false,
+          "display": false,
+          "input": true,
+          "network": "unvalidated",
+          "owner": true,
+          "services": true,
+          "storage": true,
+          "unlocked": false
+        }
+      ],
+      "schema": 1
+    },
+    "wake": {
+      "export": "matched",
+      "network_required": false,
+      "ready": true,
+      "samples": [
+        {
+          "awake": true,
+          "display": true,
+          "input": true,
+          "network": "unvalidated",
+          "owner": true,
+          "services": true,
+          "storage": true,
+          "unlocked": true
+        },
+        {
+          "awake": true,
+          "display": true,
+          "input": true,
+          "network": "unvalidated",
+          "owner": true,
+          "services": true,
+          "storage": true,
+          "unlocked": true
+        },
+        {
+          "awake": true,
+          "display": true,
+          "input": true,
+          "network": "unvalidated",
+          "owner": true,
+          "services": true,
+          "storage": true,
+          "unlocked": true
+        }
+      ],
+      "schema": 1
+    }
+  },
+  "environment": {
+    "abi": "arm64-v8a",
+    "api": "37.2",
+    "page_bytes": 4096,
+    "renderer": "host",
+    "variant": "userdebug"
+  },
+  "isolated_avd": true,
+  "network_controls": {
+    "ambiguous": "unknown",
+    "history": "unknown",
+    "offline": "none",
+    "other_network": "unvalidated",
+    "portal": "unvalidated",
+    "suspended": "limited",
+    "unsupported": "unknown",
+    "validated": "validated"
+  },
+  "old_transport_rejected_after_reboot": true,
+  "schema": 1,
+  "services_passed_asleep": true
+}

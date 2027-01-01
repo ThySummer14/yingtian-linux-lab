@@ -1,0 +1,55 @@
+{
+  "cases": [
+    "mac",
+    "codename",
+    "model",
+    "other",
+    "ipad",
+    "panvk",
+    "turnip",
+    "adapter",
+    "small",
+    "apps",
+    "services",
+    "experimental"
+  ],
+  "overrides": {
+    "": null,
+    "--display-route auto": "auto",
+    "--display-route reader": "reader",
+    "--display-route auto --display-route reader": "reader",
+    "--display-route reader --display-route auto": "auto",
+    "--display-route ahb": "error",
+    "--display-route": "error"
+  },
+  "results": {
+    "pr6056": {
+      "commit": "ee27e1bb11ac56e15b1d0dc178301b3812f79c21",
+      "checks": 84,
+      "reader_defaults": []
+    },
+    "release": {
+      "commit": "416b5ad430f1c04372f9f898c2e93a744d14bb53",
+      "checks": 84,
+      "reader_defaults": []
+    },
+    "pr6338": {
+      "commit": "15dae1f757c5991162aa1a9c15cf6adc305ede4d",
+      "checks": 84,
+      "reader_defaults": [
+        "mac",
+        "codename",
+        "model"
+      ]
+    },
+    "tablet": {
+      "commit": "31e3dabffc3c66d01e780ddb2f755d787cf554b0",
+      "checks": 84,
+      "reader_defaults": [
+        "mac",
+        "codename",
+        "model"
+      ]
+    }
+  }
+}

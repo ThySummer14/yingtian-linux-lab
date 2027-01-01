@@ -1,6 +1,6 @@
 # Yingtian · Xiaomi Pad 9 Pro Max
 
-**[中文说明](README.zh-CN.md)** · [Deployment assistant](deploy/README.md) · [Retail checklist](docs/retail-runbook.md) · [Reproduce the trials](deploy/lab/README.md) · [Source notes](docs/references.md)
+**[中文说明](README.zh-CN.md)** · [Deployment assistant](deploy/README.md) · [Retail checklist](docs/retail-runbook.md) · [Reproduce the trials](deploy/lab/README.md) · [Graphics and recovery](continuity/README.md) · [Source notes](docs/references.md)
 
 Yingtian is an independent lab for the Xiaomi Pad 9 Pro Max. The goal is to keep HyperOS and existing artwork, use Linux for development, and return to Android with work intact. A separate path explores iPadOS and macOS through iDroid.
 
@@ -33,24 +33,32 @@ The default kit is about **300 KB**. Three optional upstream files add about 70 
 | Goal | Evidence from emulators and virtual machines | Needs a retail tablet |
 | --- | --- | --- |
 | Keep Android and artwork | Exported test files were copied, restored to a fresh folder and read back. The assistant rejected a changed copy. | Reopen real projects in their original apps and check layers, brushes, pen pressure and shortcuts. |
-| [Linux and Omarchy](comparison/README.md) | The lab verified 613 package signatures, edited Python in Neovim, ran the program and staged it in Git on ARM64. Two software-rendered desktops each went through two suspend and resume cycles. | Start Linux on the Android kernel, exercise XRING O3 graphics and lid wake, then return to a working Android session. |
+| [Linux and Omarchy](comparison/README.md) | The lab verified 613 package signatures, edited Python in Neovim, ran the program and staged it in Git on ARM64. [Two software-rendered desktops](continuity/desktop.md) completed 14 suspend and resume cycles in total. A second terminal could reattach to Vim in tmux after a graphics disconnect. | Start Linux on the Android kernel, exercise XRING O3 graphics and lid wake, then return to a working Android session. |
 | [iPadOS and macOS](deploy/lab/README.md#android) | Twelve iDroid v0.15.2 setup checks across 4 KiB and 16 KiB Android guests. Both options passed the host graphics drawing check and identified limited software graphics and low RAM. | Complete the in-app setup and test windows, input, graphics and sustained performance. macOS support is experimental. |
 
 **The setup checks stopped before any Apple firmware download.** No Apple desktop boot or tablet frame rate was measured. The Linux work compares [BoomJY v1.1.4](https://github.com/BoomJY/MiPad9_PM_Omarchy_InBLLock/releases/tag/v1.1.4) with the [Omarchy Android work](https://github.com/omacom/omarchy/pull/22206). The Android switcher and package cache alone cannot start a Linux desktop.
 
 With an authorized tablet, [scan first](deploy/README.md#on-a-tablet), export your work and test a restore. Backups are plaintext copies of selected exports. Keep originals and leave used kits, private backups and raw logs out of public repositories.
 
+## What HXNU contributed
+
+[Standalone graphics experiments](continuity/README.md) cover rounded corners, static images and partial updates. An adapted ARM64 test service using the iDroid v0.15.2 Reims library completed full-size portrait and landscape readbacks and reconnected in four emulator configurations. Two others lacked required Vulkan features. The HXNU prerelease requires an unlocked bootloader. We have no bootable image for this tablet.
+
+The new [device checks](continuity/README.md#on-a-tablet) cover contradictory GPU readings and the return to Android. They live in the repository, separate from portable assistant v0.1.1.
+
 ## Try it offline
 
 Run these checks from the repository root. They read stored evidence without starting a VM or accessing your input devices.
 
 ```sh
+python3 -B -m continuity
 python3 -B -m deploy.lab.verify
 python3 -B replay.py
 python3 -B verify.py
 python3 -B -m unittest discover -s tests
 ```
 
+- `continuity` checks the main graphics, desktop and recovery records. Use `python3 -B -m continuity --demo` for a sample assessment or `--scan before/device.json` for a saved scan.
 - `deploy.lab.verify` checks the [deployment evidence](deploy/evidence/), Linux transaction and [portable program digest](deploy/evidence/portable.sha256). See [full reproduction](deploy/lab/README.md) for live Android and Linux runs.
 - `replay.py` runs selected functions from two pinned gesture helpers with synthetic frames. Expect 16 dispatches, 16 no-action cases and 16 restart comparisons. Only the patched helper discovers a read-only device.
 - `verify.py` includes two `KNOWN FAILURE` results. The default graphics path failed to present a window, and Hyprgrass crashed on desktop exit.

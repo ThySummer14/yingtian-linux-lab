@@ -1,0 +1,203 @@
+{
+  "ndk": "30.0.16248370",
+  "probe_sha256": "e92d4b3579643d32ff7a85c49ef534bb79f6b72400c1e3540ee74d1def9a0d1d",
+  "runs": [
+    {
+      "floor": {
+        "below": [],
+        "conflict": [],
+        "observed": 82,
+        "relaxed": [],
+        "unknown": []
+      },
+      "page_bytes": 4096,
+      "readings": {
+        "bresenhamLines": {
+          "EXT": true,
+          "KHR": true,
+          "core14": null,
+          "single": null
+        },
+        "shaderDrawParameters": {
+          "core11": true,
+          "single": true
+        },
+        "shaderInt8": {
+          "KHR": true,
+          "core12": true,
+          "single": true
+        }
+      },
+      "renderer": "host"
+    },
+    {
+      "floor": {
+        "below": [
+          "maxComputeWorkGroupInvocations",
+          "maxComputeWorkGroupSize[0]",
+          "maxComputeWorkGroupSize[1]",
+          "shaderDrawParameters",
+          "shaderImageGatherExtended",
+          "shaderInt16",
+          "shaderInt64",
+          "shaderInt8",
+          "shaderOutputLayer",
+          "tessellationShader"
+        ],
+        "conflict": [],
+        "observed": 72,
+        "relaxed": [
+          "shaderOutputLayer"
+        ],
+        "unknown": []
+      },
+      "page_bytes": 4096,
+      "readings": {
+        "bresenhamLines": {
+          "EXT": true,
+          "KHR": null,
+          "core14": null,
+          "single": null
+        },
+        "shaderDrawParameters": {
+          "core11": false,
+          "single": false
+        },
+        "shaderInt8": {
+          "KHR": null,
+          "core12": false,
+          "single": false
+        }
+      },
+      "renderer": "swiftshader"
+    },
+    {
+      "floor": {
+        "below": [],
+        "conflict": [],
+        "observed": 82,
+        "relaxed": [],
+        "unknown": []
+      },
+      "page_bytes": 4096,
+      "readings": {
+        "bresenhamLines": {
+          "EXT": true,
+          "KHR": true,
+          "core14": null,
+          "single": null
+        },
+        "shaderDrawParameters": {
+          "core11": true,
+          "single": true
+        },
+        "shaderInt8": {
+          "KHR": true,
+          "core12": true,
+          "single": true
+        }
+      },
+      "renderer": "lavapipe"
+    },
+    {
+      "floor": {
+        "below": [],
+        "conflict": [],
+        "observed": 82,
+        "relaxed": [],
+        "unknown": []
+      },
+      "page_bytes": 16384,
+      "readings": {
+        "bresenhamLines": {
+          "EXT": true,
+          "KHR": true,
+          "core14": null,
+          "single": null
+        },
+        "shaderDrawParameters": {
+          "core11": true,
+          "single": true
+        },
+        "shaderInt8": {
+          "KHR": true,
+          "core12": true,
+          "single": true
+        }
+      },
+      "renderer": "host"
+    },
+    {
+      "floor": {
+        "below": [
+          "maxComputeWorkGroupInvocations",
+          "maxComputeWorkGroupSize[0]",
+          "maxComputeWorkGroupSize[1]",
+          "shaderDrawParameters",
+          "shaderImageGatherExtended",
+          "shaderInt16",
+          "shaderInt64",
+          "shaderInt8",
+          "shaderOutputLayer",
+          "tessellationShader"
+        ],
+        "conflict": [],
+        "observed": 72,
+        "relaxed": [
+          "shaderOutputLayer"
+        ],
+        "unknown": []
+      },
+      "page_bytes": 16384,
+      "readings": {
+        "bresenhamLines": {
+          "EXT": true,
+          "KHR": null,
+          "core14": null,
+          "single": null
+        },
+        "shaderDrawParameters": {
+          "core11": false,
+          "single": false
+        },
+        "shaderInt8": {
+          "KHR": null,
+          "core12": false,
+          "single": false
+        }
+      },
+      "renderer": "swiftshader"
+    },
+    {
+      "floor": {
+        "below": [],
+        "conflict": [],
+        "observed": 82,
+        "relaxed": [],
+        "unknown": []
+      },
+      "page_bytes": 16384,
+      "readings": {
+        "bresenhamLines": {
+          "EXT": true,
+          "KHR": true,
+          "core14": null,
+          "single": null
+        },
+        "shaderDrawParameters": {
+          "core11": true,
+          "single": true
+        },
+        "shaderInt8": {
+          "KHR": true,
+          "core12": true,
+          "single": true
+        }
+      },
+      "renderer": "lavapipe"
+    }
+  ],
+  "schema": 2,
+  "scope": "arm64-v8a AVD 37.2",
+  "vkjson_sha256": "b607cffd9e419e7fee0b3cd3f80e393e5b34b095bbcb101a43ce8c897f05d9f9"
+}

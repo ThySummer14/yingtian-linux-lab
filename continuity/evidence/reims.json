@@ -1,0 +1,177 @@
+{
+  "apk_sha256": "3d123f3dabefcaa2dd514305bf894dc46200836b91f527258bb9d42c387570ff",
+  "gpud_reims_blob": "55e2acd9f909d40a43bdb66fed45f20e0f23d3e6",
+  "gsi": "63930c348c4f4274aa4d85f96084ba36cde1b33d",
+  "inputs": {
+    "idroid.tar.gz": "416b5ad430f1c04372f9f898c2e93a744d14bb53",
+    "reims-vgpu.tar.gz": "54088c083375e137b27a1cc341d1333e0948c391"
+  },
+  "library_sha256": "2c432a7734ef49be8508dcfb321ed07b36910c45b91e951c2da34a179b95c3e5",
+  "ndk": "30.0.16248370",
+  "release": "v0.15.2",
+  "runner": "arm64-v8a AVD 37.2",
+  "runs": [
+    {
+      "cases": {
+        "compact": [
+          "hello 1073741824 3 3",
+          "texture 3408 2272 13824 14080",
+          "render 3408 2272 80402010",
+          "texture 2272 3408 9216 9472",
+          "render 2272 3408 ffff0000",
+          "blit 3 65024 512",
+          "closed 1 1 16",
+          "texture 3408 2272 13824 14080",
+          "render 3408 2272 00000000",
+          "texture 2272 3408 9216 9472",
+          "render 2272 3408 ff00ffff",
+          "blit 3 65024 512",
+          "closed 2 1 16",
+          "success 2"
+        ],
+        "corrupt": "last-pixel-rejected",
+        "double": [
+          "hello 1073741824 3 3",
+          "texture 3408 2272 13824 14080",
+          "render 3408 2272 80402010",
+          "texture 2272 3408 9216 9472",
+          "render 2272 3408 ffff0000",
+          "blit 3 65024 512",
+          "closed 1 1 16",
+          "success 1"
+        ],
+        "small": "host-memory-limit"
+      },
+      "page_bytes": 4096,
+      "renderer": "host"
+    },
+    {
+      "cases": {
+        "compact": "below-runtime-floor"
+      },
+      "page_bytes": 4096,
+      "renderer": "swiftshader"
+    },
+    {
+      "cases": {
+        "compact": [
+          "hello 1073741824 3 3",
+          "texture 3408 2272 13824 14080",
+          "render 3408 2272 80402010",
+          "texture 2272 3408 9216 9472",
+          "render 2272 3408 ffff0000",
+          "blit 3 65024 512",
+          "closed 1 1 16",
+          "texture 3408 2272 13824 14080",
+          "render 3408 2272 00000000",
+          "texture 2272 3408 9216 9472",
+          "render 2272 3408 ff00ffff",
+          "blit 3 65024 512",
+          "closed 2 1 16",
+          "success 2"
+        ],
+        "corrupt": "last-pixel-rejected",
+        "double": [
+          "hello 1073741824 3 3",
+          "texture 3408 2272 13824 14080",
+          "render 3408 2272 80402010",
+          "texture 2272 3408 9216 9472",
+          "render 2272 3408 ffff0000",
+          "blit 3 65024 512",
+          "closed 1 1 16",
+          "success 1"
+        ],
+        "small": "host-memory-limit"
+      },
+      "page_bytes": 4096,
+      "renderer": "lavapipe"
+    },
+    {
+      "cases": {
+        "compact": [
+          "hello 1073741824 3 3",
+          "texture 3408 2272 13824 14080",
+          "render 3408 2272 80402010",
+          "texture 2272 3408 9216 9472",
+          "render 2272 3408 ffff0000",
+          "blit 3 65024 512",
+          "closed 1 1 16",
+          "texture 3408 2272 13824 14080",
+          "render 3408 2272 00000000",
+          "texture 2272 3408 9216 9472",
+          "render 2272 3408 ff00ffff",
+          "blit 3 65024 512",
+          "closed 2 1 16",
+          "success 2"
+        ],
+        "corrupt": "last-pixel-rejected",
+        "double": [
+          "hello 1073741824 3 3",
+          "texture 3408 2272 13824 14080",
+          "render 3408 2272 80402010",
+          "texture 2272 3408 9216 9472",
+          "render 2272 3408 ffff0000",
+          "blit 3 65024 512",
+          "closed 1 1 16",
+          "success 1"
+        ],
+        "small": "host-memory-limit"
+      },
+      "page_bytes": 16384,
+      "renderer": "host"
+    },
+    {
+      "cases": {
+        "compact": "below-runtime-floor"
+      },
+      "page_bytes": 16384,
+      "renderer": "swiftshader"
+    },
+    {
+      "cases": {
+        "compact": [
+          "hello 1073741824 3 3",
+          "texture 3408 2272 13824 14080",
+          "render 3408 2272 80402010",
+          "texture 2272 3408 9216 9472",
+          "render 2272 3408 ffff0000",
+          "blit 3 65024 512",
+          "closed 1 1 16",
+          "texture 3408 2272 13824 14080",
+          "render 3408 2272 00000000",
+          "texture 2272 3408 9216 9472",
+          "render 2272 3408 ff00ffff",
+          "blit 3 65024 512",
+          "closed 2 1 16",
+          "success 2"
+        ],
+        "corrupt": "last-pixel-rejected",
+        "double": [
+          "hello 1073741824 3 3",
+          "texture 3408 2272 13824 14080",
+          "render 3408 2272 80402010",
+          "texture 2272 3408 9216 9472",
+          "render 2272 3408 ffff0000",
+          "blit 3 65024 512",
+          "closed 1 1 16",
+          "success 1"
+        ],
+        "small": "host-memory-limit"
+      },
+      "page_bytes": 16384,
+      "renderer": "lavapipe"
+    }
+  ],
+  "schema": 1,
+  "sources_sha256": {
+    "__main__.py": "0a89bc0390c3b629f66ae0f590476db4749337ce41edffd208ab646c76f86ef0",
+    "adapter.py": "80ba061bb109ab544fd8374565f3e404e2eba4015dd463e460b6fd941f034673",
+    "blit.hpp": "96692eb9a287f0def9569c969905c49cdd74dd6a33909dac2cee81d2143a5721",
+    "build.py": "68d8d29ca5b8150ef5a88acffbc5381eafbb858bbe80cedb42ad87f4f136a48c",
+    "checks.py": "5a39946a53c99ab2f6e2899e7bd8177604f56f2a19574922232123d1f4000920",
+    "handshake.cpp": "4b289f1656593373f7ae67dfdf567ac3bd7b90212c6771a924a225ab16aa6001",
+    "headers.json": "623b093bf9f73a977cdadc85c0044a72cea0359ea681d1990b503e6d48a5967c",
+    "inputs.py": "545d52fb3105074e1ca04c28faffa583915a13f112e95e61fa33e0c6bbdf02d9"
+  },
+  "stock_compile_diagnostics": 7
+}

@@ -1,0 +1,164 @@
+{
+  "cases": {
+    "drivers": [
+      "disk",
+      "disk_pages",
+      "disk_through",
+      "disk_read_only",
+      "touch",
+      "touch_dropped",
+      "input_gone",
+      "sound",
+      "microphone_told",
+      "sensors",
+      "camera",
+      "positions",
+      "receiver_told",
+      "wifi",
+      "wifi_down",
+      "wifi_lost_at_once",
+      "wifi_passphrase",
+      "modem_data",
+      "modem_ctrl"
+    ],
+    "gpu": [
+      "buffers",
+      "window",
+      "in_use",
+      "surface_buffers",
+      "user_memory",
+      "waits",
+      "handed_on",
+      "after_the_end",
+      "written_surfaces",
+      "vulkan_clients",
+      "windows"
+    ],
+    "pace": [
+      "positions",
+      "light",
+      "near_the_edge",
+      "hand_overs_at_the_edge",
+      "skipped_ticks",
+      "too_much",
+      "nobody_touching",
+      "eager_window_server",
+      "after_a_pause"
+    ]
+  },
+  "centered_square_100px_on_landscape_panel": {
+    "1125x2436": {
+      "full_panel": [
+        302,
+        93
+      ],
+      "inside_viewport": [
+        94,
+        93
+      ],
+      "proposed_viewport": [
+        1179,
+        0,
+        1050,
+        2272
+      ]
+    },
+    "1704x1136": {
+      "full_panel": [
+        200,
+        200
+      ],
+      "inside_viewport": [
+        200,
+        200
+      ],
+      "proposed_viewport": [
+        0,
+        0,
+        3408,
+        2272
+      ]
+    },
+    "2436x1125": {
+      "full_panel": [
+        139,
+        201
+      ],
+      "inside_viewport": [
+        139,
+        140
+      ],
+      "proposed_viewport": [
+        0,
+        349,
+        3408,
+        1574
+      ]
+    }
+  },
+  "commits": [
+    "94eea72791a46ef45beed8cf144c044858704dd1",
+    "63930c348c4f4274aa4d85f96084ba36cde1b33d",
+    "82001e0dda82970f44f74f47e6aae6321c7a58d3",
+    "b0fd01e5735d1c276e360a7b68480d9f4309d43c"
+  ],
+  "corrupt_scan_rejected": true,
+  "driver_fixture": "separate modem TX scratch buffer",
+  "environment": "synthetic-host-only",
+  "first_refresh_us_after_simulated_gap": {
+    "120": 7933,
+    "144": 6304,
+    "60": 16867,
+    "90": 11011
+  },
+  "input_transform_by_display_transform": [
+    3,
+    0,
+    1,
+    2
+  ],
+  "interfaces": {
+    "csf": {
+      "major": 1,
+      "minor": 39,
+      "version_check_nr": 52
+    },
+    "host_page_bytes_from_source": 4096,
+    "jm": {
+      "major": 11,
+      "minor": 35,
+      "version_check_nr": 0
+    },
+    "shared": {
+      "GsiGpu.cpp": "block comments differ",
+      "GsiMali.cpp": "identical",
+      "gsi_boot.h": "identical",
+      "gsi_gpu.h": "block comments differ",
+      "gsi_input.c": "identical",
+      "gsi_mali.c": "block comments differ",
+      "gsi_mmu.c": "identical",
+      "gsi_start.c": "identical"
+    }
+  },
+  "panels": {
+    "2272x3408": {
+      "drm_checks": 24,
+      "scan_row_bytes": 6912,
+      "sf_acknowledged": 9,
+      "software_scaled": 1
+    },
+    "3408x2272": {
+      "drm_checks": 24,
+      "scan_row_bytes": 10240,
+      "sf_acknowledged": 9,
+      "software_scaled": 1
+    }
+  },
+  "tablet": {
+    "axes_transposed": 19,
+    "events_checked": 13,
+    "hypothetical_second_touch": 20,
+    "matching": 22,
+    "pen": 2
+  }
+}

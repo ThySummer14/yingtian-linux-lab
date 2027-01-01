@@ -1,6 +1,6 @@
 # Yingtian · 小米平板 9 Pro Max 多系统实验室
 
-[English](README.md) · [部署助手使用说明](deploy/README.zh-CN.md) · [真机验收手册](docs/retail-runbook.zh-CN.md) · [复现实验](deploy/lab/README.md) · [开源项目对照](docs/references.md)
+[English](README.md) · [部署助手使用说明](deploy/README.zh-CN.md) · [真机验收手册](docs/retail-runbook.zh-CN.md) · [复现实验](deploy/lab/README.md) · [图形和切换实验](continuity/README.zh-CN.md) · [开源项目对照](docs/references.md)
 
 我们想保留 HyperOS 和日常画稿，需要时进入 Linux 写代码，再安全地回到安卓。另一路用 iDroid 尝试 iPadOS 和 macOS。这里记录小米平板 9 Pro Max（`yingtian`）的部署准备和实验结果。
 
@@ -33,24 +33,32 @@ python3 -m deploy check-kit Yingtian-0.1.1
 | 目标 | 已在模拟器或虚拟机里验证 | 还要拿平板验证 |
 | --- | --- | --- |
 | 保留安卓和作品 | 用测试文件演练导出、备份、恢复到新目录和回读。被修改的副本会被拒绝 | 用原绘画应用打开作品，检查图层、笔刷、压感和快捷键 |
-| [Linux / Omarchy](comparison/README.zh-CN.md) | 核验 613 个软件包的签名，在 ARM64 环境用 Neovim 修改 Python 程序、运行并加入 Git。两组软件渲染桌面各完成两次休眠和恢复 | 沿用安卓内核启动 Linux、使用玄戒 O3 图形硬件、合盖唤醒，再返回功能正常的安卓 |
+| [Linux / Omarchy](comparison/README.zh-CN.md) | 核验 613 个软件包的签名，在 ARM64 环境用 Neovim 修改 Python 程序、运行并加入 Git。[两组桌面](continuity/desktop.zh-CN.md)共完成 14 次休眠唤醒，图形连接中断后可从 foot 接回 tmux 里的 Vim | 沿用安卓内核启动 Linux、使用玄戒 O3 图形硬件、合盖唤醒，再返回功能正常的安卓 |
 | [iPadOS 和 macOS](deploy/lab/README.md#android) | iDroid v0.15.2 在 4 KiB 和 16 KiB 内存页环境共做 12 次应用自检。两种系统选项都能通过宿主图形绘图检查，也能识别软件渲染受限和低内存 | 在应用内完成系统安装，验证桌面、输入、图形和持续使用体验。macOS 仍属实验功能 |
 
 **自检止于下载固件之前。** 这些结果不能证明 Apple 系统已启动，也没有平板实测帧率。Linux 使用 [BoomJY v1.1.4](https://github.com/BoomJY/MiPad9_PM_Omarchy_InBLLock/releases/tag/v1.1.4) 和 [Omarchy 的 Android 适配](https://github.com/omacom/omarchy/pull/22206) 做对照。切换器和软件包缓存本身不能启动桌面。
 
 拿到设备后，先按[只读扫描步骤](deploy/README.zh-CN.md#1-只读扫描)连接已经授权的平板，导出作品并试恢复。备份只包含你选中的导出文件，按明文保存。请保留原件，避免把使用过的工具目录、私人备份或原始日志上传到公开仓库。
 
+## HXNU 对这台平板有什么用
+
+我们用 HXNU 的图形代码验证了[圆角、静止画面和局部更新](continuity/graphics/README.zh-CN.md)。还让[实验版图形服务接入 iDroid v0.15.2 的库](continuity/reims/README.zh-CN.md)，在 4 组模拟器环境完成横竖屏整屏读回和重连。另 2 组因 Vulkan 功能不足被拒绝。原版 HXNU 预发布要求已解锁的 Bootloader，尚无这台平板的可用刷机包。
+
+[拿到平板的第一天](continuity/README.zh-CN.md#拿到平板的第一天)涵盖作品备份、GPU 核对和返回安卓后的检查。[公开 O3 样本](continuity/vulkan.zh-CN.md)里有 3 项读数互相矛盾，已准备[独立查询工具](continuity/features/README.zh-CN.md)。这些研究工具单独放在仓库里，便携包仍为 v0.1.1。
+
 ## 先用普通电脑试试
 
 在仓库根目录运行这些检查。它们读取已保存的实验数据，不会启动虚拟机或读取真实触屏。
 
 ```sh
+python3 -B -m continuity
 python3 -B -m deploy.lab.verify
 python3 -B replay.py
 python3 -B verify.py
 python3 -B -m unittest discover -s tests
 ```
 
+- `continuity` 离线核对本轮主要记录。用 `python3 -B -m continuity --demo` 预览各条路线的限制，有扫描文件时改用 `--scan before/device.json`。
 - `deploy.lab.verify` 核对[部署实验记录](deploy/evidence/)、Linux 软件清单和[便携程序摘要](deploy/evidence/portable.sha256)。[完整复现步骤](deploy/lab/README.md)包括重新启动 Android 和 Linux 虚拟机。
 - `replay.py` 用模拟触点运行两版上游手势代码。应看到 16 次有效滑动、16 次不应触发的操作，以及 16 组手势程序重启对照。
 - `verify.py` 保留两处 `KNOWN FAILURE`。默认图形路径未能正常显示窗口，Hyprgrass 插件在桌面退出时崩溃。

@@ -1,0 +1,274 @@
+{
+  "inputs": {
+    "boom/build-rootfs-inner.sh": "1ab5d72627a7e75da7b146929ef01ca2f3bfcff0cbf3e4b530562fef9f399624",
+    "boom/o3-drm-session": "874287e1debfa87f144370b9bd282e12d60d0846e2b725866da0e6ff2596695d",
+    "extra/alacritty-0.17.0-1-aarch64.pkg.tar.xz": "15fd75416ac59beb34a65e54135e1376411507a79971291024e7001dc5a730d7",
+    "extra/libutempter-1.2.3-1-aarch64.pkg.tar.xz": "021811f6324ce414f482fa2a7c8be094ae31efc4b421916e912560305320f985",
+    "extra/tmux-3.8_b-1-aarch64.pkg.tar.xz": "bbaacc97ecab5a0ff6dd4ab39dd86157e3296945810a65a10ea3cc4b72c1e1d7",
+    "guest/combined.py": "e3b203d0ed4659591296cf47d1e74da632d799fa68c59488b0ace60ad493f8c2",
+    "guest/edit.py": "8ea78227bcd72d5a191a15c2ade539ce504f2690bfd8a79523532267f8f16139",
+    "guest/lock_fixture.c": "6618e6b8777ffe24b7138d284fc0a03165bfea57fb9c253b86d13a83ba7a4e3c",
+    "guest/recovery.vim": "7eeae619e45b112b195c0057d89a87a438e74d684be281b73369bd39512c5844",
+    "guest/sleep_trial.py": "9a1713691bcb277cdd44886f6f43ec4807cdeb8bbc63a83f325da0c2d606f9d2",
+    "guest/work.vim": "823e3c1d0245ecc8f6e04c4461168c268766b82ddc17cdca9fdd3d84d485d19a",
+    "mobile/omarchy/mesa-venus-android-1:26.3.1-1-aarch64.pkg.tar.zst": "073fab6386a6bdcb0ba5efb6a52e6d1b4f968a955c12d72f061adf9bc100254d",
+    "mobile/omarchy/vulkan-virtio-android-1:26.3.1-1-aarch64.pkg.tar.zst": "481aaf9e3346f05a32d4ae28baa0c080562b28384f26470a162178f55e8af3c8",
+    "omarchy.tar.gz": "c8f38c585cdb9425182d65d14d05b4db5a9a8e5f5f43f602d19f8a979d7d155b"
+  },
+  "scope": "arm64 QEMU, Linux s2idle, CPU rendering only",
+  "session": {
+    "cases": {
+      "ordinary": {
+        "closed_by_lab": false,
+        "disk_after": "print(6*0)",
+        "disk_before": "print(6*0)",
+        "draft": {
+          "line": "print(6*7)",
+          "modified": true
+        },
+        "editor_running": false,
+        "exit": -6,
+        "original_unchanged": true,
+        "output": "42",
+        "policy": {
+          "swapfile": true,
+          "updatecount": 200,
+          "updatetime_ms": 4000
+        },
+        "prior_snapshot": {
+          "code": null,
+          "exit": 1,
+          "missing_block": true
+        },
+        "proxy_stopped": true,
+        "recovery": {
+          "code": "print(6*7)",
+          "exit": 0,
+          "missing_block": false
+        },
+        "renderer": "zink Vulkan 1.4(Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits)) (MESA_LLVMPIPE))",
+        "swap_after": true,
+        "swap_before": true
+      },
+      "preserve": {
+        "closed_by_lab": false,
+        "disk_after": "print(6*0)",
+        "disk_before": "print(6*0)",
+        "draft": {
+          "line": "print(6*7)",
+          "modified": true
+        },
+        "editor_running": false,
+        "exit": -6,
+        "original_unchanged": true,
+        "output": "42",
+        "policy": {
+          "swapfile": true,
+          "updatecount": 200,
+          "updatetime_ms": 4000
+        },
+        "prior_snapshot": {
+          "code": "print(6*7)",
+          "exit": 0,
+          "missing_block": false
+        },
+        "proxy_stopped": true,
+        "recovery": {
+          "code": "print(6*7)",
+          "exit": 0,
+          "missing_block": false
+        },
+        "renderer": "zink Vulkan 1.4(Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits)) (MESA_LLVMPIPE))",
+        "swap_after": true,
+        "swap_before": true
+      },
+      "saved": {
+        "closed_by_lab": false,
+        "disk_after": "print(6*5)",
+        "disk_before": "print(6*5)",
+        "draft": {
+          "line": "print(6*7)",
+          "modified": true
+        },
+        "editor_running": false,
+        "exit": -6,
+        "policy": {
+          "swapfile": false,
+          "updatecount": 0,
+          "updatetime_ms": 4000
+        },
+        "proxy_stopped": true,
+        "renderer": "zink Vulkan 1.4(Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits)) (MESA_LLVMPIPE))",
+        "swap_after": false,
+        "swap_before": false
+      },
+      "swap": {
+        "closed_by_lab": false,
+        "disk_after": "print(6*0)",
+        "disk_before": "print(6*0)",
+        "draft": {
+          "line": "print(6*7)",
+          "modified": true
+        },
+        "editor_running": false,
+        "exit": -6,
+        "original_unchanged": true,
+        "output": "42",
+        "policy": {
+          "swapfile": true,
+          "updatecount": 1,
+          "updatetime_ms": 250
+        },
+        "prior_snapshot": {
+          "code": "print(6*7)",
+          "exit": 0,
+          "missing_block": false
+        },
+        "proxy_stopped": true,
+        "recovery": {
+          "code": "print(6*7)",
+          "exit": 0,
+          "missing_block": false
+        },
+        "renderer": "zink Vulkan 1.4(Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits)) (MESA_LLVMPIPE))",
+        "swap_after": true,
+        "swap_before": true
+      },
+      "tmux": {
+        "closed_by_lab": false,
+        "continued": "print(6*8)",
+        "disk_after": "print(6*0)",
+        "disk_before": "print(6*0)",
+        "draft": {
+          "line": "print(6*7)",
+          "modified": true
+        },
+        "editor_running": true,
+        "exit": -6,
+        "foot_exit": 0,
+        "output": "48",
+        "policy": {
+          "swapfile": false,
+          "updatecount": 0,
+          "updatetime_ms": 4000
+        },
+        "proxy_stopped": true,
+        "renderer": "zink Vulkan 1.4(Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits)) (MESA_LLVMPIPE))",
+        "same_editor": true,
+        "swap_after": false,
+        "swap_before": false
+      },
+      "volatile": {
+        "closed_by_lab": false,
+        "disk_after": "print(6*0)",
+        "disk_before": "print(6*0)",
+        "draft": {
+          "line": "print(6*7)",
+          "modified": true
+        },
+        "editor_running": false,
+        "exit": -6,
+        "policy": {
+          "swapfile": false,
+          "updatecount": 0,
+          "updatetime_ms": 4000
+        },
+        "proxy_stopped": true,
+        "renderer": "zink Vulkan 1.4(Virtio-GPU Venus (llvmpipe (LLVM 23.1.7, 128 bits)) (MESA_LLVMPIPE))",
+        "swap_after": false,
+        "swap_before": false
+      }
+    },
+    "checks": [
+      {
+        "focus": 1,
+        "lock_flag": true,
+        "panel_fds": 0,
+        "probe": 0,
+        "reader": false,
+        "step": "locked",
+        "user": "nobody",
+        "window": 1
+      },
+      {
+        "focus": 1,
+        "lock_flag": true,
+        "panel_fds": 0,
+        "probe": 0,
+        "reader": false,
+        "step": "before-release",
+        "user": "nobody",
+        "window": 1
+      }
+    ],
+    "desktops": [
+      {
+        "config_errors": false,
+        "exit": 0,
+        "hyprland": "0.57.2",
+        "hyprland_commit": "11cbc6c577b84ffb1edf4df3fc5b6128c3ae6947",
+        "runtime_isolated": true,
+        "user": "nobody"
+      }
+    ],
+    "observers": {
+      "reattached": [
+        "subscribed",
+        "locked",
+        "unlocked"
+      ]
+    },
+    "protocol": [
+      "locked+frame",
+      "release-roundtrip"
+    ],
+    "signals": [
+      "true",
+      "false"
+    ],
+    "wake": {
+      "alarm_seconds": 5,
+      "delay_reacquired": true,
+      "display": [
+        "Off",
+        "On"
+      ],
+      "failures": 0,
+      "frozen": [
+        "1",
+        "1"
+      ],
+      "heartbeat_paused": true,
+      "heartbeat_resumed": true,
+      "panel": [
+        "pre suspend 1 Off 0",
+        "post suspend 1 Off 0"
+      ],
+      "profile": [
+        "apply",
+        "apply"
+      ],
+      "radio": [
+        "pre suspend 1 Off 0",
+        "post suspend 1 Off 0"
+      ],
+      "restored": 2048,
+      "rtc_interrupt": 1,
+      "rtc_woke_guest": true,
+      "saved": 2048,
+      "service": "success",
+      "snapshot_removed": true,
+      "state": "s2idle",
+      "success": 1,
+      "timeout": false,
+      "touch": [
+        "tp-suspend-en",
+        "tp-suspend-off"
+      ],
+      "wifi": [
+        "disconnect"
+      ]
+    }
+  },
+  "track": "stable"
+}

@@ -1,0 +1,60 @@
+{
+  "archives": {
+    "idroid.tar.gz": {
+      "repository": "tiann/iDroid",
+      "commit": "416b5ad430f1c04372f9f898c2e93a744d14bb53",
+      "size": 8871337,
+      "sha256": "a217e8f073f54ac78830506f913cfe46e2727d4dee701953f36029bc14e762be"
+    },
+    "reims-vgpu.tar.gz": {
+      "repository": "steelbrain/reims-vgpu",
+      "commit": "54088c083375e137b27a1cc341d1333e0948c391",
+      "size": 27370864,
+      "sha256": "4bad5c475aaa24264a6e463b1a575d8e7cdbd2326ef102816fe8ad20dec3612b"
+    }
+  },
+  "series": {
+    "total": 74,
+    "apply": [
+      3,
+      9,
+      22,
+      33,
+      39,
+      42,
+      54,
+      55,
+      57,
+      64,
+      68,
+      73
+    ]
+  },
+  "files": {
+    "crates/reims-vgpu-c/include/reims_vgpu.h": "28362214d31721e88b244dae93e19e2b0116a690af83f2937715d793a2e2ff90",
+    "crates/reims-vgpu-graphics/include/reims_graphics_wire.h": "9c46062e02b32e83e7b9b99994a784d58896fd9c3349554dfb614ca547ec986e",
+    "guest/kext/src/RgfxBlockTable.hpp": "303c1c9e398bd1708c8bd69ce2ab8edd3ed7a17ec882ae710c595fa00e9ccd00",
+    "guest/kext/src/RgfxContextNumbers.hpp": "4f30260f957ecaf68b7a7b7949ab19ab7c4a96e93f7bd9fd5887edbbbc593653",
+    "guest/kext/src/RgfxContextSlots.hpp": "8827abfb0a7a30283d48405c3fb5f176b237695190ecf0f52e5631c0da1df203",
+    "guest/kext/src/RgfxFeatures.hpp": "63e6a617dc9f1507f75f70d7d8f809985fb02250b4a5c6f76bbaf41a6811b207",
+    "guest/kext/src/RgfxIOGPUReplies.hpp": "c6e0f6b1d9195cfdcd0a1a22e3233af4818a98fac9c32a1adb8ebb5ac2fb74eb",
+    "guest/kext/src/RgfxIdChunks.hpp": "e034a1a097092dd70257d8807d7f2df4c3fb213c8b2471667eea3d13cd692d3c",
+    "guest/kext/src/RgfxLifecycleAnswers.hpp": "a05c5af5acdcfab7b430872a645c3b39db422f65f1b7acf3ccddae4adc153388",
+    "guest/kext/src/RgfxQueueLimits.hpp": "13f8ecd60e8d19f438b8ddc1cf3a0273fba1028bc049110776b637fa2097173c",
+    "guest/kext/src/RgfxRegionMapping.hpp": "5710a9c7015d5ce4b24bc31f4dc645c532b81a240525ddcb21fc5b041a52e054",
+    "guest/kext/src/RgfxRegionSpans.hpp": "540115692bbcca2fa9b9b36f6d02474caf85fd1079164d94700fbd0d15d4801d",
+    "guest/kext/src/RgfxReleaseTable.hpp": "8b58591789adc1575b5b1b9bd8cd3fd3c734e705f61564bbad395477ed4b79b6",
+    "guest/kext/src/RgfxSubmitGate.hpp": "7d6f5b0f1ef6b4fc552e09b488c788e15264aa9be43e95880a875b02764453c7",
+    "guest/kext/src/RgfxUserClientABI.hpp": "70d3f9b75e02ef27d3b627c463e3997f227c4361863e6c40b3ac5a4cfb13e78a"
+  },
+  "different_sha256": {
+    "original": {
+      "crates/reims-vgpu-c/include/reims_vgpu.h": "be38f29431041fbf98ded9cab7ae39b51680079c67753e3467102508a73dc347",
+      "crates/reims-vgpu-graphics/include/reims_graphics_wire.h": "fe16993ae4791192b32f9f3f6b8dd714a277a05d4e64de1a89387e8f998fbfb7"
+    },
+    "base": {},
+    "t15": {
+      "guest/kext/src/RgfxUserClientABI.hpp": "b6881d2ef3f3f5b1230a2ed2569e4a83008877548238b8620d8bc3cbdd30efaa"
+    }
+  }
+}

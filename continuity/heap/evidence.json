@@ -1,0 +1,354 @@
+{
+  "official": "416b5ad430f1c04372f9f898c2e93a744d14bb53",
+  "pr5409": "fe8aa808880ce4274829775bb6dc4c1706758d42",
+  "scope": "synthetic requirements, no Vulkan device or guest OS",
+  "host_columns": [
+    "strict",
+    "guest_size",
+    "route_after_success",
+    "extra_requirement_calls",
+    "retry"
+  ],
+  "guest_columns": [
+    "first_ok",
+    "next_ok",
+    "ask_count"
+  ],
+  "variants": {
+    "parent": {
+      "rt_size_method": "heap_texture_size_and_align",
+      "source_strict_before_take_block": true,
+      "decoder_checks_vulkan_detail": false,
+      "runtime_extract_sha256": "e24cfeb4fef5717a1f08d799df7253e2bbba97b4a010677fd18b69f8f5ee2997",
+      "upstream_rust_tests_passed": [],
+      "host": {
+        "compatible": [
+          "4096/256",
+          "4096/256",
+          "Heap",
+          0,
+          "-"
+        ],
+        "dedicated": [
+          "unsupported",
+          "unsupported",
+          "skipped",
+          0,
+          "-"
+        ],
+        "disjoint": [
+          "unsupported",
+          "unsupported",
+          "skipped",
+          0,
+          "-"
+        ],
+        "empty_mask": [
+          "unsupported",
+          "unsupported",
+          "skipped",
+          0,
+          "-"
+        ],
+        "zero_then_valid": [
+          "unsupported",
+          "unsupported",
+          "skipped",
+          0,
+          "4096/256"
+        ],
+        "zero_size_valid_mask": [
+          "0/256",
+          "0/256",
+          "skipped",
+          0,
+          "-"
+        ],
+        "zero_second_plane": [
+          "unsupported",
+          "unsupported",
+          "skipped",
+          0,
+          "-"
+        ],
+        "two_plane_disjoint": [
+          "unsupported",
+          "unsupported",
+          "skipped",
+          0,
+          "-"
+        ],
+        "misaligned": [
+          "unsupported",
+          "unsupported",
+          "skipped",
+          0,
+          "-"
+        ],
+        "past_end": [
+          "unsupported",
+          "unsupported",
+          "skipped",
+          0,
+          "-"
+        ],
+        "shared_excludes_shared": [
+          "4096/256",
+          "4096/256",
+          "HeapOwn",
+          1,
+          "-"
+        ]
+      },
+      "upstream_test_heap_texture_size_query_passed": true,
+      "guest": {
+        "ok": [
+          true,
+          true,
+          1
+        ],
+        "refused": [
+          false,
+          true,
+          2
+        ],
+        "invalid": [
+          false,
+          true,
+          2
+        ],
+        "no_reply": [
+          false,
+          true,
+          2
+        ]
+      }
+    },
+    "pr5409": {
+      "rt_size_method": "logical_heap_texture_size_and_align",
+      "source_strict_before_take_block": true,
+      "decoder_checks_vulkan_detail": true,
+      "runtime_extract_sha256": "a21c59443b47e88f92fb4eff6ac587d87aad6391276e3182038a1b399d760436",
+      "upstream_rust_tests_passed": [
+        "either_plane_zero_requirements_rejected_before_combining",
+        "private_heap_own_decision_matches_dedicated_and_memory_types",
+        "private_heap_own_place_accepts_aligned_range_in_block",
+        "private_heap_own_place_rejects_misaligned_offset_or_base",
+        "private_heap_own_place_rejects_past_heap_end_outside_block_and_overflow",
+        "private_heap_own_rejects_zeroed_adapter_requirements",
+        "shared_storage_zero_requirements_also_invalid"
+      ],
+      "host": {
+        "compatible": [
+          "4096/256",
+          "4096/256",
+          "Heap",
+          0,
+          "-"
+        ],
+        "dedicated": [
+          "unsupported",
+          "4096/256",
+          "HeapOwn",
+          0,
+          "-"
+        ],
+        "disjoint": [
+          "unsupported",
+          "4096/256",
+          "HeapOwn",
+          0,
+          "-"
+        ],
+        "empty_mask": [
+          "unsupported",
+          "4096/256",
+          "HeapOwn",
+          0,
+          "-"
+        ],
+        "zero_then_valid": [
+          "vulkan_error",
+          "vulkan_error",
+          "skipped",
+          0,
+          "4096/256"
+        ],
+        "zero_size_valid_mask": [
+          "vulkan_error",
+          "vulkan_error",
+          "skipped",
+          0,
+          "-"
+        ],
+        "zero_second_plane": [
+          "vulkan_error",
+          "vulkan_error",
+          "skipped",
+          0,
+          "-"
+        ],
+        "two_plane_disjoint": [
+          "unsupported",
+          "8192/256",
+          "HeapOwn",
+          0,
+          "-"
+        ],
+        "misaligned": [
+          "unsupported",
+          "4096/256",
+          "bad_place",
+          0,
+          "-"
+        ],
+        "past_end": [
+          "unsupported",
+          "4096/256",
+          "bad_place",
+          0,
+          "-"
+        ],
+        "shared_excludes_shared": [
+          "4096/256",
+          "4096/256",
+          "HeapOwn",
+          1,
+          "-"
+        ]
+      },
+      "upstream_test_heap_texture_size_query_passed": true,
+      "guest": {
+        "ok": [
+          true,
+          true,
+          1
+        ],
+        "refused": [
+          false,
+          false,
+          1
+        ],
+        "invalid": [
+          false,
+          true,
+          2
+        ],
+        "no_reply": [
+          false,
+          true,
+          2
+        ]
+      }
+    },
+    "v0.15.2": {
+      "rt_size_method": "heap_texture_size_and_align",
+      "source_strict_before_take_block": true,
+      "decoder_checks_vulkan_detail": false,
+      "runtime_extract_sha256": "e24cfeb4fef5717a1f08d799df7253e2bbba97b4a010677fd18b69f8f5ee2997",
+      "upstream_rust_tests_passed": [],
+      "host": {
+        "compatible": [
+          "4096/256",
+          "4096/256",
+          "Heap",
+          0,
+          "-"
+        ],
+        "dedicated": [
+          "unsupported",
+          "unsupported",
+          "skipped",
+          0,
+          "-"
+        ],
+        "disjoint": [
+          "unsupported",
+          "unsupported",
+          "skipped",
+          0,
+          "-"
+        ],
+        "empty_mask": [
+          "unsupported",
+          "unsupported",
+          "skipped",
+          0,
+          "-"
+        ],
+        "zero_then_valid": [
+          "unsupported",
+          "unsupported",
+          "skipped",
+          0,
+          "4096/256"
+        ],
+        "zero_size_valid_mask": [
+          "0/256",
+          "0/256",
+          "skipped",
+          0,
+          "-"
+        ],
+        "zero_second_plane": [
+          "unsupported",
+          "unsupported",
+          "skipped",
+          0,
+          "-"
+        ],
+        "two_plane_disjoint": [
+          "unsupported",
+          "unsupported",
+          "skipped",
+          0,
+          "-"
+        ],
+        "misaligned": [
+          "unsupported",
+          "unsupported",
+          "skipped",
+          0,
+          "-"
+        ],
+        "past_end": [
+          "unsupported",
+          "unsupported",
+          "skipped",
+          0,
+          "-"
+        ],
+        "shared_excludes_shared": [
+          "4096/256",
+          "4096/256",
+          "HeapOwn",
+          1,
+          "-"
+        ]
+      },
+      "upstream_test_heap_texture_size_query_passed": true,
+      "guest": {
+        "ok": [
+          true,
+          true,
+          1
+        ],
+        "refused": [
+          false,
+          true,
+          2
+        ],
+        "invalid": [
+          false,
+          true,
+          2
+        ],
+        "no_reply": [
+          false,
+          true,
+          2
+        ]
+      }
+    }
+  }
+}

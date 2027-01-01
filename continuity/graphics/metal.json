@@ -1,0 +1,21 @@
+{
+  "commit": "0781ac663a2fa6d7e955ced1c78a17da7304c817",
+  "files": {
+    "core/kernel.hpp": "71fd2cfe0190cfdd71188a83adc7c80e3998d6e1",
+    "vulkan/driver/compiled.cpp": "a88516be1d71a1e917c1e952e0a49071da245614",
+    "vulkan/driver/compiled.hpp": "88d2b98ced04c0a16f88ccf03b45e7f4d6a9be8a",
+    "vulkan/driver/driver.cpp": "02b6e4eb128f2f2b4c1aab5541bad5bfe003761f",
+    "vulkan/driver/driver.hpp": "dcb1a00f56d8bd772af1fa286e3f05e624779313",
+    "vulkan/driver/numbers.cpp": "ecc2950222f28d3eca82131d083e73db9f4403cc",
+    "vulkan/driver/play.cpp": "dc130181b62bf5f7cb99a59882507296aca108f2",
+    "vulkan/driver/replay.cpp": "3335994e229a601a800b7f744192f5450eaf592d",
+    "vulkan/driver/replay.hpp": "316fb3141507b1cc4d69b18a0472eb1e9b475289",
+    "vulkan/driver/serve.cpp": "e1a02d39ef8873948e614d71cf1512106c195cd0",
+    "vulkan/driver/serve.hpp": "43184290bb1f99315090c7cadded1044309f1997",
+    "vulkan/driver/vk.hpp": "5c980ddad2e3798014db215a3b0ba70377f920f6",
+    "vulkan/shader.hpp": "a257a6ed63e10e0d083daebaf52d593a4de8eed8",
+    "vulkan/stream.hpp": "7c89881b382a024a2225f5156ade6dfc1474a8a7",
+    "vulkan/wire.hpp": "c7859e039dd62f5640bba40cd491d04ea046d714"
+  },
+  "repository": "oosexgang/hxnu-metal-engine"
+}
