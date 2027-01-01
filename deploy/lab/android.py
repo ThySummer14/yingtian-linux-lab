@@ -2,12 +2,16 @@
 
 import argparse
 import inspect
+import os
 import re
+import shlex
 import subprocess
 import sys
 import tempfile
 import time
+from contextlib import contextmanager
 from pathlib import Path
+from unittest.mock import patch
 from xml.etree import ElementTree as ET
 
 from deploy import assets, backup, device, install, pack, plan
@@ -230,16 +234,46 @@ def preflight(call, title, sample):
     }
 
 
-def exercise(cache, profile, title, folder):
+@contextmanager
+def system_image(vm, image):
+    """Pass -sysdir through the original, pinned emulator launcher, scoped to this guest."""
+    if image is None:
+        yield
+        return
+    image = image.resolve(strict=True)
+    props = (image / "source.properties").read_text().splitlines()
+    require(
+        {
+            "AndroidVersion.ApiLevel=37.2",
+            "SystemImage.Abi=arm64-v8a",
+            "SystemImage.TagId=google_apis,page_size_16kb",
+            "Pkg.Revision=8",
+        }.issubset(props),
+        "expected the Android 37.2 ARM64 16 KiB image (revision 8)",
+    )
+    with tempfile.TemporaryDirectory(dir=vm.RUNS) as temp:
+        launcher = Path(temp) / "emulator-16k"
+        with os.fdopen(os.open(launcher, os.O_WRONLY | os.O_EXCL | os.O_CREAT, 0o700), "w") as script:
+            script.write(f'#!/bin/sh\nexec {shlex.quote(str(vm.EMU))} "$@" -sysdir {shlex.quote(str(image))}\n')
+        with patch.object(vm, "EMU", launcher):
+            yield
+
+
+def exercise(cache, profile, title, folder, image=None):
     require(__debug__, "enable assertions for phase2")
     sys.path[:0] = [str(ROOT / "idroid/phase2"), str(ROOT / "comparison")]
-    from android_vm import session
+    import android_vm
     from switcher_avd import outcome
 
     gpu = "host" if profile == "host" else "swiftshader"
-    with session(driver=gpu, ram_mib=3072 if profile == "low-memory" else 8192) as (call, info):
+    session = android_vm.session(driver=gpu, ram_mib=3072 if profile == "low-memory" else 8192)
+    with system_image(android_vm, image), session as (call, info):
         target, check, port = ephemeral_target(call)
         sample = target.scan()
+        require(
+            sample["page_size"] == info["page_bytes"] == (16384 if image else 4096),
+            "unexpected guest page size",
+        )
         require(sample["emulator"] is True and sample["owner"] is True, "expected AOSP owner")
         require(sample["gpu"] and sample["abi"] == "arm64-v8a", "missing ARM64 Vulkan probe")
         portable_probe(folder, port, sample)
@@ -312,15 +346,16 @@ def main():
     parser.add_argument("--cache", type=Path, default=assets.DEFAULT_CACHE)
     parser.add_argument("--profile", choices=("host", "swiftshader", "low-memory"), default="swiftshader")
     parser.add_argument("--guest", choices=("macOS", "iPadOS"), default="iPadOS")
+    parser.add_argument("--image-16k", type=Path, help="Android 37.2 google_apis_ps16k ARM64 image directory")
     args = parser.parse_args()
     dest = ROOT / ".work/results"
     dest.mkdir(parents=True, exist_ok=True)
     folder = Path(tempfile.mkdtemp(prefix="deploy-android-", dir=dest))
     print("Run directory", folder, flush=True)
-    report = exercise(args.cache, args.profile, args.guest, folder)
+    report = exercise(args.cache, args.profile, args.guest, folder, args.image_16k)
     from deploy.lab.verify import android
 
-    android(report, args.profile, args.guest)
+    android(report, args.profile, args.guest, 16384 if args.image_16k else 4096)
     publish(folder / "android.json", json_text(report))
     print(json_text(report))
 

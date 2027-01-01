@@ -13,7 +13,7 @@ This is an independent lab for the Xiaomi Pad 9 Pro Max (`yingtian`) work in [Om
 From the repository root, run the following command with Python 3.9+ and open `预览.html` in the new directory. On macOS, `启动.command` starts the Chinese terminal guide.
 
 ```sh
-python3 -m deploy make-kit --dest Yingtian-0.1.0
+python3 -m deploy make-kit --dest Yingtian-0.1.1
 ```
 
 The [emulator evidence and reproduction guide](deploy/lab/README.md) distinguish application checks, userspace tests, pixel readback and QEMU sleep observations from XRING hardware support.

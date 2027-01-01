@@ -149,10 +149,14 @@ def size(kib):
     return "未知" if kib is None else f"{kib / GIB:.1f} GiB"
 
 
+def storage(kib):
+    return "未知" if kib is None else f"{kib * 1024 / 10**9:.1f} GB"
+
+
 def space(info, gb):
     free = info["free_kib"]
     flag = "check" if free is None else ("ok" if free * 1024 >= gb * 10**9 else "stop")
-    available = "未知" if free is None else f"{free * 1024 / 10**9:.1f} GB"
+    available = storage(free)
     if gb == 14:
         body = f"当前 {available}。上游估算约需 14 GB 用于构建，建议为软件和项目另留空间。"
     else:
@@ -210,7 +214,7 @@ def route(info, cache, slug):
             item("check", "系统版本", "与已收录的显示测试版本不同或无法识别。请重新核对，勿据此降级。")
         )
     if slug == "linux":
-        name, detail, variant = "Linux", "Omarchy", "BoomJY v1.1.4"
+        name, detail, variant = "Linux", "Omarchy", "BoomJY " + assets.CATALOG["linux"]["tag"]
         if info["api"] != 37:
             checks.append(item("check", "安卓版本", "作者记录的是 Android 17，当前版本不在这项记录内。"))
         checks.extend(
@@ -235,7 +239,7 @@ def route(info, cache, slug):
             commands = ["stage-linux --dest .work/omarchy", "check-stage --dest .work/omarchy"]
     else:
         pad = slug == "ipados"
-        name, detail, variant = ("iPadOS" if pad else "macOS"), "iDroid", "v0.15.1"
+        name, detail, variant = ("iPadOS" if pad else "macOS"), "iDroid", assets.CATALOG["idroid"]["tag"]
         checks.extend([space(info, 50 if pad else 65), package_check(info, cache, "idroid")])
         value = info["memory_kib"]
         mem = "check" if value is None else ("ok" if value * 1024 >= 6 * 10**9 else "stop")

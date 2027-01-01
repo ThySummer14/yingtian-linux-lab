@@ -76,7 +76,9 @@ def run(folder, cache, dbs, pool=None):
             add(HERE / "probe.py", "guest/probe.py")
         for key in assets.GROUPS["linux"]:
             data(assets.CATALOG[key]["name"], assets.read(cache, key))
-        data("yingtian.pyz", pack.build())
+        tool = pack.build()
+        publish(folder / "yingtian.pyz", tool)
+        data("yingtian.pyz", tool)
         for k in pins:
             data(k, dbs / k)
         with tarfile.open(archive) as tar:

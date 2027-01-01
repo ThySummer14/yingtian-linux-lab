@@ -16,7 +16,7 @@ from unittest.mock import patch
 from deploy import assets, backup, bundle, graphics, guide, kit, pack
 from deploy.__main__ import main
 from deploy.common import Problem
-from deploy.lab import verify
+from deploy.lab import collect, release, verify
 
 
 class Temp(unittest.TestCase):
@@ -246,6 +246,31 @@ GPU2:
         data["userspace"]["probes"]["edit_run_stage"]["exit"] = False
         with self.assertRaises(Problem):
             verify.linux(data)
+
+    def test_changed_certificate_or_incorrect_gpu_comparison_is_rejected(self):
+        record = json.loads((verify.EVIDENCE / "idroid-release.json").read_text())
+        release.check(record)
+        with self.assertRaises(Problem):
+            release.check({**record, "certificate": "a" * 64})
+        record["libraries"]["libvulkan_panfrost.so"]["same_as_0151"] = False
+        with self.assertRaises(Problem):
+            release.check(record)
+
+    def test_collection_rejects_stale_builds_and_mislabeled_pages(self):
+        folder = self.root / "deploy-android-sample"
+        folder.mkdir()
+        trial = (verify.EVIDENCE / "android-host-macos.json").read_bytes()
+        (folder / "android.json").write_bytes(trial)
+        (folder / "yingtian.pyz").write_bytes(b"older build")
+        out = self.root / "out"
+        with self.assertRaisesRegex(Problem, "found 0"):
+            collect.collect(self.root, None, out)
+        self.assertFalse(out.exists())
+        data = json.loads(trial)
+        with self.assertRaises(Problem):
+            verify.android(data, "host", "macOS", 16384)
+        with self.assertRaises(Problem):
+            collect.checked_record("android", {**data, "device": {**data["device"], "page_bytes": 8192}})
 
     def test_android_or_desktop_evidence_needs_controls(self):
         record = json.loads((verify.EVIDENCE / "android-host-macos.json").read_text())

@@ -62,6 +62,13 @@ def delta(summary):
     return "。".join(lines) + "。两次扫描请选同一台设备，另测触控、网络和文件。"
 
 
+def pages(info):
+    value = info["page_size"]
+    if value is None or value == 0:
+        return "未知"
+    return f"{value // 1024} KiB" if value % 1024 == 0 else f"{value} B"
+
+
 def energy(info):
     percent = info["battery_percent"]
     temp = info["battery_deci_c"]
@@ -79,9 +86,9 @@ def describe(args, data):
         d = data["device"]
         lines = [
             provenance(data) + "  /  " + detector(d),
-            f"固件 {d['firmware'] or '未知'}    可见内存 {plan.size(d['memory_kib'])}    可用空间 {plan.size(d['free_kib'])}",
+            f"固件 {d['firmware'] or '未知'}    可见内存 {plan.size(d['memory_kib'])}    可用空间 {plan.storage(d['free_kib'])}",
         ]
-        lines.append("电量与电池温度 " + energy(d))
+        lines.append(f"内存页大小 {pages(d)}    电量与电池温度 {energy(d)}")
         if data["comparison"]:
             lines.append(delta(data["comparison"]))
         for row in data["routes"]:
@@ -226,7 +233,8 @@ def render(data, portable=False):
         ("系统版本", d["firmware"] or "未知"),
         ("Android API", str(d["api"] or "未知")),
         ("系统可见内存", plan.size(d["memory_kib"])),
-        ("当前可用空间", plan.size(d["free_kib"])),
+        ("内存页大小", pages(d)),
+        ("当前可用空间", plan.storage(d["free_kib"])),
         ("启动锁状态", {True: "已锁定", False: "未锁定", None: "未知"}[d["locked"]]),
         ("屏幕尺寸", (d["display_size"] or "未知").replace("x", " × ")),
         ("安卓输入服务", {True: "可用", False: "未找到", None: "未知"}[d["input_service"]]),

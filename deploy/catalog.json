@@ -1,13 +1,13 @@
 {
   "idroid": {
-    "name": "iDroid-v0.15.1.apk",
+    "name": "iDroid-v0.15.2.apk",
     "project": "tiann/iDroid",
-    "tag": "v0.15.1",
-    "asset": 978528192,
-    "size": 44699164,
-    "sha256": "70450952af10d33b318b9e22bfb71b3aa67a6378235a6089bab0df44dbc9384d",
+    "tag": "v0.15.2",
+    "asset": 983950689,
+    "size": 44698944,
+    "sha256": "3d123f3dabefcaa2dd514305bf894dc46200836b91f527258bb9d42c387570ff",
     "package": "dev.idroid.panel",
-    "version_code": 2379,
+    "version_code": 2386,
     "certificate": "dbd0325a75485abfb049b96ae0d2526fc65a968a73f1deec6d1bc7631d055a79"
   },
   "switcher": {

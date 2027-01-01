@@ -2,7 +2,7 @@
 
 [English](README.md) · [实验复现与依据](lab/README.md) · [模拟器记录](evidence/) · [真机验收手册](../docs/retail-runbook.zh-CN.md)
 
-**目标是保留 HyperOS 和画稿，在小米平板 9 Pro Max 上尝试 Linux、iPadOS 和 macOS。** v0.1.0 能在电脑上做准备、检查、备份和试恢复。选定设备并明确确认后，可以首次安装两款指定的安卓应用。尚未接触零售平板。没有哪条路线能凭本工具的报告判定为刷机成功。
+**目标是保留 HyperOS 和画稿，在小米平板 9 Pro Max 上尝试 Linux、iPadOS 和 macOS。** v0.1.1 能在电脑上做准备、检查、备份和试恢复。选定设备并明确确认后，可以首次安装两款指定的安卓应用。尚未接触零售平板。没有哪条路线能凭本工具的报告判定为刷机成功。
 
 | 想做的事 | 现在可以做 | 还缺什么 |
 | --- | --- | --- |
@@ -12,13 +12,21 @@
 
 工具不获取 root，不解锁引导程序，不写分区，不替换或启动已有应用。不会替你运行上游安装脚本、切换系统、刷入独立内核，也不附带 Apple 系统文件。
 
+## 模拟器测到了哪一步
+
+iDroid v0.15.2 在 Android 37.2 的 4 KiB 和 16 KiB 两种内存页环境下分别做了六次检查。每种环境都分别选择 iPadOS 和 macOS，停在应用自检页。8 GB 内存配宿主图形时，应用报告能绘图。改用 SwiftShader 后，应用提示图形检查未通过。降到 3 GB 时，应用报告内存不足。**没有下载 Apple 固件，没有启动 Apple 系统。** 两个镜像的系统服务也有差别，无法单独归因于内存页大小。
+
+[本次对比](lab/README.md#release-comparison)发现，新版内置的 Panfrost 驱动文件与 v0.15.1 相同，图形客户端发生了变化。[更新说明](https://github.com/tiann/iDroid/releases/tag/v0.15.2)提到的是 Adreno 650 的图标修复。玄戒 O3 需要用平板实测。已有 iDroid 的设备不会被助手自动升级。
+
+Linux 这边，613 个软件包都验证了签名。我们在隔离的 ARM64 虚拟机里用 Neovim 修改 Python 程序，运行后将它加入 Git。另两组软件渲染桌面各完成两次内核休眠与恢复。真机切换、游戏加速、键盘盖、手写笔和待机耗电仍待验证。
+
 ## 先在电脑上试
 
 在仓库根目录用 macOS 或 Linux 的 Python 3.9 以上版本运行。工具使用标准库。只看示例无需安装 SDK，也不需要网络。
 
 ```sh
-python3 -m deploy make-kit --dest Yingtian-0.1.0
-cd Yingtian-0.1.0
+python3 -m deploy make-kit --dest Yingtian-0.1.1
+cd Yingtian-0.1.1
 python3 yingtian.pyz check-kit .
 python3 yingtian.pyz guide
 ```
@@ -35,11 +43,11 @@ python3 yingtian.pyz review preview/device.json --output replay
 - `demo` 有 `reference`、`limited`、`update`、`wrong-device`、`return-failed`、`existing` 六种场景，所有设备字段都是示例。文件状态来自本机缓存。
 - `--output` 总是使用新目录，包含脱敏设备记录 `device.json`、分路线计划 `plan.json` 和自包含的 `index.html`。页面只展示结果，可复制命令、切标签和打印，不访问平板或网络。
 - `review` 只用旧记录和当前电脑的发布包缓存重新评估。任何报告都不能授权安装，实际写入前会重新检查当前连接。
-- 示例按单条路线估算空间。iDroid 的项目说明给 iPadOS 和 macOS 分别列了 50 GB 和 65 GB。v0.15.1 应用在本次 8 GB 模拟器自检页显示 39.5 GB 和 51.3 GB。报告保留两种数字，按前者规划。不同路线共用空间，装好一套后重新扫描。
+- 示例按单条路线估算空间。iDroid 的项目说明给 iPadOS 和 macOS 分别列了 50 GB 和 65 GB。v0.15.2 应用在本次 8 GB 模拟器自检页显示 39.5 GB 和 51.3 GB。报告保留两种数字，按前者规划。不同路线共用空间，装好一套后重新扫描。
 
 ## 只准备文件
 
-以下命令沿用便携目录。`prepare` 核对 [tiann/iDroid v0.15.1](https://github.com/tiann/iDroid/releases/tag/v0.15.1) 和 [BoomJY v1.1.4](https://github.com/BoomJY/MiPad9_PM_Omarchy_InBLLock/releases/tag/v1.1.4)。仅加 `--fetch` 才会下载。也可手动把 [清单](catalog.json) 中的同名原文件放到 `.work/deploy/cache/`，或用 `--cache` 指向已有目录。工具仅接受锁定的字节数和 SHA-256。
+以下命令沿用便携目录。`prepare` 核对 [tiann/iDroid v0.15.2](https://github.com/tiann/iDroid/releases/tag/v0.15.2) 和 [BoomJY v1.1.4](https://github.com/BoomJY/MiPad9_PM_Omarchy_InBLLock/releases/tag/v1.1.4)。仅加 `--fetch` 才会下载。也可手动把 [清单](catalog.json) 中的同名原文件放到 `.work/deploy/cache/`，或用 `--cache` 指向已有目录。工具仅接受锁定的字节数和 SHA-256。
 
 ```sh
 python3 yingtian.pyz prepare all --fetch

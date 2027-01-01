@@ -6,6 +6,7 @@ from pathlib import Path
 
 from deploy import VERSION, assets, bundle, pack
 from deploy.common import file_sha, json_text, read_json, require
+from deploy.lab import release
 
 HERE = Path(__file__).resolve().parent
 EVIDENCE = HERE.parent / "evidence"
@@ -80,7 +81,7 @@ def linux(result, full=True):
     }
 
 
-def android(data, profile, title):
+def android(data, profile, title, page_bytes=4096):
     gpu = "host" if profile == "host" else "swiftshader"
     ram = 3072 if profile == "low-memory" else 8192
     expected_check = {
@@ -98,7 +99,7 @@ def android(data, profile, title):
             "variant": "userdebug",
             "renderer": gpu,
             "ram_mib": ram,
-            "page_bytes": 4096,
+            "page_bytes": page_bytes,
         },
         "preflight": expected_check,
         "backup": {"files": 3, "bytes": 2097159, "roundtrip": True, "changed_copy_blocked": True},
@@ -160,9 +161,12 @@ def desktop(data, track):
 
 
 def verify(path):
+    release.check(read_json(path / "idroid-release.json"))
     for profile in ("host", "swiftshader", "low-memory"):
         for title in ("macOS", "iPadOS"):
-            android(read_json(path / f"android-{profile}-{title.lower()}.json"), profile, title)
+            for prefix, size in (("", 4096), ("16k-", 16384)):
+                source = path / f"android-{prefix}{profile}-{title.lower()}.json"
+                android(read_json(source), profile, title, size)
     for track in ("edge", "stable"):
         desktop(read_json(path / ("desktop-" + track + ".json")), track)
     report = read_json(path / "linux.json")
@@ -174,7 +178,7 @@ def verify(path):
         "zipapp digest mismatch",
     )
     print(
-        f"Verified Yingtian {VERSION} · six AOSP trials, two QEMU desktop tracks, 613 packages, {len(PROBES)} user probes"
+        f"Verified Yingtian {VERSION} · 12 Android trials, two QEMU desktop tracks, 613 packages, {len(PROBES)} user probes"
     )
     print("Portable SHA-256", tool)
     print("Emulators only. No retail boot, graphics acceleration or hardware suspend claim.")

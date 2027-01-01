@@ -1,0 +1,139 @@
+{
+  "app": {
+    "compileSdkVersion": "37",
+    "compileSdkVersionCodename": "17",
+    "minSdkVersion": "26",
+    "name": "dev.idroid.panel",
+    "platformBuildVersionCode": "37",
+    "platformBuildVersionName": "17",
+    "targetSdkVersion": "37",
+    "versionCode": "2386",
+    "versionName": "0.15.2"
+  },
+  "asset_id": 983950689,
+  "certificate": "dbd0325a75485abfb049b96ae0d2526fc65a968a73f1deec6d1bc7631d055a79",
+  "client": {
+    "mac": {
+      "arch": [
+        "arm64",
+        "arm64e"
+      ],
+      "same_as_0151": false,
+      "sha256": "c4efbe84ec9621a8b75b51e020cd5aaec3339351a2d6cd5d7327e598f0bf3f9d"
+    },
+    "mobile": {
+      "arch": [
+        "arm64e"
+      ],
+      "same_as_0151": false,
+      "sha256": "ca5b453ede04020b277635bc9c151201ed6597bb4fe68dbdf44ab1925c78fcff"
+    }
+  },
+  "libraries": {
+    "libandroidx.graphics.path.so": {
+      "congruent16k": true,
+      "min_alignment": 16384,
+      "same_as_0151": true,
+      "sha256": "17ee8d0a8f3c2a7b7b2f0b4e1a93c09e4fbdd1c9bfb335fee238c2767c2c03c1"
+    },
+    "libfile_redirect_hook.so": {
+      "congruent16k": true,
+      "min_alignment": 16384,
+      "same_as_0151": true,
+      "sha256": "19031d63dfc0e145a586420544e834222f794b30a220da35d69981482ec7f75f"
+    },
+    "libfwprep.so": {
+      "congruent16k": true,
+      "min_alignment": 16384,
+      "same_as_0151": false,
+      "sha256": "9e87951294fff534ef375e65c640f8c34ad913eceff5c44ec5c62d0d58872665"
+    },
+    "libgpuhost.so": {
+      "congruent16k": true,
+      "min_alignment": 16384,
+      "same_as_0151": true,
+      "sha256": "0492a01ab4ae4951088e14e8cecb4d9eb7c1f41aeb7eef01cba34ccecb2c06b9"
+    },
+    "libgsl_alloc_hook.so": {
+      "congruent16k": true,
+      "min_alignment": 16384,
+      "same_as_0151": true,
+      "sha256": "61ff84879cb386fc9d1312832c1e9c9716d4ccd765de73623ee2d966627792b4"
+    },
+    "libhook_impl.so": {
+      "congruent16k": true,
+      "min_alignment": 16384,
+      "same_as_0151": true,
+      "sha256": "416608b1e7b0e64e637d631f96d264259ad836a53b3ffb178b9cd6947cbd11db"
+    },
+    "libidroid_vulkan.so": {
+      "congruent16k": true,
+      "min_alignment": 16384,
+      "same_as_0151": true,
+      "sha256": "54c9c14932261c699bbff1c7a7345fb0d23fe2c0a83851b18fcbec69a1ac62b7"
+    },
+    "libidroidkeygrab.so": {
+      "congruent16k": true,
+      "min_alignment": 16384,
+      "same_as_0151": true,
+      "sha256": "6843c098501481c63f8cad90ebd0a0c98532a4027ffc8cfe04563ad319eae41f"
+    },
+    "libidroidpanel.so": {
+      "congruent16k": true,
+      "min_alignment": 16384,
+      "same_as_0151": true,
+      "sha256": "5db2e2541560a747a5407dcad2f71aaf1178e70afb41ad040efe0060b6530c92"
+    },
+    "libidroidrelay.so": {
+      "congruent16k": true,
+      "min_alignment": 16384,
+      "same_as_0151": true,
+      "sha256": "cf7a5232311e65759ae217f4306371c7141c2a6c8c6fdf87d6a7ecced388ef96"
+    },
+    "libikernel.so": {
+      "congruent16k": true,
+      "min_alignment": 16384,
+      "same_as_0151": false,
+      "sha256": "3e2a28422468d3bfc0197cf8ad5d3f3599b676325557aa484c462b4626bce542"
+    },
+    "libmain_hook.so": {
+      "congruent16k": true,
+      "min_alignment": 16384,
+      "same_as_0151": true,
+      "sha256": "df522f250d28c2ed1caf953fcc5ab2eb44b98d2941eeb1e5ce5d442adc22ed90"
+    },
+    "libreims_vgpu.so": {
+      "congruent16k": true,
+      "min_alignment": 16384,
+      "same_as_0151": false,
+      "sha256": "2c432a7734ef49be8508dcfb321ed07b36910c45b91e951c2da34a179b95c3e5"
+    },
+    "libreims_vgpu_compile.so": {
+      "congruent16k": true,
+      "min_alignment": 16384,
+      "same_as_0151": true,
+      "sha256": "69abdfd34d884f7813d763534929c3b2d1cf07fac1958145b5b63017f90e31f3"
+    },
+    "libvulkan_freedreno.so": {
+      "congruent16k": true,
+      "min_alignment": 16384,
+      "same_as_0151": false,
+      "sha256": "c11ee716928316b72c6b598f9dafccd6f6ad3feaba9cb35e3086a4d471d83214"
+    },
+    "libvulkan_panfrost.so": {
+      "congruent16k": true,
+      "min_alignment": 16384,
+      "same_as_0151": true,
+      "sha256": "212224e35a9fdb75c81074d3211176ed67ca0320acf89b4c923d73f4ffc3554a"
+    }
+  },
+  "schemes": [
+    "v2",
+    "v3"
+  ],
+  "sha256": "3d123f3dabefcaa2dd514305bf894dc46200836b91f527258bb9d42c387570ff",
+  "size": 44698944,
+  "tag": "v0.15.2",
+  "url": "https://github.com/tiann/iDroid/releases/download/v0.15.2/iDroid-v0.15.2.apk",
+  "zipalign_16k": true
+}

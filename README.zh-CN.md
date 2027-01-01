@@ -13,7 +13,7 @@
 在仓库根目录运行以下命令，打开新目录里的 `预览.html`。Mac 也可以双击 `启动.command`。
 
 ```sh
-python3 -m deploy make-kit --dest Yingtian-0.1.0
+python3 -m deploy make-kit --dest Yingtian-0.1.1
 ```
 
 [模拟器记录与复现方法](deploy/lab/README.md)区分了安卓应用自检、Linux 用户空间运行、离屏绘图和虚拟机休眠。这些测试尚未覆盖玄戒 O3 硬件。

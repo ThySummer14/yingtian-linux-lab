@@ -10,13 +10,15 @@ Yingtian helps prepare a Xiaomi Pad 9 Pro Max while keeping Android. It can asse
 | Linux | BoomJY release layout, optional Arch Linux ARM cache, installed package names, rendering and sleep observations | Supported startup environment, full userspace deployment and return to Android on the vendor kernel |
 | iPadOS / macOS | One shared iDroid APK, Vulkan capabilities, setup requirements and exported diagnostics | In-app setup, real windows, input and acceleration. macOS remains experimental |
 
+Both 4 KiB and 16 KiB Android 37.2 guests reached the iDroid setup check. With host graphics at 8 GB the app reported it could draw. With SwiftShader it reported incomplete graphics support, and at 3 GB it reported low memory. All twelve trials stopped before firmware download. See the [release comparison](lab/README.md#release-comparison) before extrapolating to XRING devices.
+
 ## Try it offline
 
 From a checkout of this repository on macOS or Linux, use Python 3.9 or newer. The tool and its Chinese guide use the standard library. You can use `python3 -m deploy` in the repository instead of the portable file for any of the commands.
 
 ```sh
-python3 -m deploy make-kit --dest Yingtian-0.1.0
-cd Yingtian-0.1.0
+python3 -m deploy make-kit --dest Yingtian-0.1.1
+cd Yingtian-0.1.1
 python3 yingtian.pyz check-kit .
 python3 yingtian.pyz guide
 ```
@@ -40,7 +42,7 @@ python3 yingtian.pyz stage-linux --dest Omarchy
 python3 yingtian.pyz check-stage --dest Omarchy
 ```
 
-`prepare` has `linux`, `idroid` and `all` targets. The [catalogue](catalog.json) pins the size and SHA-256 of [BoomJY v1.1.4](https://github.com/BoomJY/MiPad9_PM_Omarchy_InBLLock/releases/tag/v1.1.4) and [iDroid v0.15.1](https://github.com/tiann/iDroid/releases/tag/v0.15.1). Only `--fetch` downloads missing files. You may supply the original files in `.work/deploy/cache/` or specify `--cache`. `--apksigner /path/to/apksigner` on `prepare` and `install` adds Android SDK signature and certificate verification. The tool refuses to overwrite mismatched files. The staging step extracts 177 files and adds the standalone switcher APK. Only three new host entry points get executable mode. Rechecking derives expected contents from the pinned inputs, independently of the staged manifest. No installation scripts are run.
+`prepare` has `linux`, `idroid` and `all` targets. The [catalogue](catalog.json) pins the size and SHA-256 of [BoomJY v1.1.4](https://github.com/BoomJY/MiPad9_PM_Omarchy_InBLLock/releases/tag/v1.1.4) and [iDroid v0.15.2](https://github.com/tiann/iDroid/releases/tag/v0.15.2). Only `--fetch` downloads missing files. You may supply the original files in `.work/deploy/cache/` or specify `--cache`. `--apksigner /path/to/apksigner` on `prepare` and `install` adds Android SDK signature and certificate verification. The tool refuses to overwrite mismatched files. The staging step extracts 177 files and adds the standalone switcher APK. Only three new host entry points get executable mode. Rechecking derives expected contents from the pinned inputs, independently of the staged manifest. No installation scripts are run.
 
 ### Optional Linux cache
 

@@ -122,7 +122,8 @@ class DeviceTests(unittest.TestCase):
 
     def test_same_version_path_and_digest_checked(self):
         d = device.Device(Mock(), 1, "local")
-        d.shell = Mock(return_value=(0, "package:dev.idroid.panel versionCode:2379"))
+        code = assets.CATALOG["idroid"]["version_code"]
+        d.shell = Mock(return_value=(0, f"package:dev.idroid.panel versionCode:{code}"))
         d.query = Mock(
             side_effect=[
                 "package:/data/app/base;bad/base.apk",
@@ -225,7 +226,9 @@ class LocalCase(unittest.TestCase):
 class ReleaseChecks(LocalCase):
     def test_matches_existing_inputs(self):
         base = Path(__file__).resolve().parents[1]
-        apple = json.loads((base / "idroid/phase2/reports/apk.json").read_text())
+        apple = json.loads((base / "deploy/evidence/idroid-release.json").read_text())
+        self.assertEqual(assets.CATALOG["idroid"]["version_code"], int(apple["app"]["versionCode"]))
+        self.assertEqual(assets.CATALOG["idroid"]["certificate"], apple["certificate"])
         linux = json.loads((base / "comparison/inputs.json").read_text())
         for k, source in (
             ("idroid", apple),
@@ -353,6 +356,17 @@ class ReportTests(LocalCase):
                 self.assertNotIn("https://", html)
                 self.assertEqual(html.count('role="tabpanel"'), 3)
                 self.assertNotIn("fetch(", html)
+
+    def test_visible_pages_and_storage_match_the_same_scan(self):
+        for value, shown in [(4096, "4 KiB"), (16384, "16 KiB"), (None, "未知")]:
+            info = {**plan.example("reference"), "page_size": value}
+            data = plan.build(plan.record(info, "adb"), assets.status(self.cache))
+            page = report.render(data)
+            self.assertIn("内存页大小", page)
+            self.assertEqual(report.pages(info), shown)
+            self.assertIn(shown, page)
+            # Once in the device column and once in each of the three routes.
+            self.assertEqual(page.count("137.4 GB"), 4)
 
     def test_route_requirements_are_distinct(self):
         info = plan.example("reference")
