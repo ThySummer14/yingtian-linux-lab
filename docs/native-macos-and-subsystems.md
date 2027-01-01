@@ -82,4 +82,24 @@ Additional findings captured in [puredarwin-el1.json](../evidence/puredarwin-el1
 - **Live `test-virgl` `15/15` with `lavapipe`**: Arch `vulkan-swrast` installs `/usr/share/vulkan/icd.d/lvp_icd.json` (not `lvp_icd.aarch64.json`). With `rlim_max=4096`, `more blobs than 1024 descriptors` hits `dma_buf_size -1` at allocation `1362` (`1362 × 3 = 4086` FDs); raising `RLIMIT_NOFILE` hard limit to `16384` passes **`15/15` (`rc=0`)**, including live `/dmabuf:` `device memory`. Deploy `xnudrmd` with `LimitNOFILE=16384` or higher.
 - **Hosted Linux tools**: `xnu-vt` (`80,168` B), `xnu-sound-play` (`71,280` B) and `xnu-usb` (`72,992` B) all build cleanly (`rc=0`).
 - **Complete 4-module `MiCode` pKVM audit**: `pkvm_console`, `pkvm_lib`, and `xring_pkvm_display` lack `is_protected_kvm_enabled()` guards; `dpu/BUILD.ddk:201,230` hardcodes `-DCONFIG_DPU_VEU_SMMU_ENABLE` and hard-depends on `xring_pkvm_display`, while `dpu_sec_drm.c` and `dpu_tui.c` contain `0` EL2/HVC calls.
-- **Remaining limits**: no HFS+ root disk (`pd.img`) was attached (stops at `Waiting on IOMedia Apple_HFS`), and retail `yingtian` hardware remains untested.
+- **Remaining limits**: retail `yingtian` hardware remains untested.
+
+---
+
+## 6. PureDarwin `v2026.12.1` ARM64 Userland Shell at EL1 & `CONFIG_PREEMPT` A/B
+
+Evidence: [puredarwin-userland.json](../evidence/puredarwin-userland.json) (using only open-source `PureDarwin/PureDarwin` `v2026.12.1` `puredarwin-arm64-virt-minimal-2026.12.1.20261218.1115.111aea1-arm64.img.zst`, SHA-256 `2004c5a2...adcc`, and `kc-free.bin`; **zero Apple proprietary binaries**).
+
+| Phase | Kernel / Setup | Verified Result |
+| --- | --- | --- |
+| `pd_image_build` | Unprivileged `hdiutil` + `tar -xzpf` + `/sbin/fsck` + HFS+ Catalog B-tree owner patcher | `512 MiB` HFS+ `pd.img` (`2af42f1d...c290`, `ROOT_UUID=FB4D9D1C-FE27-4A03-BEC7-7E94A2E15F50`); `9,056` leaf records patched (`6` overrides); `disableJournal`, `fsck_hfs -fn` and `diskutil verifyVolume` all `rc=0`; `uid=0, gid=0` verified under `-owners on -readonly`. `libicucore.A.dylib` was signed (`initial_rc=0`); `libicudata/i18n/icuuc.76.1.dylib` were unsigned and passed `codesign -v` after ad-hoc `codesign -s - --force`. |
+| **`preempt_none_negative_control`** | `6.18.71-yingtian-lab-fki-pan` (`CONFIG_PREEMPT_NONE=y`, `CONFIG_PREEMPT_COUNT` off) | `fki_enter()`'s `preempt_disable()` compiled to a no-op, leaving `faulthandler_disabled()` `false`. Boot CPU 0 (`xnu_init()`, `current->mm != NULL`) hit `fault.c:620 die_kernel_fault("access to user memory outside uaccess routines")` (`ESR=0x000000009600004f`), bypassing `__do_kernel_fault` kprobe and killing `insmod` with IRQs disabled (`el0exc=93,069`). |
+| **`preempt_kernel_build`** | `6.18.71-yingtian-lab-fki-preempt` (`CONFIG_PREEMPT=y`, `CONFIG_PREEMPT_COUNT=y`, `ARM64_PAN=y`, `VA_BITS_48=y`) | Zero-patch `fki.ko` (`91,216` B) and `xnu.ko` (`105,064` B) build `rc=0` in `89.1s`. |
+| **`puredarwin_single_user_shell`** | `cpus=2`, `-s` | Boots to EL0 `zsh`, echoes `PD_MARKER_START`, `Darwin 25.5.0 ... arm64`, `hw.ncpu: 2`, `hw.memsize: 612368384`, `kern.ostype: Darwin`, `kern.osrelease: 25.5.0`, `uid=0(root) gid=0(wheel)`, `lo0`, `ls /`, `PD_MARKER_END`, `PD_RW_OK`; clean `halt` (`natural_exit=true`, `stop_sent=false`, `insmod_rc=0`, `hfs_unmounted=true`, `0` Oops, `0` panics, `rmmod xnu`/`fki` `0`). |
+| **`puredarwin_multi_user_probe`** | `cpus=2`, full multi-user `launchd[1]` | Boots `launchd[1]` → `launchctl[2]` → `mount[3]` → `getty` (`Darwin/arm64 (localhost) (console)`) → executes `uname -a`, `id` (`admin`), `PD_MULTI_END` → clean `halt` stopping 7 daemons (`pdpowerd`, `dmesg-save`, `notifyd`, `mDNSResponder`, `getty`, `doubleagentd`, `launchctl.System`). **`0` Oops**, **`0` panics**, `natural_exit=true`, `insmod_rc=0`, `rmmod xnu`/`fki` `0` (`50` 4K blocks modified). |
+
+Notes and limits:
+- `/sbin/fsck` logged `mount: root_device on / as hfs: No such file or directory` because `df /` returned `root_device` (`rw_remounted_script_matched: false`), yet `PD_RW_OK` wrote/read back and `27` / `50` 4K blocks changed across single-user / multi-user boots.
+- In `multi_user`, the first line (`echo PD_MULTI_START`) was consumed at the `getty` login prompt before the root shell attached (`marker_start_out: false`, `marker_end_out: true`).
+- Upstream `PureDarwin v2026.12.1` lacks `AFK-surf/PureDarwin` commit `b3b4b2812f`'s `posix_spawnattr_init` zeroing fix; sustained multi-user workloads should use that fix.
+- Retail `yingtian` hardware remains untested (`CONFIG_PREEMPT=y` / `CONFIG_PREEMPT_COUNT=y` must be included alongside `VA_BITS_48`, `ARM64_PAN`, `ZONE_DEVICE`, and `nvhe` DPU/SMMU changes).

@@ -233,6 +233,49 @@ class FollowupTests(unittest.TestCase):
         self.reject("puredarwin-el1", lambda r: r["micode_pkvm_4module_audit"].update(
             xring_pkvm_display_nvhe_guard=True))
 
+    # puredarwin-userland
+    def test_puredarwin_userland_icu_must_resign_three_dylibs(self):
+        self.reject("puredarwin-userland", lambda r: r["pd_image_build"].update(
+            icu_unsigned_resigned_ok_count=2))
+
+    def test_puredarwin_userland_hfs_must_verify_and_patch_root_owner(self):
+        self.reject("puredarwin-userland", lambda r: r["pd_image_build"].update(
+            fsck_hfs_fn_rc=8))
+        self.reject("puredarwin-userland", lambda r: r["pd_image_build"].update(
+            diskutil_verify_rc=1))
+        self.reject("puredarwin-userland", lambda r: r["pd_image_build"].update(
+            owner_root_verified=False))
+
+    def test_puredarwin_userland_preempt_none_must_reproduce_esr(self):
+        self.reject("puredarwin-userland", lambda r: r["preempt_none_negative_control"].update(
+            el1_perm_fault_esr="0x0"))
+        self.reject("puredarwin-userland", lambda r: r["preempt_none_negative_control"].update(
+            insmod_exited_irqs_disabled_seen=False))
+
+    def test_puredarwin_userland_preempt_kernel_must_enable_preempt_count(self):
+        self.reject("puredarwin-userland", lambda r: r["preempt_kernel_build"].update(
+            preempt_count_enabled=False))
+
+    def test_puredarwin_userland_single_user_shell_checks(self):
+        self.reject("puredarwin-userland", lambda r: r["puredarwin_single_user_shell"].update(
+            marker_end_out=False))
+        self.reject("puredarwin-userland", lambda r: r["puredarwin_single_user_shell"].update(
+            hw_ncpu=1))
+        self.reject("puredarwin-userland", lambda r: r["puredarwin_single_user_shell"].update(
+            halted_seen=False))
+        self.reject("puredarwin-userland", lambda r: r["puredarwin_single_user_shell"].update(
+            linux_oops_count=1))
+        self.reject("puredarwin-userland", lambda r: r["puredarwin_single_user_shell"].update(
+            rmmod_fki_rc=1))
+
+    def test_puredarwin_userland_multi_user_must_have_zero_oops(self):
+        self.reject("puredarwin-userland", lambda r: r["puredarwin_multi_user_probe"].update(
+            linux_oops_count=1))
+        self.reject("puredarwin-userland", lambda r: r["puredarwin_multi_user_probe"].update(
+            getty_console_seen=False))
+        self.reject("puredarwin-userland", lambda r: r["puredarwin_multi_user_probe"].update(
+            halted_seen=False))
+
 
 class PatchAndCollectorHygieneTests(unittest.TestCase):
     def test_patch_file_counts_and_disjoint_sets(self):

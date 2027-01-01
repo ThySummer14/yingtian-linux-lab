@@ -78,4 +78,24 @@ CPU `llvmpipe` 代理下既有的 `drmPrimeFDToHandle` / `create_blob` 限制与
 - **`test-virgl` 真实 `lavapipe` `15/15` 全绿**：Arch `vulkan-swrast` ICD 文件名为 `/usr/share/vulkan/icd.d/lvp_icd.json`；默认 `rlim_max=4096` 时 `more blobs` 在第 `1362` 次分配触顶 `dma_buf_size -1`（`1362 × 3 = 4086` FDs），提至 `16384` 后 **`15/15` `rc=0`**（建议 `xnudrmd` 单元设 `LimitNOFILE=16384`）。
 - **宿主工具**：`xnu-vt`（`80,168` B）、`xnu-sound-play`（`71,280` B）、`xnu-usb`（`72,992` B）全部 `rc=0`。
 - **完整 4 模块 pKVM 审计**：`pkvm_console`、`pkvm_lib` 与 `xring_pkvm_display` 均无 `is_protected_kvm_enabled()` 保护；`dpu/BUILD.ddk:201,230` 硬编码 `-DCONFIG_DPU_VEU_SMMU_ENABLE` 并硬依赖 `xring_pkvm_display`，`dpu_sec_drm.c` / `dpu_tui.c` 为 `0` EL2/HVC 调用。
-- **边界**：尚未挂载 HFS+ 根盘（`pd.img`），也未在零售 `yingtian` 真机验证。
+- **边界**：尚未在零售 `yingtian` 真机验证。
+
+---
+
+## 6. PureDarwin `v2026.12.1` ARM64 用户态 EL1 启动与 `CONFIG_PREEMPT` A/B
+
+数据凭证：[puredarwin-userland.json](../evidence/puredarwin-userland.json)（仅使用纯开源 `PureDarwin/PureDarwin` `v2026.12.1` 镜像与 `kc-free.bin`，**零 Apple 专有文件**）。
+
+| 阶段 | 内核 / 环境 | 实测结果 |
+| --- | --- | --- |
+| `pd_image_build` | 免 `sudo` `hdiutil` + `tar -xzpf` + `/sbin/fsck` + HFS+ Catalog B-tree 属主回填 | `512 MiB` HFS+ `pd.img`（`2af42f1d...c290`、`ROOT_UUID=FB4D9D1C-FE27-4A03-BEC7-7E94A2E15F50`）；修补 `9,056` 条叶记录（`6` 项覆盖）；`disableJournal`、`fsck_hfs -fn` 与 `diskutil verifyVolume` 均 `rc=0`；`-owners on -readonly` 下核心路径均为 `uid=0, gid=0`。`libicucore.A.dylib` 原已签名，其余 3 个 ICU dylib（`libicudata/i18n/icuuc.76.1.dylib`）未签名，ad-hoc 重签后通过 `codesign -v`。 |
+| **`preempt_none_negative_control`** | `6.18.71-yingtian-lab-fki-pan`（`CONFIG_PREEMPT_NONE=y`） | `fki_enter()` 的 `preempt_disable()` 退化为空操作、`faulthandler_disabled()` 恒为 `false`。引导核 CPU 0（`xnu_init()`，`current->mm != NULL`）在 `fault.c:620` 误入 `die_kernel_fault()`（`ESR=0x000000009600004f`），绕过 `__do_kernel_fault` kprobe 导致 `insmod` 带着关闭的中断被终止（`el0exc=93,069`）。 |
+| **`preempt_kernel_build`** | `6.18.71-yingtian-lab-fki-preempt`（`CONFIG_PREEMPT=y`、`CONFIG_PREEMPT_COUNT=y`、`ARM64_PAN=y`、`VA_BITS_48=y`） | 零补丁编译 `fki.ko`（`91,216` B）与 `xnu.ko`（`105,064` B）均 `rc=0`（`89.1s`）。 |
+| **`puredarwin_single_user_shell`** | `cpus=2`、`-s` | 进入 EL0 `zsh`，回显 `PD_MARKER_START`、`Darwin 25.5.0 ... arm64`、`hw.ncpu: 2`、`hw.memsize: 612368384`、`kern.ostype: Darwin`、`kern.osrelease: 25.5.0`、`uid=0(root) gid=0(wheel)`、`lo0`、`ls /`、`PD_MARKER_END`、`PD_RW_OK`；`halt` 干净卸载停机（`natural_exit=true`、`stop_sent=false`、`insmod_rc=0`、`0` Oops、`0` panic、`rmmod xnu`/`fki` `0`）。 |
+| **`puredarwin_multi_user_probe`** | `cpus=2`、多用户 `launchd[1]` | 完整跑通 `launchd[1]` → `launchctl[2]` → `mount[3]` → `getty`（`Darwin/arm64 (localhost) (console)`）→ `uname -a`、`id`（含 `admin`）、`PD_MULTI_END` → `halt` 依次停止 7 个守护进程。**`0` Oops**、**`0` panic**、`natural_exit=true`、`insmod_rc=0`、`rmmod xnu`/`fki` `0`（写入 `50` 个 `4K` 块）。 |
+
+已知边界：
+- 单用户 `/sbin/fsck` 因 `df /` 返回 `root_device` 而打印 `No such file or directory`，但 `PD_RW_OK` 读写成功且单用户/多用户分别改动 `27` / `50` 个 `4K` 块。
+- 多用户第 1 行（`echo PD_MULTI_START`）被 `getty` 登录提示吞掉（`marker_start_out=false`、`marker_end_out=true`）。
+- 上游 `PureDarwin v2026.12.1` 未包含 `AFK-surf/PureDarwin` `b3b4b2812f` 的 `posix_spawnattr_init` 清零修复；长期运行仍建议包含该补丁。
+- 零售 `yingtian` 真机尚未测试（后续真机 6.18+ 内核清单须补入 `CONFIG_PREEMPT=y` / `CONFIG_PREEMPT_COUNT=y`）。

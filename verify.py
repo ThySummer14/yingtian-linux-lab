@@ -17,7 +17,7 @@ DESKTOP_REPORTS = ("firstboot", "touch", "live", "bridge", "isolated", "session"
 MOBILE_REPORTS = ("graphics", "power", "resume", "combined", "wsi")
 FOLLOWUP_REPORTS = (
     "sleep-ab", "peripherals", "venus-repro", "ota-hardening",
-    "xnulinux-618", "unified-virgl", "puredarwin-el1",
+    "xnulinux-618", "unified-virgl", "puredarwin-el1", "puredarwin-userland",
 )
 TAGS = {
     "panel": ["touchscreen"], "near-product": ["touchscreen"], "same-id-usb": ["touchscreen"],
