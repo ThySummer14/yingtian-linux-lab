@@ -1,0 +1,153 @@
+{
+  "candidate_sha256": "62c1a84263f8ac986dc05c13102ced60b4e64a79f29eac45d56b4b2c499c7fae",
+  "changes": {
+    "swap_270": {
+      "after": [
+        0,
+        0,
+        0,
+        2272,
+        3408,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0
+      ],
+      "before": [
+        0,
+        4,
+        4,
+        3408,
+        2272,
+        1,
+        1,
+        0,
+        0,
+        4,
+        1,
+        7,
+        1
+      ]
+    },
+    "swap_90": {
+      "after": [
+        0,
+        0,
+        0,
+        2272,
+        3408,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0
+      ],
+      "before": [
+        0,
+        4,
+        4,
+        3408,
+        2272,
+        1,
+        1,
+        0,
+        0,
+        4,
+        1,
+        7,
+        1
+      ]
+    },
+    "swap_cached": {
+      "after": [
+        0,
+        0,
+        0,
+        2272,
+        3408,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0
+      ],
+      "before": [
+        0,
+        7,
+        7,
+        3408,
+        2272,
+        3,
+        1,
+        0,
+        0,
+        7,
+        1,
+        7,
+        1
+      ]
+    },
+    "swap_late": {
+      "after": [
+        0,
+        0,
+        0,
+        2272,
+        3408,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0
+      ],
+      "before": [
+        0,
+        4,
+        4,
+        3408,
+        2272,
+        1,
+        1,
+        0,
+        0,
+        4,
+        1,
+        7,
+        1
+      ]
+    }
+  },
+  "exact_swap_pairs": {
+    "gnome_default_corrected": 32,
+    "other_settings_identical": 256
+  },
+  "hardware": false,
+  "probe_sha256": "e123ad6bd8682519fff40bc67d2c6a2ee88e7c70b61205526aa5c6908e19711a",
+  "scope": "local-candidate-only",
+  "unchanged": [
+    "cold_0",
+    "cold_180",
+    "cold_270",
+    "cold_90",
+    "force_hint",
+    "missing_shell",
+    "plasma",
+    "resize",
+    "swap_off"
+  ],
+  "unmodified_report_sha256": "5d04ad8fdb12b6f360cd6e5af93846da831f09b710af33af65218d42572a85e9",
+  "upstream": "e82680ff0bdaa26f3780369db493b6ed45c80449"
+}

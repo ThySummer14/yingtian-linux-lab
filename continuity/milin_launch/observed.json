@@ -1,0 +1,136 @@
+{
+  "apks_in_rootfs": 0,
+  "binaries": {
+    "root/blender-shadow-lab/bin/blender-one": {
+      "bytes": 103346624,
+      "needed_count": 34,
+      "needed_subset": [
+        "libvulkan.so.1"
+      ],
+      "sha256": "397b1c798861bc0fad470c914ddfe8796be3508b8afde49ee0edbbcbae71ab83"
+    },
+    "root/shimdir/libanland_wsi.so": {
+      "bytes": 74928,
+      "needed_count": 4,
+      "needed_subset": [
+        "libwayland-client.so.0"
+      ],
+      "sha256": "9a54bc626e6bed00933d3cdad6329519c3b67ff6f067a9de035ebc519cd79339"
+    },
+    "root/shimdir/libvulkan.so.1": {
+      "bytes": 398176,
+      "needed_count": 3,
+      "needed_subset": [
+        "libhybris-common.so.1"
+      ],
+      "sha256": "373a2ae0cb0ee66bde0e6269533c23a4fe2760f7873d205ac583b192cf4a25d6"
+    },
+    "usr/bin/blender": {
+      "bytes": 81849464,
+      "needed_count": 47,
+      "needed_subset": [
+        "libavcodec.so.62",
+        "libavformat.so.62",
+        "libvulkan.so.1"
+      ],
+      "sha256": "d15df5a3f763c6b50a6dd14dc36b9cfd3a0f0897ec92908dd23028c2790284d9"
+    },
+    "usr/bin/ffmpeg": {
+      "bytes": 465360,
+      "needed_count": 11,
+      "needed_subset": [
+        "libavcodec.so.62",
+        "libavformat.so.62"
+      ],
+      "sha256": "bb9604bbc4b83a1ad1d8fe1ca910f81531fcc6bd64210cf11c5c981d0f354aac"
+    },
+    "usr/lib/aarch64-linux-gnu/libavcodec.so.62.11.100": {
+      "bytes": 23999752,
+      "needed_count": 39,
+      "needed_subset": [
+        "libx264.so.165",
+        "libx265.so.215"
+      ],
+      "sha256": "1ad740761817099cff73739f690b2262eb30150218c86b34317e02d0623c7b57"
+    }
+  },
+  "console_sha256": "e899dca0f36d395c12ea49ab0ec20d16377fd061216434d480f9ae79717face2",
+  "consumer": {
+    "codec_markers": false,
+    "image_reader": true,
+    "uses_mediandk": true
+  },
+  "literal_markers": {
+    "codec_strings": [
+      "h264_vaapi",
+      "h264_vulkan",
+      "h264_v4l2m2m",
+      "hevc_vaapi",
+      "hevc_vulkan",
+      "hevc_v4l2m2m"
+    ],
+    "mediacodec_build_option": false,
+    "root/blender-shadow-lab/bin/blender-one": [],
+    "root/shimdir/libanland_wsi.so": [
+      "ANLAND_WSI_DIAG"
+    ],
+    "root/shimdir/libvulkan.so.1": [
+      "ANLAND_VK_DISPATCH_SELF",
+      "ANLAND_EXTENT",
+      "ANLAND_WSI",
+      "libanland_wsi.so"
+    ]
+  },
+  "measured_fps": null,
+  "milin_enc_metric": "raw_frames_sent_per_second",
+  "rootfs_sha256": "114c40a69e7a2a56c66a56828ebacb88fc57bc2f1febbba8f2168ebf0468d68a",
+  "routes": {
+    "menu_unchanged_after_update": true,
+    "path_wrapper_backend": null,
+    "runtime": {
+      "api": "vulkan",
+      "binary": "root/blender-shadow-lab/bin/blender-one",
+      "display": "wayland",
+      "hybris_properties": 50,
+      "modes": {
+        "fullscreen": [
+          "2592x1728",
+          "1728x1152"
+        ],
+        "other_maximized": "3408x2160"
+      },
+      "requested": {
+        "ANLAND_EXTENT": "$mode",
+        "ANLAND_VK_DISPATCH_SELF": "1",
+        "ANLAND_WSI": "window",
+        "ANLAND_WSI_DIAG": "1",
+        "ANLAND_ZEROCOPY": "1",
+        "HYBRIS_PROP_ro.board.platform": "xring_o3_asic",
+        "HYBRIS_PROP_ro.hardware.egl": "mali",
+        "HYBRIS_PROP_ro.hardware.vulkan": "mali"
+      },
+      "sha256": "ee714de282d7e130dd91366f446e823ca740905c31ae000b0b0f71cf45c34710"
+    },
+    "session_sha256": "bd4e5b6d80e372f0f9821d3a62af6021c18171336c9d04d16e95ecf96feebed5",
+    "system_icon_backend": "vulkan",
+    "updated_sha256": "f9b9d8919bf4ad7712404a8ed36251ac68b2af21765c124f1c8453ad1772437b"
+  },
+  "schema": 1,
+  "source": {
+    "consumer_codec_markers": false,
+    "display_daemon_codec_markers": false,
+    "generic_hybris_media_layer": true,
+    "versions": {
+      "blender": "5.0.1+dfsg-1ubuntu1",
+      "ffmpeg": "7:8.0.1-3ubuntu2"
+    }
+  },
+  "supplements": {
+    "MilinOS-blender-changes.zip": "9f8de28699195a7170bf022354ca74246a2288855f4768ac0d068e31f20d5f08",
+    "MilinOS-display-daemon-source.zip": "102c27cc3c866cc26642616d3629785dffbf9d154f6f348bf30c1fa8fc0d3dec",
+    "MilinOS-libhybris-source.tar.gz": "658c47937d403b18dc40b642ea04a33f3120df03850f2298a025407be4e8ca06",
+    "anland-consumer-source.tar.gz": "a8dd1e89aad3356f91cd6afa45595ff7bf9acdc106d5706a0153184e6201dc60",
+    "source-files.tsv": "b0da1e0296e4b21e44b38b7b006311a76c62cba8cd18287ab5699310f86de1c4"
+  },
+  "support_sha256": "05ef3d93dd5326aac449f4a8f453fee4a429a8a7ed8413946e0b4c03d6248219"
+}

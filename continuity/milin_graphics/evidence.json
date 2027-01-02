@@ -1,0 +1,52 @@
+{
+  "cold_handle_branch": {
+    "both_with_metadata": false,
+    "native_with_metadata": true,
+    "native_without_metadata": false,
+    "neither_with_metadata": true,
+    "no_display": false
+  },
+  "executed_package_code": false,
+  "preprocessed": {
+    "argument": "EGL_ANDROID_image_native_buffer",
+    "standard": 12608,
+    "target": 1,
+    "without_flag": 12608
+  },
+  "release": "v1.0",
+  "rootfs": {
+    "dri_aliases": 2,
+    "installed_icd_examples": [
+      "/usr/local/lib/vkbridge/libvulkan_droidbridge.so",
+      "libvulkan_virtio.so"
+    ],
+    "kwin": {
+      "library_sha256": "492753e96ea3ee6644b77e4cc04672a5d0e54c9bccf9e9fadd71a2600b4f473d",
+      "w2": 1
+    },
+    "matching_headers": [
+      "system",
+      "epoxy",
+      "hybris"
+    ],
+    "shim_sha256": {
+      "krita": "6a93fe0589f82206cb2a14a242bb4ffb0cd850198ce36982afabbd3114feb5c3",
+      "root": "373a2ae0cb0ee66bde0e6269533c23a4fe2760f7873d205ac583b192cf4a25d6"
+    }
+  },
+  "runtime_import": "untested",
+  "seed": {
+    "blender_menu": "/run/blender",
+    "krita_k5_egl_sha256": "58e71d5a9bfaef8471f9f4b1e774ab1ded9d472b78bcd2826c12ea415bf76b56",
+    "krita_k5_needed": "libhybris-common.so.1"
+  },
+  "sha256": {
+    "MilinOS-Mesa-26.2.4-overlay.zip": "41c9f6f71333881ae2f5eb507eb7d491042a7a4899f6069b315d5b3e745bbb64",
+    "MilinOS-blender-changes.zip": "9f8de28699195a7170bf022354ca74246a2288855f4768ac0d068e31f20d5f08",
+    "MilinOS-libhybris-source.tar.gz": "658c47937d403b18dc40b642ea04a33f3120df03850f2298a025407be4e8ca06",
+    "kwin-6.6.7-milin-source.tar.gz": "3c9e5045bc435fb240c2a9b9673805481b429f35ca80098a8fff3e2a30fc52fb",
+    "rootfs.tar.gz.001": "6d81ee874c838382f446194adeb71e251d99b25068a756f3f3535277aa3e2016",
+    "rootfs.tar.gz.002": "488a1b87ebf9558cca4c6fce812b905685120800aebc8e5e8214255314300ade",
+    "support.tar.gz": "05ef3d93dd5326aac449f4a8f453fee4a429a8a7ed8413946e0b4c03d6248219"
+  }
+}

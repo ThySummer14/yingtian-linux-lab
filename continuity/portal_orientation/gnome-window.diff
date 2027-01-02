@@ -1,0 +1,15 @@
+--- a/src/android/anland/consumer.rs
++++ b/src/android/anland/consumer.rs
+@@ -569,7 +569,11 @@
+     // transform says how the buffers lie.
+     if let Some((old_w, old_h, old_transform)) = previous {
+         let sides_swapped = w != h && old_w == h && old_h == w;
+-        if sides_swapped && quarter(transform) == quarter(old_transform) {
++        if sides_swapped
++            && quarter(transform) == quarter(old_transform)
++            && (tuning_value("prerotate") == Some(2)
++                || !crate::core::distro::gnome_selected(&crate::core::config::rootfs()))
++        {
+             transform = if quarter(old_transform) {
+                 BUFFER_TRANSFORM_NONE
+             } else {

@@ -1,0 +1,119 @@
+{
+  "inputs": {
+    "guest/app.py": "8e1fd38639a4b8317347af81dc7dbf4fa09ecdb116790e81910b37a2e9fc6c63",
+    "guest/art.py": "95d0473566b62179f595d5057f83694b8576f485c442fc77b19252ade77aa458",
+    "guest/clockcheck.py": "9c2cec3973d03b516fa206c221b81bedc2f6152b29f74ea56e9beb4e97a7a771",
+    "guest/init": "84c13c88678eb8b8889b8f7ca8da43e3a4485deb489600784c99c0da46ddd8ba",
+    "guest/probe.py": "4a7bb3381c5920a60c3f5a836fa8519177d6f0207a8f596bb4406d388c738944",
+    "guest/scene.py": "9f5562375d7a20606e5ce0a8e62198699fc855f7711f3dadb1530c6c0f92f011",
+    "guest/start.sh": "b006f270b280ffae7a9349fb44757d8772d2cce61a4fff35da96d1779dff0d45",
+    "guest/view.py": "903810015711c1f27e107159a37f062162e3803b3be23f418d67f157bb7748ac",
+    "guest/weston.py": "ac1b209987624a7500ee3627154b5650e55eb272461b3005b4173b0b8b6509a8",
+    "guest/write-report.sh": "fcded7334aa5c963d549460cdce96df882bbdd0a073dff1b58d2b4d70facbedc",
+    "guest/yingtian.pyz": "9869ba903dbc9c309a3b4466fd1ac6d1e925108578e766aed2137428a89e1fbe"
+  },
+  "result": {
+    "arch": "aarch64",
+    "codec_frames": {
+      "libx264": 8,
+      "libx265": 8
+    },
+    "custom": true,
+    "cycles": true,
+    "desktop_alive": true,
+    "gl": 4,
+    "gl_composed": 4,
+    "gl_connections": 1,
+    "gl_server": "shm",
+    "gl_stale": true,
+    "gl_submitted": true,
+    "gl_trace": "shm",
+    "gl_warnings": [],
+    "isolated": true,
+    "layers": 6144,
+    "linux-graphics": {
+      "gles": {
+        "mismatches": [
+          0,
+          0,
+          0
+        ],
+        "pixels_per_frame": 6144,
+        "renderer": "software",
+        "state": "verified"
+      },
+      "venus": {
+        "available": [],
+        "requires": null,
+        "state": "no-client"
+      },
+      "vulkan": {
+        "adapters": [
+          "software"
+        ],
+        "state": "ok"
+      }
+    },
+    "linux-session": {
+      "desktop": "unknown",
+      "egl": {
+        "platform": "wayland",
+        "renderers": [
+          "llvmpipe"
+        ],
+        "state": "ok"
+      },
+      "fps": null,
+      "glx": {
+        "renderers": [],
+        "state": "skipped"
+      },
+      "session": "wayland",
+      "vulkan": {
+        "adapters": [
+          "llvmpipe"
+        ],
+        "state": "ok"
+      },
+      "wayland": {
+        "presentation": "unknown",
+        "state": "unavailable"
+      }
+    },
+    "milin": 4,
+    "milin_composed": 4,
+    "milin_connections": 2,
+    "milin_server": "shm",
+    "milin_stale": true,
+    "milin_submitted": false,
+    "milin_trace": "unknown",
+    "milin_warnings": [
+      "ambiguous"
+    ],
+    "model": true,
+    "reopened": true,
+    "sample_pixels": 614400,
+    "stock": 4,
+    "stock_composed": 4,
+    "stock_connections": 1,
+    "stock_server": "shm",
+    "stock_stale": true,
+    "stock_submitted": true,
+    "stock_trace": "shm",
+    "stock_warnings": [],
+    "user": 65534,
+    "version": "3.14.4",
+    "vk": 4,
+    "vk_composed": 4,
+    "vk_connections": 2,
+    "vk_server": "shm",
+    "vk_stale": true,
+    "vk_submitted": false,
+    "vk_trace": "unknown",
+    "vk_warnings": [
+      "ambiguous"
+    ],
+    "workflow": true
+  },
+  "rootfs": "114c40a69e7a2a56c66a56828ebacb88fc57bc2f1febbba8f2168ebf0468d68a"
+}

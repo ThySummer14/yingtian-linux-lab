@@ -1,0 +1,153 @@
+{
+  "hardware": false,
+  "installed": false,
+  "milin_sha256": {
+    "MilinOS-display-daemon-source.zip": "102c27cc3c866cc26642616d3629785dffbf9d154f6f348bf30c1fa8fc0d3dec",
+    "anland-consumer-source.tar.gz": "a8dd1e89aad3356f91cd6afa45595ff7bf9acdc106d5706a0153184e6201dc60",
+    "kwin-6.6.7-milin-source.tar.gz": "3c9e5045bc435fb240c2a9b9673805481b429f35ca80098a8fff3e2a30fc52fb",
+    "sdk": "1a3e56ae86a58aae0bd620d7b6ee78a5b748f3b2db3bdd92e917f7dc334e4fc7",
+    "upstream": "61f98052b14a893192420a4da4c31f6debabfbffee9045290763c64b2f137e39"
+  },
+  "per_revision": {
+    "directions": [
+      {
+        "hint_degrees": 0,
+        "portal_transform": 0
+      },
+      {
+        "hint_degrees": 90,
+        "portal_transform": 3
+      },
+      {
+        "hint_degrees": 180,
+        "portal_transform": 0
+      },
+      {
+        "hint_degrees": 270,
+        "portal_transform": 1
+      }
+    ],
+    "each_direction": {
+      "axis_events": 11,
+      "button_edges": 6,
+      "source_samples": 12,
+      "tip_edges": 4,
+      "touch_frames_including_cancel": 3
+    },
+    "grid": [
+      "................",
+      "................",
+      "................",
+      "...########.....",
+      "...#.......#....",
+      "...#........#...",
+      "...#........#...",
+      "...#........#...",
+      "...#.......#....",
+      "...########.....",
+      "...#............",
+      "...#............",
+      "...#............",
+      "...#............",
+      "................",
+      "................"
+    ],
+    "logical_xy": [
+      [
+        3,
+        13
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        10,
+        3
+      ],
+      [
+        12,
+        5
+      ],
+      [
+        12,
+        7
+      ],
+      [
+        10,
+        9
+      ],
+      [
+        3,
+        9
+      ]
+    ],
+    "portal_button_masks": [
+      0,
+      8,
+      24,
+      16,
+      0,
+      0,
+      0
+    ],
+    "pressure_eighths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "rejected_geometry": 2,
+    "terminal_resets": [
+      "no_pressure",
+      "no_tilt",
+      "no_distance",
+      "wrong_tool",
+      "wrong_device",
+      "missing_tilt",
+      "nan",
+      "outside",
+      "pressure_range",
+      "tilt_range",
+      "distance_range",
+      "unknown_button",
+      "time_reversed",
+      "tip_outside_proximity",
+      "touch_between_axes",
+      "disconnect",
+      "tool_only",
+      "missing_axes",
+      "missing_frame",
+      "rotation",
+      "unknown_source",
+      "unstamped_rotation",
+      "resize",
+      "second_tool",
+      "duplicate_touch",
+      "orphan_move",
+      "unknown_touch_action",
+      "unframed_touch",
+      "portal_scroll",
+      "wrong_tag_scroll",
+      "portal_stop",
+      "wrong_tag_stop"
+    ]
+  },
+  "portal_sha256": {
+    "new/patches/aquamarine/Anland.cpp": "5e4eb9e3948fcda6685465b278ee7407994b41dde10c60c3ad87bb1d7c9a220f",
+    "new/src/android/anland/protocol.rs": "f3b65fb46c9d19d480b7f7be29addd4ceb15331df423b7fbdb7e6a9f4828752f",
+    "new/src/core/stylus.rs": "a6c8655335191f8bf3d870a0f2bdc8b6f1ef21316f840e7e24107266f0135310",
+    "old/patches/aquamarine/Anland.cpp": "ae9197baa76befe92ae8cf4c7b0344310b8c1defda6fb7f20f324db31b055b8a",
+    "old/src/android/anland/protocol.rs": "6dae6becc255b127b93f6a8a69ca7b8f69acb3d5acc9e0fffcfb8e9f1b2099ce",
+    "old/src/core/stylus.rs": "fd0c56572422490a9c490b23e6484a495bcdb5a53e03863b61a87be185d070cc"
+  },
+  "portal_trace_sha256": {
+    "638ecea323189b2ed322d6ad7e5391c19e4124db": "afaaebc95a8166b886993324bd073dd5145627c989e75afcd0967207edd443b2",
+    "6d30af524a2e46c4ea2dcfb30134e4eebc47b717": "afaaebc95a8166b886993324bd073dd5145627c989e75afcd0967207edd443b2"
+  },
+  "release": "MilinOS v1.0",
+  "scope": "synthetic-signal-recorder"
+}

@@ -1,0 +1,47 @@
+{
+  "cross_compile": "aarch64-linux-android30",
+  "fixtures": {
+    "consumer": {
+      "bytes": 352,
+      "sha256": "083031b05d913ff0b872cf66948d6aa6d59be72f93542a09820515dd0c0a0411"
+    },
+    "daemon": {
+      "bytes": 352,
+      "sha256": "083031b05d913ff0b872cf66948d6aa6d59be72f93542a09820515dd0c0a0411"
+    },
+    "producer": {
+      "bytes": 352,
+      "sha256": "083031b05d913ff0b872cf66948d6aa6d59be72f93542a09820515dd0c0a0411"
+    },
+    "upstream": {
+      "bytes": 204,
+      "sha256": "51e674be75894f47d98b416cd523b91e80e6a9165fbcf373e5090bed35eea131"
+    }
+  },
+  "host": {
+    "machine": "arm64",
+    "system": "Darwin"
+  },
+  "host_controls": [
+    "legacy_declined",
+    "acquire_closed_after_timeout_and_signal",
+    "landscape",
+    "portrait"
+  ],
+  "physical_gpu_tested": false,
+  "schema": 1,
+  "source_sha256": {
+    "MilinOS-display-daemon-source.zip": "102c27cc3c866cc26642616d3629785dffbf9d154f6f348bf30c1fa8fc0d3dec",
+    "anland-consumer-source.tar.gz": "a8dd1e89aad3356f91cd6afa45595ff7bf9acdc106d5706a0153184e6201dc60",
+    "kwin-6.6.7-milin-source.tar.gz": "3c9e5045bc435fb240c2a9b9673805481b429f35ca80098a8fff3e2a30fc52fb",
+    "sdk": "1a3e56ae86a58aae0bd620d7b6ee78a5b748f3b2db3bdd92e917f7dc334e4fc7",
+    "upstream": "61f98052b14a893192420a4da4c31f6debabfbffee9045290763c64b2f137e39"
+  },
+  "synthetic": {
+    "delayed_fences": 12,
+    "frames": 12,
+    "pen_frames": 2,
+    "pen_releases": 2,
+    "touch_edges": 20
+  }
+}

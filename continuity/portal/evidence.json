@@ -1,0 +1,164 @@
+{
+  "device_tested": false,
+  "each_revision": {
+    "control_fds": 5,
+    "detached_contacts": [
+      7,
+      11
+    ],
+    "manifest": [
+      [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        0,
+        28
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        100
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        2,
+        0,
+        1,
+        0,
+        56
+      ],
+      [
+        2,
+        1,
+        0,
+        0,
+        200
+      ],
+      [
+        2,
+        1,
+        1,
+        1,
+        0
+      ],
+      [
+        8,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        8,
+        0,
+        1,
+        0,
+        224
+      ],
+      [
+        8,
+        1,
+        0,
+        0,
+        800
+      ],
+      [
+        8,
+        1,
+        1,
+        1,
+        0
+      ]
+    ],
+    "manifest_columns": [
+      "slots",
+      "milin_sender",
+      "milin_receiver",
+      "accepted",
+      "unread_bytes"
+    ],
+    "orientation_codes": [
+      0,
+      3,
+      0,
+      1
+    ],
+    "rejected_as_fresh_pen": [
+      13,
+      14,
+      15,
+      16
+    ],
+    "status_and_received_fd": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "tip_and_button_released": true,
+    "touch_records": 6
+  },
+  "full_handshake": false,
+  "milin_wire_sha256": {
+    "MilinOS-display-daemon-source.zip": "102c27cc3c866cc26642616d3629785dffbf9d154f6f348bf30c1fa8fc0d3dec",
+    "anland-consumer-source.tar.gz": "a8dd1e89aad3356f91cd6afa45595ff7bf9acdc106d5706a0153184e6201dc60",
+    "kwin-6.6.7-milin-source.tar.gz": "3c9e5045bc435fb240c2a9b9673805481b429f35ca80098a8fff3e2a30fc52fb",
+    "sdk": "1a3e56ae86a58aae0bd620d7b6ee78a5b748f3b2db3bdd92e917f7dc334e4fc7",
+    "upstream": "61f98052b14a893192420a4da4c31f6debabfbffee9045290763c64b2f137e39"
+  },
+  "portal": {
+    "638ecea323189b2ed322d6ad7e5391c19e4124db": {
+      "rust_tests": 16,
+      "vectors_sha256": "3d3c5c0a4e4223d58a492f2c0a4c0cb412c2b50ffd50a74c85685192fc949e56"
+    },
+    "6d30af524a2e46c4ea2dcfb30134e4eebc47b717": {
+      "rust_tests": 15,
+      "vectors_sha256": "3d3c5c0a4e4223d58a492f2c0a4c0cb412c2b50ffd50a74c85685192fc949e56"
+    }
+  },
+  "reference_headers_only": {
+    "legacy": "NEURAX-FX/anland/d0e2769f4ba2f3f6b382de0b9ee6cde60c2e678b",
+    "upstream": "SuperTurtleDev/anland/37638a307b64c85ae3d6e53b182e160efb570e3e"
+  },
+  "release": "MilinOS v1.0",
+  "source_sha256": {
+    "legacy/common/protocol.h": "4d478389de349c8b17056ee4ebcb05b09f3932cbf601d5ec6f8893a658a8c6db",
+    "new/patches/aquamarine/Anland.cpp": "5e4eb9e3948fcda6685465b278ee7407994b41dde10c60c3ad87bb1d7c9a220f",
+    "new/src/android/anland/protocol.rs": "f3b65fb46c9d19d480b7f7be29addd4ceb15331df423b7fbdb7e6a9f4828752f",
+    "new/src/core/stylus.rs": "a6c8655335191f8bf3d870a0f2bdc8b6f1ef21316f840e7e24107266f0135310",
+    "old/patches/aquamarine/Anland.cpp": "ae9197baa76befe92ae8cf4c7b0344310b8c1defda6fb7f20f324db31b055b8a",
+    "old/src/android/anland/protocol.rs": "6dae6becc255b127b93f6a8a69ca7b8f69acb3d5acc9e0fffcfb8e9f1b2099ce",
+    "old/src/core/stylus.rs": "fd0c56572422490a9c490b23e6484a495bcdb5a53e03863b61a87be185d070cc",
+    "upstream/common/protocol.h": "4ceb555d3d1c8179ada5e37b3c1fc7636fdda578bfac7bd0de4e27c38e688d58"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "changed_release_keys": [
+    "cloud_123_share_url"
+  ],
+  "commit": "817ca748d4f0e8cfbce370f33eede49b8b4c4e31",
+  "inputs": {
+    "MilinConsole-1.0.apk": "30ec5c4b12be3d51ca72d6d0d6885ae09f46a427f4d806f2b30f2f6a9a5aadf5",
+    "MilinConsole.apk": "e899dca0f36d395c12ea49ab0ec20d16377fd061216434d480f9ae79717face2",
+    "android-36.jar": "d9eb9da824d9e247a352f570f01e1169e725b2954bca9e283a71786c59b59f9a",
+    "d8-35.jar": "305622ad00535684534eb8f742cbf5e628a9abc09d8ea4d39d1babb95bf0cee5",
+    "relay-milinos.tgz": "27ea480515c63c34119901b5c1a70ce6a305f9e413fb880f673f6858045f887b"
+  },
+  "javac": [
+    "javac 17.0.2",
+    "javac 21.0.12.1"
+  ],
+  "official_entries": {
+    "AndroidManifest.xml": "7f8708cee8957eafc96559c59d303618bd2e01ef32f4bce7ad713975a8b70fab",
+    "assets/milin-release.json": "8c406607c90b581498adaef451f96ca42a618260eb7c6e295632002124309a13",
+    "assets/milinos-install.sh": "bc7aef91388a8a597d44742ad3164209c6bac7483b42a57805fb335c9223c593",
+    "assets/session-update.sh": "070e26f0399900c626dfed205be2e2c26cc53a460d4e2bc7b66d70a278ba3320",
+    "classes.dex": "30b1ff7c5e41d47f8f65137fea4fe97b2e87c365d481b6043191f04bfbf914e7",
+    "res/drawable-nodpi-v4/jahua_bloom.png": "20f472c68a335b8db57437f9910ad08d6d0a148d78067d9fbe0e51757d78ac25",
+    "res/drawable-nodpi-v4/jahua_bud.png": "d11a76a748e5e0d68d8bd918d0b76ca4c671c150425d18e0c581191e1da6de2c",
+    "res/drawable-nodpi-v4/jahua_seed.png": "e001427bd3d439ce2b8120fbf37649413b43188acfa2b5bd60506b1fe733a1ce",
+    "res/drawable/console_icon.xml": "74280b9eb756cba4cbf82910478ac65abf0e7b3799166ca11b1e43cf11ddb56e",
+    "res/xml/network_security_config.xml": "8594145785f5e40a449caa9a029e2a1304b0f81c4abd834ca2aa90ea8712bac4",
+    "resources.arsc": "9dd3343a7047cabab2ba5332fc80060f093c6e1f92c85f61062a8987c6e5cf5f"
+  },
+  "payload_version": "1.0",
+  "previous": {
+    "aligned": true,
+    "certificate_sha256": "cc930f487b189f7589adde7ac8b846eafc55dbc498d771bd78eb8d108d711f13",
+    "code": 4,
+    "compile_api": 36,
+    "min_api": 26,
+    "package": "org.milin.console",
+    "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.SYSTEM_ALERT_WINDOW"
+    ],
+    "target_api": 35,
+    "v2": true,
+    "v3": true,
+    "version": "1.0"
+  },
+  "runs": {
+    "jdk17": {
+      "dex_classes": 73,
+      "dex_sha256": "0455d2b77e4eef29bbbdf176c02fb06403a7a59f5a373084d8de3dd41fb6d6b6",
+      "dex_size": 110168,
+      "different": [
+        "classes.dex"
+      ],
+      "matching": 9
+    },
+    "match": {
+      "dex_classes": 75,
+      "dex_sha256": "30b1ff7c5e41d47f8f65137fea4fe97b2e87c365d481b6043191f04bfbf914e7",
+      "dex_size": 110800,
+      "different": [],
+      "matching": 10
+    },
+    "sdk37": {
+      "dex_classes": 76,
+      "dex_sha256": "ce7c2d279e81bfc1d542bf28d63ee9c2d51572b58a5b355b61d1bad6a7ef9766",
+      "dex_size": 114936,
+      "different": [
+        "AndroidManifest.xml",
+        "classes.dex"
+      ],
+      "matching": 8
+    }
+  },
+  "schema": 1,
+  "signed": {
+    "aligned": true,
+    "certificate_sha256": "cc930f487b189f7589adde7ac8b846eafc55dbc498d771bd78eb8d108d711f13",
+    "code": 5,
+    "compile_api": 36,
+    "min_api": 26,
+    "package": "org.milin.console",
+    "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.SYSTEM_ALERT_WINDOW"
+    ],
+    "target_api": 35,
+    "v2": true,
+    "v3": true,
+    "version": "1.0.1"
+  }
+}

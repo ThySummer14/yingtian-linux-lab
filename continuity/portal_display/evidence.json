@@ -1,0 +1,255 @@
+{
+  "scope": "unlinked regular files, private socketpairs, pipes and CPU writes",
+  "installable": false,
+  "physical_gpu": false,
+  "android_fences": false,
+  "milin": "v1.0",
+  "milin_sha256": {
+    "sdk": "1a3e56ae86a58aae0bd620d7b6ee78a5b748f3b2db3bdd92e917f7dc334e4fc7",
+    "upstream": "61f98052b14a893192420a4da4c31f6debabfbffee9045290763c64b2f137e39",
+    "anland-consumer-source.tar.gz": "a8dd1e89aad3356f91cd6afa45595ff7bf9acdc106d5706a0153184e6201dc60",
+    "MilinOS-display-daemon-source.zip": "102c27cc3c866cc26642616d3629785dffbf9d154f6f348bf30c1fa8fc0d3dec",
+    "kwin-6.6.7-milin-source.tar.gz": "3c9e5045bc435fb240c2a9b9673805481b429f35ca80098a8fff3e2a30fc52fb"
+  },
+  "portal_sha256": {
+    "old/patches/aquamarine/Anland.cpp": "ae9197baa76befe92ae8cf4c7b0344310b8c1defda6fb7f20f324db31b055b8a",
+    "new/patches/aquamarine/Anland.cpp": "5e4eb9e3948fcda6685465b278ee7407994b41dde10c60c3ad87bb1d7c9a220f",
+    "new/src/android/anland/protocol.rs": "f3b65fb46c9d19d480b7f7be29addd4ceb15331df423b7fbdb7e6a9f4828752f"
+  },
+  "portal_receivers": [
+    "6d30af524a2e46c4ea2dcfb30134e4eebc47b717",
+    "638ecea323189b2ed322d6ad7e5391c19e4124db"
+  ],
+  "entry_bytes": {
+    "milin": 100,
+    "portal": 28,
+    "required_zero_tail": 72
+  },
+  "size_control_revision": "638ecea323189b2ed322d6ad7e5391c19e4124db",
+  "layout_columns": [
+    "generation",
+    "width",
+    "height",
+    "pitch_bytes",
+    "page_bytes",
+    "four_rows_bytes"
+  ],
+  "layouts": [
+    [
+      7,
+      61,
+      17,
+      256,
+      8192,
+      5120
+    ],
+    [
+      8,
+      17,
+      61,
+      256,
+      16384,
+      16384
+    ],
+    [
+      9,
+      1021,
+      5,
+      4096,
+      20480,
+      32768
+    ]
+  ],
+  "per_revision": {
+    "trace_sha256": "e7bd446e88b316c87a3bba0179688a6d3202c499dbe1c4f1d066672100bdb04f",
+    "frames_read_back": 66,
+    "session_columns": [
+      "generation",
+      "slot_count",
+      "selected_slots"
+    ],
+    "sessions": [
+      [
+        7,
+        1,
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        8,
+        1,
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        9,
+        1,
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        7,
+        2,
+        [
+          1,
+          0,
+          1,
+          0
+        ]
+      ],
+      [
+        8,
+        2,
+        [
+          1,
+          0,
+          1,
+          0
+        ]
+      ],
+      [
+        9,
+        2,
+        [
+          1,
+          0,
+          1,
+          0
+        ]
+      ],
+      [
+        7,
+        8,
+        [
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ]
+      ],
+      [
+        8,
+        8,
+        [
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ]
+      ],
+      [
+        9,
+        8,
+        [
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ]
+      ]
+    ],
+    "direct_no_fd_status_and_milin_result": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ]
+    ],
+    "rejected_manifests": [
+      "source",
+      "unknown_layout",
+      "unknown_alpha",
+      "unknown_color",
+      "zero_slots",
+      "excess_slots",
+      "same_backing",
+      "fd_metadata",
+      "private_count",
+      "private_tail",
+      "offset",
+      "modifier",
+      "hdr",
+      "rgbx",
+      "shape",
+      "width_range",
+      "pitch",
+      "short",
+      "missing_row_padding",
+      "transparent"
+    ],
+    "rejected_completions": [
+      "slot_range",
+      "invalid_index",
+      "fallback",
+      "stale_generation",
+      "reselect",
+      "skip",
+      "skip_with_fence",
+      "queued_status",
+      "no_fence",
+      "late_epoch",
+      "changed_slot",
+      "lost_signal",
+      "duplicate_signal",
+      "disconnect",
+      "foreign_fence",
+      "duplicate",
+      "unknown_status",
+      "extra_fence",
+      "no_draw",
+      "shrunk",
+      "alpha_changed"
+    ],
+    "fd_sets": {
+      "first": 0,
+      "last": 255,
+      "compared": 52,
+      "different": 0
+    }
+  }
+}
