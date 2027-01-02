@@ -23,9 +23,14 @@ MODULES = (
     "install",
     "kit",
     "linkage",
+    "milin",
+    "inspection",
     "pack",
     "plan",
     "report",
+    "samples",
+    "session_gpu",
+    "wayland_trace",
 )
 LIBS = ("diagnose.py", "report_zip.py", "driver_profile.py", "vk_report.py", "LICENSE")
 
@@ -42,11 +47,14 @@ def build():
     paths = [
         *(f"deploy/{s}.py" for s in MODULES),
         "deploy/catalog.json",
+        "deploy/o3.json",
         "deploy/template.html",
+        "deploy/screen.html",
         "deploy/arch.json",
         "deploy/linux.lock.json",
         "deploy/lab/packages.json",
         "comparison/witness.py",
+        *(f"continuity/{key}.py" for key in ("android", "eligibility", "vulkan", "crosscheck")),
         *(f"idroid/phase2/{s}" for s in LIBS),
     ]
     archive = io.BytesIO()
@@ -59,7 +67,8 @@ def build():
             app.writestr(info, data)
 
         add("__main__.py", b"from deploy.__main__ import main\nraise SystemExit(main())\n")
-        add("comparison/__init__.py", b"")
+        for package in ("comparison", "continuity", "idroid", "idroid/phase2"):
+            add(f"{package}/__init__.py", b"")
         for name in sorted(paths):
             path = ROOT / name
             require(regular(path), "Missing source " + name)

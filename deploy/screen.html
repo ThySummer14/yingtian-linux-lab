@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Yingtian · 画面与触笔</title>
+<style>
+:root{--bg:#f5f5ef;--ink:#163b35;--dim:#526860;--line:#d6ded5;--accent:#12644c;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;padding:clamp(12px,3.4vw,46px);background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1192px;margin:auto}
+h1,h2,p,dl,dd{margin:0}
+h1{font-weight:720;font-size:clamp(24px,3.5vw,37px);letter-spacing:-.03em}
+h2{font-size:18px}
+p{color:var(--dim)}
+header,nav,.controls,.pill,.meter,footer{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.badge{color:var(--accent);font-weight:680;font-size:13px;letter-spacing:.1em}
+header{margin-bottom:20px}
+button{font:inherit;font-size:15px;font-weight:600;color:var(--ink);border:1px solid var(--line);padding:9px 17px;border-radius:9px;background:var(--white);cursor:pointer;min-height:44px}
+button:disabled{opacity:.57;cursor:default}
+button:focus-visible,.card:focus-visible{outline:3px solid #df8036;outline-offset:4px}
+button[aria-pressed=true],button.primary{background:var(--accent);border-color:var(--accent);color:white}
+.controls,nav{gap:6px}
+#hint{font-size:15px;margin:10px 0 13px;min-height:1.6em}
+#field{position:relative;isolation:isolate;border-radius:16px;overflow:hidden;height:clamp(300px,54vh,690px);background:#123b39;color:white;touch-action:none;user-select:none;-webkit-user-select:none;contain:paint}
+#field:before{position:absolute;inset:0;content:"";background-image:linear-gradient(#ffffff1a 1px,transparent 1px),linear-gradient(90deg,#ffffff1a 1px,transparent 1px);background-size:32px 32px}
+.target{position:absolute;width:min(69%,36vh);aspect-ratio:1;border-radius:50%;border:clamp(12px,2.6vw,32px) solid #ed775a;top:46%;left:49%;transform:translate(-50%,-50%)}
+.target:before{position:absolute;content:"";inset:13%;border:2px dashed #fff9;border-radius:50%}
+.bar{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;position:absolute;bottom:6%;left:5%;width:90%;height:8%}
+.bar i{background:var(--c);box-shadow:inset 0 0 0 1px #fff4}
+.rule{height:1px;background:#fffc;position:absolute;top:46%;left:0;right:0}
+.rule.y{height:auto;width:1px;bottom:0;left:49%;right:auto;top:0}
+.card{position:absolute;top:0;left:0;width:clamp(154px,32%,340px);height:clamp(118px,46%,290px);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;border-radius:24px;border:1px solid #fffd;background:#85f3d43b;box-shadow:0 15px 35px #091f2759;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:clamp(14px,2.5vw,28px);cursor:grab;touch-action:none;will-change:transform}
+.card:active{cursor:grabbing}
+.card strong{font-size:clamp(26px,4vw,52px);letter-spacing:-.04em;font-variant-numeric:tabular-nums;text-shadow:0 2px 8px #14322f77;line-height:1}
+.card span{font-size:14px;background:#163b35;padding:4px 12px;border-radius:18px}
+.chip{position:absolute;font:600 14px/1.4 ui-monospace,monospace;color:white;right:14px;top:14px}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:none;touch-action:none}
+.ink canvas{display:block;cursor:crosshair}
+.ink .card{display:none}
+.meter{margin:15px 0 20px;gap:18px;display:grid;grid-template-columns:repeat(4,1fr)}
+.meter div{padding:0 12px;border-left:2px solid var(--line)}
+dt{font-size:13px;color:var(--dim)}
+dd{font-size:18px;font-weight:640;font-variant-numeric:tabular-nums}
+footer{font-size:14px;border-top:1px solid var(--line);padding-top:14px;align-items:start;justify-content:start}
+footer section{flex:1 1 320px}
+footer h2{font-size:15px;margin-bottom:3px}
+[hidden]{display:none!important}
+@media(max-width:690px){
+ .meter{grid-template-columns:1fr 1fr;gap:9px}
+ button{padding:8px 12px}
+ #field{height:clamp(295px,44vh,490px)}
+ header{gap:6px;margin-bottom:14px}
+ header p,#hint{font-size:14px}
+ dd{font-size:16px}
+ nav{width:100%}
+}
+@media(prefers-color-scheme:dark){
+ :root{--bg:#132521;--white:#213731;--ink:#eff5ef;--line:#46645b;--dim:#b3c5bd;--accent:#9ce7c3}
+ button[aria-pressed=true],button.primary{color:#14352a}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="badge">YINGTIAN　/　离线实测</div><h1>画面与触笔</h1></div>
+<p>用同一页对照不同系统。笔迹只留在当前页面。</p></header>
+<nav aria-label="测试选项">
+  <div class="controls" role="group" aria-label="选择模式">
+    <button id="move" aria-pressed="true">画面叠加</button>
+    <button id="ink" aria-pressed="false">触笔轨迹</button>
+  </div>
+  <div class="controls">
+    <button id="reset">复位</button><button class="primary" id="play">往返 5 秒</button>
+    <button id="clear" hidden>清空笔迹</button>
+  </div>
+</nav>
+<p id="hint">拖动半透明卡片穿过圆环，松手后检查圆角、细线和原位置有无残影。</p>
+<div id="field">
+  <div class="target"></div><div class="rule"></div><div class="rule y"></div>
+  <div class="bar"><i style="--c:#163b35"></i><i style="--c:#28977c"></i><i style="--c:#f9f3d5"></i><i style="--c:#e65c42"></i><i style="--c:#f8bc42"></i><i style="--c:#2c5ec4"></i></div>
+  <span class="chip" id="size"></span>
+  <div class="card" id="card" tabindex="0" role="group" aria-label="拖动或使用方向键移动卡片"><strong>01</strong><span>拖动我</span></div>
+  <canvas id="pad" aria-label="用触笔、手指或鼠标画线"></canvas>
+</div>
+<dl class="meter">
+  <div><dt>状态</dt><dd id="state" role="status">等候操作</dd></div>
+  <div><dt id="sourceTitle">最近输入</dt><dd id="source">—</dd></div>
+  <div><dt id="metricTitle">回调间隔中位数</dt><dd id="metric">—</dd></div>
+  <div><dt id="countTitle">自动往返回调</dt><dd id="count">—</dd></div>
+</dl>
+<footer>
+<section><h2>画面</h2><p>自动往返只统计浏览器回调。它不等于上屏帧率，也无法证明硬件加速或零拷贝。切换应用后返回，观察静止图形是否还在。</p></section>
+<section><h2>触笔</h2><p>沿圆环画一圈，再试轻重和抬笔。笔压取自浏览器事件，固定值未必表示笔有故障。最后用 Krita 实际试画。</p></section>
+</footer>
+</main>
+<script>
+'use strict'
+const by = id => document.getElementById(id)
+const field = by('field'), card = by('card'), pad = by('pad'), ctx = pad.getContext('2d')
+const set = (id,value) => { by(id).textContent = value }
+const clamp = a => Math.min(1,Math.max(0,a))
+let pos = [.16,.34], pointer = null, pen = false, origin, job = null, steps = 0
+let marks = [], strokes = 0, min = 1, max = 0, hasPressure = false
+function place(x,y) {
+  pos = [clamp(x),clamp(y)]
+  card.style.transform = 'translate3d(' + Math.round(pos[0]*(field.clientWidth-card.offsetWidth)) + 'px,' +
+    Math.round(pos[1]*(field.clientHeight-card.offsetHeight)) + 'px,0)'
+}
+function draw(p,prev) {
+  const x = p.x*field.clientWidth, y = p.y*field.clientHeight
+  ctx.lineWidth = 2+12*p.value
+  ctx.strokeStyle = '#ffed9a'
+  ctx.lineCap = 'round'
+  ctx.beginPath()
+  ctx.moveTo(prev && !p.first ? prev.x*field.clientWidth : x-.01,prev && !p.first ? prev.y*field.clientHeight : y)
+  ctx.lineTo(x,y)
+  ctx.stroke()
+}
+function layout() {
+  const w=field.clientWidth,h=field.clientHeight
+  set('size',w+' × '+h+' CSS px')
+  const scale=Math.min(window.devicePixelRatio||1,3,4096/Math.max(1,w,h))
+  pad.width=Math.round(w*scale)
+  pad.height=Math.round(h*scale)
+  ctx.setTransform(scale,0,0,scale,0,0)
+  marks.forEach((p,i)=>draw(p,marks[i-1]))
+  place(...pos)
+}
+function cancel() {
+  if(job!==null) cancelAnimationFrame(job)
+  job=null
+  set('play','往返 5 秒')
+}
+function release() {
+  const id = pointer
+  pointer = null
+  if(id!==null && field.hasPointerCapture(id)) field.releasePointerCapture(id)
+}
+function clearInk() {
+  release()
+  marks=[]
+  strokes=0
+  min=1
+  max=0
+  hasPressure=false
+  layout()
+}
+function penStats() {
+  set('count',String(strokes))
+  set('metric',hasPressure?min.toFixed(2)+' – '+max.toFixed(2):'未读到笔压')
+}
+function mode(ink) {
+  cancel()
+  release()
+  pen=ink
+  field.classList.toggle('ink',ink)
+  by('move').setAttribute('aria-pressed',String(!ink))
+  by('ink').setAttribute('aria-pressed',String(ink))
+  by('clear').hidden=!ink
+  by('play').hidden=ink
+  set('hint',ink?'沿环或细线试笔。抬笔、切到其他应用，返回后继续画。清空笔迹不会影响个人作品。':'拖动半透明卡片穿过圆环，松手后检查圆角、细线和原位置有无残影。')
+  set('metricTitle',ink?'笔压范围':'回调间隔中位数')
+  set('countTitle',ink?'笔划数':'自动往返回调')
+  for(const id of ['source','metric','count']) set(id,'—')
+  if(ink) penStats()
+  set('state','等候操作')
+}
+function input(e) {
+  set('source',({mouse:'鼠标',touch:'手指',pen:'触笔'})[e.pointerType]||'其他')
+}
+function sample(e,first) {
+  if(marks.length>=16000) { release(); set('state','已满，请清空'); return }
+  const r=field.getBoundingClientRect()
+  const valid=e.pointerType==='pen' && Number.isFinite(e.pressure) && e.pressure>0
+  const value=valid?clamp(e.pressure):.23
+  if(valid) {
+    min=Math.min(min,value); max=Math.max(max,value); hasPressure=true
+  }
+  const p={x:clamp((e.clientX-r.left)/r.width), y:clamp((e.clientY-r.top)/r.height), value, first}
+  draw(p,marks[marks.length-1])
+  marks.push(p)
+  if(first) strokes++
+  penStats()
+}
+function number(n){ card.querySelector('strong').textContent=String(n%100).padStart(2,'0') }
+field.addEventListener('pointerdown',e=>{
+  if(pointer!==null || e.button!==0 || (!pen && !card.contains(e.target))) return
+  cancel()
+  field.setPointerCapture(e.pointerId)
+  pointer=e.pointerId
+  origin=[e.clientX,e.clientY,...pos]
+  input(e)
+  set('state',pen?'书写中':'拖动中')
+  if(pen) sample(e,true)
+})
+field.addEventListener('pointermove',e=>{
+  if(pointer!==e.pointerId) return
+  if(pen){
+    const actual=e.getCoalescedEvents?.()
+    for(const p of actual?.length?actual:[e]) if(pointer!==null) sample(p,false)
+  } else {
+    place(origin[2]+(e.clientX-origin[0])/Math.max(1,field.clientWidth-card.offsetWidth),
+          origin[3]+(e.clientY-origin[1])/Math.max(1,field.clientHeight-card.offsetHeight))
+    number(++steps)
+  }
+})
+for(const type of ['pointerup','pointercancel','lostpointercapture']){
+  field.addEventListener(type,e=>{
+    if(pointer===e.pointerId) {
+      release()
+      set('state',type==='pointerup'?'已停住':'输入中断')
+    }
+  })
+}
+card.addEventListener('keydown',e=>{
+  const delta=({ArrowUp:[0,-.06],ArrowDown:[0,.06],ArrowLeft:[-.06,0],ArrowRight:[.06,0]})[e.key]
+  if(!delta) return
+  e.preventDefault()
+  cancel()
+  place(pos[0]+delta[0],pos[1]+delta[1])
+  number(++steps)
+  set('source','键盘')
+  set('state','已停住')
+})
+by('move').onclick=()=>mode(false)
+by('ink').onclick=()=>mode(true)
+by('reset').onclick=()=>{
+  if(pen) clearInk()
+  place(.16,.34)
+  steps=0
+  number(1)
+  mode(pen)
+}
+by('clear').onclick=()=>{ clearInk(); mode(true) }
+by('play').onclick=()=>{
+  if(job!==null) {cancel();set('state','已停止');return}
+  release()
+  set('play','停止')
+  set('state','往返中')
+  set('source','自动')
+  for(const id of ['metric','count']) set(id,'—')
+  let start,last
+  const intervals=[]
+  function tick(t) {
+    if(start===undefined) start=t
+    else if(t>last) intervals.push(t-last)
+    last=t
+    const phase=Math.min(1,(t-start)/5000)
+    place(.5-.46*Math.cos(phase*4*Math.PI),.44+.3*Math.sin(phase*4*Math.PI))
+    number(++steps)
+    if(phase<1) {job=requestAnimationFrame(tick);return}
+    cancel()
+    set('state','已停住')
+    set('count',String(intervals.length+1))
+    if(intervals.length) {
+      intervals.sort((a,b)=>a-b)
+      const k=Math.floor(intervals.length/2)
+      const m=(intervals[k]+intervals[(intervals.length-1)>>1])/2
+      set('metric',m.toFixed(1)+' ms')
+    }
+  }
+  job=requestAnimationFrame(tick)
+}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden && (job!==null || pointer!==null)) {cancel(); release();set('state','已暂停')}
+})
+if(window.ResizeObserver) new ResizeObserver(layout).observe(field)
+window.addEventListener('resize',layout)
+layout()
+</script>
+</body>
+</html>

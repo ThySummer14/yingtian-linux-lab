@@ -95,9 +95,31 @@ def describe(args, data):
             lines.append("\n" + row["title"] + "  ·  " + row["action"])
             for x in row["checks"]:
                 lines.append(f"  {plan.LABELS[x['level']]}  {x['label']}  {x['body']}")
+        from . import inspection, milin
+
+        detail = data["inspection"]
+        lines += [
+            "",
+            milin.describe(detail["milin"]),
+            "",
+            inspection.describe(detail["gpu"], short=True),
+            detail["boot_summary"],
+        ]
         if args.output:
             lines.append("\n已保存到 " + str(args.output / "index.html"))
         return "\n".join(lines)
+    if cmd == "return-check":
+        from continuity.android import describe as describe_return
+
+        return describe_return(data)
+    if cmd == "milin":
+        from .milin import describe as describe_milin
+
+        return describe_milin(data)
+    if cmd in ("gpu-check", "display"):
+        from . import inspection
+
+        return inspection.describe(data) if cmd == "gpu-check" else inspection.explain_case(data)
     if cmd == "devices":
         return "\n".join(f"连接 {d['transport']} · {d['state']}" for d in data["devices"]) or "未连接设备。"
     if cmd == "doctor":
@@ -147,12 +169,22 @@ def describe(args, data):
         return f"{state} · {data['files']} 个文件，{data['bytes']} 字节" + (
             "\n" + data["directory"] if "directory" in data else ""
         )
+    if cmd == "samples":
+        return data["notice"] + "\n" + " · ".join(data["sha256"])
     if cmd == "idroid-log":
         return data["summary"]
     if cmd == "linux-libs":
         from . import linkage
 
         return linkage.describe(data)
+    if cmd == "linux-buffers":
+        from . import wayland_trace
+
+        return wayland_trace.describe(data)
+    if cmd == "linux-session":
+        from . import session_gpu
+
+        return session_gpu.describe(data)
     if cmd == "linux-graphics":
         from .graphics import describe as render_graphics
 
@@ -190,15 +222,129 @@ def followup(slug, portable):
             "把工具带到 Linux，在桌面普通账号下检查已装软件和实际绘图。最后一条命令会等待你合盖、开盖后按回车。"
             "计数增加后还要检查原窗口、触摸和键盘。"
         )
-        lines = ["linux-deps", "linux-libs", "linux-graphics", "linux-check --pair --save sleep.json"]
+        lines = [
+            "linux-deps",
+            "linux-libs",
+            "linux-session",
+            "linux-graphics",
+            "linux-check --pair --save sleep.json",
+        ]
     else:
         title = "如何核对 iDroid 的图形结果"
         body = (
             "在 iDroid 中保留自动驱动选择，先看应用自检。若画面异常，将应用导出的诊断 ZIP "
-            "放到电脑工具目录并另存为 idroid.zip。以下命令只在本机分析。"
+            "放到电脑工具目录并另存为 idroid.zip。若应用支持切换显示方式，可只改这一项，再导出为第二份 second.zip。第二条命令只比较日志里记录的实际路径。"
         )
-        lines = ["idroid-log idroid.zip"]
+        lines = ["idroid-log idroid.zip", "idroid-log idroid.zip --compare second.zip"]
     return f"<details><summary>{title}</summary><p>{body}</p>" + commands(lines, portable) + "</details>"
+
+
+def linux_desktops(content, info, portable):
+    from . import milin
+
+    row = info["milin"]
+    checks = "".join(
+        f'<li class="{x["level"]}"><span>{plan.LABELS[x["level"]]}</span><p>{escape(x["body"])}</p></li>'
+        for x in row["checks"]
+    )
+    value = "先核对环境" if row["status"] == "stop" else "只读预检"
+    return (
+        '<div class="desktops" role="group" aria-label="选择 Linux 桌面">'
+        '<button aria-controls="omarchy" aria-pressed="true">Omarchy</button>'
+        '<button aria-controls="milin" aria-pressed="false">米粒 KDE</button></div>'
+        f'<section id="omarchy">{content}</section>'
+        '<section id="milin"><header><h2>MilinOS <small>米粒 1.0</small></h2>'
+        f'<strong class="{row["status"]}">{value}</strong></header>'
+        '<div class="advice"><b>适合先试绘画和建模</b><p>Ubuntu 与 KDE 桌面包含 Krita 和 Blender。'
+        "它与 Omarchy 的根文件系统、启动工具不同，请分开准备。</p></div>"
+        f'<ul>{checks}</ul><p class="note">{escape(row["notice"])}</p>'
+        "<details><summary>如何核对约 3.13 GB 的米粒文件</summary>"
+        "<p>从 Ginhui/MilinOS 发布页选择控制台 1.0.1 和系统 1.0。把四份原始文件放在电脑的 Milin 目录下，不要改名。</p>"
+        '<p class="filelist">'
+        + " · ".join(escape(n) for n in milin.FILES)
+        + "</p>"
+        + commands(["milin --folder Milin"], portable)
+        + "<p>同时核对分卷与完整文件的摘要。此助手不会下载或运行米粒安装程序。</p></details>"
+        "<details><summary>桌面启动后还要验什么</summary>"
+        "<p>先在 Linux 桌面用普通账号检查当前会话，再测试离屏绘制。米粒菜单会启动定制的 blender-one，系统图标可能打开另一份程序。记下入口，用同一个 Blender 场景对比材质预览、旋转、静止和返回安卓。"
+        "把显示器刷新率、应用实际帧率、驱动名称和缓冲区复制情况分开记录。</p>"
+        + commands(["linux-session", "linux-graphics"], portable)
+        + "</details></section>"
+        + buffer_panel(portable)
+    )
+
+
+def buffer_panel(portable):
+    return (
+        "<details><summary>进阶 · 检查应用如何交出画面</summary>"
+        "<p>如果已有单个 Wayland 应用的客户端调试日志，可以只在本机分析。原文可能包含键盘输入、文件名或剪贴板信息，请勿公开。</p>"
+        + commands(["linux-buffers client.log"], portable)
+        + "<p>它只统计可追踪的窗口提交。缓冲区类型不能证明最后一段也无复制，更不能换算成帧率。</p></details>"
+    )
+
+
+def gpu_panel(info, slug, portable):
+    from . import inspection
+
+    report = info["gpu"]
+    example = report["source"] == "summary"
+    parts = ['<section class="visual"><h3>图形兼容性</h3>']
+    if example:
+        parts.append('<p class="note">当前精简记录最多保留两项能力读数。完整核对需要原始扫描。</p>')
+    for device in report["devices"]:
+        groups = device["vulkan"]
+        parts.append('<p class="count">' + escape(inspection.count_text(device)) + "</p>")
+        if not example:
+            parts.append('<div class="counts">')
+            for group in inspection.GROUPS:
+                parts.append(f"<div><b>{len(groups[group])}</b>{inspection.LABELS[group]}</div>")
+            parts.append("</div>")
+        notes = inspection.notes(device, False)
+        if notes:
+            parts.append("<details><summary>查看冲突和待核对的项目</summary>")
+            parts.extend("<p>" + escape(note) + "</p>" for note in notes)
+            parts.append("</details>")
+    if not example:
+        parts.append('<p class="note">' + escape(report["notice"]) + "</p>")
+    parts.append(
+        "<details><summary>查看社区样本和检测命令</summary>"
+        "<p>公开的玄戒 O3 报告 #5241 中，79 项读数符合要求，3 项冲突。这份样本不代表你的设备。</p>"
+        + commands(["gpu-check --example", "gpu-check --device"], portable)
+        + "</details>"
+    )
+    parts.append('</section><section class="visual"><h3>画面异常时</h3>')
+    keys = ("windows", "delivery", "snapshot") if slug == "macos" else ("icons", "snapshot", "delivery")
+    for key in keys:
+        title, action, meaning = inspection.CASES[key]
+        parts.append(
+            f"<details><summary>{escape(title)}</summary><p>{escape(action)}</p><p>{escape(meaning)}</p></details>"
+        )
+    parts.append("</section>")
+    return "".join(parts)
+
+
+def boot_panel(info):
+    result = info["hxnu"]
+    text = [
+        info["boot_summary"],
+        "iDroid 在安卓应用中运行。米粒与 Omarchy 另需相应的启动权限，不能用 BL 状态替代。",
+    ]
+    text.extend(
+        [
+            "HXNU · " + result["release"] + " 预发布条件",
+            result["scope"],
+            *result["unmet"],
+            *result["observed"],
+            *result["confirm"],
+            result["fixed_source"],
+            result["notice"],
+        ]
+    )
+    return (
+        "<details><summary>BL 和独立引导条件</summary>"
+        + "".join("<p>" + escape(x) + "</p>" for x in text)
+        + "</details>"
+    )
 
 
 def render(data, portable=False):
@@ -218,15 +364,21 @@ def render(data, portable=False):
         )
         tag = "有阻碍" if stopped else "待实机核对"
         heading = "需要先处理的问题" if stopped else "下一步"
-        panels.append(
-            f'<article id="p-{slug}" role="tabpanel" aria-labelledby="tab-{slug}" tabindex="0">'
+        content = (
             f"<header><h2>{escape(r['detail'])} <small>{escape(r['variant'])}</small></h2>"
             f'<strong class="{r["status"]}">{tag}</strong></header>'
             f'<div class="advice"><b>{heading}</b><p>{escape(r["action"])}</p>'
             + commands(r["commands"], portable)
             + f"</div><ul>{rows}</ul>"
             + ("" if stopped else followup(slug, portable))
-            + "</article>"
+        )
+        detail = data["inspection"]
+        if slug == "linux":
+            content = linux_desktops(content, detail, portable)
+        else:
+            content += gpu_panel(detail, slug, portable)
+        panels.append(
+            f'<article id="p-{slug}" role="tabpanel" aria-labelledby="tab-{slug}" tabindex="0">{content}</article>'
         )
     entries = [
         ("机型代号", "yingtian" if d["device"] == "yingtian" else "未匹配"),
@@ -235,7 +387,12 @@ def render(data, portable=False):
         ("系统可见内存", plan.size(d["memory_kib"])),
         ("内存页大小", pages(d)),
         ("当前可用空间", plan.storage(d["free_kib"])),
-        ("启动锁状态", {True: "已锁定", False: "未锁定", None: "未知"}[d["locked"]]),
+        (
+            "启动锁状态",
+            "读数冲突"
+            if detail["boot"].get("state") == "conflict"
+            else {True: "已锁定", False: "未锁定", None: "未知"}[d["locked"]],
+        ),
         ("屏幕尺寸", (d["display_size"] or "未知").replace("x", " × ")),
         ("安卓输入服务", {True: "可用", False: "未找到", None: "未知"}[d["input_service"]]),
         ("Wi-Fi 开关", {True: "开启", False: "关闭", None: "未知"}[d["wifi_enabled"]]),
@@ -246,6 +403,8 @@ def render(data, portable=False):
     summary = delta(data["comparison"])
     fields = {
         "SOURCE": escape(provenance(data)),
+        "BOOT": boot_panel(detail),
+        "SAMPLES": commands(["samples --dest Yingtian-Demo"], portable),
         "DEVICE": escape(detector(d)),
         "DELTA": '<section class="change"><b>与上次对比</b><p>' + escape(summary) + "</p></section>"
         if summary
@@ -263,7 +422,7 @@ def render(data, portable=False):
         ),
         "SCAN": commands(["scan --output .work/first-scan"], portable),
         "RETURN": commands(
-            ["scan --before .work/first-scan/device.json --output .work/after-return"], portable
+            ["return-check", "scan --before .work/first-scan/device.json --output .work/after-return"], portable
         ),
         "VERSION": data["version"],
     }

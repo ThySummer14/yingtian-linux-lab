@@ -93,10 +93,36 @@ def parser():
     target.add_argument("--dest", type=Path, help="恢复至本机新目录")
     target.add_argument("--to-device", action="store_true", help="安卓 Documents 内新建目录，默认预演")
     restore.add_argument("--apply", action="store_true", help="仅配合 --to-device，确认写入新目录")
+    from .inspection import CASES
+
+    gpu = command("gpu-check", "按设备检查 iDroid 的 Vulkan 要求，支持离线交叉核对", adb=True)
+    source = gpu.add_mutually_exclusive_group(required=True)
+    source.add_argument("--device", action="store_true", help="只读已授权的 yingtian 平板")
+    source.add_argument("--vkjson", type=Path, help="本地 Android Vulkan JSON，不会保存原文")
+    source.add_argument("--scan", type=Path, help="已有 device.json，仅含两项能力读数")
+    source.add_argument("--example", action="store_true", help="公开 O3 样本 #5241，无需设备")
+    gpu.add_argument("--probe", type=Path, help="可选，配合同次采集的 --vkjson 使用的独立探针 NDJSON")
+    symptom = command("display", "按画面症状查看复测方法，离线运行")
+    symptom.add_argument(
+        "case", choices=CASES, help="windows 窗口黑条，snapshot 静止消失，icons 图标缺失，delivery 停帧"
+    )
+    verify_milin = command("milin", "列出固定版本，或仅核对本机米粒发布文件")
+    verify_milin.add_argument("--folder", type=Path, help="控制台 APK、support.tar.gz 和两个系统分卷的目录")
+    check_return = command("return-check", "只读检查返回安卓后的亮屏、输入、用户和网络", adb=True)
+    check_return.add_argument("--samples", type=int, default=3, choices=range(2, 11), help="间隔 1 秒")
+    check_return.add_argument("--require-network", action="store_true", help="要求每次均通过安卓网络验证")
+    check_return.add_argument("--export", help="安卓共享目录中已导出的作品，需配合 --backup")
+    check_return.add_argument("--backup", type=Path, help="已验证的本地备份目录")
+    samples = command("samples", "在新目录生成画面、触笔、Krita 分层图及 Blender 模型样例")
+    samples.add_argument("--dest", type=Path, required=True, help="新的样例目录")
     diagnosis = command("idroid-log", "离线检查 iDroid 导出 ZIP 里的图形诊断")
     diagnosis.add_argument("archive", type=Path)
+    diagnosis.add_argument("--compare", type=Path, help="另一份独立导出的 ZIP，仅比较当前交付日志")
     abi = command("linux-libs", "离线核对 Android Venus 客户端需要的显示库版本")
     abi.add_argument("--lib-dir", type=Path, help="指向已解开的 usr/lib，Linux 上默认 /usr/lib")
+    traces = command("linux-buffers", "统计单个应用的本地 Wayland 客户端日志，原始文件可能含私密信息，请勿分享")
+    traces.add_argument("log", type=Path, help="本机 WAYLAND_DEBUG=client 日志文件")
+    command("linux-session", "在 Linux 桌面分别识别 Wayland、EGL、GLX 和 Vulkan，不测帧率")
     command("linux-graphics", "在普通 Linux 会话内枚举 Vulkan 并绘制三帧 GLES 测试图")
     linux = command("linux-check", "在运行中的 Linux 里只读采样。输出 JSON。")
     linux.add_argument("--pair", action="store_true", help="同一终端手动操作前、后各采一次")
@@ -131,14 +157,16 @@ def run(args):
     if cmd in ("demo", "scan", "review"):
         from .report import render
 
+        extra = None
         if cmd == "demo":
             snapshot = plan.record(plan.example(args.case), args.case)
         elif cmd == "scan":
-            snapshot = plan.record(device.Bridge().connect(args.transport).scan(), "adb")
+            info, extra = device.Bridge().connect(args.transport).scan(extended=True)
+            snapshot = plan.record(info, "adb")
         else:
             snapshot = plan.read_record(args.record)
         old = plan.read_record(args.before) if args.before else None
-        data = plan.build(snapshot, assets.status(args.cache), old, cmd == "review")
+        data = plan.build(snapshot, assets.status(args.cache), old, cmd == "review", extra=extra)
         if args.output:
             html = render(data)
             new_dir(args.output)
@@ -146,6 +174,25 @@ def run(args):
             publish(args.output / "plan.json", json_text(data))
             publish(args.output / "index.html", html)
         return data
+    if cmd in ("gpu-check", "display"):
+        from . import inspection
+
+        return inspection.command(args) if cmd == "gpu-check" else inspection.symptom(args.case)
+    if cmd == "milin":
+        from . import milin
+
+        return milin.verify(args.folder) if args.folder else milin.inventory()
+    if cmd == "return-check":
+        from continuity import android
+
+        require((args.export is None) == (args.backup is None), "请同时提供 --export 和 --backup。")
+        return android.assess(
+            device.Bridge().connect(args.transport),
+            samples=args.samples,
+            need_network=args.require_network,
+            folder=args.export,
+            reference=args.backup,
+        )
     if cmd == "prepare":
         return assets.prepare(args.cache, args.target, args.fetch, args.apksigner)
     if cmd == "stage-linux":
@@ -180,13 +227,25 @@ def run(args):
             return backup.restore_device(device.Bridge().connect(args.transport), args.folder, args.apply)
         require(not args.apply, "--apply 仅配合 --to-device。")
         return backup.restore_local(args.folder, args.dest)
+    if cmd == "samples":
+        from . import samples
+
+        return samples.generate(args.dest)
     if cmd == "idroid-log":
-        return diagnostics.idroid_zip(args.archive)
+        return diagnostics.idroid_zip(args.archive, args.compare)
     if cmd == "linux-libs":
         from . import linkage
 
         require(args.lib_dir is not None or sys.platform == "linux", "请指定 --lib-dir 或在 Linux 内运行。")
         return linkage.scan(args.lib_dir or Path("/usr/lib"))
+    if cmd == "linux-buffers":
+        from . import wayland_trace
+
+        return wayland_trace.inspect(args.log)
+    if cmd == "linux-session":
+        from . import session_gpu
+
+        return session_gpu.observe()
     if cmd == "linux-graphics":
         from .graphics import graphics
 
@@ -220,6 +279,10 @@ def main(argv=None):
             from .report import describe
 
             print(describe(args, result))
+        if args.cmd == "return-check" and not result["ready"]:
+            return 3
+        if args.cmd == "milin" and args.folder and not result["complete"]:
+            return 3
         if args.cmd == "linux-cache" and not result["complete"]:
             return 3
         if args.cmd == "linux-libs" and result["state"] not in ("matched", "not-needed"):

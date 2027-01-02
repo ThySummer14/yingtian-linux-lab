@@ -14,7 +14,12 @@ MENU = """
   3   检查安装包，可选下载           4   生成 Linux 部署目录
   5   备份安卓导出的作品             6   验证备份并在电脑试恢复
   7   预演首次安装安卓应用           8   核对 Linux 依赖缓存
-  9   对比切换前后两次扫描           0   退出
+  9   对比切换前后两次扫描          10   查看玄戒 GPU 公开样本
+ 11   分析 iDroid 诊断包            12   检查返回安卓后的状态
+ 13   核对米粒桌面文件              14   排查苹果系统画面
+ 15   比较两份 iDroid 画面日志       16   在 Linux 内检查当前桌面
+ 17   检查单个 Linux 应用的画面提交   18   生成画面、画稿和建模样例
+  0   退出
 """
 
 
@@ -120,6 +125,48 @@ def menu(parser, run):
                 ask_install()
             elif cmd == "8":
                 execute("linux-cache")
+            elif cmd == "10":
+                execute("gpu-check", "--example")
+            elif cmd == "11":
+                path = input("导出的 iDroid 诊断 ZIP 路径，留空返回 > ").strip()
+                if path:
+                    execute("idroid-log", path)
+            elif cmd == "15":
+                first = input("第一份诊断 ZIP 路径，留空返回 > ").strip()
+                if first:
+                    other = input("第二份诊断 ZIP 路径，留空返回 > ").strip()
+                    if other:
+                        execute("idroid-log", first, "--compare", other)
+            elif cmd == "16":
+                execute("linux-session")
+            elif cmd == "18":
+                dest = new_path("实测样例")
+                execute("samples", "--dest", dest)
+                print("样例目录", dest)
+            elif cmd == "17":
+                trace = input(
+                    "本机的 Wayland 客户端日志可能包含输入内容，请勿分享原文。输入路径，留空返回 > "
+                ).strip()
+                if trace:
+                    execute("linux-buffers", trace)
+            elif cmd == "12":
+                print("请回到安卓主用户并解锁。这里只读检查系统状态，不含对画稿内容的检查。")
+                execute("return-check")
+            elif cmd == "13":
+                folder = input("米粒原始文件所在目录，留空查看清单 > ").strip()
+                if folder:
+                    execute("milin", "--folder", folder)
+                else:
+                    execute("milin")
+            elif cmd == "14":
+                from .inspection import CASES
+
+                options = list(CASES)
+                for n, key in enumerate(options, 1):
+                    print(n, CASES[key][0])
+                choice = input("选择症状，留空返回 > ").strip()
+                if choice in {str(n) for n in range(1, len(options) + 1)}:
+                    execute("display", options[int(choice) - 1])
             else:
                 print("请选择菜单中的编号。")
         except EOFError:

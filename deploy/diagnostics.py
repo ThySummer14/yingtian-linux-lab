@@ -7,18 +7,86 @@ import zipfile
 import zlib
 from pathlib import Path
 
-from .common import Problem, read_json, require
+from .common import Problem, file_sha, read_json, regular, require
 
 
-def idroid_zip(path):
+def delivery(archive):
+    # A cache, a preflight check and a previous crash may all belong to other launches.
+    host = archive.get("gpu-host.log")
+    policy = host["display_preferences"] if host else []
+    frames = host["delivery_seen"] if host else []
+    if not host:
+        state = "no-host"
+    elif not frames:
+        state = "unseen"
+    elif len(policy) > 1 or len(frames) > 1 or policy == ["reader"] and frames == ["direct AHB"]:
+        state = "mixed"
+    elif host["status"] in ("lost", "floor", "mixed", "no_device", "incomplete"):
+        state = "unstable"
+    else:
+        state = "reader" if frames == ["AImageReader"] else "ahb"
+    return {"state": state, "policy": policy, "frames": frames}
+
+
+OBSERVATIONS = {
+    "no-host": "缺少 gpu-host.log。自检和历史崩溃片段不能确认这次的交付路径。",
+    "unseen": "当前日志未记录交付，无法区分未出图和日志缺失。请复现一次再导出。",
+    "mixed": "策略或交付读数混杂。请每次只改一项，分别导出两个新的诊断包。",
+    "unstable": "看到了交付和异常信号。先排查图形服务稳定性，暂不判断路径效果。",
+    "reader": "当前日志记录了 AImageReader 交付。自动选择也可能走这条路径。",
+    "ahb": "当前日志记录了 direct AHB 交付。是否显示正确仍需要观察屏幕。",
+}
+
+
+def idroid_zip(path, compare=None):
     from_path = str(Path(__file__).resolve().parents[1] / "idroid" / "phase2")
     sys.path.insert(0, from_path)
     try:
         import report_zip
 
+        require(regular(path), "请选择 iDroid 导出的普通 ZIP 文件。")
         data = report_zip.inspect(path)
-        return {"result": data, "summary": report_zip.describe(data)}
-    except (ValueError, NotImplementedError, RuntimeError, EOFError, zlib.error, zipfile.BadZipFile):
+        first = delivery(data)
+        result = {"result": data, "delivery": first}
+        notes = [report_zip.describe(data), OBSERVATIONS[first["state"]]]
+        if compare is not None:
+            require(regular(compare) and not os.path.samefile(path, compare), "请另选一份独立导出的诊断 ZIP。")
+            other = report_zip.inspect(compare)
+            require(file_sha(path) != file_sha(compare), "两份 ZIP 的内容完全相同。请分别导出两个独立的记录。")
+            next_view = delivery(other)
+            routes = first["state"], next_view["state"]
+            if not all(item in ("reader", "ahb") for item in routes):
+                reason = "inconclusive"
+                message = "两份日志不足以比较路径。每次只复现一个场景并单独导出。"
+            elif routes[0] == routes[1]:
+                reason = "same-path"
+                message = "两份日志记录的路径相同，无法对比两种交付路径。"
+            else:
+                reason = "different-paths"
+                message = "两份日志记录了不同的交付路径。请对照相同画面是否出现黑条、旧帧或停顿。"
+            result["comparison"] = {"second": next_view, "paths": reason}
+            notes.extend(
+                [
+                    "",
+                    "第二份诊断包",
+                    report_zip.describe(other),
+                    OBSERVATIONS[next_view["state"]],
+                    message,
+                    "无法确认是同一设备、系统版本或驱动。日志也不能证明屏幕显示正确或实际帧率。",
+                ]
+            )
+        result["summary"] = "\n".join(notes)
+        return result
+    except (
+        OSError,
+        OverflowError,
+        ValueError,
+        NotImplementedError,
+        RuntimeError,
+        EOFError,
+        zlib.error,
+        zipfile.BadZipFile,
+    ):
         raise Problem("无法读取 iDroid 的诊断包。请使用应用导出的原始 ZIP。") from None
     finally:
         sys.path.pop(0)

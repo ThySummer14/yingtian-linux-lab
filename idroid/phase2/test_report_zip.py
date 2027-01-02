@@ -43,6 +43,8 @@ class ExportTest(unittest.TestCase):
         self.assertEqual(analyze(ROUTE+"AImageReader\n"+ROUTE+"direct AHB")["delivery_seen"],
                          ["AImageReader","direct AHB"])
         self.assertEqual(analyze(ROUTE+"AImageReaderOld")["delivery_seen"],[])
+        self.assertEqual(analyze("note: no "+ROUTE+"direct AHB")["delivery_seen"],[])
+        self.assertEqual(analyze("old display policy: auto")["display_preferences"],[])
         self.assertEqual(analyze("gpu-host: display policy: reader")["delivery_seen"],[])
 
     def test_header(self):

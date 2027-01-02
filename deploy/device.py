@@ -1,6 +1,5 @@
 """A transport-bound local ADB client. Never include serials or raw diagnostics in reports."""
 
-import json
 import os
 import re
 import shlex
@@ -10,7 +9,7 @@ import sys
 from pathlib import Path
 
 from .assets import CATALOG
-from .common import Problem, require
+from .common import Problem, parse_json, require
 
 PROPS = {
     "codename": "ro.product.device",
@@ -159,9 +158,10 @@ class Device:
             return "unknown"
         return "exact" if actual[0] == item["sha256"] else "different"
 
-    def scan(self):
+    def scan(self, *, extended=False):
         self.same()
         summary = self.properties()
+        raw = self.query("cmd gpu vkjson")
         summary.update(
             input_service={"Service input: found": True, "Service input: not found": False}.get(
                 self.query("service check input")
@@ -174,9 +174,18 @@ class Device:
             free_kib=free_space(self.query("df -k /data")),
             lse=atomics(self.query("grep '^Features' /proc/cpuinfo")),
             page_size=bounded_int(self.query("getconf PAGE_SIZE"), 65536),
-            gpu=gpu(self.query("cmd gpu vkjson")),
+            gpu=gpu(raw),
             packages={k: self.package(k) for k in ("idroid", "switcher")},
         )
+        from .inspection import boot_observation, capture
+
+        boot = boot_observation(self, summary["locked"])
+        if boot["state"] == "conflict":
+            summary["locked"] = None
+        if extended:
+            extra = capture(self, summary, raw, boot)
+            self.same()
+            return summary, extra
         self.same()
         return summary
 
@@ -257,8 +266,8 @@ def gpu(raw):
     try:
         from vk_report import report
 
-        return report(json.loads(raw))
-    except (ValueError, OverflowError, RecursionError):
+        return report(parse_json(raw))
+    except (Problem, ValueError, OverflowError, RecursionError):
         return []
     finally:
         sys.path.pop(0)

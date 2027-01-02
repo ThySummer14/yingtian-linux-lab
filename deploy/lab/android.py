@@ -15,7 +15,7 @@ from unittest.mock import patch
 from xml.etree import ElementTree as ET
 
 from deploy import assets, backup, device, install, pack, plan
-from deploy.common import Problem, json_text, publish, require
+from deploy.common import Problem, json_text, publish, read_json, require
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -60,6 +60,22 @@ with mock.patch.object(device,'Bridge',return_value=bridge):
     require(actual["device"]["free_kib"] and raw["free_kib"], "free space unreadable")
     require(
         actual == plan.record(dict(raw, free_kib=actual["device"]["free_kib"]), "adb"), "portable scan changed"
+    )
+    detail = read_json(folder / "scan/plan.json")["inspection"]
+    rows = detail["gpu"]["devices"]
+    require(
+        detail["gpu"]["source"] == "live" and rows and len(rows) == len(raw["gpu"]),
+        "portable graphic device count mismatch",
+    )
+    for entry in rows:
+        counts = entry["vulkan"]
+        require(
+            sum(len(counts[k]) for k in ("observed", "below", "conflict", "unknown")) == 82,
+            "missing per-device capability",
+        )
+    require(
+        detail["milin"]["status"] == "stop" and not detail["milin"]["host_files"],
+        "cannot probe Milin on an AVD",
     )
     require((folder / "scan/index.html").stat().st_size > 0, "missing report")
 

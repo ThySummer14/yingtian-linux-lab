@@ -32,13 +32,21 @@ def content(kind):
   python3 yingtian.pyz guide
   python3 yingtian.pyz doctor
   python3 yingtian.pyz check-kit .
+  python3 yingtian.pyz gpu-check --example
+  python3 yingtian.pyz milin
+  python3 yingtian.pyz samples --dest Yingtian-Demo
+
+菜单 18 可生成触笔测试页、分层画稿和三维模型。建议先用样例试画，保持原稿不动。
+
+拿到四份米粒原始文件后可用 milin --folder Milin 核对。所有离线包都不含这四份文件。
+进入 Linux 后可在普通账号下用 linux-session 查看当前桌面，再用 linux-graphics 检验离屏绘制。
 
 拿到平板后，准备 Android SDK Platform-Tools 和已授权的 ADB 连接。
 先扫描平板，导出重要作品并试恢复。确认无误后再决定是否首次安装普通应用。
 向导中的报告、备份与 Linux 部署目录在本目录下的 Yingtian 文件夹内。
 备份是明文，只包含自行导出的文件。不要把使用过的目录或任何安装包公开分享。
 
-Linux 使用安卓内核，另需可用的启动环境。依赖缓存用于复现实验，上游脚本不会自动使用它。
+Omarchy 与米粒 KDE 都使用安卓内核，需要已有的 root 授权和不同的启动环境。依赖缓存用于复现实验，上游脚本不会自动使用它。
 macOS 和 iPadOS 共用 iDroid。工具不含 Apple 系统文件，不负责安装或启动这两套系统。
 工具不解锁、不提权、不写系统分区，也不执行第三方安装脚本。
 复核工具来源时，请从可信副本检查。目录里的清单不能证明它自己的来源。

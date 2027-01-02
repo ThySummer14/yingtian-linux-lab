@@ -33,7 +33,9 @@ def cached(data):
 
 SUMMARY=re.compile(r"^- GPU driver: preference (AUTO|SYSTEM|PANVK|TURNIP), cached "
                    r"(?:(none|invalid)|(system|panvk|turnip)(?:/(small|adapt))? \((stamp matches|stale)\))$")
-DELIVERED=re.compile(r"\bthe display: delivered seq=\d+ swap=\d+ via (AImageReader|direct AHB)\s*$")
+# DisplayOut uses gpu-host's say(), which writes an exact line. Do not match prose or negation.
+DELIVERED=re.compile(r"(?:gpu-host: )?the display: delivered seq=[0-9]{1,10} swap=[0-9]{1,10} via (AImageReader|direct AHB)[ \t]*")
+POLICY=re.compile(r"(?:gpu-host: )?display policy: (reader|auto)[ \t]*")
 
 def summary(text):
     # The exported device.txt has a strict format in both pins. Do not combine profiles.
@@ -63,10 +65,10 @@ def analyze(text,record=None):
         if "below the runtime" in line and "floor: it lacks" in line:
             floor=True
             features.update(k for k in FEATURES if k in line)
-        delivery=DELIVERED.search(line)
+        delivery=DELIVERED.fullmatch(line)
         if delivery:delivered.add(delivery[1])
-        for m in re.finditer(r"\bdisplay policy: (reader|auto)\b",line):
-            policy.add(m.group(1))
+        preference=POLICY.fullmatch(line)
+        if preference:policy.add(preference[1])
     none="gpu-host: no graphics device" in text
     incomplete="The GPU check could not finish" in text
     if lost:code="lost"
@@ -83,7 +85,7 @@ def analyze(text,record=None):
                 cache_supplied=record is not None)
 
 def explain(d):
-    lines=[d["advice"]]
+    lines=[] if d["status"]=="unknown" and (d["delivery_seen"] or d["display_preferences"]) else [d["advice"]]
     if d["missing_hints"]:lines.append("日志提到的能力包括 "+"、".join(d["missing_hints"])+"。")
     if d["display_preferences"]:
         lines.append("显示策略记录为 "+"、".join(d["display_preferences"])+"。这条记录不能证明最终用了哪种画面交付路径。")

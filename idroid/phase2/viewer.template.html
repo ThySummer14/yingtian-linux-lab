@@ -231,7 +231,7 @@ function classify(s){
   const floor=lines.length>0;
   const code=lost?"lost":ready&&(none||inc||floor)?"mixed":ready?"ready":floor?"floor":none?"no_device":inc?"incomplete":"unknown";
   const hints=d.features.filter(k=>lines.some(l=>l.includes(k))).sort();
-  const prefs=Array.from(new Set(Array.from(s.matchAll(/\bdisplay policy: (reader|auto)\b/g),m=>m[1]))).sort();
+  const prefs=Array.from(new Set(Array.from(s.matchAll(/^(?:gpu-host: )?display policy: (reader|auto)[ \t]*\r?$/gm),m=>m[1]))).sort();
   const row=s.split(/\r\n?|\n/).filter(l=>l.startsWith("- GPU driver:"));
   let summary="";
   if(row.length===1){
@@ -243,7 +243,7 @@ function classify(s){
       summary="偏好为 "+m[1]+"。上次的驱动缓存为 "+detail+"。缓存不能确认当前驱动。";
     }
   }
-  const actual=Array.from(new Set(Array.from(s.matchAll(/\bthe display: delivered seq=[0-9]+ swap=[0-9]+ via (AImageReader|direct AHB)[ \t]*\r?$/gm),m=>m[1]))).sort();
+  const actual=Array.from(new Set(Array.from(s.matchAll(/^(?:gpu-host: )?the display: delivered seq=[0-9]{1,10} swap=[0-9]{1,10} via (AImageReader|direct AHB)[ \t]*\r?$/gm),m=>m[1]))).sort();
   return {code,hints,prefs,actual,summary};
 }
 function output(id,text){set(id,text);$(id).hidden=!text}

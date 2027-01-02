@@ -1,0 +1,132 @@
+{
+  "devices": [
+    {
+      "checks": {
+        "bresenhamLines": {
+          "agreement": "unpaired",
+          "probe": "unpaired",
+          "readings": {},
+          "vkjson": "conflict"
+        },
+        "shaderDrawParameters": {
+          "agreement": "unpaired",
+          "probe": "unpaired",
+          "readings": {},
+          "vkjson": "conflict"
+        },
+        "shaderInt8": {
+          "agreement": "unpaired",
+          "probe": "unpaired",
+          "readings": {},
+          "vkjson": "conflict"
+        }
+      },
+      "conditional": {
+        "below": [],
+        "conflict": [
+          "nullDescriptor"
+        ],
+        "observed": [],
+        "unknown": []
+      },
+      "index": 0,
+      "pairing": "not_supplied",
+      "vulkan": {
+        "below": [],
+        "conflict": [
+          "bresenhamLines",
+          "shaderDrawParameters",
+          "shaderInt8"
+        ],
+        "observed": [
+          "VK_EXT_line_rasterization",
+          "VK_KHR_surface",
+          "VK_KHR_swapchain",
+          "bufferDeviceAddress",
+          "computeFullSubgroups",
+          "depthBiasClamp",
+          "depthClamp",
+          "descriptorBindingPartiallyBound",
+          "descriptorBindingSampledImageUpdateAfterBind",
+          "descriptorBindingStorageImageUpdateAfterBind",
+          "descriptorBindingStorageTexelBufferUpdateAfterBind",
+          "descriptorBindingUniformTexelBufferUpdateAfterBind",
+          "descriptorBindingUpdateUnusedWhilePending",
+          "device.Vulkan1.3",
+          "drawIndirectFirstInstance",
+          "dynamicRendering",
+          "fragmentStoresAndAtomics",
+          "fullDrawIndexUint32",
+          "graphicsComputeQueue.timestampValidBits",
+          "hostQueryReset",
+          "imageCubeArray",
+          "independentBlend",
+          "instance.Vulkan1.3",
+          "largePoints",
+          "maintenance4",
+          "maxColorAttachments",
+          "maxComputeWorkGroupInvocations",
+          "maxComputeWorkGroupSize[0]",
+          "maxComputeWorkGroupSize[1]",
+          "maxComputeWorkGroupSize[2]",
+          "maxDescriptorSetUpdateAfterBindSampledImages",
+          "maxDescriptorSetUpdateAfterBindSamplers",
+          "maxDescriptorSetUpdateAfterBindStorageImages",
+          "maxFragmentOutputAttachments",
+          "maxPerStageDescriptorUpdateAfterBindSampledImages",
+          "maxPerStageDescriptorUpdateAfterBindSamplers",
+          "maxPerStageDescriptorUpdateAfterBindStorageImages",
+          "maxPerStageUpdateAfterBindResources",
+          "maxSamplerAllocationCount",
+          "maxUpdateAfterBindDescriptorsInAllPools",
+          "memory.private",
+          "memory.ring",
+          "memory.shared",
+          "multiview",
+          "occlusionQueryPrecise",
+          "pipelineCreationCacheControl",
+          "robustImageAccess",
+          "runtimeDescriptorArray",
+          "sampleRateShading",
+          "samplerAnisotropy",
+          "samplerMirrorClampToEdge",
+          "scalarBlockLayout",
+          "shaderDemoteToHelperInvocation",
+          "shaderImageGatherExtended",
+          "shaderInt16",
+          "shaderInt64",
+          "shaderOutputLayer",
+          "shaderSampledImageArrayDynamicIndexing",
+          "shaderSampledImageArrayNonUniformIndexing",
+          "shaderStorageImageArrayDynamicIndexing",
+          "shaderStorageImageArrayNonUniformIndexing",
+          "shaderStorageImageExtendedFormats",
+          "shaderStorageImageWriteWithoutFormat",
+          "shaderStorageTexelBufferArrayDynamicIndexing",
+          "shaderStorageTexelBufferArrayNonUniformIndexing",
+          "shaderSubgroupExtendedTypes",
+          "shaderTerminateInvocation",
+          "shaderUniformTexelBufferArrayDynamicIndexing",
+          "shaderUniformTexelBufferArrayNonUniformIndexing",
+          "shaderZeroInitializeWorkgroupMemory",
+          "standardSampleLocations",
+          "subgroupSizeControl",
+          "synchronization2",
+          "tessellationShader",
+          "timelineSemaphore",
+          "timestampComputeAndGraphics",
+          "uniformBufferStandardLayout",
+          "vulkanMemoryModel",
+          "vulkanMemoryModelDeviceScope"
+        ],
+        "relaxed": [],
+        "unknown": []
+      }
+    }
+  ],
+  "notice": "\u53ea\u6838\u5bf9 iDroid 0.15.2 \u76f4\u63a5 Vulkan \u8def\u5f84\u7684\u90e8\u5206\u6761\u4ef6\u3002\u5b9e\u9645\u9a71\u52a8\u9009\u62e9\u3001\u8bbe\u5907\u521b\u5efa\u3001\u5171\u4eab\u5185\u5b58\u548c\u51fa\u56fe\u4ecd\u9700\u5b9e\u6d4b\u3002",
+  "page_size": null,
+  "paired": 0,
+  "probe_count": null,
+  "schema": 1
+}

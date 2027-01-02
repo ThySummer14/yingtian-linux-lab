@@ -60,6 +60,17 @@ details{margin-top:18px;border-top:1px solid var(--line);padding-top:15px}
 details summary{cursor:pointer;font-size:15px;font-weight:600}
 details p{color:var(--dim);font-size:14px;margin-top:10px}
 .warning{color:var(--amber)}
+.desktops{display:inline-flex;background:var(--paper);border:1px solid var(--line);padding:3px;gap:4px;border-radius:10px;margin:0 0 17px}
+.desktops button{font-size:14px;border-radius:7px;color:var(--dim);padding:6px 15px;min-height:36px;font-weight:600}
+.desktops [aria-pressed=true]{color:var(--white);background:var(--green)}
+.note,.count,.visual details p,.filelist{font-size:14px;color:var(--dim);overflow-wrap:anywhere;margin:8px 0}
+.visual{border-top:1px solid var(--line);margin:20px 0 12px;padding-top:16px}
+.visual details{border-top:0;margin:5px 0;padding:2px 0}
+.visual summary{font-size:14px;color:var(--green)}
+.counts{display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);border-radius:9px;padding:10px 0;font-size:12px;text-align:center;color:var(--dim);font-variant-numeric:tabular-nums;margin:10px 0 14px}
+.counts div+div{border-left:1px solid var(--line)}
+.counts b{display:block;font-size:22px;line-height:1.3;color:var(--ink)}
+.counts>div:first-child b{color:var(--green)}
 footer{color:var(--dim);font-size:13px;margin:30px 0 6px;border-top:1px solid var(--line);padding-top:14px}
 footer button{text-decoration:underline;padding:6px 0;flex:none}
 @media(max-width:800px){
@@ -95,7 +106,8 @@ footer button{text-decoration:underline;padding:6px 0;flex:none}
  :root{--paper:white;--white:white;--ink:black;--dim:#333;--brand:white;--fill:#f6f6f6}
  .top,.source{color:black}
  .layout{display:block}.wrap{width:100%}.inspection{border:0;overflow:visible}
- .copy,footer button,[role=tablist]{display:none}
+ .copy,footer button,[role=tablist],.desktops{display:none}
+ #milin,#omarchy{display:block!important} #milin{break-before:page}
  details{break-inside:avoid}
  article[hidden]{display:block!important}
  article{break-before:page;padding:0}
@@ -116,6 +128,10 @@ footer button{text-decoration:underline;padding:6px 0;flex:none}
 <div class="sidenote"><h3>保留 HyperOS</h3>
 <p>Linux 沿用安卓内核。macOS 和 iPadOS 通过同一个 iDroid 应用运行。三条路线都没有验证独立开机引导。</p>
 <p>各系统单独估算所需空间。安装一套之后，请重新扫描。</p></div>
+<details><summary>获取画面、触笔和建模样例</summary>
+<p>在电脑上生成一套样例。将整份目录带到待测系统，先在浏览器打开 screen.html。再用 Krita 打开 layers.ora，用 Blender 导入 studio.obj。</p>@@SAMPLES@@
+<p>这一步只新建本机文件，练习时请另存副本。</p></details>
+@@BOOT@@
 <details><summary>连接自己的平板</summary>
 <p>只连接一台已授权的平板，在电脑的工具目录运行。所有示例命令使用默认缓存路径。</p>@@SCAN@@
 <p>切换回安卓后，在同一台平板上重新扫描。核对服务状态，再实际测试触摸、网络和文件。</p>@@RETURN@@</details>
@@ -150,6 +166,15 @@ tabs.forEach((tab,i)=>{
   })
 })
 activate(tabs[0])
+const desktops = [...document.querySelectorAll('.desktops button')]
+function chooseDesktop(button) {
+  for (const option of desktops) {
+    option.setAttribute('aria-pressed', String(option === button))
+    document.getElementById(option.getAttribute('aria-controls')).hidden = option !== button
+  }
+}
+desktops.forEach(button => button.addEventListener('click', () => chooseDesktop(button)))
+chooseDesktop(desktops[0])
 document.querySelectorAll('.copy').forEach(b=>{
   b.addEventListener('click',async()=>{
     const code = b.previousElementSibling

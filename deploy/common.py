@@ -39,11 +39,25 @@ def file_sha(path):
         return digest(stream)
 
 
+def parse_json(raw):
+    def unique(pairs):
+        value = dict(pairs)
+        require(len(value) == len(pairs), "JSON 含有重复字段。")
+        return value
+
+    def reject(_):
+        raise Problem("JSON 含有无效数值。")
+
+    return json.loads(raw, object_pairs_hook=unique, parse_constant=reject)
+
+
 def read_json(path, limit=1024 * 1024):
     require(regular(path) and path.stat().st_size <= limit, "找不到记录、记录过大或文件类型异常。")
     try:
         with path.open("rb") as f:
-            return json.loads(f.read(limit + 1))
+            raw = f.read(limit + 1)
+            require(len(raw) <= limit, "记录过大。")
+            return parse_json(raw)
     except (ValueError, RecursionError):
         raise Problem("记录不是有效的 JSON。") from None
 

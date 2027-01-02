@@ -135,6 +135,8 @@ def read_record(file):
             and row.keys() == example("reference")["gpu"][0].keys()
             and row["state"] in ("match", "unknown", "different")
             and type(row["conflict"]) is bool
+            and (not row["conflict"] or row["state"] == "unknown")
+            and (row["state"] != "match" or (row["driver_id"], row["driver_version"]) == (9, 0x0E000000))
             and (type(row["shader_int64"]) is bool or row["shader_int64"] is None)
             and all(
                 row[k] is None or type(row[k]) is int and 0 <= row[k] < 2**32
@@ -321,11 +323,16 @@ def compare(before, after):
     }
 
 
-def build(snapshot, cache, previous=None, replay=False):
+def build(snapshot, cache, previous=None, replay=False, *, extra=None):
+    from .inspection import review
+
     info = snapshot["device"]
     source = snapshot["source"]
     if previous is not None:
-        require(previous["source"] == source, "示例、真实扫描或不同示例之间不能混合对比。")
+        require(
+            previous["source"] == source and previous["device"]["emulator"] == info["emulator"],
+            "示例、模拟器与真实设备之间不能混合对比。",
+        )
     routes = [route(info, cache, k) for k in ("linux", "macos", "ipados")]
     return {
         "version": VERSION,
@@ -334,5 +341,6 @@ def build(snapshot, cache, previous=None, replay=False):
         "device": info,
         "cache": cache,
         "routes": routes,
+        "inspection": review(snapshot, extra),
         "comparison": compare(previous["device"], info) if previous is not None else None,
     }
