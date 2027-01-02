@@ -1,0 +1,383 @@
+{
+  "android": false,
+  "boot_volume": "virtual read-only FAT /EFI/BOOT/BOOTAA64.EFI",
+  "drawing": {
+    "bytes": 41959,
+    "name": "layers.ora",
+    "sha256": "12e3ff8e75047272ff8a769342c15f5ddcfcfc5bc5a474ec6b94bada5b3fbe45"
+  },
+  "efi_application": "eba127ac8b42e9eabd7ce50b87c07524eb02437385556516f0461f472af48755",
+  "firmware": {
+    "edk2-aarch64-code.fd.bz2": "39f67ec7f4b02b821a513dea561b8c33218eb1cb6a081f4deb737809883934f2",
+    "edk2-aarch64-vars.fd.bz2": "0011d83b5e67c691a58e3ae25a2e7fdf1d245a73d1b2b8bccb24af1a8c2e2523"
+  },
+  "hardware_graphics": false,
+  "injected_kernel": false,
+  "linux": {
+    "16384": "7d1f803983d1b99640d953a1adc714acabe63ad2a2f469d772f4a6f8ea8b022c",
+    "4096": "2868ea188f7a088ba85d49ca7a1dafbb48445a651d432092dd79b6c03f58e184"
+  },
+  "machine": "QEMU 11.2.0 virt DT, no network, fresh EDK II variables",
+  "root": "private ext4, mounted read-only on desktop boots",
+  "runs": {
+    "a72-16k": {
+      "cpu_rejected_16k": true,
+      "diagnostics": [
+        "rng",
+        "module_start",
+        "no_tpm"
+      ],
+      "display": null,
+      "firmware": "EDK II",
+      "linux_version_line": false,
+      "markers": [
+        "EFI entry",
+        "EFI same volume",
+        "kernel returned"
+      ],
+      "powered_down_by_linux": false,
+      "virtual_cpu": "cortex-a72"
+    },
+    "a72-4k": {
+      "cpu_rejected_16k": false,
+      "diagnostics": [
+        "rng",
+        "module_start",
+        "no_tpm"
+      ],
+      "display": null,
+      "firmware": "EDK II",
+      "linux_version_line": true,
+      "markers": [
+        "EFI entry",
+        "EFI same volume",
+        "Linux 6.18.71-yingtian-lab-efi4k aarch64",
+        "PID 1 EFI QEMU virt",
+        "page KiB 4",
+        "ESP read only",
+        "probe complete"
+      ],
+      "powered_down_by_linux": true,
+      "virtual_cpu": "cortex-a72"
+    },
+    "make-root": {
+      "cpu_rejected_16k": false,
+      "diagnostics": [
+        "rng",
+        "module_start",
+        "no_tpm"
+      ],
+      "display": null,
+      "firmware": "EDK II",
+      "linux_version_line": true,
+      "markers": [
+        "EFI entry",
+        "EFI same volume",
+        "Linux 6.18.71-yingtian-lab-efi4k aarch64",
+        "PID 1 EFI QEMU virt",
+        "page KiB 4",
+        "ESP read only",
+        "provisioning",
+        "empty volumes verified",
+        "Arch extracted",
+        "root prepared"
+      ],
+      "powered_down_by_linux": true,
+      "virtual_cpu": "host"
+    },
+    "max-16k": {
+      "cpu_rejected_16k": false,
+      "diagnostics": [
+        "rng",
+        "module_start",
+        "no_tpm"
+      ],
+      "display": null,
+      "firmware": "EDK II",
+      "linux_version_line": true,
+      "markers": [
+        "EFI entry",
+        "EFI same volume",
+        "Linux 6.18.71-yingtian-lab-efi16k aarch64",
+        "PID 1 EFI QEMU virt",
+        "page KiB 16",
+        "ESP read only",
+        "probe complete"
+      ],
+      "powered_down_by_linux": true,
+      "virtual_cpu": "max"
+    },
+    "missing-kernel": {
+      "cpu_rejected_16k": false,
+      "diagnostics": [
+        "rng",
+        "module_start",
+        "no_tpm"
+      ],
+      "display": null,
+      "firmware": "EDK II",
+      "linux_version_line": false,
+      "markers": [
+        "EFI entry",
+        "kernel not found"
+      ],
+      "powered_down_by_linux": false,
+      "virtual_cpu": "host"
+    },
+    "read-16k": {
+      "cpu_rejected_16k": false,
+      "diagnostics": [
+        "rng",
+        "module_start",
+        "no_tpm",
+        "no_bpf_lib",
+        "no_gpt_loader_id"
+      ],
+      "display": {
+        "keys": [
+          "n",
+          "q",
+          "f12"
+        ],
+        "rgb16": [
+          "8aab56404a829cd050664b9dc1c91092224f23f2159d102eeb1bdf35e69f6795",
+          "67d9ea495ec3b9f11a79b64ff7c61bc6b7a82865adeab93c7bbba4d20858a305"
+        ]
+      },
+      "firmware": "EDK II",
+      "linux_version_line": true,
+      "markers": [
+        "EFI entry",
+        "EFI same volume",
+        "Linux 6.18.71-yingtian-lab-efi16k aarch64",
+        "PID 1 EFI QEMU virt",
+        "page KiB 16",
+        "ESP read only",
+        "ext4 read only",
+        "systemd Arch Linux ARM",
+        "seat ready",
+        "Sway 65534 1200x800 keyboard pointer",
+        "artwork read 41959",
+        "terminal open",
+        "keyboard n",
+        "terminal closed",
+        "clean exit"
+      ],
+      "powered_down_by_linux": true,
+      "virtual_cpu": "host"
+    },
+    "read-16k-panel": {
+      "cpu_rejected_16k": false,
+      "diagnostics": [
+        "rng",
+        "module_start",
+        "no_tpm",
+        "no_bpf_lib",
+        "no_gpt_loader_id"
+      ],
+      "display": {
+        "keys": [
+          "n",
+          "q",
+          "f12"
+        ],
+        "rgb16": [
+          "8d401d02777204366189e1cb18ff3fea192afa52a21b81d93af0703372f9d310",
+          "73f72da279a99e140ea1bdf68ef365c14ebffbd2c92742152ef2787575a2ee40"
+        ]
+      },
+      "firmware": "EDK II",
+      "linux_version_line": true,
+      "markers": [
+        "EFI entry",
+        "EFI same volume",
+        "Linux 6.18.71-yingtian-lab-efi16k aarch64",
+        "PID 1 EFI QEMU virt",
+        "page KiB 16",
+        "ESP read only",
+        "ext4 read only",
+        "systemd Arch Linux ARM",
+        "seat ready",
+        "Sway 65534 3408x2272 keyboard pointer",
+        "artwork read 41959",
+        "terminal open",
+        "keyboard n",
+        "terminal closed",
+        "clean exit"
+      ],
+      "powered_down_by_linux": true,
+      "virtual_cpu": "host"
+    },
+    "read-4k": {
+      "cpu_rejected_16k": false,
+      "diagnostics": [
+        "rng",
+        "module_start",
+        "no_tpm",
+        "no_bpf_lib",
+        "no_gpt_loader_id"
+      ],
+      "display": {
+        "keys": [
+          "n",
+          "q",
+          "f12"
+        ],
+        "rgb16": [
+          "5a0c41db77fc243716ee5cc51b213f8a3e130d51067fcfd2a1bf04a4fce27e5b",
+          "9fa41ff9c4f67cb3fa4e743a6cf02cc9a3af625f9565f4d7db15e07ef11facb9"
+        ]
+      },
+      "firmware": "EDK II",
+      "linux_version_line": true,
+      "markers": [
+        "EFI entry",
+        "EFI same volume",
+        "Linux 6.18.71-yingtian-lab-efi4k aarch64",
+        "PID 1 EFI QEMU virt",
+        "page KiB 4",
+        "ESP read only",
+        "ext4 read only",
+        "systemd Arch Linux ARM",
+        "seat ready",
+        "Sway 65534 1200x800 keyboard pointer",
+        "artwork read 41959",
+        "terminal open",
+        "keyboard n",
+        "terminal closed",
+        "clean exit"
+      ],
+      "powered_down_by_linux": true,
+      "virtual_cpu": "host"
+    },
+    "read-4k-panel": {
+      "cpu_rejected_16k": false,
+      "diagnostics": [
+        "rng",
+        "module_start",
+        "no_tpm",
+        "no_bpf_lib",
+        "no_gpt_loader_id"
+      ],
+      "display": {
+        "keys": [
+          "n",
+          "q",
+          "f12"
+        ],
+        "rgb16": [
+          "c4da72d17c40a2a319dfc94a4f084e3994ac7b19d33e9739e1972a3c66674adc",
+          "98c9af30a3bf4d9eb1595d21c40d9f9a2f653e35e1f85a564aa95983a403498c"
+        ]
+      },
+      "firmware": "EDK II",
+      "linux_version_line": true,
+      "markers": [
+        "EFI entry",
+        "EFI same volume",
+        "Linux 6.18.71-yingtian-lab-efi4k aarch64",
+        "PID 1 EFI QEMU virt",
+        "page KiB 4",
+        "ESP read only",
+        "ext4 read only",
+        "systemd Arch Linux ARM",
+        "seat ready",
+        "Sway 65534 3408x2272 keyboard pointer",
+        "artwork read 41959",
+        "terminal open",
+        "keyboard n",
+        "terminal closed",
+        "clean exit"
+      ],
+      "powered_down_by_linux": true,
+      "virtual_cpu": "host"
+    },
+    "write-4k": {
+      "cpu_rejected_16k": false,
+      "diagnostics": [
+        "rng",
+        "module_start",
+        "no_tpm",
+        "no_bpf_lib",
+        "no_gpt_loader_id"
+      ],
+      "display": {
+        "keys": [
+          "n",
+          "q",
+          "f12"
+        ],
+        "rgb16": [
+          "5a0c41db77fc243716ee5cc51b213f8a3e130d51067fcfd2a1bf04a4fce27e5b",
+          "9fa41ff9c4f67cb3fa4e743a6cf02cc9a3af625f9565f4d7db15e07ef11facb9"
+        ]
+      },
+      "firmware": "EDK II",
+      "linux_version_line": true,
+      "markers": [
+        "EFI entry",
+        "EFI same volume",
+        "Linux 6.18.71-yingtian-lab-efi4k aarch64",
+        "PID 1 EFI QEMU virt",
+        "page KiB 4",
+        "ESP read only",
+        "ext4 read only",
+        "systemd Arch Linux ARM",
+        "seat ready",
+        "Sway 65534 1200x800 keyboard pointer",
+        "artwork save 41959",
+        "terminal open",
+        "keyboard n",
+        "terminal closed",
+        "clean exit"
+      ],
+      "powered_down_by_linux": true,
+      "virtual_cpu": "host"
+    },
+    "wrong-root": {
+      "cpu_rejected_16k": false,
+      "diagnostics": [
+        "rng",
+        "module_start",
+        "no_tpm"
+      ],
+      "display": null,
+      "firmware": "EDK II",
+      "linux_version_line": true,
+      "markers": [
+        "EFI entry",
+        "EFI same volume",
+        "Linux 6.18.71-yingtian-lab-efi4k aarch64",
+        "PID 1 EFI QEMU virt",
+        "page KiB 4",
+        "ESP read only",
+        "root rejected"
+      ],
+      "powered_down_by_linux": true,
+      "virtual_cpu": "host"
+    }
+  },
+  "sources": {
+    "../../deploy/samples.py": "35df7fa8f8aa74bf2980fa25c6cea7b8de5bd7e8506135d5bd7eec1a04831541",
+    "../../vm/build.py": "bf5539e68ac262c23f956552a843e20bc3d99c7ce0c103a967cd76f1ef3e8a27",
+    "../stub/__main__.py": "d3271c0f5bf95a37fb5ff7bc3b2b7f811a755eba0e9bc51236a5ab76b77d806e",
+    "../uefi/__main__.py": "7aa3160a8a140c5419420b8cfbadd7aff8e03dc5a317c62b7cde691944f6cddc",
+    "__main__.py": "cd018f6fd06ea0e3b39ec58a6cde8967f3941d13e358576179628cd6fa221f25",
+    "client": "6748412edf2ecee4f8f8b56821ed83aacf09ce63460df7cc37e0951d08f5da23",
+    "disk.py": "64897a638828745076fc18c6601d6864df337a4191de07b8628e71d12145fb52",
+    "frames.json": "898765de4aea9a237e26b3db70581527bd5706711355070fb498b74850f7f6e5",
+    "init": "86bfb98adc84d60cac9cf08a4e11b1b2f88b24935e4e540b5829f57482c5d7b1",
+    "lab.service": "0e96f38ccaaa65b52997721f94381867b9ddfc82eb3956d2271d236e28259ea4",
+    "loader.c": "a57ebabb9f2a570ed30c5ebb74a4884731b41c09f9d8959deecb42466364531f",
+    "machine.py": "cc8cb25898047d85e530c184c95779ae647b857d7d98beaad9d2c3a0f46b0c08",
+    "prepare": "5b4e18688d7cab8e4495a7db591db5c9c76adb29e12fd0a30c6d4ecd0fc9d3bf",
+    "screen.py": "0acae9f9e8bb9a500fc37c057d1ba430ab071eea53a696ae7de2e4a95bdbe122",
+    "session": "0b1b34b9769d01f8670d5c83283dcd9933b64bc00ae40b3a24d85f10d449f086"
+  },
+  "tablet": false,
+  "userspace": {
+    "arch.tar": "48e4913640a132f2b96252cbf3f2ea4989952eba7ea0009ef1bf03cf35f99c67",
+    "busybox": "7d93682be37cf6ed46699f6fff546b80bf133cf8ec342c2d04bc23387f78bc34"
+  },
+  "xnu": false
+}

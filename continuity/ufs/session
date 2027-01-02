@@ -1,0 +1,38 @@
+#!/usr/bin/bash
+set -euo pipefail
+[[ $PPID == 1 && $(cat /proc/1/comm) == systemd && -r /home/studio/layers.ora ]]
+grep -qw 'ylab_disk=1' /proc/cmdline
+trap 'echo "YUFS session failed $LINENO"; /run/busybox poweroff -f' EXIT
+awk '($2=="/" || $2=="/home") && $3=="ext4" && $4~/^ro,/ {ok++} END{exit ok!=2}' /proc/mounts
+. /etc/os-release
+[[ $ID == archarm && ! -e /dev/dri/card0 ]]
+echo "YUFS systemd Arch Linux ARM"
+/usr/bin/python3 -ISB /run/waitusb
+/run/busybox mdev -s
+udevadm trigger --action=add
+udevadm settle
+export SEATD_VTBOUND=0 LIBSEAT_BACKEND=seatd
+coproc SEAT { exec seatd -g seat -n 1 2>/run/seat.log; }
+read -r <&"${SEAT[0]}"
+seat=$SEAT_PID
+export HOME=/run/user-boot XDG_RUNTIME_DIR=/run/xdg USER=nobody LOGNAME=nobody
+export WLR_BACKENDS=headless,libinput WLR_HEADLESS_OUTPUTS=1 WLR_RENDERER=pixman
+install -d -o nobody -g nobody -m700 "$HOME" "$XDG_RUNTIME_DIR"
+printf '%s\n' 'output HEADLESS-1 mode --custom 960x640@60Hz' 'xwayland disable' \
+    'bindsym F12 exit' 'exec /usr/bin/bash /run/client' >/run/config
+mkfifo "$HOME/events"
+chown nobody "$HOME/events"
+cat "$HOME/events" &
+reporter=$!
+setpriv --reuid=nobody --regid=nobody --groups=seat --no-new-privs \
+    sway -c /run/config >/run/sway.log 2>&1
+test -f "$HOME/complete"
+wait "$reporter"
+modules=$(cat /proc/modules)
+[[ -z $modules ]]
+kill "$seat"
+wait "$seat"
+umount /home
+trap - EXIT
+echo 'YUFS clean exit'
+/run/busybox poweroff -f

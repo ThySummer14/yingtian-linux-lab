@@ -1,0 +1,87 @@
+#!/usr/bin/bash
+# Both invocations run as the unprivileged user in the read-only guest.
+set -euo pipefail
+[[ $UID == 65534 && $HOME == /run/user-boot && -p $HOME/events ]]
+if [[ $# == 0 ]]; then
+    exec 3>"$HOME/events"
+    trap 'echo "YBOOT client failure $LINENO" >&3' EXIT
+    size=$(swaymsg -r -t get_outputs | jq -er '
+       map(select(.active)) | select(length == 1) | .[0] | select(.name == "Virtual-1")
+       | .current_mode | "\(.width)x\(.height)"')
+    swaymsg -r -t get_inputs | jq -e '
+       map([.name,.type]) | sort == [["QEMU Virtio Keyboard","keyboard"],["QEMU Virtio Tablet","pointer"]]' >/dev/null
+    echo "YBOOT Sway $UID $size keyboard pointer" >&3
+    file=/home/studio/layers.ora
+    if [[ $(cat /run/phase) == save ]]; then
+        [[ ! -e $file && ! -L $file && $(cat /sys/block/vdc/ro) == 0 ]]
+        cp /run/sample.ora "$file"
+        sync -f "$file"
+    else
+        [[ ! -e /run/sample.ora && $(cat /sys/block/vdc/ro) == 1 ]]
+    fi
+    [[ -O $file && ! -L $file && -f $file ]]
+    sha256sum --check --status /run/expected
+    echo "YBOOT artwork $(cat /run/phase) $(stat -c %s "$file")" >&3
+    case "$size" in
+        1200x800) px=20;;
+        3408x2272) px=55;;
+        *) exit 2;;
+    esac
+    foot -F -f "DejaVu Sans Mono:pixelsize=$px" /usr/bin/bash /run/client "$size"
+    test -f "$HOME/complete"
+    trap - EXIT
+    echo "YBOOT terminal closed" >&3
+    exit 0
+fi
+
+[[ $# == 1 && -t 0 && -t 1 ]]
+# The PTY starts at 80 x 24. Block SIGWINCH before checking the size to avoid
+# losing a resize between the ioctl and the wait for the first fullscreen frame.
+printf '\e[?25l'
+read -r rows columns < <(python3 -IS -c '
+import os, signal
+resize = {signal.SIGWINCH}
+signal.pthread_sigmask(signal.SIG_BLOCK, resize)
+while True:
+    w, h = os.get_terminal_size(0)
+    if w > 80 and h > 24:
+        print(h, w)
+        break
+    signal.sigwait(resize)
+')
+left=$(((columns - 43) / 2 + 1))
+top=$(((rows - 15) / 2))
+line() { printf '\e[%d;%dH\e[38;2;%sm%s' "$((top+$1))" "$left" "$2" "$3"; }
+paper='240;247;255'
+ink='177;199;224'
+accent='89;220;184'
+printf '\e[?2026h\e[48;2;16;29;47m\e[2J\e[H'
+line 1 "$accent" 'YINGTIAN   /   ARM64 LINUX'
+line 3 "$paper" 'Arch Linux ARM'
+line 4 "$ink" "$(uname -r)"
+line 6 "$ink" 'Firmware     EDK II     /    QEMU virt'
+line 7 "$ink" 'Root         ext4       /    read only'
+line 8 "$ink" "Page size    $(getconf PAGESIZE) bytes"
+line 9 "$ink" "$(printf 'Output       %-10s /    virtio GPU' "$1")"
+line 10 "$ink" 'Session      Sway       /    Wayland'
+line 11 "$ink" 'Terminal     foot       /    UID 65534'
+line 12 "$ink" 'Drawing      layers.ora /    SHA-256 OK'
+line 15 "$accent" 'READY    Waiting for virtual keyboard input'
+printf '\e[?2026l'
+echo 'YBOOT terminal open' >"$HOME/events"
+read -r -s -n 1 key
+[[ $key == n ]]
+printf '\e[?2026h\e[48;2;7;61;57m\e[2J'
+line 1 "$accent" 'YINGTIAN   /   ARM64 LINUX'
+line 3 "$paper" 'Keyboard input received'
+line 5 "$ink" 'Virtual keyboard  >  Sway  >  foot'
+line 7 "$paper" "Key          $key"
+line 8 "$paper" "Output       $1"
+line 9 "$paper" "Kernel       $(uname -r)"
+line 11 "$ink" 'QEMU virt     /     Software rendering'
+line 13 "$accent" 'PASS     Waiting for shutdown'
+printf '\e[?2026l'
+echo 'YBOOT keyboard n' >"$HOME/events"
+read -r -s -n 1 key
+[[ $key == q ]]
+touch "$HOME/complete"

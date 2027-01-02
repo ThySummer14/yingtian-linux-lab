@@ -1,0 +1,182 @@
+{
+  "applications": {
+    "boot": "eba127ac8b42e9eabd7ce50b87c07524eb02437385556516f0461f472af48755",
+    "bridge": "6422762880d3601841ad3bee92ce70fd44fe6b6bc867753d993ebe572c945b6c",
+    "probe": "990f644e7d9632e4a94c3fd2de2c257bf4eac5ae2aaa7211fdfa6b4aeae9e914",
+    "reject": "c73fb2be5df0608c36d8aefd1616676cf2db1f4fe032c6030577746f920791dc"
+  },
+  "busybox": "7d93682be37cf6ed46699f6fff546b80bf133cf8ec342c2d04bc23387f78bc34",
+  "edk2": {
+    "code": "67b319d14dc0d20333950b22df5732c8f1a5d39de22208783341be2f9052d3c0",
+    "vars": "b3b855c5a80310168051164986855692d1bdb06e67619856177965cd87c6774f"
+  },
+  "kernel": "2868ea188f7a088ba85d49ca7a1dafbb48445a651d432092dd79b6c03f58e184",
+  "linux_received_tablet_tree": false,
+  "runs": {
+    "bridge": {
+      "diagnostics": [
+        "rng",
+        "module_start",
+        "no_tpm"
+      ],
+      "events": [
+        "EDK II",
+        "ESP",
+        "YLINK before",
+        "YT2 entry=aarch64 EL=1 timer_hz=62500000",
+        "YT2 filesystem=true block_io=true",
+        "YT2 gop=absent",
+        "YT2 source=firmware-table",
+        "YT2 board=unconfirmed reason=OtherBoard",
+        "YT2 map_count=61 stride=48",
+        "YT2 handoff=disabled exit=return",
+        "YLINK OTA",
+        "YT2 entry=aarch64 EL=1 timer_hz=62500000",
+        "YT2 filesystem=true block_io=true",
+        "YT2 gop=absent",
+        "YT2 source=firmware-table",
+        "YT2 board=Q81A banks=3 fixed=31 gic=match",
+        "YT2 o1_entry=reserved mailbox=outside initrd=missing",
+        "YT2 loaded_image_in_dt=ram",
+        "YT2 map_count=62 stride=48",
+        "YT2 handoff=disabled exit=return",
+        "YLINK restored OTA",
+        "YLINK MICODE",
+        "YT2 entry=aarch64 EL=1 timer_hz=62500000",
+        "YT2 filesystem=true block_io=true",
+        "YT2 gop=absent",
+        "YT2 source=firmware-table",
+        "YT2 board=Q81A banks=3 fixed=30 gic=match",
+        "YT2 o1_entry=reserved mailbox=outside initrd=missing",
+        "YT2 loaded_image_in_dt=ram",
+        "YT2 map_count=62 stride=48",
+        "YT2 handoff=disabled exit=return",
+        "YLINK restored MICODE",
+        "YLINK after",
+        "YT2 entry=aarch64 EL=1 timer_hz=62500000",
+        "YT2 filesystem=true block_io=true",
+        "YT2 gop=absent",
+        "YT2 source=firmware-table",
+        "YT2 board=unconfirmed reason=OtherBoard",
+        "YT2 map_count=61 stride=48",
+        "YT2 handoff=disabled exit=return",
+        "YLINK loader same volume",
+        "YLINK native identical",
+        "YBOOT EFI entry",
+        "YBOOT EFI same volume",
+        "Linux version 6.18.71-yingtian-lab-efi4k",
+        "YLINK Linux 6.18.71-yingtian-lab-efi4k aarch64 PID 1 page 4 KiB",
+        "YLINK EFI virt gic-v3 768 MiB",
+        "YLINK properties 285 068204fbca81c15e34ef147a3ef87008fc0a4d55630bbb3ed9ffe5df57d97b24",
+        "reboot: Power down"
+      ]
+    },
+    "direct": {
+      "diagnostics": [
+        "rng",
+        "module_start",
+        "no_tpm"
+      ],
+      "events": [
+        "EDK II",
+        "ESP",
+        "YBOOT EFI entry",
+        "YBOOT EFI same volume",
+        "Linux version 6.18.71-yingtian-lab-efi4k",
+        "YLINK Linux 6.18.71-yingtian-lab-efi4k aarch64 PID 1 page 4 KiB",
+        "YLINK EFI virt gic-v3 768 MiB",
+        "YLINK properties 285 068204fbca81c15e34ef147a3ef87008fc0a4d55630bbb3ed9ffe5df57d97b24",
+        "reboot: Power down"
+      ]
+    },
+    "no-table": {
+      "diagnostics": [
+        "rng",
+        "module_start",
+        "no_tpm"
+      ],
+      "events": [
+        "EDK II",
+        "ESP",
+        "YLINK rejected no native table"
+      ]
+    },
+    "reject-copy": {
+      "diagnostics": [
+        "rng",
+        "module_start",
+        "no_tpm"
+      ],
+      "events": [
+        "EDK II",
+        "ESP",
+        "YLINK before",
+        "YT2 entry=aarch64 EL=1 timer_hz=62500000",
+        "YT2 filesystem=true block_io=true",
+        "YT2 gop=absent",
+        "YT2 source=firmware-table",
+        "YT2 board=unconfirmed reason=OtherBoard",
+        "YT2 map_count=61 stride=48",
+        "YT2 handoff=disabled exit=return",
+        "YLINK OTA",
+        "YT2 entry=aarch64 EL=1 timer_hz=62500000",
+        "YT2 filesystem=true block_io=true",
+        "YT2 gop=absent",
+        "YT2 source=firmware-table",
+        "YT2 board=Q81A banks=3 fixed=31 gic=match",
+        "YT2 o1_entry=reserved mailbox=outside initrd=missing",
+        "YT2 loaded_image_in_dt=ram",
+        "YT2 map_count=62 stride=48",
+        "YT2 handoff=disabled exit=return",
+        "YLINK restored OTA",
+        "YLINK MICODE",
+        "YT2 entry=aarch64 EL=1 timer_hz=62500000",
+        "YT2 filesystem=true block_io=true",
+        "YT2 gop=absent",
+        "YT2 source=firmware-table",
+        "YT2 board=Q81A banks=3 fixed=30 gic=match",
+        "YT2 o1_entry=reserved mailbox=outside initrd=missing",
+        "YT2 loaded_image_in_dt=ram",
+        "YT2 map_count=62 stride=48",
+        "YT2 handoff=disabled exit=return",
+        "YLINK restored MICODE",
+        "YLINK after",
+        "YT2 entry=aarch64 EL=1 timer_hz=62500000",
+        "YT2 filesystem=true block_io=true",
+        "YT2 gop=absent",
+        "YT2 source=firmware-table",
+        "YT2 board=unconfirmed reason=OtherBoard",
+        "YT2 map_count=61 stride=48",
+        "YT2 handoff=disabled exit=return",
+        "YLINK loader same volume",
+        "YLINK copy changed",
+        "YLINK rejected restoration"
+      ]
+    }
+  },
+  "scope": "QEMU 11.2.0 virt, Cortex-A72, TCG, 768 MiB, read-only ESP, no network",
+  "sources": {
+    "../../vm/build.py": "bf5539e68ac262c23f956552a843e20bc3d99c7ce0c103a967cd76f1ef3e8a27",
+    "../board/firmware.py": "876386f209cfdc70197b1cba71003aeeb63bc84ff0749a791181ae52367ca7d6",
+    "../boot/disk.py": "64897a638828745076fc18c6601d6864df337a4191de07b8628e71d12145fb52",
+    "../boot/loader.c": "a57ebabb9f2a570ed30c5ebb74a4884731b41c09f9d8959deecb42466364531f",
+    "../boot/machine.py": "cc8cb25898047d85e530c184c95779ae647b857d7d98beaad9d2c3a0f46b0c08",
+    "../stock/ota.py": "cad75fe469f51fa9ae9ad6141b54958459650592f185e79ecee19ad82ee438af",
+    "../stub/__main__.py": "d3271c0f5bf95a37fb5ff7bc3b2b7f811a755eba0e9bc51236a5ab76b77d806e",
+    "../xring/inputs.py": "42078bbfac4afe96b920b98a928e195ceabee60462c15f3081c2903f4d05e151",
+    "__main__.py": "c1ce8e1205de1902e315d243b615255d6852d21839d9161b9da8f3a5859edf12",
+    "bridge.zig": "4085850aea6610dbb1980482900b95dafd02e78b2e389f32b202ab8ba537fcbb",
+    "init": "b42ed8847b9032d348f2b7872bfc41fcd22efdc8e16e69d992a5bfc8acbb904e",
+    "reject.zig": "b3ed14c8211f8721d13c2060cda461ec2dbc6a4ba98e5be8bb9b3e84d31809eb"
+  },
+  "tablet": false,
+  "trees": {
+    "micode": "03682c113786462043ca6b4f8fe995ff3eebe7c18503405c07359e975288d8ab",
+    "micode_revision": "b0fd01e5735d1c276e360a7b68480d9f4309d43c",
+    "ota": "f5894fa7ebdbe5e6974165e42caa1ebfa0460e43ce169094a1fa0fb0fbe6f562",
+    "reference": "OS4.0.100.3.XBMCNXM-static-trees",
+    "xring_revision": "172ccb2909c1352cb81f8e34030038b12928eaea"
+  },
+  "xnu": false,
+  "zig": "b3de43be2f2a65738c11d6bba5520e3e2f75a3aadbedd4ac3640a6a107fcd593"
+}

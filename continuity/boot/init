@@ -1,0 +1,67 @@
+#!/busybox sh
+# A private QEMU virt guest only. This is never installed on an Android device.
+set -eu
+[ "$$" = 1 ] && [ -x /busybox ] || exit 1
+/busybox mkdir -p /proc /sys /dev /bin /rootfs
+/busybox --install -s /bin
+export PATH=/bin
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+grep -qw 'ylab_disk=1' /proc/cmdline
+[ -d /sys/firmware/efi ]
+[ "$(tr '\000' ' ' </sys/firmware/devicetree/base/compatible)" = 'linux,dummy-virt ' ]
+set -- /dev/vport*p*
+[ "$#" = 1 ] && [ -c "$1" ] && [ "$(cat /sys/class/virtio-ports/*/name)" = ylab.events ] || exit 1
+exec >"$1"
+trap 'echo "YBOOT init failure"; poweroff -f' EXIT
+finish() {
+    trap - EXIT
+    echo "YBOOT $1"
+    poweroff -f
+}
+volume() {
+    [ -b "/dev/$1" ] &&
+        [ "$(cat "/sys/block/$1/serial")" = "$2" ] &&
+        [ "$(cat "/sys/block/$1/ro")" = "$3" ]
+}
+echo "YBOOT Linux $(uname -rm)"
+echo "YBOOT PID $$ EFI QEMU virt"
+echo "YBOOT page KiB $(awk '/^KernelPageSize:/{print $2;exit}' /proc/self/smaps)"
+volume vda ylab-esp 1
+echo 'YBOOT ESP read only'
+case "$(cat /phase)" in
+    probe) [ ! -e /dev/vdb ] && finish 'probe complete';;
+    provision) . /prepare;;
+    save|read)
+        volume vdb ylab-root 1 || finish 'root rejected'
+        [ ! -e /dev/vdd ]
+        mount -t ext4 -o ro,noload /dev/vdb /rootfs
+        grep -qx 'yingtian-arch-virt-1' /rootfs/etc/ylab-root
+        echo "YBOOT ext4 read only"
+        mount -t tmpfs -o mode=755 tmpfs /rootfs/run
+        mount -t tmpfs -o mode=1777 tmpfs /rootfs/tmp
+        if [ "$(cat /phase)" = save ]; then
+            volume vdc ylab-art 0
+            mount -t ext4 -o nodev,nosuid,noexec /dev/vdc /rootfs/home
+            cp /sample.ora /rootfs/run/
+        else
+            volume vdc ylab-art 1
+            mount -t ext4 -o ro,noload,nodev,nosuid,noexec /dev/vdc /rootfs/home
+            [ ! -e /sample.ora ]
+        fi
+        cp /phase /expected /rootfs/run/
+        mkdir -p /rootfs/run/systemd/system
+        cp /busybox /session /client /rootfs/run/
+        cp /lab.service /rootfs/run/systemd/system/
+        chmod 644 /rootfs/run/systemd/system/lab.service
+        mount --move /proc /rootfs/proc
+        mount --move /sys /rootfs/sys
+        mount --move /dev /rootfs/dev
+        export PATH=/usr/bin:/bin
+        exec >/rootfs/dev/console
+        exec /busybox switch_root /rootfs /usr/lib/systemd/systemd --system --unit=lab.service \
+            --log-target=console --log-level=notice --show-status=no
+        ;;
+esac
+exit 1

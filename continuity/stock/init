@@ -1,0 +1,54 @@
+#!/busybox sh
+# Only PID 1 inside the lab's diskless guest can enter this path.
+set -eu
+[ "$$" = 1 ] && [ -x /busybox ] || exit 1
+if [ -f /stage-two ]; then
+    [ ! -e /stage-one ] && [ "$(/busybox stat -f -c %T /)" = tmpfs ] || exit 1
+    /busybox sh -c '[ "$$" -gt 1 ] && echo child > /result'
+    [ "$(/busybox cat /result)" = child ] || exit 1
+    echo "YRAM switched tmpfs PID 1"
+    echo "YRAM child wrote file"
+    exec /busybox poweroff -f
+fi
+/busybox mkdir -p /proc /sys /next
+/busybox mount -t proc proc /proc
+/busybox grep -qw 'ylab_ram=1' /proc/cmdline
+/busybox mount -t sysfs sysfs /sys
+echo "YRAM kernel $(/busybox uname -srm)"
+if [ -d /sys/firmware/efi ]; then echo "YRAM EFI yes"; else echo "YRAM EFI no"; fi
+if [ -r /sys/firmware/acpi/tables/DSDT ]; then echo "YRAM ACPI yes"; else echo "YRAM ACPI no"; fi
+if [ -r /sys/firmware/devicetree/base/compatible ]; then
+    case "$(/busybox tr '\000' ' ' </sys/firmware/devicetree/base/compatible)" in
+        "linux,dummy-virt "*) echo "YRAM DT virt";;
+        *) exit 1;;
+    esac
+else
+    echo "YRAM DT absent"
+fi
+if [ -r /proc/config.gz ]; then
+    echo "YRAM config $(/busybox zcat /proc/config.gz | /busybox sha256sum | /busybox cut -d' ' -f1)"
+else
+    echo "YRAM config absent"
+fi
+for name in virtio_blk virtio_rng; do
+    if [ -d "/sys/bus/virtio/drivers/$name" ]; then
+        echo "YRAM driver $name yes"
+    else
+        echo "YRAM driver $name no"
+    fi
+done
+for name in ext4 vfat tmpfs; do
+    if /busybox grep -qw "$name" /proc/filesystems; then
+        echo "YRAM filesystem $name yes"
+    else
+        echo "YRAM filesystem $name no"
+    fi
+done
+echo "YRAM initramfs PID 1"
+/busybox mount -t tmpfs tmpfs /next
+/busybox cp /busybox /init /next/
+echo init > /stage-one
+echo ready > /next/stage-two
+/busybox umount /sys
+/busybox umount /proc
+exec /busybox switch_root /next /init

@@ -5,6 +5,11 @@ from pathlib import Path
 from deploy import milin
 from deploy.common import file_sha, json_text, read_json, require
 
+from .board import __main__ as board
+from .board import firmware as board_firmware
+from .boot import bench as boot_bench
+from .bringup import __main__ as bringup
+from .handoff import __main__ as handoff
 from .ipc import __main__ as ipc
 from .maskprobe import __main__ as maskprobe
 from .memory_types import __main__ as memory_types
@@ -25,7 +30,9 @@ from .reims import composition
 from .timing import __main__ as timing
 from .transient import __main__ as transient
 from .uefi import __main__ as uefi
+from .ufs import __main__ as ufs
 from .window import __main__ as window
+from .xring import __main__ as xring
 
 HERE = Path(__file__).resolve().parent
 
@@ -168,6 +175,13 @@ def check(heaps):
         orientation,
         pen_candidate,
         uefi,
+        ufs,  # Includes the stock, firmware-boot and self-built kernel records.
+        boot_bench,
+        board,
+        board_firmware,
+        bringup,
+        xring,
+        handoff,
         timing,
         present,
         panel,

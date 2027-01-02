@@ -1,0 +1,14 @@
+"""Subscribe before enumeration. A device registered before bind is already in sysfs."""
+
+import socket
+from pathlib import Path
+
+NEEDED = {"QEMU QEMU USB Keyboard", "QEMU QEMU USB Tablet"}
+with socket.socket(socket.AF_NETLINK, socket.SOCK_DGRAM, 15) as uevents:
+    uevents.bind((0, 1))
+    while True:
+        names = {p.read_text().strip() for p in Path("/sys/class/input").glob("event*/device/name")}
+        if NEEDED <= names:
+            break
+        while b"SUBSYSTEM=input\0" not in uevents.recv(65536):
+            pass

@@ -1,0 +1,73 @@
+#!/busybox sh
+# Temporary guest filesystem. Only the QEMU virt DT and a pair of read-only PCI UFS LUNs qualify.
+set -eu
+[ "$$" = 1 ] && [ -x /busybox ] || exit 1
+/busybox mkdir -p /bin /sys /proc /dev /next
+/busybox --install -s /bin
+export PATH=/bin
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+grep -qw 'ylab_disk=1' /proc/cmdline
+[ "$(tr '\000' ' ' </sys/firmware/devicetree/base/compatible)" = 'linux,dummy-virt ' ]
+[ -d /sys/firmware/efi ]
+[ "$(cat /sys/class/tty/ttyAMA0/dev)" = '204:64' ]
+# This GKI lacks devtmpfs. Populate a fresh tmpfs from the running kernel's sysfs.
+mount -t tmpfs -o mode=755 tmpfs /dev
+mknod /dev/ttyAMA0 c 204 64
+exec >/dev/ttyAMA0 2>&1
+trap 'echo "YUFS init failure"; poweroff -f' EXIT
+reject() {
+    trap - EXIT
+    echo "YUFS rejected $1"
+    poweroff -f
+}
+echo "YUFS PID $$ $(uname -rm)"
+modules=$(cat /proc/modules)
+[ -z "$modules" ]
+gzip -dc /proc/config.gz | sha256sum -c /config
+echo "YUFS config verified"
+if ! grep -Fqx 'ylab.target = "qemu-virt"' /proc/bootconfig; then
+    reject 'missing bootconfig'
+fi
+echo "YUFS bootconfig read"
+[ ! -d /sys/bus/pci/drivers/virtio-pci ] && [ ! -e /sys/block/vda ] || exit 1
+[ -d /sys/bus/pci/drivers/ufshcd ] || reject 'driver missing'
+[ -L /sys/bus/pci/drivers/ufshcd/0000:00:03.0 ] || reject 'no controller'
+lun() {
+    for path in /sys/block/sd*; do
+        case "$(readlink -f "$path")" in
+            */0000:00:03.0/host0/target0:0:0/0:0:0:"$1"/block/sd*)
+                [ "$(cat "$path/ro")" = 1 ] &&
+                    [ "$(cat "$path/size")" = "$2" ] &&
+                    [ "$(cat "$path/queue/logical_block_size")" = 4096 ] &&
+                    echo "/dev/${path##*/}"
+                return;;
+        esac
+    done
+    return 1
+}
+root=$(lun 0 6291456) || reject 'system LUN'
+art=$(lun 1 262144) || reject 'art LUN'
+echo "YUFS read only LUNs 0 1"
+mkdir -p /dev/shm /dev/pts
+ln -s /proc/self/fd /dev/fd
+mdev -s
+[ -b "$root" ] && [ -b "$art" ] && [ -c /dev/null ] && [ -c /dev/console ] || exit 1
+mount -t devpts -o nosuid,noexec,gid=5,mode=620,ptmxmode=666 devpts /dev/pts
+[ -c /dev/ptmx ] || ln -s /dev/pts/ptmx /dev/ptmx
+mount -t ext4 -o ro,noload "$root" /next
+grep -qx 'yingtian-arch-virt-1' /next/etc/ylab-root
+mount -t ext4 -o nodev,nosuid,noexec,ro,noload "$art" /next/home
+mount -t tmpfs -o mode=755 tmpfs /next/run
+mount -t tmpfs -o mode=1777 tmpfs /next/tmp
+mkdir -p /next/run/systemd/system
+cp /busybox /session /paint.py /waitusb /client /expected /next/run/
+cp /lab.service /next/run/systemd/system/
+chmod 644 /next/run/systemd/system/lab.service
+echo 'YUFS ext4 switch'
+mount --move /dev /next/dev
+mount --move /sys /next/sys
+mount --move /proc /next/proc
+export PATH=/usr/bin:/bin
+exec /busybox switch_root /next /usr/lib/systemd/systemd --system --unit=lab.service \
+    --log-target=console --log-level=notice --show-status=no

@@ -1,0 +1,47 @@
+# Sourced only in the one-shot, offline provisioning guest.
+[ "$$" = 1 ] && [ -r /tools.tar ] && [ "$(cat /phase)" = provision ] || exit 1
+volume vdb ylab-archive 1
+volume vdc ylab-empty 0
+[ "$(cat /sys/block/vdb/size)" = 3731400 ]
+[ "$(cat /sys/block/vdc/size)" = 6291456 ]
+volume vdd ylab-empty-art 0
+[ "$(cat /sys/block/vdd/size)" = 262144 ]
+[ ! -e /dev/vde ]
+echo 'YBOOT provisioning'
+tar -xpf /tools.tar
+export LD_LIBRARY_PATH=/usr/lib
+loader=/usr/lib/ld-linux-aarch64.so.1
+"$loader" /usr/bin/cmp -n 3221225472 /dev/vdc /dev/zero
+"$loader" /usr/bin/cmp -n 134217728 /dev/vdd /dev/zero
+echo 'YBOOT empty volumes verified'
+"$loader" /usr/bin/mke2fs -q -t ext4 -L YLABROOT -b 4096 /dev/vdc
+"$loader" /usr/bin/mke2fs -q -t ext4 -L YLABART -b 4096 /dev/vdd
+unset LD_LIBRARY_PATH
+mount -t ext4 -o nodev,nosuid,noexec /dev/vdd /rootfs
+mkdir -m 700 /rootfs/studio
+chown 65534:65534 /rootfs/studio
+umount /rootfs
+mount -t ext4 /dev/vdc /rootfs
+tar -xpf /dev/vdb -C /rootfs
+echo 'YBOOT Arch extracted'
+mkdir -p /rootfs/home /rootfs/proc /rootfs/sys /rootfs/dev /rootfs/run /rootfs/tmp
+mount --bind /dev /rootfs/dev
+mount --bind /proc /rootfs/proc
+mount --bind /sys /rootfs/sys
+chroot /rootfs /usr/bin/bash -eu -c '
+    export PATH=/usr/bin LANG=C.UTF-8
+    ln -s /usr/lib/os-release /etc/os-release
+    mkdir -p /var/lib/dbus
+    touch /etc/machine-id
+    ln -s /etc/machine-id /var/lib/dbus/machine-id
+    ldconfig
+    systemd-sysusers
+    systemd-hwdb update --usr
+    grep -q "^seat:" /etc/group
+    echo yingtian-arch-virt-1 >/etc/ylab-root
+'
+umount /rootfs/sys
+umount /rootfs/proc
+umount /rootfs/dev
+umount /rootfs
+finish 'root prepared'

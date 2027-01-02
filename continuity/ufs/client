@@ -1,0 +1,43 @@
+#!/usr/bin/bash
+set -euo pipefail
+[[ $UID == 65534 && $HOME == /run/user-boot && -p $HOME/events ]]
+exec 3>"$HOME/events"
+trap 'echo "YUFS client failure $LINENO" >&3' EXIT
+if [[ $# == 0 ]]; then
+    swaymsg -r -t get_outputs | jq -e '
+       map(select(.active)) | length == 1 and .[0].name == "HEADLESS-1"
+       and .[0].current_mode == {"width":960,"height":640,"refresh":60000}' >/dev/null
+    swaymsg -r -t get_inputs | jq -e '
+       map(select(.name | startswith("QEMU ")) | [.name,.type]) | sort ==
+       [["QEMU QEMU USB Keyboard","keyboard"],["QEMU QEMU USB Tablet","pointer"]]' >/dev/null
+    echo "YUFS Sway $UID 960x640 USB keyboard pointer" >&3
+    [[ -O /home/studio/layers.ora && ! -L /home/studio/layers.ora ]]
+    sha256sum --check --status /run/expected
+    echo 'YUFS artwork verified' >&3
+    foot -F -f "DejaVu Sans Mono:pixelsize=14" /usr/bin/bash /run/client terminal
+    test -f "$HOME/complete"
+    trap - EXIT
+    echo "YUFS terminal closed" >&3
+else
+    [[ $1 == terminal && -t 0 && -t 1 ]]
+    # Wait for a real fullscreen terminal configure before sending any keyboard input.
+    python3 -IS -c '
+import os, signal
+resize = {signal.SIGWINCH}
+signal.pthread_sigmask(signal.SIG_BLOCK, resize)
+while True:
+    w, h = os.get_terminal_size(0)
+    if w > 80 and h > 24:
+        break
+    signal.sigwait(resize)
+'
+    printf 'Press n to open the OpenRaster sample\r\n'
+    echo 'YUFS terminal open' >&3
+    read -r -s -n 1 key
+    [[ $key == n ]]
+    echo 'YUFS keyboard n' >&3
+    export SDL_VIDEODRIVER=wayland SDL_RENDER_DRIVER=software PYGAME_HIDE_SUPPORT_PROMPT=1
+    python3 -IB /run/paint.py
+    touch "$HOME/complete"
+    trap - EXIT
+fi

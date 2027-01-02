@@ -6,6 +6,10 @@ The goal is to keep HyperOS and existing artwork, use Linux for development and 
 
 From the repository root, run `python3 -B -m continuity` to verify saved observations or `python3 -B -m continuity --demo` to review an example. Both work offline on Python 3.9 or later.
 
+## Independent boot
+
+[Boot checklist and next steps](../docs/boot-next.zh-CN.md) covers both [firmware boot](boot/README.zh-CN.md) and the [stock kernel on virtual UFS](ufs/README.zh-CN.md). See the [O3 driver builds](bringup/README.zh-CN.md) and [EFI probe handoff](handoff/README.zh-CN.md) for the remaining hardware gaps.
+
 ## Inspect the display
 
 Run `python3 -B -m deploy.lab.display --output .work/display.html` to create a standalone page, then open the file in a browser. It visualizes [Metal to Android window delivery](window/README.zh-CN.md), [panel size selection](panel_size/README.zh-CN.md) and a [Portal GNOME pen trace](portal_orientation/README.zh-CN.md). In the rotation section, switch between the original app and the [two-process experiment](ipc/README.zh-CN.md). The page redraws the reference shapes and point positions. The [cursor timing](timing/README.zh-CN.md) and [transient memory](transient/README.zh-CN.md) experiments use synthetic inputs and software drivers.

@@ -6,6 +6,8 @@
 
 **当前版本 v0.2.0，尚未在零售平板上验证。** 助手能检查设备、备份已导出的作品、核对安装文件。明确确认后，它可以首次安装 iDroid 或 OmarchySwitch 这两个安卓应用。工具不会获取 root、解锁、刷分区或替换已有应用。仓库不含完整系统镜像。
 
+[独立启动进度与下一步清单](docs/boot-next.zh-CN.md)汇总了 Mini 的实验、驱动缺口和真机验收顺序。小米更新包中的 Linux 内核已在虚拟机里通过只读 UFS 进入 Arch 桌面。**目前没有可刷入平板的镜像。**
+
 ## 先试用多系统部署助手
 
 在 macOS 或 Linux 上准备 Git 和 Python 3.9 以上版本。下载仓库后，生成和核对轻量包都可以断网进行。无需平板、管理员权限或 Android SDK。
@@ -63,7 +65,7 @@ python3 -m deploy milin
 
 ## 解锁 BL 就能独立启动吗？
 
-[启动锁、Linux 和 macOS 的区别](continuity/uefi/README.zh-CN.md)列出了每条路线还缺什么。锁定状态下也能尝试 iDroid。独立内核需要设备接受自制镜像，还要有匹配的驱动和可靠的恢复方式。我们在 ARM64 模拟器里分别运行了自己的 UEFI 控制台程序和最小 Linux。两者尚未在小米平板启动。
+[启动锁、Linux 和 macOS 的区别](continuity/uefi/README.zh-CN.md)列出了每条路线还缺什么。锁定状态下也能尝试 iDroid。独立内核需要设备接受自制镜像，还要有匹配的驱动和可靠的恢复方式。我们已在 ARM64 虚拟机中[用固件直接启动自编 Linux](continuity/boot/README.zh-CN.md)，也用[未修改的原厂内核](continuity/ufs/README.zh-CN.md)打开双层画稿。[UniXNU-XRING 探针交接](continuity/handoff/README.zh-CN.md)后启动的是 Linux，尚未启动 XNU。
 
 ## 画面对了，旧图就能收回吗？
 

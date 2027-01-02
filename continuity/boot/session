@@ -1,0 +1,38 @@
+#!/usr/bin/bash
+set -euo pipefail
+[[ $PPID == 1 && $(cat /proc/1/comm) == systemd && $(cat /sys/block/vdb/serial) == ylab-root ]]
+grep -qw 'ylab_disk=1' /proc/cmdline
+port=(/dev/vport*p*)
+[[ -c $port && $(cat /sys/class/virtio-ports/*/name) == ylab.events ]]
+exec >"$port"
+trap 'echo "YBOOT session failed $LINENO"; /run/busybox poweroff -f' EXIT
+awk '$2=="/" && $3=="ext4" && $4~/^ro,/ {ok++} END{exit ok!=1}' /proc/mounts
+. /etc/os-release
+[[ $ID == archarm ]]
+echo "YBOOT systemd Arch Linux ARM"
+udevadm trigger --action=add
+udevadm settle
+[[ -e /dev/dri/card0 && -e /dev/input/event1 ]]
+export SEATD_VTBOUND=0 LIBSEAT_BACKEND=seatd
+coproc SEAT { exec seatd -g seat -n 1 2>/run/seat.log; }
+read -r <&"${SEAT[0]}"
+seat=$SEAT_PID
+echo "YBOOT seat ready"
+export HOME=/run/user-boot XDG_RUNTIME_DIR=/run/xdg USER=nobody LOGNAME=nobody
+export WLR_BACKENDS=drm,libinput WLR_RENDERER=pixman
+install -d -o nobody -g nobody -m700 "$HOME" "$XDG_RUNTIME_DIR"
+printf '%s\n' 'xwayland disable' 'bindsym F12 exit' 'exec /usr/bin/bash /run/client' >/run/config
+mkfifo "$HOME/events"
+chown nobody "$HOME/events"
+cat "$HOME/events" &
+reporter=$!
+setpriv --reuid=nobody --regid=nobody --groups=seat,video,render --no-new-privs \
+    sway -c /run/config >/run/sway.log 2>&1
+wait "$reporter"
+test -f "$HOME/complete"
+kill "$seat"
+wait "$seat"
+umount /home
+trap - EXIT
+echo 'YBOOT clean exit'
+/run/busybox poweroff -f

@@ -1,0 +1,221 @@
+{
+  "full_ota_checked": false,
+  "inputs": {
+    "busybox": "7d93682be37cf6ed46699f6fff546b80bf133cf8ec342c2d04bc23387f78bc34",
+    "control": "2868ea188f7a088ba85d49ca7a1dafbb48445a651d432092dd79b6c03f58e184",
+    "firmware": "67b319d14dc0d20333950b22df5732c8f1a5d39de22208783341be2f9052d3c0"
+  },
+  "linux": {
+    "builtin_console": "ttynull",
+    "config_sha256": "08d01cd15a30e80543b240a00f462e3b666ba6dc526b87510ea1b2c736e6fc41",
+    "entry_rva": 35880276,
+    "features": {
+      "built_in": [
+        "ARM64",
+        "ARM64_4K_PAGES",
+        "ARM_GIC_V3",
+        "ARM_PSCI_FW",
+        "BINFMT_ELF",
+        "BINFMT_SCRIPT",
+        "BLK_DEV_INITRD",
+        "CMDLINE_EXTEND",
+        "EFI",
+        "EFI_GENERIC_STUB",
+        "EFI_PARAMS_FROM_FDT",
+        "EFI_PARTITION",
+        "EFI_STUB",
+        "EXT4_FS",
+        "F2FS_FS",
+        "FAT_FS",
+        "IKCONFIG",
+        "IKCONFIG_PROC",
+        "INPUT_EVDEV",
+        "MODULES",
+        "NLS",
+        "NLS_CODEPAGE_437",
+        "NLS_ISO8859_1",
+        "NULL_TTY",
+        "OF",
+        "PCI",
+        "PCI_HOST_GENERIC",
+        "PROC_FS",
+        "RANDOMIZE_BASE",
+        "RD_GZIP",
+        "SCSI_UFSHCD",
+        "SCSI_UFSHCD_PLATFORM",
+        "SECURITY",
+        "SERIAL_AMBA_PL011_CONSOLE",
+        "STACKPROTECTOR_STRONG",
+        "SYSFS",
+        "TMPFS",
+        "UNMAP_KERNEL_AT_EL0",
+        "USB_DWC3",
+        "USB_GADGET",
+        "VFAT_FS"
+      ],
+      "disabled": [
+        "ACPI",
+        "ARM64_16K_PAGES",
+        "CMDLINE_FORCE",
+        "DEVTMPFS",
+        "DRM_PANFROST",
+        "DRM_PANTHOR",
+        "DRM_VIRTIO_GPU",
+        "EFI_ARMSTUB_DTB_LOADER",
+        "HW_RANDOM_VIRTIO",
+        "VIRTIO_MMIO"
+      ],
+      "module": [
+        "VIRTIO_BLK",
+        "VIRTIO_PCI"
+      ],
+      "not_listed": [
+        "DEVTMPFS_MOUNT"
+      ]
+    },
+    "file_bytes": 43006464,
+    "kernel_sha256": "8dcd2b4782eafa636ba5644df0f37f45c68f3af2c5cca6789778dfb51cb68593",
+    "mapped_bytes": 43712512,
+    "page_bytes": 4096,
+    "physical_bits": 48,
+    "release": "6.18.21-android17-5-gc3cd730ba182-abogki587179908-4k",
+    "virtual_bits": 39
+  },
+  "ota": {
+    "boot_sha256": "86383c5cc52d4b82c9fbfe09370d704e49b6d91c812469c6fcd5f520568a8409",
+    "boot_v4_ramdisk_bytes": 0,
+    "bytes": 10839978592,
+    "host": "bn.d.miui.com",
+    "metadata_sha256": "5f43dcd86ab4a2054bbe13ac00bec0367249afb700d265629ad37ed7dcf4f161",
+    "operations": 48,
+    "path": "/OS4.0.100.3.XBMCNXM/yingtian-ota_full-OS4.0.100.3.XBMCNXM-user-17.0-b8f299d0e6.zip",
+    "ranges": {
+      "boot": [
+        17071182,
+        12816428,
+        "dac432417bb0d56c0dab63d7d54a4d0a886262f31f61157cb7c3fb4df8b65cb9"
+      ],
+      "header": [
+        0,
+        379394,
+        "2cb77918e6b902fca794411b78c0ffad0ea2c1e36fd292fd5b9905b07b44962c"
+      ],
+      "properties": [
+        10839974977,
+        157,
+        "cfb8a8e25b0ea35c63d954c7f6083041dac83394c802ec1ee7c0b8d8befcccde"
+      ]
+    }
+  },
+  "platform": "QEMU virt, TCG, Cortex-A72, DT, 768 MiB, no network or disk",
+  "runs": {
+    "control-direct": {
+      "diagnostics": [
+        "pci_range"
+      ],
+      "guest_shutdown": true,
+      "messages": [
+        "kernel Linux 6.18.71-yingtian-lab-efi4k aarch64",
+        "EFI no",
+        "ACPI no",
+        "DT virt",
+        "config 3f8651c47d11319270a7749538462cfd28105537dd30ca00d1d767968fdd04cb",
+        "driver virtio_blk yes",
+        "driver virtio_rng yes",
+        "filesystem ext4 yes",
+        "filesystem vfat yes",
+        "filesystem tmpfs yes",
+        "initramfs PID 1",
+        "switched tmpfs PID 1",
+        "child wrote file"
+      ]
+    },
+    "control-efi": {
+      "diagnostics": [
+        "firmware_rng",
+        "firmware_start",
+        "firmware_variables",
+        "no_tpm",
+        "pci_range"
+      ],
+      "guest_shutdown": true,
+      "messages": [
+        "kernel Linux 6.18.71-yingtian-lab-efi4k aarch64",
+        "EFI yes",
+        "ACPI no",
+        "DT virt",
+        "config 3f8651c47d11319270a7749538462cfd28105537dd30ca00d1d767968fdd04cb",
+        "driver virtio_blk yes",
+        "driver virtio_rng yes",
+        "filesystem ext4 yes",
+        "filesystem vfat yes",
+        "filesystem tmpfs yes",
+        "initramfs PID 1",
+        "switched tmpfs PID 1",
+        "child wrote file"
+      ]
+    },
+    "stock-direct": {
+      "diagnostics": [
+        "pci_range",
+        "kvm_unavailable",
+        "hyp_unavailable"
+      ],
+      "guest_shutdown": true,
+      "messages": [
+        "kernel Linux 6.18.21-android17-5-gc3cd730ba182-abogki587179908-4k aarch64",
+        "EFI no",
+        "ACPI no",
+        "DT virt",
+        "config 08d01cd15a30e80543b240a00f462e3b666ba6dc526b87510ea1b2c736e6fc41",
+        "driver virtio_blk no",
+        "driver virtio_rng no",
+        "filesystem ext4 yes",
+        "filesystem vfat yes",
+        "filesystem tmpfs yes",
+        "initramfs PID 1",
+        "switched tmpfs PID 1",
+        "child wrote file"
+      ]
+    },
+    "stock-efi": {
+      "diagnostics": [
+        "firmware_rng",
+        "firmware_start",
+        "firmware_variables",
+        "no_tpm",
+        "pci_range",
+        "kvm_unavailable",
+        "hyp_unavailable"
+      ],
+      "guest_shutdown": true,
+      "messages": [
+        "kernel Linux 6.18.21-android17-5-gc3cd730ba182-abogki587179908-4k aarch64",
+        "EFI yes",
+        "ACPI no",
+        "DT virt",
+        "config 08d01cd15a30e80543b240a00f462e3b666ba6dc526b87510ea1b2c736e6fc41",
+        "driver virtio_blk no",
+        "driver virtio_rng no",
+        "filesystem ext4 yes",
+        "filesystem vfat yes",
+        "filesystem tmpfs yes",
+        "initramfs PID 1",
+        "switched tmpfs PID 1",
+        "child wrote file"
+      ]
+    }
+  },
+  "sources": {
+    "../../vm/build.py": "bf5539e68ac262c23f956552a843e20bc3d99c7ce0c103a967cd76f1ef3e8a27",
+    "../stub/__main__.py": "d3271c0f5bf95a37fb5ff7bc3b2b7f811a755eba0e9bc51236a5ab76b77d806e",
+    "../uefi/__main__.py": "7aa3160a8a140c5419420b8cfbadd7aff8e03dc5a317c62b7cde691944f6cddc",
+    "__main__.py": "1d0f4ce911e0e86d5f7a432f19279887acd5ab830c0ab6cbcc5b18a82b6f9afb",
+    "init": "f252310a3b14ed0cb3b626cfe726c379e5a57b4962c0285325a2f07cfc971043",
+    "kernel.py": "7e876b09d959cdcd2a36a3d28585f3ebffe54ecf73bda9397c2f10366f732906",
+    "ota.py": "cad75fe469f51fa9ae9ad6141b54958459650592f185e79ecee19ad82ee438af"
+  },
+  "tablet": false,
+  "vendor_modules_loaded": false,
+  "xiaomi_bootloader": false
+}

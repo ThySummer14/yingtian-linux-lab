@@ -1,0 +1,13 @@
+[Unit]
+Description=Read-only Arch Wayland boot check
+DefaultDependencies=no
+Requires=systemd-journald.socket systemd-udevd.service
+After=systemd-journald.socket systemd-udevd.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash /run/session
+StandardOutput=tty
+StandardError=tty
+TTYPath=/dev/ttyAMA0
+Environment=LANG=C.UTF-8 SYSTEMD_COLORS=0 TERM=dumb

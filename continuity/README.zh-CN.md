@@ -4,6 +4,10 @@
 
 **先保留 HyperOS。** 目标是在同一台小米平板 9 Pro Max 上画画、写代码，按需体验 iPadOS 或 macOS，并且能从中断中恢复。便携包 v0.2.0 已集成 GPU、米粒文件、画面日志和返回安卓检查。此目录保留原生探针和复现实验。参见[米粒和 Omarchy 对照](../docs/milin-and-omarchy.zh-CN.md)与[合成实验](reims/composition.zh-CN.md)。我们用 ARM64 虚拟机和安卓模拟器测试了若干环节，没有操作零售平板，也没有启动 Apple 系统。
 
+## 独立启动
+
+[交接清单](../docs/boot-next.zh-CN.md)列出了缺失的驱动依赖和下一轮操作。[自编 Linux](boot/README.zh-CN.md) 和[原厂 Linux](ufs/README.zh-CN.md) 都在虚拟机进入了 Arch。另见[玄戒驱动编译](bringup/README.zh-CN.md)、[UniXNU-XRING 分析](xring/README.zh-CN.md)和[探针交接](handoff/README.zh-CN.md)。
+
 ## 没有平板也可以试
 
 从仓库根目录运行，使用 Python 3.9 以上版本。第一行检查本轮保存的主要实验记录。第二行用一台假设的平板演示各条路线的限制。两条命令都不连设备、不联网。

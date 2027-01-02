@@ -63,7 +63,9 @@ With an authorized tablet, [scan first](deploy/README.md#on-a-tablet), export yo
 
 ## What would bootloader unlocking change?
 
-[Five diskless ARM64 trials](continuity/uefi/README.zh-CN.md) ran a console-only UEFI program and, separately, a minimal Linux guest with and without firmware. An unlocked device still needs a compatible boot path, drivers and a reliable recovery option. Neither the custom kernel path nor independent macOS boot has been demonstrated on our tablet model in these trials. iDroid itself does not require an unlock.
+[Boot checklist and next steps](docs/boot-next.zh-CN.md) · [Firmware boot](continuity/boot/README.zh-CN.md) · [Stock Linux and virtual UFS](continuity/ufs/README.zh-CN.md) · [UniXNU-XRING handoff](continuity/handoff/README.zh-CN.md)
+
+The unmodified Linux kernel from the yingtian OTA booted Arch from read-only virtual UFS disks in QEMU. A keyboard and pointer test opened a two-layer drawing and checked both rendered frames. The EFI probe also returned control to a Linux boot after restoring the virtual device tree. An unlocked device still needs a compatible boot path, drivers and a reliable recovery option. Neither the custom kernel path nor independent macOS boot has been demonstrated on our tablet model in these trials. iDroid itself does not require an unlock.
 
 ## Inspect a frame
 

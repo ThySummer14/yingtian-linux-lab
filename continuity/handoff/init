@@ -1,0 +1,30 @@
+#!/busybox sh
+# Read firmware state from a fresh QEMU virt Linux guest. No persistent storage.
+set -eu -o pipefail
+trap 'echo "YLINK init failure"; /busybox poweroff -f' EXIT
+[ "$$" = 1 ]
+/busybox mkdir -p /dev /sys /proc /bin
+/busybox --install -s /bin
+export PATH=/bin
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+grep -qw 'ylab_disk=1' /proc/cmdline
+[ -d /sys/firmware/efi ] && [ ! -e /dev/vdb ] || exit 1
+[ "$(cat /sys/block/vda/serial)" = ylab-esp ] && [ "$(cat /sys/block/vda/ro)" = 1 ] || exit 1
+echo "YLINK Linux $(uname -rm) PID $$ page $(awk '/^KernelPageSize:/{print $2;exit}' /proc/self/smaps) KiB"
+cd /sys/firmware/devicetree/base
+[ "$(head -c4 /sys/firmware/fdt | od -An -tx1)" = ' d0 0d fe ed' ]
+[ "$(tr '\000' ' ' <model)" = 'linux,dummy-virt ' ]
+[ "$(tr '\000' ' ' <compatible)" = 'linux,dummy-virt ' ]
+[ "$(tr '\000' ' ' <intc@8000000/compatible)" = 'arm,gic-v3 ' ]
+[ "$(od -An -tx1 memory@40000000/reg)" = ' 00 00 00 00 40 00 00 00 00 00 00 00 30 00 00 00' ]
+[ -s chosen/linux,uefi-system-table ] && [ -s chosen/linux,uefi-mmap-start ] || exit 1
+echo "YLINK EFI virt gic-v3 768 MiB"
+# The EFI stub updates /chosen for each new boot. Read every other exported OF property.
+find . -path ./chosen -prune -o -type f -print0 >/list
+sort -z /list | xargs -0 sha256sum >/properties
+set -- $(sha256sum /properties)
+echo "YLINK properties $(wc -l </properties) $1"
+trap - EXIT
+poweroff -f

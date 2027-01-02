@@ -1,0 +1,365 @@
+{
+  "dtb_sha256": {
+    "basic": "52556a6b661dc87fa4b89b5adaa5917e97f7260986ae9e8dc9c801f5e7d7e5cf",
+    "pad-merged": "03682c113786462043ca6b4f8fe995ff3eebe7c18503405c07359e975288d8ab",
+    "phone-merged": "9e9170145d977da10aeb9412d5a9256690763d4d0a8250e542480a4380062416"
+  },
+  "firmware_or_runtime_memory_verified": false,
+  "hardware_drivers_tested": false,
+  "linux_6.18.71_tar_xz": "d11c81147c62c5e79497a5b21c53e157cc76ffca768b677f52d8433664896536",
+  "micode": {
+    "commit": "b0fd01e5735d1c276e360a7b68480d9f4309d43c",
+    "sources_sha256": "854a10f1ab9964c1eda3a0aba892364e5ac0e4a823b57b1edb20f8dff23ddfcf"
+  },
+  "observations": {
+    "drivers": {
+      "linux": {
+        "files": 39982,
+        "literal_hits": {
+          "arch_timer": 1,
+          "dw_spi15": 0,
+          "dwc3": 0,
+          "gic": 5,
+          "gpu0": 0,
+          "peri_rst": 0,
+          "psci": 2,
+          "serial1": 0,
+          "smmu": 1,
+          "touch": 0,
+          "ufs": 0,
+          "usb": 0,
+          "xr_clk": 0,
+          "xring_dpu": 0,
+          "xring_dsi_display": 0
+        },
+        "selected_registrations": {
+          "arch_timer": {
+            "line": 1187,
+            "path": "drivers/clocksource/arm_arch_timer.c"
+          },
+          "gic": {
+            "line": 2378,
+            "path": "drivers/irqchip/irq-gic-v3.c"
+          },
+          "psci": {
+            "line": 794,
+            "path": "drivers/firmware/psci/psci.c"
+          },
+          "smmu": {
+            "consumer_line": 5005,
+            "id_line": 4991,
+            "id_table": "arm_smmu_of_match",
+            "line": 4991,
+            "path": "drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c"
+          }
+        }
+      },
+      "micode": {
+        "dw_spi15": {
+          "consumer": "xring-modules/drivers/spi/spi-xr-mmio.c",
+          "consumer_line": 564,
+          "id_line": 554,
+          "id_table": "xr_spi_mmio_of_match",
+          "source": "xring-modules/drivers/spi/spi-xr-mmio.c"
+        },
+        "peri_rst": {
+          "consumer": "xring-modules/drivers/reset/xr_o3_reset.c",
+          "consumer_line": 239,
+          "id_line": 195,
+          "id_table": "xring_o3_of_match_tbl",
+          "source": "xring-modules/drivers/reset/xr_o3_reset.c"
+        },
+        "serial1": {
+          "consumer": "xring-modules/drivers/uart/xring_uart.c",
+          "consumer_line": 2200,
+          "id_line": 2190,
+          "id_table": "xr_uart_of_match",
+          "source": "xring-modules/drivers/uart/xring_uart.c"
+        },
+        "smmu": {
+          "consumer": "xring-modules/drivers/xr_mem/smmu_o3/xring_smmuv3.c",
+          "consumer_line": 5801,
+          "id_line": 5793,
+          "id_table": "arm_smmu_of_match",
+          "source": "xring-modules/drivers/xr_mem/smmu_o3/xring_smmuv3.c"
+        },
+        "touch": {
+          "consumer": "xiaomi-modules/touch_driver/q81a/nt36xxx.c",
+          "consumer_line": 6446,
+          "id_line": 6394,
+          "id_table": "nvt_match_table",
+          "source": "xiaomi-modules/touch_driver/q81a/nt36xxx.c"
+        },
+        "ufs": {
+          "consumer": "xring-modules/drivers/ufs/xring-ufs/ufs-xring.c",
+          "consumer_line": 1178,
+          "id_line": 1114,
+          "id_table": "ufs_xring_of_match",
+          "source": "xring-modules/drivers/ufs/xring-ufs/ufs-xring.c"
+        },
+        "usb": {
+          "consumer": "xring-modules/drivers/usb/xr-usb-core.c",
+          "consumer_line": 2475,
+          "id_line": 2463,
+          "id_table": "xr_usb_of_match",
+          "source": "xring-modules/drivers/usb/xr-usb-core.c"
+        },
+        "xr_clk": {
+          "consumer": "xring-modules/drivers/clk/platform/xring_o3/clk-xring-cfg.c",
+          "consumer_line": 3321,
+          "id_line": 3306,
+          "id_table": "xring_o3_clk_of_match",
+          "source": "xring-modules/drivers/clk/platform/xring_o3/clk-xring-cfg.c"
+        },
+        "xring_dpu": {
+          "consumer": "xring-modules/drivers/display/dpu/dpu_drv.c",
+          "consumer_line": 1778,
+          "id_line": 20,
+          "id_table": "dpu_kms_dt_match",
+          "source": "xring-modules/drivers/display/dpu/dksm/dpu_dts_desc.c"
+        },
+        "xring_dsi_display": {
+          "consumer": "xring-modules/drivers/display/dpu/dsi/dsi_display.c",
+          "consumer_line": 2448,
+          "id_line": 49,
+          "id_table": "dsi_display_dt_match",
+          "source": "xring-modules/drivers/display/dpu/dksm/dpu_dts_desc.c"
+        }
+      },
+      "smmu_controls": {
+        "linux": {
+          "cases": {
+            "1": {
+              "arguments_copied_to_stub": 1,
+              "dt_probe": "ok"
+            },
+            "3": {
+              "arguments_copied_to_stub": 0,
+              "dt_probe": "EINVAL"
+            }
+          },
+          "dt_line": 4743,
+          "xlate_line": 3725
+        },
+        "micode": {
+          "cases": {
+            "1": {
+              "arguments_copied_to_stub": 0,
+              "dt_probe": "EINVAL"
+            },
+            "3": {
+              "arguments_copied_to_stub": 3,
+              "dt_probe": "ok"
+            }
+          },
+          "dt_line": 4422,
+          "xlate_line": 3488
+        }
+      }
+    },
+    "dtc_warnings": {
+      "basic": {
+        "avoid_unnecessary_addr_size": 3,
+        "i2c_bus_reg": 1,
+        "pci_device_bus_num": 1,
+        "pci_device_reg": 1,
+        "reg_format": 1,
+        "simple_bus_reg": 1,
+        "spi_bus_reg": 1,
+        "status_is_string": 1,
+        "unique_unit_address": 8,
+        "unit_address_vs_reg": 173
+      },
+      "pad": {
+        "avoid_default_addr_size": 2,
+        "avoid_unnecessary_addr_size": 1,
+        "i2c_bus_reg": 1,
+        "pci_device_bus_num": 1,
+        "pci_device_reg": 1,
+        "reg_format": 1,
+        "simple_bus_reg": 1,
+        "spi_bus_reg": 1,
+        "status_is_string": 1,
+        "unique_unit_address": 1,
+        "unit_address_vs_reg": 6
+      },
+      "phone": {
+        "avoid_unnecessary_addr_size": 3,
+        "spi_bus_reg": 3,
+        "status_is_string": 1,
+        "unit_address_vs_reg": 11
+      }
+    },
+    "identities": {
+      "basic": {
+        "compatible": "XiaoMi,Xring_o3-basic",
+        "model": "XiaoMi Xring_o3 Basic",
+        "q81a": false,
+        "touch_names": []
+      },
+      "pad-merged": {
+        "compatible": "XiaoMi,Xring_o3-q81a-pad",
+        "model": "XiaoMi Xring_o3 Q81A PAD",
+        "q81a": true,
+        "touch_names": [
+          "xiaomi-touch-yingtian"
+        ]
+      },
+      "phone-merged": {
+        "compatible": "XiaoMi,Xring_o3-q18-phone",
+        "model": "XiaoMi Xring_o3 Q18 PHONE",
+        "q81a": false,
+        "touch_names": [
+          "xiaomi-touch-lhasa"
+        ]
+      }
+    },
+    "micode_files": 195,
+    "q81a": {
+      "clusters": [
+        4,
+        4,
+        2
+      ],
+      "compatible": {
+        "arch_timer": "arm,armv8-timer",
+        "dw_spi15": "snps,spi-dma",
+        "dwc3": "xring,snps,dwc3",
+        "gic": "arm,gic-v3",
+        "gpu0": "arm,mali-midgard",
+        "peri_rst": "xring,peri_reset",
+        "psci": "arm,psci-1.0",
+        "serial1": "xring,dw-apb-uart",
+        "smmu": "arm,smmu-v3",
+        "touch": "nvt36536e_xiaomi_touch",
+        "ufs": "xring,ufs",
+        "usb": "xring,o3,usb",
+        "xr_clk": "xring,xr-o3-ccm",
+        "xring_dpu": "xring,dpu-kms",
+        "xring_dsi_display": "xring,dsi-display"
+      },
+      "dependencies": {
+        "serial1_clocks": 2,
+        "serial1_resets": 1,
+        "ufs_clocks": 7
+      },
+      "memory": {
+        "banks": [
+          {
+            "size": "0xa0000000",
+            "start": "0x0"
+          },
+          {
+            "size": "0x100000000",
+            "start": "0x100000000"
+          },
+          {
+            "size": "0x60000000",
+            "start": "0x1000000000"
+          }
+        ],
+        "dynamic_nodes": 11,
+        "fixed_no_map": 24,
+        "fixed_ranges": 30,
+        "o1_entry_overlaps": [
+          "rsv_mem_memdump_reserve"
+        ],
+        "ota_only": {
+          "rsv_mem_slc_test": {
+            "disabled": true,
+            "dynamic_size_cells": [
+              0,
+              67108864
+            ],
+            "no_map": true
+          },
+          "rsv_mem_xhgs": {
+            "disabled": false,
+            "no_map": true,
+            "regions": [
+              {
+                "size": "0x10000",
+                "start": "0x59df0000"
+              }
+            ]
+          }
+        },
+        "reserved_nodes": 42,
+        "span_bytes": 70330089472,
+        "total_bytes": 8589934592,
+        "unsized_nodes": [
+          "pkvm_guest_firmware"
+        ]
+      },
+      "ota_matching_fields": [
+        "cluster_counts",
+        "cpu_reg",
+        "dpu",
+        "dwc3",
+        "gic",
+        "gpu",
+        "gpu_irq_names",
+        "gpu_spi",
+        "memory",
+        "model",
+        "psci_method",
+        "smmu_v3_nodes",
+        "timer_ppi",
+        "touch_bus",
+        "ufs"
+      ],
+      "psci": "smc",
+      "smmu": {
+        "cell_counts": {
+          "3": 8
+        },
+        "consumers": {
+          "dwc3": {
+            "cells": 3,
+            "provider": "peri_smmu"
+          },
+          "gpu0": {
+            "cells": 3,
+            "provider": "gpu_smmu"
+          },
+          "ufs": {
+            "cells": 3,
+            "provider": "peri_smmu"
+          },
+          "xring_dpu": {
+            "cells": 3,
+            "provider": "dpu_smmu"
+          }
+        },
+        "references": {
+          "active_by_status": 43,
+          "active_with_nonzero_extra": 35,
+          "inactive": 2
+        }
+      },
+      "stdout_path": false,
+      "timer_ppi": [
+        13,
+        14,
+        11,
+        10
+      ],
+      "touch_bus": 15
+    }
+  },
+  "os_booted": false,
+  "scope": "public-dts-and-isolated-driver-functions",
+  "scripts": {
+    "__main__.py": "c2f7e1b930b07f2c1f86a79c71e39c8970d21cdca045f2ee166473c612be5965",
+    "build.py": "3f9926df625fe729eeff9e19bf16c424a02a99e2e14e6dbbac393278cfd79007",
+    "drivers.py": "c0a2906b42d81a1c7437a9a392a24e89b785e923707d1e553f03fba130096e95",
+    "probe.c": "b414a7402286b574d7ec9fe76dbab8749d4f2a26797a3799c8c27bef85db611f",
+    "sources.txt": "2f4e04286e6a9b1f347c6b6caa16ad51ce70a601a063a7630bd22be988a92ccb",
+    "tree.py": "ad3520790854497b97d74bb5a9ce07f45f926c0cfba38ce252da133b3bc3455a"
+  },
+  "tablet": false,
+  "xring": {
+    "commit": "172ccb2909c1352cb81f8e34030038b12928eaea",
+    "comparison_sha256": "1bfe497bfb3ee9bebfe04e6eebb99b598c55636622c2c9df9954429f64d80c32"
+  }
+}

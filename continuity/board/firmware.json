@@ -1,0 +1,140 @@
+{
+  "blob_outputs": false,
+  "complete_partitions_read": false,
+  "hardware_tested": false,
+  "manifest_and_properties_bytes": 379551,
+  "metadata_sha256": "5f43dcd86ab4a2054bbe13ac00bec0367249afb700d265629ad37ed7dcf4f161",
+  "micode": "b0fd01e5735d1c276e360a7b68480d9f4309d43c",
+  "observations": {
+    "added_after_overlay": [
+      "/input_boost"
+    ],
+    "added_display_nodes_with_same_reg": {
+      "xring-auto,dp-display": "xring,dp-display",
+      "xring-auto,dpu-kms": "xring,dpu-kms"
+    },
+    "added_on_base": 72,
+    "boards": {
+      "micode": {
+        "active_by_status": 43,
+        "active_with_nonzero_extra": 35,
+        "dynamic": 11,
+        "fixed": 30,
+        "inactive": 2,
+        "no_map": 24,
+        "reserved": 42,
+        "smmu_cells": {
+          "3": 8
+        }
+      },
+      "ota": {
+        "active_by_status": 47,
+        "active_with_nonzero_extra": 37,
+        "dynamic": 12,
+        "fixed": 31,
+        "inactive": 2,
+        "no_map": 25,
+        "reserved": 44,
+        "smmu_cells": {
+          "3": 8
+        }
+      }
+    },
+    "chosen": {
+      "bootargs_and_extension_equal": true,
+      "stdout_path": false
+    },
+    "input_boost_ms": 100,
+    "ota_paths": 4266,
+    "public_paths": 4193,
+    "removed_disabled_marker": [
+      "/lpctrl_rpc",
+      "/xctrl_cpu_debug"
+    ],
+    "reservations": {
+      "added": [
+        "rsv_mem_slc_test",
+        "rsv_mem_xhgs"
+      ],
+      "identical_before_overlay": true
+    },
+    "same_fields_on_shared_paths": [
+      "reg",
+      "compatible",
+      "interrupts",
+      "interrupt-names",
+      "clock-names",
+      "clock-frequency",
+      "regulator-name",
+      "regulator-min-microvolt",
+      "regulator-max-microvolt"
+    ],
+    "sha256": {
+      "base": "48ad11d4ec312224371f5d0a6e5d4371b39af9ca30adc820940843a973a1f93a",
+      "merged": "f5894fa7ebdbe5e6974165e42caa1ebfa0460e43ce169094a1fa0fb0fbe6f562",
+      "overlay": "c2d26fdec176c093984dd0b9f859ae9f557b72b0baa934dff6a3dfc49fe7cc4d"
+    },
+    "wiring": {
+      "links": {
+        "iommu": {
+          "extra_nodes": [
+            "xring,ftest",
+            "xring,psmmu_test",
+            "xring,smmu_dma_test",
+            "xring-auto,dpu-kms"
+          ],
+          "extra_properties": 4,
+          "extra_references": 4,
+          "raw_changes": 38,
+          "shared_properties": 45,
+          "shared_references": 45
+        },
+        "supply": {
+          "extra_nodes": [
+            "xring-auto,dp-display",
+            "xring-auto,dpu-kms"
+          ],
+          "extra_properties": 6,
+          "extra_references": 6,
+          "raw_changes": 57,
+          "shared_properties": 57,
+          "shared_references": 60
+        }
+      },
+      "raw_changes_resolved_to_same_target": {
+        "aliases": 0,
+        "chosen": 0,
+        "dpu_smmu": 0,
+        "dw_spi15": 4,
+        "dwc3": 4,
+        "gpu0": 3,
+        "gpu_smmu": 0,
+        "hss2_smmu": 0,
+        "media1_smmu": 0,
+        "media2_smmu": 0,
+        "npu_bell_smmu": 0,
+        "npu_smmu": 0,
+        "peri_rst": 0,
+        "peri_smmu": 0,
+        "serial1": 0,
+        "touch": 5,
+        "ufs": 9,
+        "usb": 3,
+        "xr_clk": 0,
+        "xring_dpu": 7,
+        "xring_dsi_display": 5
+      }
+    }
+  },
+  "operation_bytes": 741504,
+  "ota_signature_checked": false,
+  "scope": "OS4.0.100.3.XBMCNXM-static-trees",
+  "scripts": {
+    "../stock/ota.py": "cad75fe469f51fa9ae9ad6141b54958459650592f185e79ecee19ad82ee438af",
+    "build.py": "3f9926df625fe729eeff9e19bf16c424a02a99e2e14e6dbbac393278cfd79007",
+    "firmware.py": "876386f209cfdc70197b1cba71003aeeb63bc84ff0749a791181ae52367ca7d6",
+    "tree.py": "ad3520790854497b97d74bb5a9ce07f45f926c0cfba38ce252da133b3bc3455a"
+  },
+  "vendor_boot_header_read": false,
+  "xring": "172ccb2909c1352cb81f8e34030038b12928eaea"
+}

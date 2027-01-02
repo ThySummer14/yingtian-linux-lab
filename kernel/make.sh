@@ -20,13 +20,7 @@ for opt in CONFIG_BLK_DEV_INITRD CONFIG_RD_GZIP CONFIG_DEVTMPFS CONFIG_BINFMT_EL
     grep -q "^$opt=y$" .config || { echo "Missing $opt"; exit 4; }
 done
 echo "LAB_KERNEL configured=$(make -s kernelrelease)"
-make -j4 Image > /out/compile.log 2>&1 &
-job=$!
-while kill -0 "$job" 2>/dev/null; do
-    sleep 8
-    tail -1 /out/compile.log
-done
-wait "$job" || { tail -45 /out/compile.log; exit 5; }
+make -j4 Image > /out/compile.log 2>&1 || { tail -45 /out/compile.log; exit 5; }
 cp arch/arm64/boot/Image /out/Image
 cp .config /out/virt.generated.config
 sha256sum /out/Image

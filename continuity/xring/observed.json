@@ -1,0 +1,264 @@
+{
+  "catalog": {
+    "2A_embedded_ota_fixed_ranges": 31,
+    "2A_probe": "990f644e7d9632e4a94c3fd2de2c257bf4eac5ae2aaa7211fdfa6b4aeae9e914",
+    "3G_syntax_exit": [
+      1,
+      1
+    ],
+    "3J_stub_link_exit": 0,
+    "3J_target_executed": false,
+    "4H_blocked": [
+      "authorized_compatible_target_system_libraries",
+      "complete_target_headers_sdk",
+      "generated_target_code_compilation",
+      "macos_boot_or_handoff",
+      "physical_xring_hardware_functionality",
+      "target_system_build_or_link"
+    ],
+    "4L_stamp_failure": "reproduced_wrong_cache_hit",
+    "code_files": 60,
+    "devices": [],
+    "directories": 63,
+    "evidence_files": 85,
+    "handoff": false,
+    "indexed": 60,
+    "macos_booted": false,
+    "stage_files": 237,
+    "stages_sha256": "04806c3d6f9404d7fb05463db236d6e1fea0065d323ee6c843e9a40e66f29040",
+    "unlisted_and_used_by": {
+      "2M": [],
+      "2N": [],
+      "2O": [
+        "3T",
+        "3Y",
+        "4A"
+      ]
+    }
+  },
+  "firmware": {
+    "bootloader_tested": false,
+    "cases": {
+      "acpi": {
+        "firmware_notices": [
+          "firmware_rng",
+          "firmware_start",
+          "firmware_variables",
+          "no_tpm"
+        ],
+        "graphics_output": "absent",
+        "map_counts": [
+          66,
+          67,
+          67,
+          67,
+          66,
+          67,
+          67,
+          67
+        ],
+        "observations": [
+          "NoTable",
+          "Q81A",
+          "OtherBoard",
+          "OtherBoard",
+          "NoTable",
+          "Q81A",
+          "OtherBoard",
+          "OtherBoard"
+        ],
+        "returned_to_menu": true,
+        "table_restorations": 3
+      },
+      "acpi-video": {
+        "firmware_notices": [
+          "firmware_rng",
+          "firmware_start",
+          "firmware_variables",
+          "no_tpm"
+        ],
+        "graphics_output": "1280x800",
+        "map_counts": [
+          65,
+          66,
+          66,
+          66,
+          65,
+          65,
+          65,
+          65
+        ],
+        "observations": [
+          "NoTable",
+          "Q81A",
+          "OtherBoard",
+          "OtherBoard",
+          "NoTable",
+          "Q81A",
+          "OtherBoard",
+          "OtherBoard"
+        ],
+        "returned_to_menu": true,
+        "table_restorations": 3
+      },
+      "dt": {
+        "firmware_notices": [
+          "firmware_rng",
+          "firmware_start",
+          "firmware_variables",
+          "no_tpm"
+        ],
+        "graphics_output": "absent",
+        "map_counts": [
+          63,
+          64,
+          64,
+          64,
+          63,
+          64,
+          64,
+          64
+        ],
+        "observations": [
+          "OtherBoard",
+          "Q81A",
+          "OtherBoard",
+          "OtherBoard",
+          "OtherBoard",
+          "Q81A",
+          "OtherBoard",
+          "OtherBoard"
+        ],
+        "returned_to_menu": true,
+        "table_restorations": 3
+      },
+      "dt-video": {
+        "firmware_notices": [
+          "firmware_rng",
+          "firmware_start",
+          "firmware_variables",
+          "no_tpm"
+        ],
+        "graphics_output": "1280x800",
+        "map_counts": [
+          64,
+          65,
+          65,
+          65,
+          64,
+          64,
+          64,
+          64
+        ],
+        "observations": [
+          "OtherBoard",
+          "Q81A",
+          "OtherBoard",
+          "OtherBoard",
+          "OtherBoard",
+          "Q81A",
+          "OtherBoard",
+          "OtherBoard"
+        ],
+        "returned_to_menu": true,
+        "table_restorations": 3
+      }
+    },
+    "device_trees": {
+      "basic": "52556a6b661dc87fa4b89b5adaa5917e97f7260986ae9e8dc9c801f5e7d7e5cf",
+      "pad-merged": "03682c113786462043ca6b4f8fe995ff3eebe7c18503405c07359e975288d8ab",
+      "phone-merged": "9e9170145d977da10aeb9412d5a9256690763d4d0a8250e542480a4380062416"
+    },
+    "firmware": "67b319d14dc0d20333950b22df5732c8f1a5d39de22208783341be2f9052d3c0",
+    "hardware": false,
+    "images": {
+      "base": "b44d50db1b872f0f95dcdc07493f832aebd64ad1835d9db8961dbec019490990",
+      "pad": "3ded68c439c7c35a6a38cbbf415ee5def2fe89344a6ae9eb19efd7eb7e5d6e62",
+      "phone": "eefc94a8ac0a5eb52722b29e727ff7017c04c75baa6bb5453a88677ef35de45d",
+      "probe": "990f644e7d9632e4a94c3fd2de2c257bf4eac5ae2aaa7211fdfa6b4aeae9e914",
+      "suite": "313f8805781d1604e3fa5a9501f820228302449b769730018c40a12e57a56da9"
+    },
+    "menu": "on, splash-time=0",
+    "mode": "TCG virt Cortex-A72, 512 MiB, private read-only ESP, no network",
+    "platform_tests": 2,
+    "q81a": {
+      "banks": 3,
+      "fixed_ranges_including_disabled": 30,
+      "gic": "match",
+      "initrd": "missing",
+      "mailbox": "outside",
+      "o1_entry": "reserved",
+      "test_image_in_sample_ram": true
+    },
+    "qemu": "QEMU emulator version 11.2.0",
+    "visits": [
+      "before",
+      "sample-pad",
+      "sample-phone",
+      "sample-base",
+      "after",
+      "embedded-pad",
+      "embedded-phone",
+      "embedded-base"
+    ],
+    "xnu": false,
+    "zig": "0.14.1"
+  },
+  "interfaces": {
+    "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "iig_source": "a72e6a52959afc8533d5aeea25eb73ca2a6096600e795fb336dd60f04fa4c75a",
+    "mig": "bootstrap_cmds-138",
+    "scope": "stage 3G interface inputs, independent macOS user-space build",
+    "sdks": {
+      "26.5": {
+        "arm64_objects": 3,
+        "driverkit_library_executed": false,
+        "driverkit_load_command": true,
+        "iig_missing_declarations": [
+          "IORPCMessage",
+          "Math",
+          "OSMetaClass"
+        ],
+        "mig_diagnostics": [
+          "string.h",
+          "word_t"
+        ],
+        "private_mig": "private replies=2 sum=5680 overflow=rejected",
+        "sum_invoke_exported": true
+      },
+      "27.2": {
+        "arm64_objects": 3,
+        "driverkit_library_executed": false,
+        "driverkit_load_command": true,
+        "iig_missing_declarations": [
+          "IORPCMessage",
+          "Math",
+          "OSMetaClass"
+        ],
+        "mig_diagnostics": [
+          "string.h",
+          "word_t"
+        ],
+        "private_mig": "private replies=2 sum=5680 overflow=rejected",
+        "sum_invoke_exported": true
+      }
+    },
+    "target": "arm64-apple-macos13.0"
+  },
+  "revisions": {
+    "LLVM": "llvmorg-21.1.0",
+    "MiCode": "b0fd01e5735d1c276e360a7b68480d9f4309d43c",
+    "UniXNU": "bd69c18a676cbd106c6b0ec2ca0903cbbac884a1",
+    "UniXNU-XRING": "172ccb2909c1352cb81f8e34030038b12928eaea",
+    "iig-port": "ea6d147d668ca15d490da638012243fcd705f30d"
+  },
+  "sources_sha256": {
+    "../uefi/__main__.py": "7aa3160a8a140c5419420b8cfbadd7aff8e03dc5a317c62b7cde691944f6cddc",
+    "__main__.py": "dd54ff5853e4621624c5743b3bd847af0445c3592dda05036bb0e09661f09a80",
+    "firmware.py": "5bb624b30bdb05a754f996ea9ce9a9dd8a0aa36f93bb4e7bf3a990dc9672d528",
+    "inputs.py": "42078bbfac4afe96b920b98a928e195ceabee60462c15f3081c2903f4d05e151",
+    "interfaces.py": "e167bfbee11e8538d9a88437b2a8f207af82f31677f8df776a3d4d62dd5ef486",
+    "roundtrip.c": "f58d7cdbd09016def40ac7b9263efa02ee8a7dff3b3ab4c109d85f326f29da83",
+    "suite.zig": "02393f10b1f8f2ba1497615076e57a6617ce42b5f3073db462094e74a37905c3"
+  }
+}

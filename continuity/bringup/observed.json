@@ -1,0 +1,482 @@
+{
+  "all_modules_linked": false,
+  "clock_or_reset_exercised": false,
+  "linux_6.18.71_tar_xz": "d11c81147c62c5e79497a5b21c53e157cc76ffca768b677f52d8433664896536",
+  "merged_q81a_dtb_sha256": "03682c113786462043ca6b4f8fe995ff3eebe7c18503405c07359e975288d8ab",
+  "micode": {
+    "commit": "b0fd01e5735d1c276e360a7b68480d9f4309d43c",
+    "inputs_sha256": "c6b859c843af199385e44943eae107ea2ba8f38d15ae29b09ddee8227ad7bd29"
+  },
+  "observations": {
+    "adapted_modpost_failures": {
+      "references": 10,
+      "unique_symbols": 9
+    },
+    "adapted_object_imports": {
+      "media-dvfs": {
+        "linux_exports_used": 15,
+        "missing": [
+          "ddr_vote_dev_request",
+          "xctrl_ddr_sync"
+        ],
+        "other_object_exports": {
+          "dvfs_vote_register": "xr-clk",
+          "dvs_get_base": "xr-clk",
+          "dvs_is_low_temperature": "xr-clk",
+          "dvs_per_vote_record": "xr-clk",
+          "dvs_set_volt_hw_cfg": "xr-clk",
+          "dvs_timeout_workqueue_exit": "xr-clk",
+          "dvs_timeout_workqueue_init": "xr-clk",
+          "dvs_wait_ack": "xr-clk",
+          "get_volt_by_volt_level": "xr-clk",
+          "get_xr_clk_base": "xr-clk",
+          "is_media_dvfs_ft_on": "xr-clk",
+          "set_pmd_volt_code": "xr-clk",
+          "xr_timestamp_gettime": "xr_timestamp"
+        }
+      },
+      "peri-dvfs": {
+        "linux_exports_used": 13,
+        "missing": [],
+        "other_object_exports": {
+          "dvfs_vote_register": "xr-clk",
+          "dvs_get_base": "xr-clk",
+          "dvs_is_low_temperature": "xr-clk",
+          "dvs_per_vote_record": "xr-clk",
+          "dvs_set_volt_hw_cfg": "xr-clk",
+          "dvs_timeout_workqueue_exit": "xr-clk",
+          "dvs_timeout_workqueue_init": "xr-clk",
+          "dvs_wait_ack": "xr-clk",
+          "get_volt_by_volt_level": "xr-clk",
+          "set_pmd_volt_code": "xr-clk",
+          "vote_mng_get": "xr_vote_mng",
+          "vote_mng_put": "xr_vote_mng",
+          "vote_mng_vote_min": "xr_vote_mng"
+        }
+      },
+      "securelib": {
+        "linux_exports_used": 6,
+        "missing": [],
+        "other_object_exports": {}
+      },
+      "xr-clk": {
+        "linux_exports_used": 73,
+        "missing": [
+          "dmd_client_record",
+          "dmd_register_client",
+          "dmd_unregister_client",
+          "xr_pmic_reg_read",
+          "xr_pmic_reg_write",
+          "xrsp_ffa_direct_message"
+        ],
+        "other_object_exports": {
+          "register_s2idle_ops": "xr_pm_comm",
+          "sys_state_doz2nor_unvote": "xr_doze",
+          "sys_state_doz2nor_vote": "xr_doze",
+          "unregister_s2idle_ops": "xr_pm_comm",
+          "vote_mng_get": "xr_vote_mng",
+          "vote_mng_msg_send": "xr_vote_mng",
+          "vote_mng_put": "xr_vote_mng"
+        }
+      },
+      "xr_doze": {
+        "linux_exports_used": 6,
+        "missing": [],
+        "other_object_exports": {
+          "xr_timestamp_gettime": "xr_timestamp"
+        }
+      },
+      "xr_hwspinlock": {
+        "linux_exports_used": 14,
+        "missing": [],
+        "other_object_exports": {}
+      },
+      "xr_ip_reset": {
+        "linux_exports_used": 12,
+        "missing": [
+          "xrsp_ffa_direct_message"
+        ],
+        "other_object_exports": {}
+      },
+      "xr_pm_comm": {
+        "linux_exports_used": 10,
+        "missing": [
+          "set_sr_keypoint"
+        ],
+        "other_object_exports": {
+          "vote_mng_get": "xr_vote_mng",
+          "vote_mng_put": "xr_vote_mng",
+          "vote_mng_vote_onoff": "xr_vote_mng"
+        }
+      },
+      "xr_timestamp": {
+        "linux_exports_used": 14,
+        "missing": [],
+        "other_object_exports": {
+          "strcpy_s": "securelib"
+        }
+      },
+      "xr_uart": {
+        "linux_exports_used": 117,
+        "missing": [],
+        "other_object_exports": {
+          "sys_state_doz2nor_vote": "xr_doze"
+        }
+      },
+      "xr_vote_mng": {
+        "linux_exports_used": 39,
+        "missing": [],
+        "other_object_exports": {
+          "memcpy_s": "securelib",
+          "xr_timestamp_gettime": "xr_timestamp"
+        }
+      }
+    },
+    "compiler_errors": {
+      "one-header": [
+        "pm_comm.c:34:10: fatal error: trace/hooks/cpuidle_psci.h: No such file or directory"
+      ],
+      "original": [
+        "drivers/clk/platform/xring_o3/clk-xring-cfg.c:3276:9: error: implicit declaration of function ‘register_syscore_ops’; did you mean ‘register_syscore’? [-Wimplicit-function-declaration]",
+        "drivers/clk/platform/xring_o3/clk-xring-cfg.c:603:20: error: initialization of ‘int (*)(void *)’ from incompatible pointer type ‘int (*)(void)’ [-Wincompatible-pointer-types]",
+        "drivers/clk/platform/xring_o3/clk-xring-cfg.c:604:19: error: initialization of ‘void (*)(void *)’ from incompatible pointer type ‘void (*)(void)’ [-Wincompatible-pointer-types]",
+        "drivers/clk/xr-clk-pm-monitor.c:101:9: error: implicit declaration of function ‘register_syscore_ops’; did you mean ‘register_syscore’? [-Wimplicit-function-declaration]",
+        "drivers/clk/xr-clk-pm-monitor.c:55:20: error: initialization of ‘int (*)(void *)’ from incompatible pointer type ‘int (*)(void)’ [-Wincompatible-pointer-types]",
+        "drivers/pm_comm/pm_comm.c:31:10: fatal error: linux/wakeup_reason.h: No such file or directory"
+      ]
+    },
+    "ddk": {
+      "enabled": {
+        "CONFIG_XRING_CLK_COMMON": "y",
+        "CONFIG_XRING_CLK_DVFS_MNTN": "y",
+        "CONFIG_XRING_CLK_MEDIADVFS": "y",
+        "CONFIG_XRING_CLK_O3": "y",
+        "CONFIG_XRING_CLK_PERIDVFS": "y",
+        "CONFIG_XRING_CLK_PMDVFS_BASIC": "y",
+        "CONFIG_XRING_CLK_PMDVFS_BASIC_O3": "y",
+        "CONFIG_XRING_CLK_PM_MONITOR": "y",
+        "CONFIG_XRING_CLK_VOTE_MEDIA": "y",
+        "CONFIG_XRING_CLOCK_TRACE": "y",
+        "CONFIG_XRING_DMA_PERIPHERAL": "m",
+        "CONFIG_XRING_DMD": "m",
+        "CONFIG_XRING_DOZE": "m",
+        "CONFIG_XRING_DOZE_O3": "y",
+        "CONFIG_XRING_HWLOCK": "m",
+        "CONFIG_XRING_PMIC_SPMI": "m",
+        "CONFIG_XRING_RESET_O3": "y",
+        "CONFIG_XRING_RSP": "m",
+        "CONFIG_XRING_SYS_PM_S2IDLE": "y",
+        "CONFIG_XRING_TIMESTAMP": "m",
+        "CONFIG_XRING_TRACE_HOOK": "m",
+        "CONFIG_XRING_UART": "y",
+        "CONFIG_XRING_UART_CONSOLE_SUPPORT": "y",
+        "CONFIG_XRING_UART_DEBUG_FS": "y",
+        "CONFIG_XRING_UART_DMA": "y",
+        "CONFIG_XRING_UART_HWLOCK": "y",
+        "CONFIG_XRING_UART_NR_UARTS": "9",
+        "CONFIG_XRING_VOTE_MNG": "y",
+        "CONFIG_XRING_XCTRL_DDR_SYNC": "m"
+      },
+      "groups": {
+        "clk": {
+          "media-dvfs": [
+            "dvfs/xr-media-hw-dvs.c"
+          ],
+          "peri-dvfs": [
+            "dvfs/xr-peri-hw-dvs.c"
+          ],
+          "xr-clk": [
+            "xr-clk-fixed-rate.c",
+            "xr-clk-gate.c",
+            "xr-clk-scgate.c",
+            "xr-clk-divider.c",
+            "xr-clk-mux.c",
+            "xr-clk-pll.c",
+            "xr-clk-pmu.c",
+            "xr-clk-fast-dfs.c",
+            "clk.c",
+            "platform/xring_o3/xr-dvs-cfg.c",
+            "xr-clk-dvfs.c",
+            "xr-dvfs-vote.c",
+            "dvfs/xr-common-hw-dvs.c",
+            "dvfs/xr-dvfs-mntn.c",
+            "xr-clk-common.c",
+            "xr-clk-pm-monitor.c",
+            "platform/xring_o3/clk-xring-cfg.c",
+            "clock_trace.c"
+          ]
+        },
+        "doze": {
+          "xr_doze": [
+            "doze.c",
+            "xring_o3/doze_cfg.c"
+          ]
+        },
+        "hwspinlock": {
+          "xr_hwspinlock": [
+            "xring_hwspinlock.c"
+          ]
+        },
+        "pm_comm": {
+          "xr_pm_comm": [
+            "pm_comm.c"
+          ]
+        },
+        "reset": {
+          "xr_ip_reset": [
+            "xr_reset.c",
+            "xr_o3_reset.c"
+          ]
+        },
+        "securelib": {
+          "securelib": [
+            "memcpy_s.c",
+            "memmove_s.c",
+            "memset_s.c",
+            "securecutil.c",
+            "secureinput_a.c",
+            "secureprintoutput_a.c",
+            "snprintf_s.c",
+            "sprintf_s.c",
+            "sscanf_s.c",
+            "strcat_s.c",
+            "strcpy_s.c",
+            "strncat_s.c",
+            "strncpy_s.c",
+            "strtok_s.c",
+            "vsnprintf_s.c",
+            "vsprintf_s.c",
+            "vsscanf_s.c"
+          ]
+        },
+        "timestamp": {
+          "xr_timestamp": [
+            "xr_timestamp.c"
+          ]
+        },
+        "uart": {
+          "xr_uart": [
+            "xring_uart.c",
+            "xring_uart_console.c",
+            "xring_uart_dma.c"
+          ]
+        },
+        "vote_mng": {
+          "xr_vote_mng": [
+            "vote_mng.c",
+            "vote_mng_hal.c"
+          ]
+        }
+      },
+      "inputs": 158
+    },
+    "kernel": {
+      "arch": "aarch64",
+      "config_sha256": "4c637548c71d71527ac1b28adbb7cbc433a3258e400e0c6b43882f473178107d",
+      "exports": 4885,
+      "exports_sha256": "a1c9fec74bb6fdb72eab6aaf5e6c6fa340db5e5ae61bd10aa404c3bce7b4508f",
+      "gcc": "16.1.1",
+      "release": "6.18.71"
+    },
+    "original_objects": [
+      "media-dvfs",
+      "peri-dvfs",
+      "securelib",
+      "xr_doze",
+      "xr_hwspinlock",
+      "xr_ip_reset",
+      "xr_timestamp",
+      "xr_uart",
+      "xr_vote_mng"
+    ],
+    "required_calls_seen": {
+      "xr-clk": [
+        "clk_restore_context",
+        "clk_save_context",
+        "of_clk_add_hw_provider",
+        "register_s2idle_ops",
+        "register_syscore",
+        "unregister_s2idle_ops",
+        "unregister_syscore"
+      ],
+      "xr_doze": [
+        "xr_timestamp_gettime"
+      ],
+      "xr_hwspinlock": [
+        "devm_hwspin_lock_register"
+      ],
+      "xr_ip_reset": [
+        "devm_reset_controller_register",
+        "xrsp_ffa_direct_message"
+      ],
+      "xr_pm_comm": [
+        "set_sr_keypoint",
+        "vote_mng_vote_onoff"
+      ],
+      "xr_timestamp": [
+        "strcpy_s"
+      ],
+      "xr_uart": [
+        "clk_set_rate",
+        "debugfs_create_file_full",
+        "devm_clk_get_optional",
+        "dma_request_chan",
+        "hwspin_lock_request_specific",
+        "reset_control_deassert",
+        "sys_state_doz2nor_vote",
+        "uart_add_one_port",
+        "uart_console_write"
+      ],
+      "xr_vote_mng": [
+        "memcpy_s",
+        "xr_timestamp_gettime"
+      ]
+    },
+    "serial1": {
+      "alias": "serial1",
+      "chosen_stdout_set": false,
+      "clock_frequency": 38400000,
+      "clock_ids": {
+        "XR_CLK_UART5": 148,
+        "XR_PCLK_UART5_ABRG_MST": 150
+      },
+      "clock_names": [
+        "pclk_uart5_abrg",
+        "clk_uart5"
+      ],
+      "device_tree_path": "/soc/dwuart5@DEAC0000",
+      "doze_vote_label": "VOTER_DOZAP_UART6",
+      "driver_line": 1,
+      "hardware_lock": "AP_LPIS_SPIN_LOCK_ID_1_1",
+      "provider_chain": [
+        "pclk_uart5_abrg_mst",
+        "clk_uart5",
+        "clk_uart4_ini",
+        "clk_uart4_div",
+        "clk_uart4_sc_gt",
+        "clk_uart4_mux",
+        "clk_sys_peri",
+        "clkin_sys"
+      ],
+      "requested_dma": {
+        "rx": false,
+        "tx": false
+      },
+      "reset_ids": {
+        "XR_PERI_RST_UART5": 63
+      }
+    },
+    "serial_modules": {
+      "adapted_uart": {
+        "alias": [
+          "of:N*T*Cxring,dw-apb-uart",
+          "of:N*T*Cxring,dw-apb-uartC*"
+        ],
+        "depends": [
+          "xr_doze"
+        ],
+        "softdep": [
+          "pre: xr_hwspinlock"
+        ],
+        "vermagic": "6.18.71 SMP mod_unload aarch64"
+      },
+      "original": {
+        "securelib": {
+          "alias": [],
+          "depends": [],
+          "softdep": [],
+          "vermagic": "6.18.71 SMP mod_unload aarch64"
+        },
+        "xr_doze": {
+          "alias": [],
+          "depends": [
+            "xr_timestamp"
+          ],
+          "softdep": [
+            "pre: xr_pm_comm",
+            "pre: xr_timestamp"
+          ],
+          "vermagic": "6.18.71 SMP mod_unload aarch64"
+        },
+        "xr_hwspinlock": {
+          "alias": [
+            "of:N*T*Cxring,hwspinlock",
+            "of:N*T*Cxring,hwspinlockC*"
+          ],
+          "depends": [],
+          "softdep": [],
+          "vermagic": "6.18.71 SMP mod_unload aarch64"
+        },
+        "xr_timestamp": {
+          "alias": [
+            "of:N*T*Cxring,xr-timestamp",
+            "of:N*T*Cxring,xr-timestampC*"
+          ],
+          "depends": [
+            "securelib"
+          ],
+          "softdep": [],
+          "vermagic": "6.18.71 SMP mod_unload aarch64"
+        },
+        "xr_uart": {
+          "alias": [
+            "of:N*T*Cxring,dw-apb-uart",
+            "of:N*T*Cxring,dw-apb-uartC*"
+          ],
+          "depends": [
+            "xr_doze"
+          ],
+          "softdep": [
+            "pre: xring_hwspinlock"
+          ],
+          "vermagic": "6.18.71 SMP mod_unload aarch64"
+        },
+        "xr_vote_mng": {
+          "alias": [],
+          "depends": [
+            "securelib",
+            "xr_timestamp"
+          ],
+          "softdep": [],
+          "vermagic": "6.18.71 SMP mod_unload aarch64"
+        }
+      },
+      "other_metadata_unchanged": true,
+      "same_text_sha256": "292f99044ea3075478e97a86fca939ff48b9d0a2343e9e0fbcfc32008a113868"
+    },
+    "warnings": [
+      "WARNING: modpost: missing MODULE_DESCRIPTION() in drivers/doze/xr_doze.o",
+      "WARNING: modpost: missing MODULE_DESCRIPTION() in drivers/pm_comm/xr_pm_comm.o",
+      "WARNING: modpost: missing MODULE_DESCRIPTION() in drivers/vote_mng/xr_vote_mng.o",
+      "WARNING: modpost: missing MODULE_DESCRIPTION() in secure/securelib/securelib.o",
+      "drivers/uart/xring_uart.c:1952:17: warning: suggest parentheses around comparison in operand of ‘|’ [-Wparentheses]"
+    ]
+  },
+  "scope": "arm64-compile-and-modpost-only",
+  "scripts": {
+    "__main__.py": "ed979ce64fcdbb9a100e53d21948cb2737f030ed4c2fef5298ebf720e912659e",
+    "bindings.py": "7cbe63847d68c40bd8ef4e37f31862398eb3d16c935336af0401cf4601894263",
+    "evidence.py": "4a739391427eb32972e7c286b8f373ac64ddbb539458781bd0ad4cfbdebc173e",
+    "kernel.config": "1026085f949de78bd128cb9ace30ff34584518d0b2ed93243e6b646275fc8cf3",
+    "make.sh": "ce968b615defa9bdf91550442d2adf12ccfd77c0ca8a725cdfe2b3d1e9c05b1e",
+    "runner.py": "08500d71e1086402079205f4430bd513806ffa26f1cfac23ba4cfe29e1a972b0",
+    "sources.py": "d58ef0bb6d3cf403e89f644608362412631ebea43ea910f411bfe06c1bdc6dac",
+    "sources.txt": "2e58a5c31493f6a4f8e282dd38ca074e110fa9d4b2ea7e8be8ba22ad11d87e53",
+    "syscore.py": "e7a5022d1b0987993c9ef1a6de0aa3c372c5ec2f07c8fdca434dbf805220c040"
+  },
+  "shared": {
+    "kernel/build-guest.sh": "daae73974795f15098d996fb33ef80890567158d0aa1dc6e9c4cef835541fa64",
+    "kernel/inputs.json": "c44b4c596af5f374c4a8b43a9caa3b7286b68d7bb009cdc760436a983079cb00",
+    "vm/build.py": "bf5539e68ac262c23f956552a843e20bc3d99c7ce0c103a967cd76f1ef3e8a27",
+    "vm/guest/init": "84c13c88678eb8b8889b8f7ca8da43e3a4485deb489600784c99c0da46ddd8ba",
+    "vm/inputs.lock.json": "68464b572b1b157bf86218b280777d21ad442f7bc7b49ee560c09d794dc4a16a",
+    "vm/run.py": "b3899727489e8d52f71d29b37d0b1dd358f6fc729e07c0da6cbb2e0d9ca5fb58"
+  },
+  "tablet_booted": false,
+  "tablet_tested": false,
+  "tree_reader": {
+    "build.py": "3f9926df625fe729eeff9e19bf16c424a02a99e2e14e6dbbac393278cfd79007",
+    "tree.py": "ad3520790854497b97d74bb5a9ce07f45f926c0cfba38ce252da133b3bc3455a"
+  },
+  "vendor_modules_loaded": false
+}

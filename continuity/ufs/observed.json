@@ -1,0 +1,163 @@
+{
+  "android_userspace": false,
+  "application": "eba127ac8b42e9eabd7ce50b87c07524eb02437385556516f0461f472af48755",
+  "art": "12e3ff8e75047272ff8a769342c15f5ddcfcfc5bc5a474ec6b94bada5b3fbe45",
+  "disks": [
+    "LUN0 read-only 3072 MiB Arch Linux ARM",
+    "LUN1 read-only 128 MiB artwork"
+  ],
+  "display": "960x640 Sway headless, pixman, grim RGB",
+  "gki": {
+    "config": "08d01cd15a30e80543b240a00f462e3b666ba6dc526b87510ea1b2c736e6fc41",
+    "release": "6.18.21-android17-5-gc3cd730ba182-abogki587179908-4k",
+    "sha256": "8dcd2b4782eafa636ba5644df0f37f45c68f3af2c5cca6789778dfb51cb68593"
+  },
+  "gpu_acceleration": false,
+  "physical_ufs": false,
+  "platform": "QEMU 11.2 virt, EDK II, Linux EFI stub, no network",
+  "runs": {
+    "no-art": {
+      "diagnostics": [
+        "rng",
+        "module_start",
+        "no_tpm",
+        "no_kvm",
+        "ufs_default_clock"
+      ],
+      "markers": [
+        "EFI entry",
+        "EFI same volume",
+        "PID 1 6.18.21-android17-5-gc3cd730ba182-abogki587179908-4k aarch64",
+        "config verified",
+        "bootconfig read",
+        "rejected art LUN"
+      ],
+      "poweroff": true,
+      "ufs_pci": true,
+      "usb_clicked": false,
+      "usb_keys": [],
+      "write_protected_disks": 1
+    },
+    "no-bootconfig": {
+      "diagnostics": [
+        "rng",
+        "module_start",
+        "no_tpm",
+        "no_kvm",
+        "ufs_default_clock",
+        "no_bootconfig"
+      ],
+      "markers": [
+        "EFI entry",
+        "EFI same volume",
+        "PID 1 6.18.21-android17-5-gc3cd730ba182-abogki587179908-4k aarch64",
+        "config verified",
+        "rejected missing bootconfig"
+      ],
+      "poweroff": true,
+      "ufs_pci": true,
+      "usb_clicked": false,
+      "usb_keys": [],
+      "write_protected_disks": 2
+    },
+    "swapped": {
+      "diagnostics": [
+        "rng",
+        "module_start",
+        "no_tpm",
+        "no_kvm",
+        "ufs_default_clock"
+      ],
+      "markers": [
+        "EFI entry",
+        "EFI same volume",
+        "PID 1 6.18.21-android17-5-gc3cd730ba182-abogki587179908-4k aarch64",
+        "config verified",
+        "bootconfig read",
+        "rejected system LUN"
+      ],
+      "poweroff": true,
+      "ufs_pci": true,
+      "usb_clicked": false,
+      "usb_keys": [],
+      "write_protected_disks": 2
+    },
+    "ufs": {
+      "diagnostics": [
+        "rng",
+        "module_start",
+        "no_tpm",
+        "no_bpf_lib",
+        "no_gpt_loader_id",
+        "no_kvm",
+        "ufs_default_clock",
+        "no_efivarfs",
+        "no_autofs4"
+      ],
+      "markers": [
+        "EFI entry",
+        "EFI same volume",
+        "PID 1 6.18.21-android17-5-gc3cd730ba182-abogki587179908-4k aarch64",
+        "config verified",
+        "bootconfig read",
+        "read only LUNs 0 1",
+        "ext4 switch",
+        "systemd Arch Linux ARM",
+        "Sway 65534 960x640 USB keyboard pointer",
+        "artwork verified",
+        "terminal open",
+        "keyboard n",
+        "both 049ad73dca533ba5dbb989587d90cfc3723b4fdc6ce8c88b6f1129e4438cbcc3",
+        "base bd07825a467c8c2c0cccca9222b1d5dafe7eea6b738d64c98e5238ae52558690",
+        "keyboard q",
+        "terminal closed",
+        "clean exit"
+      ],
+      "poweroff": true,
+      "ufs_pci": true,
+      "usb_clicked": true,
+      "usb_keys": [
+        "n",
+        "q",
+        "f12"
+      ],
+      "write_protected_disks": 2
+    },
+    "virtio-only": {
+      "diagnostics": [
+        "rng",
+        "module_start",
+        "no_tpm",
+        "no_kvm"
+      ],
+      "markers": [
+        "EFI entry",
+        "EFI same volume",
+        "PID 1 6.18.21-android17-5-gc3cd730ba182-abogki587179908-4k aarch64",
+        "config verified",
+        "bootconfig read",
+        "rejected no controller"
+      ],
+      "poweroff": true,
+      "ufs_pci": false,
+      "usb_clicked": false,
+      "usb_keys": [],
+      "write_protected_disks": 0
+    }
+  },
+  "scanout": false,
+  "sources": {
+    "../boot/observed.json": "7435a576249028081b28fc03baeeb08dbab4c150854659129ec3a7cea98565da",
+    "../stock/observed.json": "e2e25eba1f3de9b862bff7d3102c21c889171fa1681cd12684b9725232a44ee3",
+    "__main__.py": "61de303a4e130eb3e99ca1851fee9bff9f621a1c92c34e243ce377f34ee77814",
+    "client": "3d409342f9761b866d68acd3f17f733d766a768b4766ab6d6e11eedf8ddfe255",
+    "guest.py": "265b1f1dc5c2a426e09e83c1c007acc748688d598402ece361b7ff418f655c1a",
+    "init": "8d27d1f2340864a12c5f0c7049cc3b6a5d99f076ab757cf9b55de608ae144712",
+    "paint.py": "8a22a1cc85001cdd9567747fb2c51bb77bad04dedf468484ea86dfe8aac451c9",
+    "session": "bfa7c24ecc7f1fb24d7d3f2f7391fb6576d0a205601e2c0fc22569ebc7d42ca9",
+    "waitusb": "5c00c116e776477996b5f242c11c96dc827b44d36d27ec133aace4649d9de057"
+  },
+  "tablet": false,
+  "vendor_modules_loaded": false,
+  "xiaomi_bootloader": false
+}
