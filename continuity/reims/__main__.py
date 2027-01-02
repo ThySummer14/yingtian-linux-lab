@@ -14,14 +14,14 @@ from continuity.graphics.checks import PROFILES
 from deploy.common import Problem, json_text, publish, read_json, require
 from deploy.lab.android import ephemeral_target, system_image
 
-from . import checks
+from . import checks, composition
 from .build import HERE, LIB, ROOT, build
 
 SAVED = HERE.parent / "evidence/reims.json"
 REMOTE = "/data/local/tmp/yingtian-reims"
 
 
-def exercise(vm, work, driver, image):
+def exercise(vm, work, driver, image, compose=False):
     pages = 16384 if image else 4096
     with system_image(vm, image), vm.session(driver=driver, ram_mib=8192) as (call, info):
         target, guard, _ = ephemeral_target(call)
@@ -38,6 +38,10 @@ def exercise(vm, work, driver, image):
         for name in ("gpud-test", "check", LIB):
             guard()
             call(["push", str(work / name), f"{REMOTE}/{name}"])
+
+        if compose:
+            cases = composition.exercise(call, guard, work, REMOTE, driver, pages)
+            return {"page_bytes": pages, "renderer": driver, "cases": cases}
 
         cases = {}
         modes = ("compact",) if driver == "swiftshader" else ("compact", "double", "small", "corrupt")
@@ -62,11 +66,14 @@ def run(args):
     with tempfile.TemporaryDirectory(prefix="reims-", dir=folder) as temp:
         work = Path(temp)
         digests = checks.source_digests()
-        errors = build(args.sources, args.headers, args.apk, args.ndk, work)
-        report = checks.metadata(errors, digests)
+        errors = build(args.sources, args.headers, args.apk, args.ndk, work, composition=args.compose)
+        suite = composition if args.compose else checks
+        report = suite.metadata(errors, digests)
         images = [None, args.image_16k] if args.image_16k else [None]
-        report["runs"] = [exercise(vm, work, driver, image) for image in images for driver in PROFILES]
-        checks.verify(report, pages_for(args))
+        report["runs"] = [
+            exercise(vm, work, driver, image, args.compose) for image in images for driver in PROFILES
+        ]
+        suite.verify(report, pages_for(args))
         if args.output:
             publish(args.output, json_text(report))
         return report
@@ -82,6 +89,9 @@ def main():
     parser.add_argument("--output", type=Path, help="write a new normalized JSON file after a live run")
     parser.add_argument("--verify", type=Path, help="verify a local result instead of the published one")
     parser.add_argument("--only-4k", action="store_true", help="check a 4 KiB-only report")
+    parser.add_argument(
+        "--compose", action="store_true", help="exercise original Metal shaders and Android display delivery"
+    )
     args = parser.parse_args()
     check_arguments(parser, args)
     if len({bool(args.sources), bool(args.headers), bool(args.apk)}) != 1:
@@ -89,9 +99,11 @@ def main():
     if args.sources:
         result = run(args)
     else:
-        result = read_json(args.verify or SAVED)
-        checks.verify(result, pages_for(args))
+        result = read_json(args.verify or (composition.SAVED if args.compose else SAVED))
+        (composition if args.compose else checks).verify(result, pages_for(args))
     print("live" if args.sources else "offline", len(result["runs"]), "AVD configurations checked")
+    if args.compose:
+        print("Synthetic Metal, IOSurface, Reader and AHB checked without a guest OS or tablet.")
     print("Adapted ARM64 Reims lab. Host and lavapipe readbacks match. SwiftShader refused before HELLO.")
 
 

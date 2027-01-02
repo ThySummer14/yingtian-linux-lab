@@ -1,0 +1,128 @@
+{
+  "scope": "native Metal blits and IOSurface, one process, two threads, simulated host callback",
+  "revisions": [
+    "6f3c0a6fb2c441aaaad75e03e4f7aa39dda46127",
+    "8adfd849c9955a5249e666018f68f7fea1a560fc"
+  ],
+  "fixture_sha256": "9bca98e2b63e62299ce218b71f398c798eb671f1681269434d38d450413c5e20",
+  "columns": [
+    "callback",
+    "registered",
+    "parked",
+    "seed_advanced",
+    "early",
+    "retry",
+    "cpu",
+    "failed"
+  ],
+  "parent": {
+    "all_optional_inputs": 86100530,
+    "records": {
+      "stock": [
+        0,
+        0,
+        0,
+        1,
+        17,
+        84,
+        152,
+        230
+      ]
+    },
+    "trials_each": 8,
+    "syntax_warning_counts": {
+      "RgfxCommandObjects": 0,
+      "RgfxIOSurface": 0,
+      "RgfxMetalDevice": 1
+    },
+    "original_tests": {
+      "surface_reads": {
+        "exit": 0,
+        "reported_checks": 21
+      },
+      "surface_locks": {
+        "exit": 0,
+        "reported_checks": 96
+      },
+      "surface_hold": {
+        "exit": 0,
+        "reported_checks": null
+      }
+    }
+  },
+  "pr6343": {
+    "all_optional_inputs": 86100530,
+    "records": {
+      "stock": [
+        0,
+        0,
+        0,
+        1,
+        17,
+        84,
+        152,
+        230
+      ],
+      "simulated": [
+        1,
+        1,
+        1,
+        1,
+        84,
+        84,
+        152,
+        152
+      ],
+      "deny_note": [
+        1,
+        0,
+        0,
+        1,
+        17,
+        84,
+        152,
+        152
+      ],
+      "deny_read": [
+        1,
+        1,
+        0,
+        1,
+        17,
+        84,
+        152,
+        152
+      ],
+      "deny_write": [
+        1,
+        1,
+        1,
+        0,
+        17,
+        17,
+        152,
+        152
+      ]
+    },
+    "trials_each": 8,
+    "syntax_warning_counts": {
+      "RgfxCommandObjects": 0,
+      "RgfxIOSurface": 0,
+      "RgfxMetalDevice": 1
+    },
+    "original_tests": {
+      "surface_reads": {
+        "exit": 0,
+        "reported_checks": 21
+      },
+      "surface_locks": {
+        "exit": 0,
+        "reported_checks": 96
+      },
+      "surface_hold": {
+        "exit": 0,
+        "reported_checks": null
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "source": "https://github.com/ASEbrahim/MaliBridge/issues/1#issuecomment-6289737723",
+  "reported_on": "2026-10-20",
+  "device": "Xiaomi 18 Fold, XRing O3, Android 17",
+  "gpu": "Mali-G2-Ultra-NX MC16",
+  "driver": "v1.r56p0-15bet0",
+  "client_build": "v0.5.1",
+  "driver_flags": [7, 11, 17, 7, 7, 7, 7, 7, 7, 11, 11, 11, 11, 11, 11, 17, 17, 17, 17, 17, 17, 33],
+  "driver_masks": {"image": 4160, "plain": 16640, "upload": 3, "indirect": 4160},
+  "selected_driver_mask": 321,
+  "client_to_driver": [6, 0, 8, 2, 15, 16, 17, 18, 19, 20, 21, 14],
+  "client_flags": [1, 1, 1, 17, 17, 17, 17, 17, 17, 17, 33, 15],
+  "client_shared": [11],
+  "client_masks": {"image": 1, "plain": 2052, "upload": 2, "indirect": 1}
+}

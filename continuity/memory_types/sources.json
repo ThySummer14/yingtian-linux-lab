@@ -1,0 +1,53 @@
+{
+  "v0.5": {
+    "repository": "ASEbrahim/MaliBridge",
+    "commit": "56c8c3a234a8c2a5ebbe3e192537c856373412ff",
+    "sha256": {
+      "client/memory.c": "906313a852ef77762acb4439c403981df3b7ee2ece0c08a65ae4995b244feb72",
+      "client/physdev.c": "f364c93e5f7ed31fac3a133590107ae53bd0943e32ec65de086c51d31d467123"
+    }
+  },
+  "v0.5.2": {
+    "repository": "ASEbrahim/MaliBridge",
+    "commit": "c65062b6346ce594223afa9067bce7420fe161cc",
+    "sha256": {
+      "client/memory.c": "c0e81854f0d4abaa886392bfbb844d71bf0b54d442af984421fe1e35b8aca3ee",
+      "client/physdev.c": "1056f1377a206b9e6e0ce0e0e3c221af5b89a47d13d05aea2e19b48fd3c99c35",
+      "server/server_memory.c": "118c5e2b0a7798c8bc7a0a0e5fd4125bb7133f68f9d9fa1019e51c3005e897c6"
+    }
+  },
+  "v0.5.3": {
+    "repository": "ASEbrahim/MaliBridge",
+    "commit": "aa09d5bbfff5653af22fd31b38a8819210488294",
+    "sha256": {
+      "client/memory.c": "71b75f2666bb9c65665cc9f19b7cba4eab4dc5fc73f20f649ea4e76fb12c7a57",
+      "client/physdev.c": "8fd75c599512f5641dbb7d3cf4853e6fd73c1d650ad8d0521f5b21a7ff9a5020",
+      "server/server_memory.c": "0c27930f3879eed7b9880ee1b3415e225150e759eb7b2eb0a1525ef6cb35f0eb"
+    }
+  },
+  "droidspaces": {
+    "repository": "ASEbrahim/MaliBridge",
+    "commit": "47ec18eaa9d9f83c359d56ba412a17d61ba59a66",
+    "sha256": {
+      "client/memory.c": "4e9be19714b8f5ae5ef6ccaa82ad418335624539e2439a98b659510ec78eb6c0",
+      "client/physdev.c": "0a46b1df649f565b0583582df1482a6041631407a1ea50c23eb54aa00814ae99",
+      "server/server_memory.c": "ff75c9cb4985a7bc98f8c9f74711064445d94c0f91a7a0a369d726f170eb51d9"
+    }
+  },
+  "head": {
+    "repository": "ASEbrahim/MaliBridge",
+    "commit": "faae0c1e86d694b44fbff98472f103105a048b92",
+    "sha256": {
+      "client/memory.c": "3c3cebb09e6908043c1fd37ea66861578cad592765366096b1a260eddfa8adca",
+      "client/physdev.c": "66b2257094a09f48099b5d1cb498c4d4dcdbb75e7948f51305e98900abda9395",
+      "server/server_memory.c": "4483f5531ccd392b29039b2c60196709af95597694c068d6a0ecd096eefee141"
+    }
+  },
+  "droid": {
+    "repository": "collegeming/xring-o3-droidspaces-package",
+    "commit": "6a61f397004fb9dfd47be5f7fc94a4111cbe2d51",
+    "sha256": {
+      ".github/workflows/build-malibridge.yml": "c3083e89268606b4f527d59cb5f394868682ffc93b1e6e0d471e41c447e1f91d"
+    }
+  }
+}

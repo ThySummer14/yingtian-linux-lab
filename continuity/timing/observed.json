@@ -1,0 +1,333 @@
+{
+  "android_service": false,
+  "assertions": {
+    "cpu": 13,
+    "gpu": 23,
+    "python": 6
+  },
+  "black_rows": {
+    "first_frames": [
+      [
+        2,
+        [
+          [
+            272,
+            15
+          ]
+        ]
+      ],
+      [
+        5,
+        [
+          [
+            304,
+            13
+          ]
+        ]
+      ],
+      [
+        7,
+        [
+          [
+            128,
+            16
+          ]
+        ]
+      ],
+      [
+        9,
+        [
+          [
+            128,
+            17
+          ]
+        ]
+      ],
+      [
+        11,
+        []
+      ],
+      [
+        14,
+        []
+      ]
+    ],
+    "pitch_page_hits": [
+      [
+        2048,
+        4096,
+        0
+      ],
+      [
+        2112,
+        4096,
+        2
+      ],
+      [
+        6208,
+        4096,
+        2
+      ],
+      [
+        2048,
+        16384,
+        0
+      ],
+      [
+        2112,
+        16384,
+        1
+      ],
+      [
+        6208,
+        16384,
+        1
+      ]
+    ]
+  },
+  "commit": "b74d379072901cfa5f8cdc8b2cf8b9b194696f6a",
+  "counts": [
+    "eligible",
+    "structured"
+  ],
+  "device_traces": false,
+  "files": {
+    "__main__.py": "d835bd29f38d16c1b9f37aa09704407a23e9e5e2daf6d67e8d6e972edfda9b9b",
+    "cursor.cpp": "f14ab13606bc7f52e47ad8e1fabdab50171c6d1b75fb01c05ce13430eda0b98c",
+    "model.py": "0f5d250cc12606c49754d422e2e3179f7d387f1b56640b5d7eca503f2bdd1450",
+    "upstream.py": "2f78c47c8b663ce1b5813ae37b5bbef59865d6a315a456de7b3b99044700fe24"
+  },
+  "gray8": {
+    "sha256": "ba5690ed5095a3c50da807b2969347eef2cf392e908397fb12148fb7bb212ff9",
+    "size": [
+      256,
+      40
+    ]
+  },
+  "hardware_tablet": false,
+  "schema": 1,
+  "scope": "synthetic host timing, fake service, gray8 fixtures only",
+  "sources": {
+    "gpu/host/compositor_gpu_work.hpp": "8e27e1a25a5edf59364e12bc192c6e0c803da14739e352d7485097c38a6a2817",
+    "gpu/host/frame_hint.hpp": "5065a5ecc7416a05e83f0eb2d5b9e783e54ce766f402cd582e1aae6b94bcb660",
+    "gpu/host/gpu-host.cpp": "9c3d5de166857a5bcadbc7673c7e29d5b0e3470c226d0f31e0783ca997523722",
+    "gpu/host/guest_work.hpp": "1110e2be05e72dc488616077a8357fc5d59904434def86d52f639addb880b824",
+    "gpu/perf/black_rows.py": "61cdcba17ad31704090e03c87db10a43bf7b7e9ff375618c012164a539ea5f6d",
+    "gpu/perf/compositor_gpu.py": "4644cbde339991fc3a9aa614e98273dac95abc65bfd39afd5c54c03cdcb7888e",
+    "gpu/perf/compositor_phase.py": "27af1549f93d0b228706edda1a66185bdfa068ff6bbbfe330c4c46e5e3624a22",
+    "gpu/perf/compositor_swap_ids.py": "ababeb58cacecd9f0959434ace5b3ab1a3c4e8d29862968874e0ea3f77bd59f8",
+    "gpu/perf/compositor_work.py": "f29cf8e3efa675ec8bddf5191f4c296421981680475f3c61a920cb9d93ab5d74",
+    "gpu/perf/science_groups.py": "3a09e9077f622ded7d6309d188a10bcac51b7a1ce9fd2a5d26773d658504dec4",
+    "gpu/perf/stall_windows.py": "218f1895b954dfa160d50ca7559c1fda3f35896ec7f5d45f50760a10f09a149f",
+    "gpu/perf/test_black_rows.py": "4a298ad2cbc6fe27448ff4f8a6a29576b4043319ea98c1d98b7ad6c4f9fc862b",
+    "gpu/perf/test_compositor_phase.py": "0eba74a2491faf41203948b5892c6b2e97efa492f27c01a5c75134b3e75de6e6",
+    "gpu/perf/test_compositor_work.py": "ec66f17cbc752be8ea3e4c7bc928dd198899afa86bd0f6be66a81a87ef3bd049",
+    "kernel/iokit.cpp": "527640e2b7945dc67ed151bbe031b0f05bd487cdc033b167d5d6014e5d366cfd",
+    "tests/host/framehinttest.cpp": "a3f69b52b3228b60a951b804621c3434348dbfebcf3746314e2e52d6421d93bc"
+  },
+  "streams": {
+    "consecutive": {
+      "guest_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "guest_plus_one_model": [
+        4,
+        3
+      ],
+      "host_ticket": [
+        4,
+        3
+      ]
+    },
+    "cursor": {
+      "guest_ids": [
+        1,
+        5,
+        7,
+        12,
+        13
+      ],
+      "guest_plus_one_model": [
+        1,
+        0
+      ],
+      "host_ticket": [
+        4,
+        3
+      ]
+    },
+    "mixed": {
+      "guest_ids": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        9
+      ],
+      "guest_plus_one_model": [
+        5,
+        3
+      ],
+      "host_ticket": [
+        6,
+        5
+      ]
+    }
+  },
+  "swap_end_controls": {
+    "CC": [],
+    "CMD": [
+      2,
+      3
+    ],
+    "CPD": [
+      2,
+      3
+    ],
+    "CSD": [
+      2,
+      3
+    ],
+    "CTD": [
+      2,
+      3
+    ],
+    "CWD": [
+      2,
+      3
+    ]
+  },
+  "window_columns": [
+    "eligible_gpu",
+    "structured_gpu",
+    "reported_total"
+  ],
+  "windows_ns": {
+    "above_budget": [
+      8500000,
+      8500000,
+      12500000
+    ],
+    "ambiguous_half_range": [
+      0,
+      0,
+      4000000
+    ],
+    "at_budget": [
+      8499999,
+      0,
+      4000000
+    ],
+    "below_quarter": [
+      0,
+      0,
+      4000000
+    ],
+    "carry_only": [
+      0,
+      0,
+      4000000
+    ],
+    "crossing_excluded": [
+      12000000,
+      12000000,
+      16000000
+    ],
+    "cursor_skip": [
+      14000000,
+      14000000,
+      18000000
+    ],
+    "duplicate": [
+      0,
+      0,
+      4000000
+    ],
+    "first_pressure": [
+      14000000,
+      0,
+      4000000
+    ],
+    "gap_limit": [
+      25000000,
+      25000000,
+      29000000
+    ],
+    "gap_over_limit": [
+      0,
+      0,
+      4000000
+    ],
+    "last_forward_delta": [
+      14000000,
+      14000000,
+      18000000
+    ],
+    "missed_ticket": [
+      0,
+      0,
+      4000000
+    ],
+    "mixed_queues": [
+      0,
+      0,
+      4000000
+    ],
+    "mode_change": [
+      0,
+      0,
+      4000000
+    ],
+    "ordinary": [
+      14000000,
+      14000000,
+      18000000
+    ],
+    "overlap": [
+      0,
+      0,
+      4000000
+    ],
+    "parts_32": [
+      15500000,
+      15500000,
+      19500000
+    ],
+    "parts_33": [
+      0,
+      0,
+      4000000
+    ],
+    "quarter": [
+      8000000,
+      0,
+      4000000
+    ],
+    "reverse": [
+      0,
+      0,
+      4000000
+    ],
+    "sequence_gap": [
+      0,
+      0,
+      4000000
+    ],
+    "wrap_forward": [
+      14000000,
+      14000000,
+      18000000
+    ],
+    "zero": [
+      0,
+      0,
+      4000000
+    ]
+  }
+}

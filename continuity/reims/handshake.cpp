@@ -110,7 +110,7 @@ struct Client {
     }
     gsi_gpu_msg call(uint16_t op, uint32_t selector = 0, uint32_t words = 0, uint32_t bytes = 0,
                      std::initializer_list<uint64_t> inputs = {}, const void *body = nullptr,
-                     uint32_t length = 0) {
+                     uint32_t length = 0, void *reply = nullptr) {
         gsi_gpu_msg q{};
         q.magic = GSI_GPU_MAGIC;
         q.op = op;
@@ -140,7 +140,10 @@ struct Client {
                 check(m.client == id && m.ret == 0 && m.nscalars == words && m.bytes == bytes &&
                           n == ssize_t(sizeof m + bytes),
                       "client reply");
-                if (bytes)
+                if (reply) {
+                    check(bytes && bytes <= sizeof response.d, "answer size");
+                    memcpy(reply, &response.d, bytes);
+                } else if (bytes)
                     check(bytes == sizeof response.d && response.d.version == RGFX_DEVICE_INFO_VERSION,
                           "query device info");
                 return m;
@@ -163,6 +166,8 @@ struct Client {
 };
 
 static bool corrupt = false;
+static bool panel = false;
+static const char *composition = nullptr;
 #include "blit.hpp"
 
 int main(int argc, char **argv) {
@@ -170,7 +175,12 @@ int main(int argc, char **argv) {
     corrupt = argc == 2 && !strcmp(argv[1], "corrupt");
     const bool compact = corrupt || (argc == 2 && !strcmp(argv[1], "compact"));
     const bool small = compact || (argc == 2 && !strcmp(argv[1], "small"));
-    check(argc == 1 || small, "arguments");
+    if (argc == 2) {
+        for (auto mode : {"layers", "fetch", "air", "export", "wide", "tall", "zero", "panel", "panel-wide"})
+            if (!strcmp(argv[1], mode)) composition = mode;
+    }
+    check(argc == 1 || small || composition, "arguments");
+    panel = composition && (!strcmp(composition, "panel") || !strcmp(composition, "panel-wide"));
     const unsigned ramBytes = (small ? 64u : 256u) << 20;
     char amount[16];
     snprintf(amount, sizeof amount, "%u", ramBytes);
@@ -186,7 +196,9 @@ int main(int argc, char **argv) {
         check(dup2(a, GSI_GPU_GPUD_SETUP_FD) >= 0 && dup2(b, GSI_GPU_GPUD_CHANNEL_FD) >= 0 && dup2(c, 7) >= 0,
               "channels");
         setenv("DARWIN_GPU", "reims", 1);
-        execl("./gpud-test", "gpud-test", "7", "0x80000000", amount, "1", "3408", "2272", (char *)nullptr);
+        const bool tiny = panel && !strcmp(composition, "panel");
+        execl("./gpud-test", "gpud-test", "7", "0x80000000", amount, "1", tiny ? "320" : "3408",
+              tiny ? "192" : "2272", (char *)nullptr);
         _exit(127);
     }
     close(ram);

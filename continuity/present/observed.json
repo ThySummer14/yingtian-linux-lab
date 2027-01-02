@@ -1,0 +1,136 @@
+{
+  "archives": {
+    "idroid.tar.gz": {
+      "commit": "416b5ad430f1c04372f9f898c2e93a744d14bb53",
+      "repository": "tiann/iDroid",
+      "sha256": "a217e8f073f54ac78830506f913cfe46e2727d4dee701953f36029bc14e762be",
+      "size": 8871337
+    },
+    "reims-vgpu.tar.gz": {
+      "commit": "54088c083375e137b27a1cc341d1333e0948c391",
+      "repository": "steelbrain/reims-vgpu",
+      "sha256": "4bad5c475aaa24264a6e463b1a575d8e7cdbd2326ef102816fe8ad20dec3612b",
+      "size": 27370864
+    }
+  },
+  "columns": "reads red alpha green_blue padding blended stride handles releases callbacks held switches",
+  "ndk": "30.0.16248370",
+  "runs": [
+    {
+      "cases": {
+        "ahb/alpha": "23 0 2 0 0 6 129 2 12 12 2 0",
+        "ahb/clean": "23 0 0 0 0 0 129 2 12 12 2 0",
+        "ahb/red": "23 2 0 0 0 2 129 2 12 12 2 0",
+        "ahb/stale": "23 442 0 0 0 442 129 2 12 12 2 0",
+        "mixed/alpha": "23 0 2 0 0 6 129 4 12 6 2 5",
+        "mixed/clean": "23 0 0 0 0 0 129 4 12 6 2 5",
+        "mixed/red": "23 2 0 0 0 2 129 4 12 6 2 5",
+        "mixed/stale": "23 442 0 0 0 442 129 4 12 6 2 5",
+        "reader/alpha": "23 0 2 0 0 6 129 2 12 0 2 0",
+        "reader/clean": "23 0 0 0 0 0 129 2 12 0 2 0",
+        "reader/red": "23 2 0 0 0 2 129 2 12 0 2 0",
+        "reader/stale": "23 442 0 0 0 442 129 2 12 0 2 0"
+      },
+      "page_bytes": 4096,
+      "renderer": "host"
+    },
+    {
+      "cases": {
+        "ahb/alpha": "23 0 2 0 0 6 129 2 12 12 2 0",
+        "ahb/clean": "23 0 0 0 0 0 129 2 12 12 2 0",
+        "ahb/red": "23 2 0 0 0 2 129 2 12 12 2 0",
+        "ahb/stale": "23 442 0 0 0 442 129 2 12 12 2 0",
+        "mixed/alpha": "23 0 2 0 0 6 129 4 12 6 2 5",
+        "mixed/clean": "23 0 0 0 0 0 129 4 12 6 2 5",
+        "mixed/red": "23 2 0 0 0 2 129 4 12 6 2 5",
+        "mixed/stale": "23 442 0 0 0 442 129 4 12 6 2 5",
+        "reader/alpha": "23 0 2 0 0 6 129 2 12 0 2 0",
+        "reader/clean": "23 0 0 0 0 0 129 2 12 0 2 0",
+        "reader/red": "23 2 0 0 0 2 129 2 12 0 2 0",
+        "reader/stale": "23 442 0 0 0 442 129 2 12 0 2 0"
+      },
+      "page_bytes": 4096,
+      "renderer": "swiftshader"
+    },
+    {
+      "cases": {
+        "ahb/alpha": "23 0 2 0 0 6 129 2 12 12 2 0",
+        "ahb/clean": "23 0 0 0 0 0 129 2 12 12 2 0",
+        "ahb/red": "23 2 0 0 0 2 129 2 12 12 2 0",
+        "ahb/stale": "23 442 0 0 0 442 129 2 12 12 2 0",
+        "mixed/alpha": "23 0 2 0 0 6 129 4 12 6 2 5",
+        "mixed/clean": "23 0 0 0 0 0 129 4 12 6 2 5",
+        "mixed/red": "23 2 0 0 0 2 129 4 12 6 2 5",
+        "mixed/stale": "23 442 0 0 0 442 129 4 12 6 2 5",
+        "reader/alpha": "23 0 2 0 0 6 129 2 12 0 2 0",
+        "reader/clean": "23 0 0 0 0 0 129 2 12 0 2 0",
+        "reader/red": "23 2 0 0 0 2 129 2 12 0 2 0",
+        "reader/stale": "23 442 0 0 0 442 129 2 12 0 2 0"
+      },
+      "page_bytes": 4096,
+      "renderer": "lavapipe"
+    },
+    {
+      "cases": {
+        "ahb/alpha": "23 0 2 0 0 6 129 2 12 12 2 0",
+        "ahb/clean": "23 0 0 0 0 0 129 2 12 12 2 0",
+        "ahb/red": "23 2 0 0 0 2 129 2 12 12 2 0",
+        "ahb/stale": "23 442 0 0 0 442 129 2 12 12 2 0",
+        "mixed/alpha": "23 0 2 0 0 6 129 4 12 6 2 5",
+        "mixed/clean": "23 0 0 0 0 0 129 4 12 6 2 5",
+        "mixed/red": "23 2 0 0 0 2 129 4 12 6 2 5",
+        "mixed/stale": "23 442 0 0 0 442 129 4 12 6 2 5",
+        "reader/alpha": "23 0 2 0 0 6 129 2 12 0 2 0",
+        "reader/clean": "23 0 0 0 0 0 129 2 12 0 2 0",
+        "reader/red": "23 2 0 0 0 2 129 2 12 0 2 0",
+        "reader/stale": "23 442 0 0 0 442 129 2 12 0 2 0"
+      },
+      "page_bytes": 16384,
+      "renderer": "host"
+    },
+    {
+      "cases": {
+        "ahb/alpha": "23 0 2 0 0 6 129 2 12 12 2 0",
+        "ahb/clean": "23 0 0 0 0 0 129 2 12 12 2 0",
+        "ahb/red": "23 2 0 0 0 2 129 2 12 12 2 0",
+        "ahb/stale": "23 442 0 0 0 442 129 2 12 12 2 0",
+        "mixed/alpha": "23 0 2 0 0 6 129 4 12 6 2 5",
+        "mixed/clean": "23 0 0 0 0 0 129 4 12 6 2 5",
+        "mixed/red": "23 2 0 0 0 2 129 4 12 6 2 5",
+        "mixed/stale": "23 442 0 0 0 442 129 4 12 6 2 5",
+        "reader/alpha": "23 0 2 0 0 6 129 2 12 0 2 0",
+        "reader/clean": "23 0 0 0 0 0 129 2 12 0 2 0",
+        "reader/red": "23 2 0 0 0 2 129 2 12 0 2 0",
+        "reader/stale": "23 442 0 0 0 442 129 2 12 0 2 0"
+      },
+      "page_bytes": 16384,
+      "renderer": "swiftshader"
+    },
+    {
+      "cases": {
+        "ahb/alpha": "23 0 2 0 0 6 129 2 12 12 2 0",
+        "ahb/clean": "23 0 0 0 0 0 129 2 12 12 2 0",
+        "ahb/red": "23 2 0 0 0 2 129 2 12 12 2 0",
+        "ahb/stale": "23 442 0 0 0 442 129 2 12 12 2 0",
+        "mixed/alpha": "23 0 2 0 0 6 129 4 12 6 2 5",
+        "mixed/clean": "23 0 0 0 0 0 129 4 12 6 2 5",
+        "mixed/red": "23 2 0 0 0 2 129 4 12 6 2 5",
+        "mixed/stale": "23 442 0 0 0 442 129 4 12 6 2 5",
+        "reader/alpha": "23 0 2 0 0 6 129 2 12 0 2 0",
+        "reader/clean": "23 0 0 0 0 0 129 2 12 0 2 0",
+        "reader/red": "23 2 0 0 0 2 129 2 12 0 2 0",
+        "reader/stale": "23 442 0 0 0 442 129 2 12 0 2 0"
+      },
+      "page_bytes": 16384,
+      "renderer": "lavapipe"
+    }
+  ],
+  "schema": 1,
+  "scope": "ARM64 AVD 37.2, synthetic producer and GLES consumer",
+  "source_sha256": {
+    "__main__.py": "9baf92cc768280b7991cdf25668466259063e86873f7b10c1ac501d84536df75",
+    "build.py": "c002fbba75998da7d34d65eab254fdc3f48299c3d233949db24e9ba4d168cb7b",
+    "pixels.hpp": "8eef6221c9c14f2430ce669fade8737fbb8b4e060fd97ac6935188d3ba32634e",
+    "probe.cpp": "e790ec5b2707988b84474cc74aec309f3371f0b1965491a40b5889ac85805b1e"
+  }
+}

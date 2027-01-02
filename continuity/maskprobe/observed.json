@@ -1,0 +1,464 @@
+{
+  "bytes": 65536,
+  "checks": [
+    "vkjson_property_flags",
+    "query_matches_readback_requirements"
+  ],
+  "image": "128x128 RGBA8_UNORM optimal",
+  "ndk": "30.0.16248370",
+  "rounds": 2,
+  "runs": [
+    {
+      "device": {
+        "different_bytes": {
+          "image_to_download": 0,
+          "image_to_indirect_dst": 0,
+          "indirect_cpu": 0
+        },
+        "index": 0,
+        "propertyFlags": [
+          1,
+          15
+        ],
+        "resources": {
+          "download": {
+            "alignment": 256,
+            "bound": 1,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 2
+          },
+          "image": {
+            "alignment": 2048,
+            "bound": 1,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 66048,
+            "usage": 7
+          },
+          "indirect": {
+            "alignment": 256,
+            "bound": 1,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 256
+          },
+          "indirect_dst": {
+            "alignment": 256,
+            "bound": 1,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 258
+          },
+          "storage": {
+            "alignment": 256,
+            "bound": null,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 32
+          },
+          "uniform_texel": {
+            "alignment": 256,
+            "bound": null,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 4
+          },
+          "upload": {
+            "alignment": 256,
+            "bound": 1,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 1
+          }
+        }
+      },
+      "page_bytes": 4096,
+      "renderer": "host"
+    },
+    {
+      "device": {
+        "different_bytes": {
+          "image_to_download": 0,
+          "image_to_indirect_dst": 0,
+          "indirect_cpu": 0
+        },
+        "index": 0,
+        "propertyFlags": [
+          1,
+          15
+        ],
+        "resources": {
+          "download": {
+            "alignment": 16,
+            "bound": 1,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 2
+          },
+          "image": {
+            "alignment": 16,
+            "bound": 1,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 7
+          },
+          "indirect": {
+            "alignment": 16,
+            "bound": 1,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 256
+          },
+          "indirect_dst": {
+            "alignment": 16,
+            "bound": 1,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 258
+          },
+          "storage": {
+            "alignment": 256,
+            "bound": null,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 32
+          },
+          "uniform_texel": {
+            "alignment": 256,
+            "bound": null,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 4
+          },
+          "upload": {
+            "alignment": 16,
+            "bound": 1,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 1
+          }
+        }
+      },
+      "page_bytes": 4096,
+      "renderer": "swiftshader"
+    },
+    {
+      "device": {
+        "different_bytes": {
+          "image_to_download": 0,
+          "image_to_indirect_dst": 0,
+          "indirect_cpu": 0
+        },
+        "index": 0,
+        "propertyFlags": [
+          1,
+          15
+        ],
+        "resources": {
+          "download": {
+            "alignment": 64,
+            "bound": 1,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 2
+          },
+          "image": {
+            "alignment": 64,
+            "bound": 1,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 7
+          },
+          "indirect": {
+            "alignment": 64,
+            "bound": 1,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 256
+          },
+          "indirect_dst": {
+            "alignment": 64,
+            "bound": 1,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 258
+          },
+          "storage": {
+            "alignment": 64,
+            "bound": null,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 32
+          },
+          "uniform_texel": {
+            "alignment": 64,
+            "bound": null,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 4
+          },
+          "upload": {
+            "alignment": 64,
+            "bound": 1,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 1
+          }
+        }
+      },
+      "page_bytes": 4096,
+      "renderer": "lavapipe"
+    },
+    {
+      "device": {
+        "different_bytes": {
+          "image_to_download": 0,
+          "image_to_indirect_dst": 0,
+          "indirect_cpu": 0
+        },
+        "index": 0,
+        "propertyFlags": [
+          1,
+          15
+        ],
+        "resources": {
+          "download": {
+            "alignment": 256,
+            "bound": 1,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 2
+          },
+          "image": {
+            "alignment": 2048,
+            "bound": 1,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 66048,
+            "usage": 7
+          },
+          "indirect": {
+            "alignment": 256,
+            "bound": 1,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 256
+          },
+          "indirect_dst": {
+            "alignment": 256,
+            "bound": 1,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 258
+          },
+          "storage": {
+            "alignment": 256,
+            "bound": null,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 32
+          },
+          "uniform_texel": {
+            "alignment": 256,
+            "bound": null,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 4
+          },
+          "upload": {
+            "alignment": 256,
+            "bound": 1,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 1
+          }
+        }
+      },
+      "page_bytes": 16384,
+      "renderer": "host"
+    },
+    {
+      "device": {
+        "different_bytes": {
+          "image_to_download": 0,
+          "image_to_indirect_dst": 0,
+          "indirect_cpu": 0
+        },
+        "index": 0,
+        "propertyFlags": [
+          1,
+          15
+        ],
+        "resources": {
+          "download": {
+            "alignment": 16,
+            "bound": 1,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 2
+          },
+          "image": {
+            "alignment": 16,
+            "bound": 1,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 7
+          },
+          "indirect": {
+            "alignment": 16,
+            "bound": 1,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 256
+          },
+          "indirect_dst": {
+            "alignment": 16,
+            "bound": 1,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 258
+          },
+          "storage": {
+            "alignment": 256,
+            "bound": null,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 32
+          },
+          "uniform_texel": {
+            "alignment": 256,
+            "bound": null,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 4
+          },
+          "upload": {
+            "alignment": 16,
+            "bound": 1,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 1
+          }
+        }
+      },
+      "page_bytes": 16384,
+      "renderer": "swiftshader"
+    },
+    {
+      "device": {
+        "different_bytes": {
+          "image_to_download": 0,
+          "image_to_indirect_dst": 0,
+          "indirect_cpu": 0
+        },
+        "index": 0,
+        "propertyFlags": [
+          1,
+          15
+        ],
+        "resources": {
+          "download": {
+            "alignment": 64,
+            "bound": 1,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 2
+          },
+          "image": {
+            "alignment": 64,
+            "bound": 1,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 7
+          },
+          "indirect": {
+            "alignment": 64,
+            "bound": 1,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 256
+          },
+          "indirect_dst": {
+            "alignment": 64,
+            "bound": 1,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 258
+          },
+          "storage": {
+            "alignment": 64,
+            "bound": null,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 32
+          },
+          "uniform_texel": {
+            "alignment": 64,
+            "bound": null,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 4
+          },
+          "upload": {
+            "alignment": 64,
+            "bound": 1,
+            "memoryTypeBits": 2,
+            "requiresDedicated": false,
+            "size": 65536,
+            "usage": 1
+          }
+        }
+      },
+      "page_bytes": 16384,
+      "renderer": "lavapipe"
+    }
+  ],
+  "schema": 1,
+  "scope": "Android 37.2 ARM64 AVD / Vulkan 1.1 / no external handles",
+  "source_sha256": {
+    "__main__.py": "c49ab99689c95e33b7a82b8c5a1ad7df10651b7e3bbb1c2bb346fcffd480c8b7",
+    "android_vm": "3f03e7d9ee780199d6d328958343898fec080fc40443397a846c390f49c0bafd",
+    "live.py": "573bd3a21cac4f6a329f1cf8d39b0dc2f57bf9a852784e72ec2a3a03e2cafa9b",
+    "probe.cpp": "a04146b23c964daa7935742e697afe077e4a2b18ec64ec6492b9f301508f1074"
+  }
+}

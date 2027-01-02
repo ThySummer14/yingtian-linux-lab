@@ -102,7 +102,8 @@ static void texture(Client &client, uint64_t offset, uint64_t base, uint64_t add
     t.desc.height = height;
     t.desc.depth = t.desc.mipmap_level_count = t.desc.array_length = t.desc.sample_count = 1;
     t.desc.usage = 5;
-    t.desc.options = 32; // private storage
+    t.desc.options = 32;         // private storage
+    t.desc.swizzle = 0x05040302; // Metal identity
     client.call(GSI_GPU_CALL, kRgfxAccelMethodSubmit, 1, 0, {}, &t, sizeof t);
     auto *data = client.block + dataAt;
     memset(data + start, 0x63, pitch * height);
@@ -193,6 +194,8 @@ static void texture(Client &client, uint64_t offset, uint64_t base, uint64_t add
     printf("render %u %u %08x\n", width, height, pixel);
 }
 
+#include "layers.hpp"
+
 static void blit(Client &client, const gsi_gpu_msg &ctx, uint64_t grant) {
     auto alloc = client.call(GSI_GPU_CALL, kRgfxAccelMethodAlloc, 1, 0, {client.blockSize, 65536});
     check(client.block && client.blockOffset == alloc.a[0], "client block");
@@ -213,27 +216,31 @@ static void blit(Client &client, const gsi_gpu_msg &ctx, uint64_t grant) {
     auto made = client.call(GSI_GPU_CALL, kRgfxAccelMethodQueueCreate, 1, 0,
                             {queue, offset, offset + completeAt, ringBytes, ringBytes, 0});
     check(made.a[0] == RGFX_STATUS_OK, "create queue");
-    for (unsigned index = 1; index <= 3; index++) {
-        Fill msg{};
-        msg.batch.header = {RGFX_CMD_COMMAND_BUFFER, sizeof msg, index};
-        msg.batch.queue_obj_id = queue;
-        msg.batch.cb_obj_id = base + 2 + index;
-        msg.batch.op_bytes = sizeof msg - sizeof msg.batch;
-        msg.begin = {RGFX_OP_ENCODER_BEGIN_BLIT, 0, sizeof(RgfxOpHeader)};
-        msg.operation = {RGFX_OP_BLIT_FILL_BUFFER, 0, sizeof(RgfxOpHeader) + sizeof msg.fill};
-        msg.fill.buffer_obj_id = buffer;
-        msg.fill.range_location = 256;
-        msg.fill.range_length = length - 512;
-        msg.fill.value = uint8_t(0x20 * index);
-        msg.end = {RGFX_OP_ENCODER_END, 0, sizeof(RgfxOpHeader)};
-        run(client, offset, submit, complete, msg);
-        for (unsigned i = 0; i < length; i++) {
-            uint8_t expected = (i >= 256 && i < length - 256) ? msg.fill.value : 0x45;
-            check(data[i] == expected, "fill readback");
+    if (composition) {
+        layers(client, ctx, grant, buffer, queue, submit, complete);
+    } else {
+        for (unsigned index = 1; index <= 3; index++) {
+            Fill msg{};
+            msg.batch.header = {RGFX_CMD_COMMAND_BUFFER, sizeof msg, index};
+            msg.batch.queue_obj_id = queue;
+            msg.batch.cb_obj_id = base + 2 + index;
+            msg.batch.op_bytes = sizeof msg - sizeof msg.batch;
+            msg.begin = {RGFX_OP_ENCODER_BEGIN_BLIT, 0, sizeof(RgfxOpHeader)};
+            msg.operation = {RGFX_OP_BLIT_FILL_BUFFER, 0, sizeof(RgfxOpHeader) + sizeof msg.fill};
+            msg.fill.buffer_obj_id = buffer;
+            msg.fill.range_location = 256;
+            msg.fill.range_length = length - 512;
+            msg.fill.value = uint8_t(0x20 * index);
+            msg.end = {RGFX_OP_ENCODER_END, 0, sizeof(RgfxOpHeader)};
+            run(client, offset, submit, complete, msg);
+            for (unsigned i = 0; i < length; i++) {
+                uint8_t expected = (i >= 256 && i < length - 256) ? msg.fill.value : 0x45;
+                check(data[i] == expected, "fill readback");
+            }
         }
+        texture(client, offset, base, ctx.a[2], grant, buffer, queue, submit, complete, 4, 3408, 2272);
+        texture(client, offset, base, ctx.a[2], grant + 1, buffer, queue, submit, complete, 5, 2272, 3408);
     }
-    texture(client, offset, base, ctx.a[2], grant, buffer, queue, submit, complete, 4, 3408, 2272);
-    texture(client, offset, base, ctx.a[2], grant + 1, buffer, queue, submit, complete, 5, 2272, 3408);
     client.call(GSI_GPU_CALL, kRgfxAccelMethodQueueDestroy, 0, 0, {queue});
     RgfxObjectDestroy destroy{};
     destroy.header.type = RGFX_CMD_OBJECT_DESTROY;
@@ -241,5 +248,5 @@ static void blit(Client &client, const gsi_gpu_msg &ctx, uint64_t grant) {
     client.call(GSI_GPU_CALL, kRgfxAccelMethodSubmit, 1, 0, {}, &destroy, sizeof destroy);
     client.call(GSI_GPU_CALL, kRgfxAccelMethodFree, 0, 0, {offset});
     check(!client.block, "client free");
-    printf("blit 3 65024 512\n");
+    if (!composition) printf("blit 3 65024 512\n");
 }

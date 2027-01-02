@@ -11,7 +11,7 @@ from continuity.graphics.build import GSI, NDK_REV, ROOT, stage
 from deploy.assets import CATALOG, checked_data
 from deploy.common import read_json, regular, require
 
-from .adapter import adapt
+from .adapter import adapt, display_adapter
 from .inputs import prepare
 
 HERE = Path(__file__).resolve().parent
@@ -43,7 +43,7 @@ def library(apk, work):
         f.write(data)
 
 
-def build(source, headers, apk, ndk, work):
+def build(source, headers, apk, ndk, work, *, composition=False):
     ndk = ndk.resolve()
     require(
         "Pkg.Revision = " + NDK_REV in (ndk / "source.properties").read_text().splitlines(),
@@ -98,9 +98,31 @@ def build(source, headers, apk, ndk, work):
         "the unmodified HXNU/Reims mismatch changed, recheck the pinned inputs",
     )
     lab = work / "adapter.cpp"
-    lab.write_text(adapt(original.read_text()))
+    code = adapt(original.read_text())
+    extra = []
+    if composition:
+        from continuity.present.build import build as build_present
+
+        build_present(headers, ndk, work / "delivery")
+        code = display_adapter(code)
+        extra = [
+            "-I",
+            HERE,
+            "-I",
+            work / "delivery",
+            "-Wno-missing-field-initializers",
+            HERE / "display.cpp",
+            "-lmediandk",
+        ]
+        for command in (
+            ["metal", "-c", HERE / "layers.metal", "-o", work / "layers.air"],
+            ["metallib", work / "layers.air", "-o", work / "layers.metallib"],
+        ):
+            subprocess.run(["xcrun", "--sdk", "macosx", *command], check=True, cwd=work, timeout=90)
+    lab.write_text(code)
     compile_files(
         "-static-libstdc++",
+        *extra,
         "-o",
         work / "gpud-test",
         lab,

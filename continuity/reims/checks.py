@@ -25,6 +25,8 @@ def source_digests():
         (
             "handshake.cpp",
             "blit.hpp",
+            "layers.hpp",
+            "pattern.hpp",
             "headers.json",
             "inputs.py",
             "adapter.py",

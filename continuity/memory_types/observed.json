@@ -1,0 +1,463 @@
+{
+  "client_types_columns": "server_index:client_flags:shared",
+  "fixture_sha256": "e92ecbb12b9a8f5ca4b16d604793566b5c9c292013fb4aa3598f84ca99c9c9cd",
+  "hardware_tested": false,
+  "replays": {
+    "droidspaces": {
+      "client_types": [
+        "6:0x1:0",
+        "0:0x1:0",
+        "8:0x1:0",
+        "2:0x11:0",
+        "15:0x11:0",
+        "16:0x11:0",
+        "17:0x11:0",
+        "18:0x11:0",
+        "19:0x11:0",
+        "20:0x11:0",
+        "21:0x21:0",
+        "14:0xf:1"
+      ],
+      "commit": "47ec18eaa9d9f83c359d56ba412a17d61ba59a66",
+      "controls": {
+        "denied_sharing_masks": [
+          2,
+          1
+        ],
+        "lazy_and_empty_masks": [
+          8,
+          0
+        ],
+        "type1_as_0x7_is_identical": true,
+        "without_coherence_promotion": [
+          1,
+          2052,
+          2050,
+          2049
+        ],
+        "without_promotion_local_visible_coherent": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "without_strategy": [
+          1,
+          4,
+          2,
+          1
+        ]
+      },
+      "resources": {
+        "image": {
+          "client_mask": 1,
+          "extra_driver_mask": 0,
+          "local_visible_coherent_mask": 0,
+          "visible_client_mask": 0
+        },
+        "indirect": {
+          "client_mask": 2049,
+          "extra_driver_mask": 16384,
+          "local_visible_coherent_mask": 2048,
+          "visible_client_mask": 2048
+        },
+        "plain": {
+          "client_mask": 2052,
+          "extra_driver_mask": 0,
+          "local_visible_coherent_mask": 2048,
+          "visible_client_mask": 2048
+        },
+        "upload": {
+          "client_mask": 2050,
+          "extra_driver_mask": 16384,
+          "local_visible_coherent_mask": 2048,
+          "visible_client_mask": 2048
+        }
+      },
+      "run_sha256": "204997e7acb524f0d0a10bd5977ab8405e05ad497756837ccc2e686b2714c9df",
+      "selected_driver_mask": 321,
+      "selector_sha256": "a900caf9d8b4c4a9ba08f068fad5c8af248538da9a4fdb289478013b9f23ef0f",
+      "upstream_synthetic_model": {
+        "image": 4160,
+        "table_matches_22_flags": true,
+        "with_handle": {
+          "indirect": 4160,
+          "indirect_dst": 16640,
+          "src": 3,
+          "storage": 16640,
+          "texel": 3
+        },
+        "without_handle": {
+          "indirect": 16640,
+          "indirect_dst": 16640,
+          "src": 3,
+          "storage": 16640,
+          "texel": 16640
+        }
+      }
+    },
+    "head": {
+      "client_types": [
+        "6:0x1:0",
+        "0:0x1:0",
+        "8:0x1:0",
+        "2:0x11:0",
+        "15:0x11:0",
+        "16:0x11:0",
+        "17:0x11:0",
+        "18:0x11:0",
+        "19:0x11:0",
+        "20:0x11:0",
+        "21:0x21:0",
+        "14:0xf:1"
+      ],
+      "commit": "faae0c1e86d694b44fbff98472f103105a048b92",
+      "controls": {
+        "denied_sharing_masks": [
+          2,
+          1
+        ],
+        "lazy_and_empty_masks": [
+          8,
+          0
+        ],
+        "type1_as_0x7_is_identical": true,
+        "without_coherence_promotion": [
+          1,
+          2052,
+          2050,
+          2049
+        ],
+        "without_promotion_local_visible_coherent": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "without_strategy": [
+          1,
+          4,
+          2,
+          1
+        ]
+      },
+      "resources": {
+        "image": {
+          "client_mask": 1,
+          "extra_driver_mask": 0,
+          "local_visible_coherent_mask": 0,
+          "visible_client_mask": 0
+        },
+        "indirect": {
+          "client_mask": 2049,
+          "extra_driver_mask": 16384,
+          "local_visible_coherent_mask": 2048,
+          "visible_client_mask": 2048
+        },
+        "plain": {
+          "client_mask": 2052,
+          "extra_driver_mask": 0,
+          "local_visible_coherent_mask": 2048,
+          "visible_client_mask": 2048
+        },
+        "upload": {
+          "client_mask": 2050,
+          "extra_driver_mask": 16384,
+          "local_visible_coherent_mask": 2048,
+          "visible_client_mask": 2048
+        }
+      },
+      "run_sha256": "204997e7acb524f0d0a10bd5977ab8405e05ad497756837ccc2e686b2714c9df",
+      "selected_driver_mask": 321,
+      "selector_sha256": "a900caf9d8b4c4a9ba08f068fad5c8af248538da9a4fdb289478013b9f23ef0f",
+      "upstream_synthetic_model": {
+        "image": 4160,
+        "table_matches_22_flags": true,
+        "with_handle": {
+          "indirect": 4160,
+          "indirect_dst": 16640,
+          "src": 3,
+          "storage": 16640,
+          "texel": 3
+        },
+        "without_handle": {
+          "indirect": 16640,
+          "indirect_dst": 16640,
+          "src": 3,
+          "storage": 16640,
+          "texel": 16640
+        }
+      }
+    },
+    "v0.5": {
+      "client_types": [
+        "6:0x1:0",
+        "2:0x11:0",
+        "15:0x11:0",
+        "16:0x11:0",
+        "17:0x11:0",
+        "18:0x11:0",
+        "19:0x11:0",
+        "20:0x11:0",
+        "21:0x21:0",
+        "14:0xf:1"
+      ],
+      "commit": "56c8c3a234a8c2a5ebbe3e192537c856373412ff",
+      "controls": {
+        "denied_sharing_masks": [
+          0,
+          1
+        ],
+        "lazy_and_empty_masks": [
+          2,
+          0
+        ],
+        "type1_as_0x7_is_identical": true,
+        "without_coherence_promotion": [
+          1,
+          512,
+          0,
+          1
+        ],
+        "without_promotion_local_visible_coherent": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "without_strategy": [
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      "resources": {
+        "image": {
+          "client_mask": 1,
+          "extra_driver_mask": 0,
+          "local_visible_coherent_mask": 0,
+          "visible_client_mask": 0
+        },
+        "indirect": {
+          "client_mask": 1,
+          "extra_driver_mask": 0,
+          "local_visible_coherent_mask": 0,
+          "visible_client_mask": 0
+        },
+        "plain": {
+          "client_mask": 512,
+          "extra_driver_mask": 0,
+          "local_visible_coherent_mask": 512,
+          "visible_client_mask": 512
+        },
+        "upload": {
+          "client_mask": 0,
+          "extra_driver_mask": 0,
+          "local_visible_coherent_mask": 0,
+          "visible_client_mask": 0
+        }
+      },
+      "run_sha256": "083dcf9a63c5ba58353144bcd4fbd097e60f58cecd9a3275d016b51367f2f2e0",
+      "selected_driver_mask": 0,
+      "selector_sha256": "41c996ae1a1cc1db3773872538d69fdfe9ec49792986ba703359c54ef984cfdd",
+      "upstream_synthetic_model": null
+    },
+    "v0.5.2": {
+      "client_types": [
+        "6:0x1:0",
+        "0:0x1:0",
+        "8:0x1:0",
+        "2:0x11:0",
+        "15:0x11:0",
+        "16:0x11:0",
+        "17:0x11:0",
+        "18:0x11:0",
+        "19:0x11:0",
+        "20:0x11:0",
+        "21:0x21:0",
+        "14:0xf:1"
+      ],
+      "commit": "c65062b6346ce594223afa9067bce7420fe161cc",
+      "controls": {
+        "denied_sharing_masks": [
+          2,
+          1
+        ],
+        "lazy_and_empty_masks": [
+          8,
+          0
+        ],
+        "type1_as_0x7_is_identical": true,
+        "without_coherence_promotion": [
+          1,
+          2052,
+          2,
+          1
+        ],
+        "without_promotion_local_visible_coherent": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "without_strategy": [
+          1,
+          4,
+          2,
+          1
+        ]
+      },
+      "resources": {
+        "image": {
+          "client_mask": 1,
+          "extra_driver_mask": 0,
+          "local_visible_coherent_mask": 0,
+          "visible_client_mask": 0
+        },
+        "indirect": {
+          "client_mask": 1,
+          "extra_driver_mask": 0,
+          "local_visible_coherent_mask": 0,
+          "visible_client_mask": 0
+        },
+        "plain": {
+          "client_mask": 2052,
+          "extra_driver_mask": 0,
+          "local_visible_coherent_mask": 2048,
+          "visible_client_mask": 2048
+        },
+        "upload": {
+          "client_mask": 2,
+          "extra_driver_mask": 0,
+          "local_visible_coherent_mask": 0,
+          "visible_client_mask": 0
+        }
+      },
+      "run_sha256": "4c60b32090aa9f90f0cd7665d24482686b5f2cdbce3212efc7632a89d3b99a1c",
+      "selected_driver_mask": 321,
+      "selector_sha256": "428bd9d8c0d5d8d6cbb0fe053a823da775be03b24dbb4959791a07a529b9e4be",
+      "upstream_synthetic_model": {
+        "image": 16832,
+        "table_matches_22_flags": true,
+        "with_handle": {
+          "indirect": 67,
+          "indirect_dst": 67,
+          "src": 16384,
+          "storage": 16384,
+          "texel": 3
+        },
+        "without_handle": {
+          "indirect": 3,
+          "indirect_dst": 3,
+          "src": 3,
+          "storage": 3,
+          "texel": 3
+        }
+      }
+    },
+    "v0.5.3": {
+      "client_types": [
+        "6:0x1:0",
+        "0:0x1:0",
+        "8:0x1:0",
+        "2:0x11:0",
+        "15:0x11:0",
+        "16:0x11:0",
+        "17:0x11:0",
+        "18:0x11:0",
+        "19:0x11:0",
+        "20:0x11:0",
+        "21:0x21:0",
+        "14:0xf:1"
+      ],
+      "commit": "aa09d5bbfff5653af22fd31b38a8819210488294",
+      "controls": {
+        "denied_sharing_masks": [
+          2,
+          1
+        ],
+        "lazy_and_empty_masks": [
+          8,
+          0
+        ],
+        "type1_as_0x7_is_identical": true,
+        "without_coherence_promotion": [
+          1,
+          2052,
+          2050,
+          2049
+        ],
+        "without_promotion_local_visible_coherent": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "without_strategy": [
+          1,
+          4,
+          2,
+          1
+        ]
+      },
+      "resources": {
+        "image": {
+          "client_mask": 1,
+          "extra_driver_mask": 0,
+          "local_visible_coherent_mask": 0,
+          "visible_client_mask": 0
+        },
+        "indirect": {
+          "client_mask": 2049,
+          "extra_driver_mask": 16384,
+          "local_visible_coherent_mask": 2048,
+          "visible_client_mask": 2048
+        },
+        "plain": {
+          "client_mask": 2052,
+          "extra_driver_mask": 0,
+          "local_visible_coherent_mask": 2048,
+          "visible_client_mask": 2048
+        },
+        "upload": {
+          "client_mask": 2050,
+          "extra_driver_mask": 16384,
+          "local_visible_coherent_mask": 2048,
+          "visible_client_mask": 2048
+        }
+      },
+      "run_sha256": "204997e7acb524f0d0a10bd5977ab8405e05ad497756837ccc2e686b2714c9df",
+      "selected_driver_mask": 321,
+      "selector_sha256": "87d419325fdef26625c7e6efad56e8c104fe85f1aa3585d3dc158e0efd1da034",
+      "upstream_synthetic_model": {
+        "image": 4160,
+        "table_matches_22_flags": true,
+        "with_handle": {
+          "indirect": 4160,
+          "indirect_dst": 16640,
+          "src": 3,
+          "storage": 16640,
+          "texel": 3
+        },
+        "without_handle": {
+          "indirect": 16640,
+          "indirect_dst": 16640,
+          "src": 3,
+          "storage": 16640,
+          "texel": 16640
+        }
+      }
+    }
+  },
+  "reported_sha256": "a1a96100a3d311a8c08bec0d69a1035d30a7b47d7177c4207c61a06db97e59f6",
+  "resource_order": [
+    "image",
+    "plain",
+    "upload",
+    "indirect"
+  ],
+  "schema": 1,
+  "scope": "synthetic selector replay on CPU, no allocation or driver",
+  "sources_sha256": "ed5b063f222a168c1b8f94967926433a46a55346e8c72ce0b2720f9683b06917"
+}

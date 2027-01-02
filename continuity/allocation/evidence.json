@@ -1,0 +1,767 @@
+{
+  "scope": "macOS CPU llvmpipe with validation, injected Private requirements, no Apple guest",
+  "vk_api": 4211051,
+  "repeats": 3,
+  "successful_scenes": 24,
+  "rejected_queries": 12,
+  "normal_readbacks": 240,
+  "no_blend_controls": 24,
+  "zero_live_resources_at_device_teardown": true,
+  "query_columns": [
+    "private_bit",
+    "raw_bits",
+    "raw_dedicated",
+    "test_bits",
+    "test_dedicated",
+    "size",
+    "align"
+  ],
+  "memory_columns": [
+    "heap_len",
+    "own_bytes",
+    "pool_block_bytes",
+    "pool_used_bytes",
+    "pool_allocs_in_use"
+  ],
+  "release_samples": "per run after wait_idle and after at most 1 s: own bytes, pool block bytes, pool used bytes",
+  "shared_readbacks": {
+    "clear": {
+      "alpha": [
+        0,
+        10240,
+        0
+      ],
+      "sha256": "c33526698574f2bd528f9cd79e1c8b3c2fb035588e8f993c40663b2c19d12829"
+    },
+    "first": {
+      "alpha": [
+        6272,
+        80,
+        3888
+      ],
+      "sha256": "af259dc92570916fa012a75d9d2fe130ff2cdf07786d41b0126b3294eecc1f1b"
+    },
+    "first_white": {
+      "alpha": [
+        0,
+        0,
+        10240
+      ],
+      "sha256": "df4ad9c8cf6f0f74c90a450b2e51b65be960476d37f6c8be0632f28308dbce0e"
+    },
+    "moved": {
+      "alpha": [
+        6272,
+        80,
+        3888
+      ],
+      "sha256": "80fd4b806117950e1182c86daa1ee4cea053bb131db0e9f28c34a70335a0d836"
+    },
+    "moved_black": {
+      "alpha": [
+        0,
+        0,
+        10240
+      ],
+      "sha256": "25e2b1d53afa3dd21df2518b8010d17944dc2bf74e8c91e70d9715aad36d33fe"
+    },
+    "held": {
+      "alpha": [
+        6272,
+        80,
+        3888
+      ],
+      "sha256": "af259dc92570916fa012a75d9d2fe130ff2cdf07786d41b0126b3294eecc1f1b"
+    },
+    "held_white": {
+      "alpha": [
+        0,
+        0,
+        10240
+      ],
+      "sha256": "df4ad9c8cf6f0f74c90a450b2e51b65be960476d37f6c8be0632f28308dbce0e"
+    },
+    "replacement": {
+      "alpha": [
+        0,
+        10240,
+        0
+      ],
+      "sha256": "c33526698574f2bd528f9cd79e1c8b3c2fb035588e8f993c40663b2c19d12829"
+    },
+    "held_again": {
+      "alpha": [
+        6272,
+        80,
+        3888
+      ],
+      "sha256": "af259dc92570916fa012a75d9d2fe130ff2cdf07786d41b0126b3294eecc1f1b"
+    },
+    "held_black": {
+      "alpha": [
+        0,
+        0,
+        10240
+      ],
+      "sha256": "b321e0bd4f3bad96e939f45662afe9347fa66178b44acd489772bec8db5972a9"
+    },
+    "control_no_blend": {
+      "alpha": [
+        6272,
+        80,
+        3888
+      ],
+      "sha256": "af259dc92570916fa012a75d9d2fe130ff2cdf07786d41b0126b3294eecc1f1b"
+    }
+  },
+  "cases": {
+    "parent": {
+      "compatible": {
+        "strict": "ok",
+        "guest": "ok",
+        "first": null,
+        "query": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          40960,
+          64
+        ],
+        "fit": [
+          40960,
+          64
+        ],
+        "source": "Heap",
+        "backing": "in_block",
+        "binds": 3,
+        "memory": [
+          131072,
+          0,
+          0,
+          0,
+          0
+        ],
+        "runtime_copy_bytes": 901120,
+        "control_differences": [
+          6352,
+          6352
+        ],
+        "release_samples": [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "zero_retry": {
+        "strict": "ok",
+        "guest": "ok",
+        "first": "unsupported",
+        "query": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          40960,
+          64
+        ],
+        "fit": [
+          40960,
+          64
+        ],
+        "source": "Heap",
+        "backing": "in_block",
+        "binds": 3,
+        "memory": [
+          131072,
+          0,
+          0,
+          0,
+          0
+        ],
+        "runtime_copy_bytes": 901120,
+        "control_differences": [
+          6352,
+          6352
+        ],
+        "release_samples": [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "dedicated": {
+        "strict": "unsupported",
+        "guest": "unsupported",
+        "first": null,
+        "query": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          40960,
+          64
+        ]
+      },
+      "disjoint": {
+        "strict": "unsupported",
+        "guest": "unsupported",
+        "first": null,
+        "query": [
+          1,
+          1,
+          0,
+          2,
+          0,
+          40960,
+          64
+        ]
+      }
+    },
+    "pr5409": {
+      "compatible": {
+        "strict": "ok",
+        "guest": "ok",
+        "first": null,
+        "query": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          40960,
+          64
+        ],
+        "fit": [
+          40960,
+          64
+        ],
+        "source": "Heap",
+        "backing": "in_block",
+        "binds": 3,
+        "memory": [
+          131072,
+          0,
+          0,
+          0,
+          0
+        ],
+        "runtime_copy_bytes": 901120,
+        "control_differences": [
+          6352,
+          6352
+        ],
+        "release_samples": [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "zero_retry": {
+        "strict": "ok",
+        "guest": "ok",
+        "first": "vulkan_error",
+        "query": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          40960,
+          64
+        ],
+        "fit": [
+          40960,
+          64
+        ],
+        "source": "Heap",
+        "backing": "in_block",
+        "binds": 3,
+        "memory": [
+          131072,
+          0,
+          0,
+          0,
+          0
+        ],
+        "runtime_copy_bytes": 901120,
+        "control_differences": [
+          6352,
+          6352
+        ],
+        "release_samples": [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "dedicated": {
+        "strict": "unsupported",
+        "guest": "ok",
+        "first": null,
+        "query": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          40960,
+          64
+        ],
+        "fit": [
+          40960,
+          64
+        ],
+        "source": "HeapOwn",
+        "backing": "dedicated",
+        "binds": 3,
+        "memory": [
+          131072,
+          81920,
+          0,
+          0,
+          0
+        ],
+        "runtime_copy_bytes": 901120,
+        "control_differences": [
+          6352,
+          6352
+        ],
+        "release_samples": [
+          [
+            [
+              81920,
+              67108864,
+              81920
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              40960,
+              67108864,
+              81920
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              81920,
+              67108864,
+              81920
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "disjoint": {
+        "strict": "unsupported",
+        "guest": "ok",
+        "first": null,
+        "query": [
+          1,
+          1,
+          0,
+          2,
+          0,
+          40960,
+          64
+        ],
+        "fit": [
+          40960,
+          64
+        ],
+        "source": "HeapOwn",
+        "backing": "pool",
+        "binds": 3,
+        "memory": [
+          131072,
+          0,
+          67108864,
+          81920,
+          1
+        ],
+        "runtime_copy_bytes": 901120,
+        "control_differences": [
+          6352,
+          6352
+        ],
+        "release_samples": [
+          [
+            [
+              0,
+              67108864,
+              40960
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              67108864,
+              40960
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              67108864,
+              40960
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      }
+    },
+    "v0.15.2": {
+      "compatible": {
+        "strict": "ok",
+        "guest": "ok",
+        "first": null,
+        "query": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          40960,
+          64
+        ],
+        "fit": [
+          40960,
+          64
+        ],
+        "source": "Heap",
+        "backing": "in_block",
+        "binds": 3,
+        "memory": [
+          131072,
+          0,
+          0,
+          0,
+          0
+        ],
+        "runtime_copy_bytes": 901120,
+        "control_differences": [
+          6352,
+          6352
+        ],
+        "release_samples": [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              67108864,
+              40960
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "zero_retry": {
+        "strict": "ok",
+        "guest": "ok",
+        "first": "unsupported",
+        "query": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          40960,
+          64
+        ],
+        "fit": [
+          40960,
+          64
+        ],
+        "source": "Heap",
+        "backing": "in_block",
+        "binds": 3,
+        "memory": [
+          131072,
+          0,
+          0,
+          0,
+          0
+        ],
+        "runtime_copy_bytes": 901120,
+        "control_differences": [
+          6352,
+          6352
+        ],
+        "release_samples": [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      "dedicated": {
+        "strict": "unsupported",
+        "guest": "unsupported",
+        "first": null,
+        "query": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          40960,
+          64
+        ]
+      },
+      "disjoint": {
+        "strict": "unsupported",
+        "guest": "unsupported",
+        "first": null,
+        "query": [
+          1,
+          1,
+          0,
+          2,
+          0,
+          40960,
+          64
+        ]
+      }
+    }
+  },
+  "source": {
+    "revisions": {
+      "parent": "cbbd0319d09d1d1a7431fda25e5653d49c6e210e",
+      "pr5409": "fe8aa808880ce4274829775bb6dc4c1706758d42",
+      "v0.15.2": "416b5ad430f1c04372f9f898c2e93a744d14bb53"
+    },
+    "unmodified_texture_rs_sha256": {
+      "parent": "4ae1778d6e82ad35500eeef23e087399cc3ae8e5cf950bbc970b83b02ac76c5c",
+      "pr5409": "3c0d0f46d55552e7efc9e5519fe6c0f03aedc92e737f82dca6721fd8b7491401",
+      "v0.15.2": "c7bb62540bebe1c4bdd6cbc258a6432b40bcb6502748d986288afa15339634c6"
+    },
+    "probe_sha256": {
+      "lab.rs": "d340769a72a1db797cfbc78c629a02a227f5c8529d1b1a3124bfcd69571d27a7",
+      "observed.rs": "b5d9c98753abb362a2b87e477de7a987ede255ef198468a0091e44c6fc8508a8",
+      "overlay.metal": "d3aa60b356cd9be7c8fbe283d5d9b57f44db6755dad6e0f620e0fb75a3050f57"
+    },
+    "air_sha256": "65b999326e5c3c1f2fb7c249fcc11e9e36d5fde71ff3015544b9e5b330777af6"
+  }
+}

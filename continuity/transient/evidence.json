@@ -1,0 +1,228 @@
+{
+  "driver": "Lavapipe",
+  "frame_rate_measured": false,
+  "lifetime_columns": [
+    "distinct_live",
+    "kept_after_drop",
+    "kept_at_249999999ns",
+    "kept_at_250000000ns"
+  ],
+  "native_lazy_memory_types": 0,
+  "panel_columns": [
+    "width",
+    "height",
+    "simulate_lazy",
+    "clear_passes",
+    "texture_allocations"
+  ],
+  "physical_gpu": false,
+  "pixel_columns": [
+    "simulate_lazy",
+    "four_slot_cap",
+    "readbacks",
+    "pixels",
+    "fallbacks"
+  ],
+  "pr6441": {
+    "fetch": "failed_before_readback",
+    "lifetime": [
+      33,
+      32,
+      32,
+      0
+    ],
+    "multisample_resolve": "passed",
+    "panel": [
+      [
+        3408,
+        2272,
+        0,
+        30,
+        0
+      ],
+      [
+        3408,
+        2272,
+        1,
+        30,
+        1
+      ],
+      [
+        2272,
+        3408,
+        0,
+        30,
+        0
+      ],
+      [
+        2272,
+        3408,
+        1,
+        30,
+        1
+      ],
+      [
+        2560,
+        1706,
+        0,
+        30,
+        0
+      ],
+      [
+        2560,
+        1706,
+        1,
+        30,
+        1
+      ]
+    ],
+    "pixel_control": {
+      "groups": [
+        [
+          0,
+          0,
+          12,
+          768,
+          0
+        ],
+        [
+          1,
+          0,
+          12,
+          768,
+          0
+        ],
+        [
+          1,
+          1,
+          12,
+          768,
+          6
+        ]
+      ],
+      "rgba32uint_sha256": "e6e5d66512f587f76036a4822eece5ffebdbe126a3a68be98992ad3ab3641db9"
+    },
+    "route": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      1
+    ],
+    "upstream_1170x2532": [
+      1,
+      30
+    ]
+  },
+  "route_columns": [
+    "feedback_loop",
+    "tile_image_color_read",
+    "raster_order",
+    "use_inputs",
+    "effective_feedback_loop",
+    "transient_attachment"
+  ],
+  "source": {
+    "air_sha256": "da23c654e66ca66e254a65d11e943030ee31575d80ce1dfc0bd70354309fd105",
+    "metal2vulkan": "9d1c797cecca18753654ff53e7e088c65bd083f1",
+    "patch_sha256": "b7b06bd05026b71f4a9319c398d8acc66bb50cc5cb310699e7912981156833fb",
+    "pr6441": "c3b5af027210f4c0a579426b639aa06bdd161264",
+    "probe_sha256": {
+      "lab.rs": "76842a6d328f59aba609115bcc853a9a29314d73f0bc469f575d83190d554340",
+      "pixels.rs": "565894e5aa676208cef968eb512669e0963f6b2fbf6e0861b1c35601d64a7331",
+      "replay.py": "60706e5adb2907a911b057a232d04aaaf8d6136e41eec8a7aa9821b675e0d1ce"
+    },
+    "release": "416b5ad430f1c04372f9f898c2e93a744d14bb53",
+    "texture_sha256": {
+      "pr6441": "8150785fab90d510c3250aebd0a01818c8b7e90d269eb20f7af80dbd28b70d63",
+      "v0.15.2": "c7bb62540bebe1c4bdd6cbc258a6432b40bcb6502748d986288afa15339634c6"
+    }
+  },
+  "upstream_1170x2532_columns": [
+    "kept",
+    "discarded_after_each_pass"
+  ],
+  "v0.15.2": {
+    "fetch": "failed_before_readback",
+    "multisample_resolve": "passed",
+    "panel": [
+      [
+        3408,
+        2272,
+        0,
+        30,
+        0
+      ],
+      [
+        3408,
+        2272,
+        1,
+        30,
+        30
+      ],
+      [
+        2272,
+        3408,
+        0,
+        30,
+        0
+      ],
+      [
+        2272,
+        3408,
+        1,
+        30,
+        30
+      ],
+      [
+        2560,
+        1706,
+        0,
+        30,
+        0
+      ],
+      [
+        2560,
+        1706,
+        1,
+        30,
+        30
+      ]
+    ],
+    "pixel_control": {
+      "groups": [
+        [
+          0,
+          0,
+          12,
+          768,
+          0
+        ],
+        [
+          1,
+          0,
+          12,
+          768,
+          0
+        ],
+        [
+          1,
+          1,
+          12,
+          768,
+          6
+        ]
+      ],
+      "rgba32uint_sha256": "e6e5d66512f587f76036a4822eece5ffebdbe126a3a68be98992ad3ab3641db9"
+    },
+    "route": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      1
+    ]
+  }
+}
