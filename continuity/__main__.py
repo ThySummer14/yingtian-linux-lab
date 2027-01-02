@@ -100,6 +100,7 @@ def saved():
     verify_policies(read_json(HERE / "route/result.json"), heaps)
     baselines.check(heaps)
     print("已离线核对实验记录。未连接平板或启动虚拟机。")
+    print("独立启动 · QEMU 内两组 UEFI 程序输出文字，另三组 Linux 运行到第一个用户程序。未验证平板启动。")
     print("Linux · 两组桌面能在唤醒后继续编辑。图形服务退出时，tmux 保住了编辑进程。")
     print("安卓 · 熄屏和导出文件被改动时，返回检查都没有通过。")
     print("图形 · 6 组环境能单独回放 Vulkan。原版 gpud 仍在首次绘图前停止。")
@@ -108,6 +109,7 @@ def saved():
     print("合成 · 自写 Metal 图案经两条 Android 缓冲区路径交付，核对了 64 帧及保留的上一帧。")
     print("安卓窗口 · 独立检查了 78 个状态，包括单像素故障、保留前景和重建窗口。")
     print("窗口交付 · 3.4K 横竖屏分别通过。清空图层时，额外监听已提交的对照组未收到回收通知。")
+    print("跨进程 · 40 组窗口内容与同进程对照一致。重复第一帧的旧通知没有提前释放第二帧。")
     print("尺寸 · 18 组模拟面板中，v0.15.2 的 10 组尺寸不一致。合并 #6278 后均一致。")
     print("显存 · 复用了模拟的临时图像内存。两版的一项原地读取测试都在回读前停止。")
     print("时序 · 单独移动光标可使画面编号跳号，不能据此计算丢帧。")
@@ -124,7 +126,14 @@ def review(record):
         print("缺少对应零售平板的记录。暂停设备判断。")
         return
     print("安卓 · 请先导出画稿，在另一处核对备份并用原应用重新打开。")
-    print("Linux · 记录无法验证启动与合盖唤醒。先准备可保存和恢复的工作目录。")
+    if info["locked"] is False:
+        print("BL · 记录显示未锁定。仍需核实自制镜像能否启动和如何恢复原厂系统。")
+    elif info["locked"] is True:
+        print("BL · 记录显示已锁定。试用 iDroid 应用无需解锁。")
+    else:
+        print("BL · 记录无法确认启动锁状态，先核实设备读数。")
+    print("启动锁状态无法证明已有 root、独立 Linux 或可刷入的原生 macOS。")
+    print("Linux · BoomJY 的锁定方案需要已有的临时 root，合盖和唤醒仍需验证。")
     print("iDroid ·", plan.graphics(info)["body"])
     for n, gpu in enumerate(info["gpu"], 1):
         checks = vulkan.classify(gpu)

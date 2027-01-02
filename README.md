@@ -61,6 +61,10 @@ python3 -m deploy milin
 
 With an authorized tablet, [scan first](deploy/README.md#on-a-tablet), export your work and test a restore. Backups are plaintext copies of selected exports. Keep originals and leave used kits, private backups and raw logs out of public repositories.
 
+## What would bootloader unlocking change?
+
+[Five diskless ARM64 trials](continuity/uefi/README.zh-CN.md) ran a console-only UEFI program and, separately, a minimal Linux guest with and without firmware. An unlocked device still needs a compatible boot path, drivers and a reliable recovery option. Neither the custom kernel path nor independent macOS boot has been demonstrated on our tablet model in these trials. iDroid itself does not require an unlock.
+
 ## Inspect a frame
 
 Open **`画面实验.html`** in the kit to inspect the [window trials](continuity/window/README.zh-CN.md). The page redraws the reference pattern in your browser and reads the measured counts from verified records. It has its own check. The original kit manifest and portable program stay unchanged.
@@ -72,7 +76,7 @@ Open **`画面实验.html`** in the kit to inspect the [window trials](continuit
 
 </details>
 
-- **Android** · Four supported emulator configurations delivered and retired 512 frames. The tests separately checked 128 orientations of retained frames. Clearing the layer and reclaiming its previous buffer are separate events. In 12 of 48 single-image controls, adding a transaction-committed listener to the clear coincided with no release callback in five seconds. All 48 windows returned to their background color. The tablet symptom remains unconfirmed.
+- **Android** · Four supported emulator configurations delivered and retired 512 frames. The tests separately checked 128 orientations of retained frames. The [two-process test](continuity/ipc/README.zh-CN.md) separately checks whether an old release can retire the current image. In 12 of 48 single-image controls, adding a transaction-committed listener to the clear coincided with no release callback in five seconds. All 48 windows returned to their background color. The tablet symptom remains unconfirmed.
 - **macOS** · Our [panel argument replay](continuity/panel_size/README.zh-CN.md) reproduced a 3408 × 2272 request reaching the graphics service as 2560 × 1706 on v0.15.2. The code merged in #6278 passed matching sizes. We also checked [cursor-only updates](continuity/timing/README.zh-CN.md) and [transient allocations](continuity/transient/README.zh-CN.md) without inferring physical frame rates.
 - **Linux** · The [Portal and GNOME rotation trial](continuity/portal_orientation/README.zh-CN.md) placed one of seven synthetic pen samples outside the canvas. An experimental patch kept all seven inside. MilinOS KDE and Omarchy still need their own hardware tests.
 
@@ -194,4 +198,4 @@ Bundled Omarchy material retains its [original license](third_party/omarchy/LICE
 
 The [Hyprland lock notification XML](third_party/hyprland-protocols/hyprland-lock-notify-v1.xml) retains its BSD 3-Clause notice. Its [source revision and digest](third_party/hyprland-protocols/source.json) are pinned separately.
 
-Files in [milin_wire](continuity/milin_wire/) carry `GPL-3.0-only` notices. The marked files in [reims](continuity/reims/) and [window](continuity/window/) carry `GPL-3.0-or-later` notices. See the [GPL version 3 text](idroid/phase2/LICENSE) and the individual file headers. Upstream graphics libraries, OS images and signing material stay outside the repository.
+Files in [milin_wire](continuity/milin_wire/) carry `GPL-3.0-only` notices. The marked files in [reims](continuity/reims/), [window](continuity/window/) and [ipc](continuity/ipc/) carry `GPL-3.0-or-later` notices. See the [GPL version 3 text](idroid/phase2/LICENSE) and the individual file headers. Upstream graphics libraries, OS images and signing material stay outside the repository.

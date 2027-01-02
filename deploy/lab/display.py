@@ -5,6 +5,7 @@ import json
 import sys
 from pathlib import Path
 
+from continuity.ipc import __main__ as ipc
 from continuity.panel_size import __main__ as panel
 from continuity.portal_orientation import __main__ as orientation
 from continuity.portal_orientation import candidate
@@ -54,6 +55,24 @@ def compact(record):
     }
 
 
+def two_processes(reference):
+    record = checked(ipc)
+    ipc.compare(reference, record)
+    held = {}
+    transfers = stale = groups = 0
+    for run in record["runs"]:
+        env = f"{run['renderer']}/{run['page_bytes']}"
+        for name, case in run["cases"].items():
+            counts = dict(zip(record["counters"], case["counts"]))
+            transfers += counts["release_fences"]
+            stale += counts["stale_acks"]
+            groups += 1
+            if name.endswith("/turn"):
+                held[env + "/" + name] = [list(map(int, row.split(","))) for row in case["rows"][3:7]]
+    require(groups == 40 and len(held) == stale == 16 and transfers == 160, "跨进程记录不完整。")
+    return {"held": held, "frames": transfers, "stale": stale, "groups": groups}
+
+
 def dimensions(record):
     patch = {}
     for old, new in zip(record["v0.15.2"]["rows"], record["merged"]["rows"]):
@@ -84,7 +103,9 @@ def pen_diagram():
 
 
 def render(in_kit=False):
-    data = compact(checked(window))
+    reference = checked(window)
+    data = compact(reference)
+    data["split"] = two_processes(reference)
     data["panel"] = dimensions(checked(panel))
     data["pen"] = pen_diagram()
     data["sizes"] = window.SIZES

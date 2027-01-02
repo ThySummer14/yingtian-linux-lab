@@ -26,7 +26,7 @@ python3 yingtian.pyz check-kit .
 python3 yingtian.pyz guide
 ```
 
-The two `deploy.lab.display` commands add and verify a separate offline companion, `画面实验.html`, alongside the kit. It displays the recorded Android window checks, release callbacks, panel arguments and synthetic Portal pen traces. To verify an existing page, run just the second command from the repository root. The page never reads user screenshots or tablet content.
+The two `deploy.lab.display` commands add and verify a separate offline companion, `画面实验.html`, alongside the kit. It displays the recorded Android window checks, release callbacks, [single-process and two-process rotation](../continuity/ipc/README.zh-CN.md), panel arguments and synthetic Portal pen traces. To verify an existing page, run just the second command from the repository root. To update an older page, rename it first and generate a fresh copy. The page never reads user screenshots or tablet content.
 
 Open `预览.html` for the self-contained example. On macOS, `启动.command` starts the terminal guide. Option 1 generates a new sample and option 2 performs a read-only scan. The menu puts new reports, exports and staging directories under `Yingtian/`. No device or network is needed for examples.
 

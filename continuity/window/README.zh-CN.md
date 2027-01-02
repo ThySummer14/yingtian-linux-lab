@@ -42,6 +42,10 @@
 
 有一条可解释这种差异的源码线索。在[这一版 Android 的 SurfaceFlinger](https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/services/surfaceflinger/SurfaceFlinger.cpp#L6457-L6465) 中，提交监听排在完成监听前面。[空帧分支](https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/services/surfaceflinger/Layer.cpp#L1293-L1336)可能提前返回。[上一帧的编号](https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/services/surfaceflinger/Layer.cpp#L857-L862)只会分给第一个匹配项，而[客户端](https://github.com/GrapheneOS/platform_frameworks_native/blob/593e3052380a5890d9c5fcefcda1e7275f6a2c01/libs/gui/SurfaceComposerClient.cpp#L545-L590)在处理完成通知时派发释放回调。没有跟踪该模拟器内的系统二进制，内部机制尚待确认。[iDroid v0.15.2 解绑图层](https://github.com/tiann/iDroid/blob/416b5ad430f1c04372f9f898c2e93a744d14bb53/app/jni/display.c#L1569-L1590)没有额外挂同样的提交监听。这里发现的是我们测试程序里可重现的差异，不能据此诊断平板黑屏。
 
+## 下一步把绘图和显示分开
+
+[双进程实验](../ipc/README.zh-CN.md)把原图送到另一个进程中的窗口，再把安卓返回的同步文件传给绘图端。第二帧保留期间，模拟暂停并重复发送第一帧的回收通知。两组实验分别计数。
+
 ## 复查
 
 默认只用 Python 3.9 以上版本和仓库里的文件。第二行可在已有的同版本工具包旁添加离线页。图案由浏览器按公式重画，数字从验证过的记录生成。

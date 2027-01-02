@@ -34,7 +34,7 @@ python3 yingtian.pyz check-kit .
 python3 yingtian.pyz guide
 ```
 
-**另附画面实验页。** 在同目录打开 `画面实验.html`，可以查看安卓窗口的逐帧检查、旧图回收、iDroid 尺寸参数和 Portal 模拟笔迹。它由仓库里的 `deploy.lab.display` 单独生成和核验，不读取本机截图或平板文件。已有同版便携目录时，从仓库根目录运行上面的两条 `deploy.lab.display` 命令即可。已有页面时只运行带 `--check` 的一条。
+**另附画面实验页。** 在同目录打开 `画面实验.html`，可以查看安卓窗口的逐帧检查、旧图回收、[同进程与双进程转屏](../continuity/ipc/README.zh-CN.md)、iDroid 尺寸参数和 Portal 模拟笔迹。它由仓库里的 `deploy.lab.display` 单独生成和核验，不读取本机截图或平板文件。已有同版便携目录时，从仓库根目录运行上面的两条 `deploy.lab.display` 命令即可。已有页面时只运行带 `--check` 的一条。如果是上版实验页，先改名留存，再用当前仓库生成新版。
 
 已有便携目录可直接打开 `预览.html`。在 Mac 上也可以双击 `启动.command`。若系统不允许打开脚本，使用上面的终端命令即可。**在向导里先选 1 看示例，拿到平板后再选 2 扫描。** 向导把报告、试恢复和备份放进当前目录的 `Yingtian/`。源代码模式下可把后面的 `python3 yingtian.pyz` 换成 `python3 -m deploy`，在仓库根目录运行。
 

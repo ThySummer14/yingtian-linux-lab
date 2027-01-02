@@ -28,6 +28,7 @@ python3 -B -m deploy.lab.display --output .work/display.html --check
 For an existing kit, use `--kit Yingtian-0.2.0` in place of `--output .work/display.html`. That mode checks the original kit manifest, links back to its preview and places the companion at `画面实验.html`. The companion has a separate check because its data includes newer experiments. Neither command overwrites an existing page. A check compares the full file against the version generated from the current checkout.
 
 - [Android window](../../continuity/window/README.zh-CN.md) tests compare Metal output with the app's window and confirm buffer release. The visual is reconstructed from the reference formula. No screenshots or buffers are bundled.
+- [Two-process rotation](../../continuity/ipc/README.zh-CN.md) repeats the NDK original-buffer trials with an app-private rendering service. A duplicate release for the first frame tests whether the second survives a simulated pause. Only the counters reach the page.
 - [Panel size](../../continuity/panel_size/README.zh-CN.md) compares the v0.15.2 macOS settings with the change merged in #6278. [Timing](../../continuity/timing/README.zh-CN.md) uses a mock service. [Transient image tests](../../continuity/transient/README.zh-CN.md) keep a failed upstream assertion visible alongside a separate readback.
 - [Portal orientation](../../continuity/portal_orientation/README.zh-CN.md) compares GNOME window changes and the local patch using the same seven synthetic points. The drawing is a coordinate diagram. No desktop or pen hardware is required.
 

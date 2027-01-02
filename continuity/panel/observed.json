@@ -19,7 +19,7 @@
     "transient_mismatch"
   ],
   "fingerprints": {
-    "../avd_apk.py": "d9f47c13ecdda34984ff6d8ef8452d179d01f62baeac070ddd329a840a307c28",
+    "../avd_apk.py": "1bef6a7c011478d0decf1ecf3e113d84e27a6c7b21cc0f5c8072b729292524a2",
     "AndroidManifest.xml": "67ebf86b6d0b394d95c562fa947faf81dc3bc42f519ff325124ae51511b454b0",
     "Check.java": "ed6f0604532205a21be06ae3aee985f1c380d7d0d2ec545cde85cc9f75abcd54",
     "Panel.java": "29ab4078e265f3321d40121559708791a448779122fbf6e7b357d2ad57e28f08",

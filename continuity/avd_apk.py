@@ -1,4 +1,4 @@
-"""Build the lab's two no-permission instrumentation apps only in temporary directories."""
+"""Build the lab's no-permission instrumentation apps only in temporary directories."""
 
 import os
 import secrets
@@ -15,6 +15,7 @@ TOOLS = ROOT / "idroid/.work/phase2/tools"
 LIBS = {
     "lab.yingtian.panel": {"libcard.so"},
     "lab.yingtian.window": {"libflow.so", "libreims_vgpu.so"},
+    "lab.yingtian.ipc": {"libflow.so", "libreims_vgpu.so"},
 }
 PINS = {
     "android/platforms/android-37.2/android.jar": "2507cf762abe2171a8cb3c289837fc71f2e66e598f396f1cc10bb7dc10020329",
@@ -26,11 +27,22 @@ PINS = {
 def check_manifest(raw, package):
     manifest = ET.fromstring(raw)
     name = "{http://schemas.android.com/apk/res/android}"
+    split = package == "lab.yingtian.ipc"
+    if split:
+        service = manifest.find("application/service")
+        require(
+            service is not None
+            and len(service) == 0
+            and service.attrib
+            == {name + "name": ".Producer", name + "exported": "false", name + "process": ":renderer"},
+            "Expected the app-private renderer service",
+        )
     require(
         package in LIBS
         and manifest.get("package") == package
         and [el.tag for el in manifest] == ["uses-sdk", "application", "instrumentation"]
-        and [el.tag for el in manifest.find("application")] == ["activity"]
+        and [el.tag for el in manifest.find("application")]
+        == (["activity", "service"] if split else ["activity"])
         and manifest.find("application/activity").get(name + "exported") == "false"
         and manifest.find("instrumentation").get(name + "targetPackage") == package
         and manifest.find("instrumentation").get(name + "name") == ".Check"
@@ -103,6 +115,7 @@ def assemble(work, source, app_pins, native):
         classes,
         source / "Panel.java",
         source / "Check.java",
+        *([source / "Producer.java"] if package == "lab.yingtian.ipc" else []),
     )
     java = [jdk / "java", *settings]
     run(

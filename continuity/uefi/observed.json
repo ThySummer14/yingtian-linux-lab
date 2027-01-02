@@ -1,0 +1,98 @@
+{
+  "apple_guest": false,
+  "application": "f244775d2ef760864199e25d59bfe99d218d28139022fee4c8d1cb807f584145",
+  "bootloader_tested": false,
+  "inputs": {
+    "busybox": "7d93682be37cf6ed46699f6fff546b80bf133cf8ec342c2d04bc23387f78bc34",
+    "edk2-aarch64-code.fd.bz2": "39f67ec7f4b02b821a513dea561b8c33218eb1cb6a081f4deb737809883934f2",
+    "firmware": "67b319d14dc0d20333950b22df5732c8f1a5d39de22208783341be2f9052d3c0",
+    "kernel": "0c57da85c644612106cba32d3528151c73b752ad72eb0f20b898f677406e5e65"
+  },
+  "os_chainloaded_by_test_app": false,
+  "platform": "QEMU 11.2.0 arm64 virt, Cortex-A72, TCG, no disk, no network",
+  "runs": {
+    "console-acpi": {
+      "diagnostics": [
+        "firmware_rng",
+        "firmware_start",
+        "firmware_variables",
+        "no_tpm"
+      ],
+      "linux_efi_exit": false,
+      "messages": [
+        "ARM64 EFI console ready",
+        "FDT no",
+        "ACPI2 yes",
+        "returning to firmware"
+      ]
+    },
+    "console-dt": {
+      "diagnostics": [
+        "firmware_rng",
+        "firmware_start",
+        "firmware_variables",
+        "no_tpm"
+      ],
+      "linux_efi_exit": false,
+      "messages": [
+        "ARM64 EFI console ready",
+        "FDT yes",
+        "ACPI2 no",
+        "returning to firmware"
+      ]
+    },
+    "linux-acpi": {
+      "diagnostics": [
+        "firmware_rng",
+        "firmware_start",
+        "firmware_variables",
+        "no_tpm"
+      ],
+      "linux_efi_exit": true,
+      "messages": [
+        "kernel Linux 6.12.117+deb13-arm64 aarch64",
+        "EFI yes",
+        "ACPI yes",
+        "board no DT",
+        "userspace PID 1"
+      ]
+    },
+    "linux-direct": {
+      "diagnostics": [
+        "pci_range"
+      ],
+      "linux_efi_exit": false,
+      "messages": [
+        "kernel Linux 6.12.117+deb13-arm64 aarch64",
+        "EFI no",
+        "ACPI no",
+        "board QEMU virt",
+        "userspace PID 1"
+      ]
+    },
+    "linux-dt": {
+      "diagnostics": [
+        "firmware_rng",
+        "firmware_start",
+        "firmware_variables",
+        "no_tpm",
+        "pci_range"
+      ],
+      "linux_efi_exit": true,
+      "messages": [
+        "kernel Linux 6.12.117+deb13-arm64 aarch64",
+        "EFI yes",
+        "ACPI no",
+        "board QEMU virt",
+        "userspace PID 1"
+      ]
+    }
+  },
+  "sources": {
+    "../../vm/build.py": "bf5539e68ac262c23f956552a843e20bc3d99c7ce0c103a967cd76f1ef3e8a27",
+    "__main__.py": "7aa3160a8a140c5419420b8cfbadd7aff8e03dc5a317c62b7cde691944f6cddc",
+    "hello.c": "edc4abd43b4acb6d2c1f8dcdef3a3f3a70c4f3c54937833814f8a4474eeb3900",
+    "init": "dc94f257b8e45ec25830d0dd1237dec295acaa82af073a6860f1e10b7aa3eb75"
+  },
+  "tablet": false
+}

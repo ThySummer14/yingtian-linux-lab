@@ -1,0 +1,22 @@
+#!/busybox sh
+# Runs only as PID 1 in a diskless guest assembled in a temporary directory.
+set -eu
+[ "$$" = 1 ] && [ -x /busybox ] || exit 1
+/busybox mkdir -p /sys /proc
+/busybox mount -t proc proc /proc
+/busybox grep -qw 'ylab_console=1' /proc/cmdline
+/busybox mount -t sysfs sysfs /sys
+echo "YLAB kernel $(/busybox uname -srm)"
+if [ -d /sys/firmware/efi ]; then echo "YLAB EFI yes"; else echo "YLAB EFI no"; fi
+if [ -r /sys/firmware/acpi/tables/DSDT ]; then echo "YLAB ACPI yes"; else echo "YLAB ACPI no"; fi
+if [ -f /sys/firmware/devicetree/base/compatible ]; then
+    name=$(/busybox tr '\000' ' ' </sys/firmware/devicetree/base/compatible)
+    case "$name" in
+        "linux,dummy-virt "*) echo "YLAB board QEMU virt";;
+        *) echo "YLAB board other";;
+    esac
+else
+    echo "YLAB board no DT"
+fi
+echo "YLAB userspace PID 1"
+exec /busybox sleep 60

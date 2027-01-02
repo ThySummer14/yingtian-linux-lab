@@ -5,6 +5,7 @@ from pathlib import Path
 from deploy import milin
 from deploy.common import file_sha, json_text, read_json, require
 
+from .ipc import __main__ as ipc
 from .maskprobe import __main__ as maskprobe
 from .memory_types import __main__ as memory_types
 from .milin_apps import __main__ as applications
@@ -23,6 +24,7 @@ from .present import __main__ as present
 from .reims import composition
 from .timing import __main__ as timing
 from .transient import __main__ as transient
+from .uefi import __main__ as uefi
 from .window import __main__ as window
 
 HERE = Path(__file__).resolve().parent
@@ -158,11 +160,14 @@ def check(heaps):
         module.verify(data)
         return data
 
-    check_display_inputs(checked(window), checked(panel_size), checked(transient))
+    frames = checked(window)
+    check_display_inputs(frames, checked(panel_size), checked(transient))
+    ipc.compare(frames, checked(ipc))
     for module in (
         composition,
         orientation,
         pen_candidate,
+        uefi,
         timing,
         present,
         panel,

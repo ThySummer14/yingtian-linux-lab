@@ -69,6 +69,7 @@ select{display:block;width:100%;color:var(--ink);background:var(--white);padding
 .item strong{font-family:ui-monospace,monospace;font-size:15px;color:var(--green)}
 .item .fail{color:var(--amber)}
 .remark{margin-top:12px}
+.turn-picker{margin:8px 0 12px}
 .check{margin:32px 0 14px;padding:25px 0;gap:5%;border-top:1px solid var(--line);border-bottom:1px solid var(--line);grid-template-columns:.85fr 1.6fr}
 .check+.check{border-top:0;margin-top:0;padding-top:12px}
 .angles{display:flex;gap:8px;justify-content:space-between;margin-bottom:10px}
@@ -182,10 +183,13 @@ footer{display:block}footer span{display:block;margin-top:10px}
 </section>
 <section class="check" aria-label="运行中旋转">
 <div><h2>转屏时能留住上一帧吗？</h2>
-<p>在第二帧暂停绘制。让同一个安卓窗口连续旋转，再画完后两帧。</p>
+<p>画到第二帧暂停，把安卓窗口转一圈，回正后再画完后两帧。</p>
+<div class="picker turn-picker" id="turnPath" role="group" aria-label="绘图与显示的进程">
+<button data-path="same" aria-pressed="true">同一进程</button>
+<button data-path="split" aria-pressed="false">两个进程</button></div>
 <label>使用的原缓冲区<select id="turnSize"><option value="wide">3408 × 2272 · 同步转动图层</option><option value="small">320 × 192 · 保持图层方向</option></select></label></div>
-<div><div class="angles" id="angles"></div>
-<p id="heldNote"></p></div>
+<div aria-live="polite"><div class="angles" id="angles"></div>
+<p id="heldNote"></p><p class="remark" id="turnNote"></p></div>
 </section>
 <section class="check pen-check">
 <canvas id="penPlot" width="540" height="540" aria-label="模拟竖屏窗口、画布和 7 个笔点"></canvas>
@@ -355,9 +359,10 @@ function advice() {
 }
 el('symptom').addEventListener('change',advice);
 for (const [name,count] of Object.entries(data.controls)) set(name,count+' / '+data.each);
+let split=false;
 function turns() {
   const size=selected('turnSize');
-  const rows=Object.entries(data.held).filter(([name])=>name.split('/')[2]===size).map(([,series])=>series);
+  const rows=Object.entries(split ? data.split.held : data.held).filter(([name])=>name.split('/')[2]===size).map(([,series])=>series);
   el('angles').replaceChildren();
   for (const [i,row] of rows[0].entries()) {
     const n=rows.filter(series=>series[i][2]===0 && series[i][4]===0 && series[i][8]===1).length;
@@ -368,11 +373,20 @@ function turns() {
     el('angles').appendChild(angle);
   }
   const shape=size==='wide'?'大图随窗口转向，把坐标换回原方向后逐像素核对。':'小图保持正向，重新确定它在窗口内的位置。';
-  set('heldNote',shape+'每次转向后都保留了原图，未提前回收。分数是通过组数与总组数。');
+  set('heldNote',shape+'各方向均保留了第二帧。上方显示通过组数和总组数。');
+  set('turnNote',split ?
+      '用安卓原生接口，重复发送第一帧的回收通知。'+rows.length+' 组都没有误收第二帧，恢复送图后四帧均收到回收信号。' :
+      '绘图和显示在同一个应用进程。Java 和安卓原生接口各测了 '+rows.length/2+' 组。');
+  for (const button of el('turnPath').querySelectorAll('button')) {
+    button.setAttribute('aria-pressed',button.dataset.path===(split?'split':'same'));
+  }
+}
+for (const button of el('turnPath').querySelectorAll('button')) {
+  button.addEventListener('click',()=>{split=button.dataset.path==='split';turns();});
 }
 el('turnSize').addEventListener('change',turns);
 turns();
-set('limits','共核对 '+data.frames+' 帧窗口画面。另有 '+data.timing+' 个模拟计时边界测试。这些记录不能用来推算玄戒 O3 帧率。');
+set('limits','同一进程核对 '+data.frames+' 帧，双进程另测 '+data.split.groups+' 组、'+data.split.frames+' 帧。另有 '+data.timing+' 个模拟计时边界测试。这些记录不能用来推算玄戒 O3 帧率。');
 set('version','Yingtian v'+data.version+' · 离线实验');
 panel();
 advice();

@@ -61,6 +61,10 @@ python3 -m deploy milin
 
 拿到设备后，先按[只读扫描步骤](deploy/README.zh-CN.md#1-只读扫描)连接已经授权的平板，导出作品并试恢复。备份只包含你选中的导出文件，按明文保存。请保留原件，避免把使用过的工具目录、私人备份或原始日志上传到公开仓库。
 
+## 解锁 BL 就能独立启动吗？
+
+[启动锁、Linux 和 macOS 的区别](continuity/uefi/README.zh-CN.md)列出了每条路线还缺什么。锁定状态下也能尝试 iDroid。独立内核需要设备接受自制镜像，还要有匹配的驱动和可靠的恢复方式。我们在 ARM64 模拟器里分别运行了自己的 UEFI 控制台程序和最小 Linux。两者尚未在小米平板启动。
+
 ## 画面对了，旧图就能收回吗？
 
 打开同一目录下的 **`画面实验.html`**，切换横竖屏，查看原图交接、复制和局部混色。图案由浏览器按参考公式重画。数字来自[合成与回收实验](continuity/window/README.zh-CN.md)，未采集平板画面。该页单独生成和核验，便携程序及其原清单保持不变。
@@ -72,7 +76,7 @@ python3 -m deploy milin
 
 </details>
 
-- **安卓**　4 组可运行的模拟器环境共交付并收回 512 帧，另观察了 128 个持有原图的转屏状态。窗口清空后仍要等释放回调。48 组单图对照中，有 12 组在清空时额外监听了「事务已提交」，窗口都恢复底色，5 秒内都没收到旧图的回收通知。没有证据表明这是平板黑屏的原因。
+- **安卓**　4 组可运行的模拟器环境共交付并收回 512 帧，另观察了 128 个持有原图的转屏状态。[双进程实验](continuity/ipc/README.zh-CN.md)让绘图和显示分开运行，检查旧的回收通知会不会误收新图。48 组单图对照中，有 12 组在清空时额外监听了「事务已提交」，窗口都恢复底色，5 秒内都没收到旧图的回收通知。没有证据表明这是平板黑屏的原因。
 - **macOS**　[尺寸实验](continuity/panel_size/README.zh-CN.md)复现了手动指定 3408 × 2272 后 v0.15.2 图形服务仍收到 2560 × 1706 的情况。合并 #6278 后两边一致。另测了[光标更新和帧编号](continuity/timing/README.zh-CN.md)及[临时图像内存复用](continuity/transient/README.zh-CN.md)。仍需实机确认帧率。
 - **Linux**　[Portal 与 GNOME 的转屏对照](continuity/portal_orientation/README.zh-CN.md)出现 1 个模拟笔点越界。实验室的候选补丁使 7 个点都回到画布内。米粒 KDE 和 Omarchy 需要分别验证。
 
@@ -196,4 +200,4 @@ python3 -B idroid/phase2/replay_matrix.py
 
 随仓库提供的 Omarchy 代码保留[原许可](third_party/omarchy/LICENSE)。[来源清单](third_party/omarchy/README.md)列出了具体版本和补丁。
 
-[米粒协议实验](continuity/milin_wire/)中标注的文件保留 `GPL-3.0-only` 声明，[Reims 实验](continuity/reims/)和[安卓窗口实验](continuity/window/)中标注的文件保留 `GPL-3.0-or-later` 声明。参见 [GPL 第三版全文](idroid/phase2/LICENSE)及各文件头。上游图形库、系统镜像和签名材料不随仓库分发。
+[米粒协议实验](continuity/milin_wire/)中标注的文件保留 `GPL-3.0-only` 声明，[Reims 实验](continuity/reims/)、[安卓窗口实验](continuity/window/)和[跨进程实验](continuity/ipc/)中标注的文件保留 `GPL-3.0-or-later` 声明。参见 [GPL 第三版全文](idroid/phase2/LICENSE)及各文件头。上游图形库、系统镜像和签名材料不随仓库分发。

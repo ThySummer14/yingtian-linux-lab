@@ -20,6 +20,7 @@ python3 -B -m continuity --demo
 | 现象 | 可复现实验 | 仍缺的证据 |
 | --- | --- | --- |
 | 画面静止或消失 | [从自写 Metal 到安卓窗口](window/README.zh-CN.md)逐像素检查横竖屏，分别等清屏和释放通知 | 真实 Apple 窗口、实机系统驱动和显示面板 |
+| 暂停后旧通知会误收当前画面吗 | [双进程实验](ipc/README.zh-CN.md)在第二帧重复第一帧的回收通知，再转屏和恢复送图 | 真机退到后台、销毁窗口、进程重连 |
 | 手动改分辨率后不够清晰 | [#6278 前后](panel_size/README.zh-CN.md)分别运行 18 组输入。正式版有 10 组参数不一致，合并版均一致 | 实机清晰度、缩放和耗电 |
 | 移动光标出现编号跳跃 | [TeslaZY S12](timing/README.zh-CN.md)区分客体编号和主机提交记录。[临时图像复用](transient/README.zh-CN.md)测了分配次数和读回 | 系统实际掉帧、温度和 GPU 占用 |
 | 转屏后第一笔错位 | [Portal 的 GNOME 对照](portal_orientation/README.zh-CN.md)保留了失配和本地候选修正的两份记录 | 实机窗口重建后第一笔的位置，其他桌面需单独验证 |
@@ -34,6 +35,8 @@ python3 -B -m continuity --demo
 | HXNU 的 iOS 实验 | [GSI 预发布](https://github.com/oosexgang/hxnu-mainline-kernel/releases/tag/gsi-27.2-20270101)要求已解锁的 Bootloader。源码还要求 4 KiB 宿主页，直连 Mali 使用的 JM 与小米 CSF 不同 | 若扫描显示已锁定，停止这条预发布路线的部署评估。该条件不影响前面几个工具的离线检查 |
 
 Linux 常规编辑实验每组 6 次休眠，两组共 12 次。故障恢复后每组另做 1 次。桌面靠 CPU 渲染，外围设备有模拟成分。这里没有把各自独立的实验合并算成真实平板的系统切换。
+
+[启动锁和独立内核](uefi/README.zh-CN.md)解释了为什么模拟器里 Linux 可以运行到第一个用户程序，平板上仍需确认启动入口和硬件支持。
 
 ## 拿到平板的第一天
 

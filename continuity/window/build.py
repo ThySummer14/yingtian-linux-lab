@@ -149,12 +149,17 @@ namespace flow { std::vector<uint32_t> probe(AHardwareBuffer *); }
 
 def link(work, ndk):
     gp = work / "gsi/gsi/gpud"
-    headers = work / "headers"
     require(file_sha(gp / "gpud.cpp") == GPUD, "Unexpected HXNU greeting source")
     require(file_sha(work / reims.LIB) == reims.LIB_DIGEST, "Unexpected Reims library")
     client(work)
     (work / "service.cpp").write_text(server((work / "adapter.cpp").read_text(), (gp / "gpud.cpp").read_text()))
     (work / "display.cpp").write_text(display((reims.HERE / "display.cpp").read_text()))
+    return library(work, ndk, HERE / "flow.cpp", HERE / "retire.cpp")
+
+
+def library(work, ndk, flow, retire):
+    gp = work / "gsi/gsi/gpud"
+    headers = work / "headers"
     includes = (
         work,
         HERE,
@@ -184,9 +189,9 @@ def link(work, ndk):
             "-Wl,-soname,libflow.so",
             "-fvisibility=hidden",
             *(f"-I{d}" for d in includes),
-            HERE / "flow.cpp",
+            flow,
             HERE / "transfer.cpp",
-            HERE / "retire.cpp",
+            retire,
             "service.cpp",
             "display.cpp",
             work / reims.LIB,

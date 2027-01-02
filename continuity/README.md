@@ -8,7 +8,7 @@ From the repository root, run `python3 -B -m continuity` to verify saved observa
 
 ## Inspect the display
 
-Run `python3 -B -m deploy.lab.display --output .work/display.html` to create a standalone page, then open the file in a browser. It visualizes [Metal to Android window delivery](window/README.zh-CN.md), [panel size selection](panel_size/README.zh-CN.md) and a [Portal GNOME pen trace](portal_orientation/README.zh-CN.md). The page redraws the reference shapes and point positions. The [cursor timing](timing/README.zh-CN.md) and [transient memory](transient/README.zh-CN.md) experiments use synthetic inputs and software drivers.
+Run `python3 -B -m deploy.lab.display --output .work/display.html` to create a standalone page, then open the file in a browser. It visualizes [Metal to Android window delivery](window/README.zh-CN.md), [panel size selection](panel_size/README.zh-CN.md) and a [Portal GNOME pen trace](portal_orientation/README.zh-CN.md). In the rotation section, switch between the original app and the [two-process experiment](ipc/README.zh-CN.md). The page redraws the reference shapes and point positions. The [cursor timing](timing/README.zh-CN.md) and [transient memory](transient/README.zh-CN.md) experiments use synthetic inputs and software drivers.
 
 ## Findings
 
@@ -31,6 +31,8 @@ A [separate memory experiment](heap/README.md) compares the official release wit
 - For upload failures, check the [per-resource memory masks](maskprobe/README.zh-CN.md). Two types had the desired property but only one was allowed in all seven simulated resource cases. [MaliBridge](memory_types/README.zh-CN.md) exposes a different table to its clients.
 - For import failures, confirm the fallback is active and the handle valid. All 168 calls using an extension flag as the EGL target failed. The [paired native buffer calls](native_buffer/README.zh-CN.md) passed with a known valid object.
 - For pen drift, compare a blank canvas opened in portrait with the same canvas rotated from landscape. Tap four corners, the center and the midpoints of two edges. Keep the application, scale and input method fixed and record the first mark separately.
+
+[Bootloader and firmware checks](uefi/README.zh-CN.md) separate a console-only EFI app from three Linux boots to PID 1. All five runs target QEMU virt.
 
 ## On a tablet
 

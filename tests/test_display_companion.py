@@ -22,6 +22,13 @@ class DisplayCompanionTests(unittest.TestCase):
         self.assertEqual(record["controls"], {"swap": 12, "commit": 0, "plain": 12, "complete": 12})
         self.assertEqual(len(record["runs"]), 96)
         self.assertEqual(record["frames"], 512)
+        self.assertEqual(record["split"]["frames"], 160)
+        self.assertEqual(record["split"]["groups"], 40)
+        self.assertEqual(record["split"]["stale"], 16)
+        self.assertEqual(len(record["split"]["held"]), 16)
+        for values in record["split"]["held"].values():
+            self.assertEqual([row[0] for row in values], [6, 7, 8, 9])
+            self.assertTrue(all(row[4] == 0 and row[8:] == [1, 1] for row in values))
         self.assertEqual(len(record["held"]), 32)
         for values in record["held"].values():
             self.assertEqual([record["degrees"][str(row[0])] for row in values], [90, 180, 270, 0])
