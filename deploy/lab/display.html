@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Yingtian · 画面实验</title>
+<style>
+:root{color-scheme:light dark;--paper:#f5f5ef;--white:#fff;--ink:#163b35;--dim:#526860;--line:#d9ded5;--fill:#e8f3ed;--green:#12644c;--amber:#885009;--brand:#133f37;--warm:#fff4db;--accent:#ffb45b}
+@media(prefers-color-scheme:dark){
+:root{--paper:#101c1a;--white:#182a26;--ink:#e7f3ec;--dim:#b0c7bb;--line:#344f47;--fill:#203e35;--green:#9ae0be;--amber:#ffca80;--warm:#3c301c}
+}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);text-rendering:optimizeLegibility}
+h1,h2,h3,p,dl,dd,figure{margin:0}button,select{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #dd832f;outline-offset:3px}
+section,figure,aside,fieldset,div{min-width:0}
+.wrap{width:min(1120px,92%);margin:auto}
+.top{color:#fbfff9;background:var(--brand)}
+.top .wrap,.bar,.tools,header,.readout dl div,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.top .wrap{min-height:65px}.brand{font-size:17px;font-weight:650;letter-spacing:.03em}
+.brand span{font:600 14px/1 ui-monospace,monospace;letter-spacing:.11em;padding-right:16px;border-right:1px solid #93b9ab;margin-right:14px}
+.top a{font-size:14px;font-weight:600;color:#f2dfae;text-underline-offset:5px}
+header{padding:34px 0 24px;align-items:flex-end;flex-wrap:wrap}
+h1{font-size:clamp(28px,3.15vw,40px);letter-spacing:-.035em;line-height:1.3}
+h2{font-size:22px;line-height:1.42;letter-spacing:-.02em}
+h3{font-size:18px;line-height:1.5}
+header p{margin-top:8px;max-width:43em}
+p,figcaption,dt,small,label,footer{color:var(--dim)}
+small,figcaption,label,footer{font-size:14px}
+b{color:var(--ink)}
+.picker{display:flex;flex-wrap:wrap;gap:4px;background:var(--white);border:1px solid var(--line);padding:4px;border-radius:12px}
+button{border:0;background:none;border-radius:8px;font-size:15px;font-weight:590;padding:8px 14px;min-height:42px}
+.picker button[aria-pressed=true],.steps button[aria-pressed=true]{background:var(--brand);color:#fff}
+button:hover:not([aria-pressed=true]){background:var(--fill)}
+.scene,.pair,.check{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(320px,1fr)}
+.scene{border-radius:18px;border:1px solid var(--line);background:var(--white);overflow:hidden}
+figure{padding:22px 26px 20px;background:#102e29;color:#f4f9f1}
+figure .bar{gap:8px;flex-wrap:wrap}
+figure .bar strong{font-size:16px;letter-spacing:.015em}
+figure button{padding:6px 11px;font-size:14px;color:#e1f4e7;border:1px solid #6c9585;min-height:40px}
+figure button:hover:not([aria-pressed=true]),figure button[aria-pressed=true]{color:#173c34;background:#cee8d7;border-color:#cee8d7}
+.tools{gap:7px}.canvas{display:flex;align-items:center;justify-content:center;position:relative;height:clamp(214px,28vw,324px);margin:18px 0}
+canvas{max-width:100%;max-height:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+#image{display:block}
+figcaption{color:#c7dcd2;line-height:1.55}
+.readout{padding:28px;align-self:center}
+.eyebrow{font:600 14px/1.5 ui-monospace,monospace;color:var(--green);letter-spacing:.055em}
+.readout h2{font-size:26px;margin:7px 0}.readout p{min-height:3.3em}
+.readout dl{margin:12px 0 10px}.readout dl div{padding:8px 0;border-top:1px solid var(--line)}
+dd,.mono,strong{font-variant-numeric:tabular-nums}
+dd{font-weight:650;font-size:18px}
+#state{color:var(--green);font-weight:600;display:block}
+.steps{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:12px;border-top:1px solid var(--line)}
+.steps button{position:relative;display:flex;gap:10px;align-items:center;justify-content:center;padding:13px 4px}
+.steps button span{font:500 13px/1 ui-monospace,monospace;color:var(--dim)}
+.steps button[aria-pressed=true] span{color:var(--accent)}
+details{margin:15px 0 34px;border-bottom:1px solid var(--line);padding:0 0 12px}
+summary{cursor:pointer;color:var(--green);font-size:15px;padding:6px 0;font-weight:600}
+#selection{font-weight:400;color:var(--dim);margin-left:18px}
+.selects{display:grid;gap:16px;grid-template-columns:repeat(5,minmax(0,1fr));margin:12px 0}
+select{display:block;width:100%;color:var(--ink);background:var(--white);padding:9px 26px 9px 10px;border-radius:8px;border:1px solid var(--line);font-size:15px;min-height:44px;margin-top:5px}
+.pair{grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,64px)}
+.pair h2,.check h2{margin-bottom:10px}
+.pair p{font-size:15px}
+.result{margin:14px 0 11px;padding:14px 18px;background:var(--white);border-radius:12px;border:1px solid var(--line)}
+.item{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px}
+.item+.item{border-top:1px solid var(--line);margin-top:9px;padding-top:9px}
+.item strong{font-family:ui-monospace,monospace;font-size:15px;color:var(--green)}
+.item .fail{color:var(--amber)}
+.remark{margin-top:12px}
+.check{margin:32px 0 14px;padding:25px 0;gap:5%;border-top:1px solid var(--line);border-bottom:1px solid var(--line);grid-template-columns:.85fr 1.6fr}
+.check+.check{border-top:0;margin-top:0;padding-top:12px}
+.angles{display:flex;gap:8px;justify-content:space-between;margin-bottom:10px}
+.angles strong{padding:10px 4px;flex:1;text-align:center;border:1px solid var(--line);border-radius:8px;background:var(--white);font:600 17px/1.4 ui-monospace,monospace}
+.angles strong small{display:block;color:var(--green);font-size:13px}
+.pen-check{grid-template-columns:.9fr 1.6fr;gap:clamp(20px,5vw,66px)}
+.pen-check p{font-size:15px}
+#penPlot{width:min(100%,240px);height:auto;margin:auto;display:block;background:var(--white);border-radius:12px}
+#penButtons{width:fit-content;margin:15px 0 12px}
+#penStatus{font-size:17px;display:block;color:var(--green);margin-bottom:4px}
+#penStatus.fail{color:var(--amber)}
+.answer{background:var(--fill);border-radius:12px;padding:18px 22px}
+.answer p{color:var(--ink);font-size:15px}
+.answer p+p{margin-top:6px;color:var(--dim)}
+code{display:block;overflow-wrap:anywhere;font-size:14px;margin-top:12px;color:var(--green)}
+footer{align-items:flex-start;gap:20px;padding:8px 0 42px}
+footer span{flex-shrink:0}
+@media(max-width:880px){
+.scene{grid-template-columns:1fr 1fr}.readout{padding:20px}.readout h2{font-size:22px}
+figure{padding:18px}.pair{gap:26px}.steps{grid-template-columns:repeat(3,1fr)}
+.selects{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:700px){
+.scene,.pair,.check{grid-template-columns:1fr}
+header{padding:23px 0 17px;gap:16px}header p{font-size:15px}
+.picker,#penButtons{width:100%}.picker button{flex:1;padding:7px 2px}
+figure{padding:16px}.canvas{height:clamp(160px,49vw,284px);margin:13px 0}
+.readout{padding:17px 18px}.readout h2{margin-top:4px}.readout p{min-height:auto}
+.readout dl div{padding:5px 0}.readout p,dt,dd,.item{font-size:15px}
+.steps{gap:3px;padding:8px}.steps button{padding:8px 2px;gap:4px;font-size:14px}
+.top .wrap{min-height:55px}.brand{font-size:15px}.brand span{font-size:12px;padding-right:10px;margin-right:9px}
+.selects{grid-template-columns:repeat(2,minmax(0,1fr))}#selection{display:block;margin:5px 0 0}
+details{margin-bottom:24px}.check{gap:14px;margin-top:24px}
+footer{display:block}footer span{display:block;margin-top:10px}
+}
+@media(max-width:380px){.wrap{width:94%}.brand span{display:none}figure .bar{gap:4px}figure button{padding:3px 7px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><div class="brand"><span>YINGTIAN</span>画面实验</div>@@PREVIEW@@</div></div>
+<main class="wrap">
+<header><div>
+<h1>从绘制到回收</h1>
+<p>小米平板 9 Pro Max 适配研究 · 安卓模拟器记录，未测试真机或 Apple 系统。</p>
+</div>
+<div class="picker" id="sizes" role="group" aria-label="实验画面尺寸">
+<button data-size="wide" aria-pressed="true">横屏</button><button data-size="tall" aria-pressed="false">竖屏</button><button data-size="small" aria-pressed="false">小图</button>
+</div></header>
+<noscript>请启用本地 JavaScript 查看已核对的数据和参考图。</noscript>
+<section class="scene" aria-label="逐帧对照">
+<figure>
+<div class="bar"><strong id="res"></strong><div class="tools">
+<button id="zoom">看全图</button><button id="diff" aria-pressed="false">只看变化</button>
+</div></div>
+<div class="canvas"><canvas id="image" aria-label="根据测试公式重画的参考图案"></canvas></div>
+<figcaption id="caption"></figcaption>
+</figure>
+<div class="readout" aria-live="polite">
+<div class="eyebrow" id="frame"></div>
+<h2 id="title"></h2><p id="lead"></p>
+<dl><div><dt>与上一步不同的像素</dt><dd id="changed"></dd></div>
+<div><dt>与参考图不符的像素</dt><dd id="wrong"></dd></div>
+<div><dt>已回收的画面</dt><dd id="released"></dd></div></dl>
+<small id="state"></small>
+</div>
+<div class="steps" id="steps" role="group" aria-label="切换画面步骤">
+<button data-step="0" aria-pressed="false"><span>00</span>空窗口</button>
+<button data-step="1" aria-pressed="false"><span>01</span>蓝底</button>
+<button data-step="2" aria-pressed="true"><span>02</span>局部混色</button>
+<button data-step="3" aria-pressed="false"><span>03</span>绿底</button>
+<button data-step="4" aria-pressed="false"><span>04</span>恢复蓝底</button>
+<button data-step="5" aria-pressed="false"><span>05</span>移除图层</button>
+</div>
+</section>
+<details>
+<summary>查看实验配置<span id="selection"></span></summary>
+<div class="selects">
+<label>图形环境<select id="driver"><option value="host">Host 转发</option><option value="lavapipe">Lavapipe</option></select></label>
+<label>内存页<select id="page"><option value="4096">4 KiB</option><option value="16384">16 KiB</option></select></label>
+<label>提交接口<select id="api"><option value="ndk">Android NDK</option><option value="java">Java</option></select></label>
+<label>接收方式<select id="route"><option value="reader">AImageReader</option><option value="ahb">直接 AHB</option></select></label>
+<label>交给窗口的图像<select id="mode"><option value="original">原缓冲区</option><option value="copy">GLES 副本</option></select></label>
+</div>
+<p id="pathInfo"></p>
+<p class="remark">SwiftShader 在两种内存页环境中都没有通过 Reims 的 Vulkan 预检。它只参与下方的清屏对照。横竖屏静态对照分别启动。运行中旋转的对照放在下方。</p>
+</details>
+<section class="pair">
+<div>
+<h2>手动设置的分辨率生效了吗？</h2>
+<p>用 3408 × 2272、320 dpi 的模拟内屏，比较 iDroid 两版源码传给 macOS 图形服务的参数。</p>
+<label>面板设置<select id="panel">
+<option value="native">手动指定横屏</option><option value="portrait_override">手动指定竖屏</option><option value="auto">自动横屏</option><option value="auto_portrait">自动竖屏</option><option value="different_ratio">手动指定 16∶9</option><option value="bad_height">高度越界</option>
+</select></label>
+<div class="result" aria-live="polite">
+<div class="item">有效面板尺寸<strong id="want"></strong></div>
+<div class="item">v0.15.2 收到<strong id="stock"></strong></div>
+<div class="item">合并 #6278 后收到<strong id="fixed"></strong></div>
+</div><p id="panelNote"></p>
+</div>
+<div>
+<h2>画面清空，内存就能复用吗？</h2>
+<p>还要等安卓通知并确认同步完成。下面用单独的测试图比较，在 5 秒内收到回收确认的有多少组。</p>
+<div class="result">
+<div class="item">直接清空<strong id="plain"></strong></div>
+<div class="item">清空时监听「已提交」<strong id="commit" class="fail"></strong></div>
+<div class="item">清空时监听「已完成」<strong id="complete"></strong></div>
+<div class="item">先换占位图再清空<strong id="swap"></strong></div>
+</div>
+<p>四种方式都能让图像消失。只监听「已提交」的对照没收到回收确认。这些测试图只用一次，超时也不交回去重用。</p>
+</div>
+</section>
+<section class="check" aria-label="运行中旋转">
+<div><h2>转屏时能留住上一帧吗？</h2>
+<p>在第二帧暂停绘制。让同一个安卓窗口连续旋转，再画完后两帧。</p>
+<label>使用的原缓冲区<select id="turnSize"><option value="wide">3408 × 2272 · 同步转动图层</option><option value="small">320 × 192 · 保持图层方向</option></select></label></div>
+<div><div class="angles" id="angles"></div>
+<p id="heldNote"></p></div>
+</section>
+<section class="check pen-check">
+<canvas id="penPlot" width="540" height="540" aria-label="模拟竖屏窗口、画布和 7 个笔点"></canvas>
+<div>
+<h2>Linux 转屏后，笔点还在画布里吗？</h2>
+<p>在 Portal 的 GNOME 路线上，模拟同一个窗口从 3408 × 2272 转到 2272 × 3408。虚线是目标窗口，实线是收到的画布。切换条件，看左下方的第一笔。</p>
+<div id="penButtons" class="picker" role="group" aria-label="切换模拟笔迹条件">
+<button data-pen="swap" aria-pressed="true">原窗口转屏</button>
+<button data-pen="patch" aria-pressed="false">候选修正</button>
+<button data-pen="cold" aria-pressed="false">竖屏启动</button>
+</div>
+<div aria-live="polite"><strong id="penStatus"></strong><p id="penNote"></p></div>
+<p class="remark">使用 7 个模拟笔点。候选修正只在实验代码里验证，米粒 KDE、Omarchy 和真实触笔仍待测试。</p>
+</div>
+</section>
+<section class="check">
+<div><h2>拿到平板后怎么测</h2>
+<label>选择你看到的现象<select id="symptom"></select></label></div>
+<div class="answer" aria-live="polite"><p id="action"></p><p id="meaning"></p><code id="command"></code></div>
+</section>
+<footer><p id="limits"></p><span id="version"></span></footer>
+</main>
+
+<script type="application/json" id="record">@@DATA@@</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const set = (id, value) => { el(id).textContent = value; };
+const data = JSON.parse(el('record').textContent);
+const number = n => n.toLocaleString('zh-CN');
+const titles = [
+  ['先看空窗口', '紫色是测试窗口的底色。下一步在上面加一层图像，四周留出 6 个像素检查边缘。'],
+  ['绘出第一帧', '蓝色背景上有红色半透明圆角图案。颜色已在 Metal 绘图时混好，安卓收到的是不透明图像。'],
+  ['只改左上角一小块', '在原图的 99 × 67 像素区域混入绿色。矩形以外的内容必须和上一帧完全相同。'],
+  ['把底色换成绿色', '整张图都要更新。原来的局部修改已消失，圆角上的混色也应该随底色变化。'],
+  ['再次绘制蓝底', '图像应回到第一帧的样子。中间的两次变化可以帮助识别窗口一直停在旧帧的情况。'],
+  ['清空图层，收回最后一帧', '窗口回到紫色。实验还单独等待了最后一帧的回收通知和同步信号，才允许图形服务复用它。']
+];
+let step = 2, size = 'wide', zoom = true, diff = false;
+const filters = ['driver','page','api','route','mode'];
+const selected = id => el(id).value;
+const chosenLabel = id => el(id).selectedOptions[0].text;
+function reference(frame,x,y,w,h) {
+  if (frame === 0 || frame === 5 || x<0 || y<0 || x>=w || y>=h) return 0xff00ff;
+  const dx = Math.max(0,Math.abs(2*(x%167)-161)-90);
+  const dy = Math.max(0,Math.abs(2*(y%103)-97)-42);
+  const card = dx*dx + dy*dy <= 400;
+  if (frame===2 && x>=12 && x<111 && y>=16 && y<83) return card ? 0x40803f : 0x00807f;
+  if (frame===3) return card ? 0x807f00 : 0x00ff00;
+  return card ? 0x80007f : 0x0000ff;
+}
+function draw(w,h) {
+  const canvas=el('image'), ctx=canvas.getContext('2d',{alpha:false});
+  const crop=zoom && size!=='small';
+  const width=crop?320:w+12, height=crop?192:h+12;
+  canvas.width=width;
+  canvas.height=height;
+  const pix=ctx.createImageData(width,height);
+  for (let y=0,i=0;y<height;y++) {
+    for (let x=0;x<width;x++) {
+      const ink=reference(step,x-6,y-6,w,h);
+      const rgb=diff?(ink===reference(Math.max(0,step-1),x-6,y-6,w,h)?0x254840:0xffb45b):ink;
+      pix.data[i++]=(rgb>>16)&255;
+      pix.data[i++]=(rgb>>8)&255;
+      pix.data[i++]=rgb&255;
+      pix.data[i++]=255;
+    }
+  }
+  ctx.putImageData(pix,0,0);
+  const desc=(crop?'左上角 320 × 192，含上方和左侧边框。':'完整参考图，四边各留 6 像素。')+
+             (diff?'橙色标出变化区域。':'浏览器按公式重画。');
+  set('caption',desc);
+  canvas.setAttribute('aria-label',titles[step][0]+'。'+desc);
+}
+function penView(test) {
+  for (const button of el('penButtons').querySelectorAll('button')) button.setAttribute('aria-pressed',button.dataset.pen===test);
+  const [w,h,count]=data.pen.views[test];
+  const [targetW,targetH]=data.pen.window;
+  const label=w+' × '+h+' · '+count+' / '+data.pen.points.length+' 点越界';
+  set('penStatus',label);
+  el('penStatus').classList.toggle('fail',count!==0);
+  set('penNote',{
+    swap:'窗口已竖过来，画布还是横的。第一笔落在了画布下方。',
+    patch:'只调整 GNOME 下的方向判断。收到的画布和竖屏窗口等大，7 个点都在画布内。',
+    cold:'直接竖屏启动时，原有逻辑也能让画布与窗口对齐。'
+  }[test]);
+  const canvas=el('penPlot'), ctx=canvas.getContext('2d');
+  canvas.setAttribute('aria-label','模拟竖屏笔迹 · '+label);
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.fillStyle='#fdfdf9';ctx.fillRect(0,0,540,540);
+  ctx.setTransform(0.137,0,0,0.137,36,36);
+  ctx.setLineDash([]);
+  ctx.fillStyle='#e0f0e6';ctx.fillRect(0,0,w,h);
+  ctx.lineWidth=22;ctx.strokeStyle='#217159';ctx.strokeRect(0,0,w,h);
+  ctx.strokeStyle='#5e7167';ctx.setLineDash([55,45]);ctx.strokeRect(-32,-32,targetW+64,targetH+64);ctx.setLineDash([]);
+  ctx.beginPath();
+  for(const [x,y] of data.pen.points) ctx.lineTo(x,y);
+  ctx.lineWidth=36;ctx.lineJoin='round';ctx.strokeStyle='#133f37';ctx.stroke();
+  for(const [x,y] of data.pen.points) {
+    const inside=x<w&&y<h;
+    ctx.beginPath();ctx.arc(x,y,inside?68:100,0,2*Math.PI);
+    ctx.fillStyle=inside?'#12644c':'#b84019';ctx.fill();
+    ctx.lineWidth=19;ctx.strokeStyle='#fff';ctx.stroke();
+  }
+}
+for (const button of el('penButtons').querySelectorAll('button')) {
+  button.addEventListener('click',()=>penView(button.dataset.pen));
+}
+penView('swap');
+function panel() {
+  const [want,old,fix]=data.panel[selected('panel')];
+  for (const [id,value] of Object.entries({want,stock:old,fixed:fix})) {
+    set(id,value.replace('x',' × '));
+    el(id).classList.toggle('fail',value!==want);
+  }
+  set('panelNote',old===want?'两版传入的尺寸都一致。这里没有检测屏幕观感。':
+      '正式版仍向图形服务传入原来的尺寸。合并后的源码能让两边一致，真机清晰度还要另测。');
+}
+function update() {
+  const [driver,page,api,route,mode]=filters.map(selected);
+  const [w,h]=data.sizes[size];
+  const row=data.runs[[driver,page,size,api,route,mode].join('/')][step];
+  set('selection',filters.map(chosenLabel).join(' · '));
+  set('pathInfo', (mode==='copy'?'先用 GLES 复制到新缓冲区，再交给窗口。':'窗口收到接收端持有的原缓冲区。没有测量后续显示链路的复制次数。')+
+       '最终采用的两张窗口截图都逐像素吻合。此前未取得截图 '+row[6]+' 次，像素暂时不符 '+row[7]+' 次。');
+  set('res',w+' × '+h);
+  set('frame','步骤 0'+step+' / 05');
+  set('title',titles[step][0]);
+  set('lead',titles[step][1]);
+  set('changed',number(row[2]));
+  set('wrong',number(row[4]));
+  set('released',row[8]+' / 4 帧');
+  set('state','连续 '+row[1]+' 次截图吻合，边框错误 '+row[5]+' 像素');
+  for (const button of el('steps').querySelectorAll('button')) button.setAttribute('aria-pressed',Number(button.dataset.step)===step);
+  for (const button of el('sizes').querySelectorAll('button')) button.setAttribute('aria-pressed',button.dataset.size===size);
+  el('zoom').hidden=size==='small';
+  set('zoom',zoom?'看全图':'看局部');
+  el('diff').setAttribute('aria-pressed',diff);
+  draw(w,h);
+}
+for (const id of filters) el(id).addEventListener('change',update);
+for (const button of el('steps').querySelectorAll('button')) {
+  button.addEventListener('click',()=>{step=Number(button.dataset.step);update();});
+}
+for (const button of el('sizes').querySelectorAll('button')) {
+  button.addEventListener('click',()=>{
+    size=button.dataset.size;
+    zoom=false;
+    if (size!=='small') {
+      el('panel').value=size==='wide'?'native':'portrait_override';
+      panel();
+    }
+    update();
+  });
+}
+el('zoom').addEventListener('click',()=>{zoom=!zoom;update();});
+el('diff').addEventListener('click',()=>{diff=!diff;update();});
+el('panel').addEventListener('change',panel);
+for (const [code,symptom] of Object.entries(data.symptoms)) {
+  el('symptom').add(new Option(symptom.title,code));
+}
+function advice() {
+  const item=data.symptoms[selected('symptom')];
+  set('action',item.action);
+  set('meaning',item.meaning);
+  set('command',(data.entry)+' display '+item.case);
+}
+el('symptom').addEventListener('change',advice);
+for (const [name,count] of Object.entries(data.controls)) set(name,count+' / '+data.each);
+function turns() {
+  const size=selected('turnSize');
+  const rows=Object.entries(data.held).filter(([name])=>name.split('/')[2]===size).map(([,series])=>series);
+  el('angles').replaceChildren();
+  for (const [i,row] of rows[0].entries()) {
+    const n=rows.filter(series=>series[i][2]===0 && series[i][4]===0 && series[i][8]===1).length;
+    const angle=document.createElement('strong'), count=document.createElement('small');
+    angle.textContent=data.degrees[row[0]]+'°';
+    count.textContent=n+' / '+rows.length;
+    angle.appendChild(count);
+    el('angles').appendChild(angle);
+  }
+  const shape=size==='wide'?'大图随窗口转向，把坐标换回原方向后逐像素核对。':'小图保持正向，重新确定它在窗口内的位置。';
+  set('heldNote',shape+'每次转向后都保留了原图，未提前回收。分数是通过组数与总组数。');
+}
+el('turnSize').addEventListener('change',turns);
+turns();
+set('limits','共核对 '+data.frames+' 帧窗口画面。另有 '+data.timing+' 个模拟计时边界测试。这些记录不能用来推算玄戒 O3 帧率。');
+set('version','Yingtian v'+data.version+' · 离线实验');
+panel();
+advice();
+update();
+</script>
+</body>
+</html>

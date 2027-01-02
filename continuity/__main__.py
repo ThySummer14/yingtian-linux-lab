@@ -7,7 +7,7 @@ from pathlib import Path
 from deploy import plan
 from deploy.common import Problem, read_json, require
 
-from . import android, desktop, desktop_recovery, eligibility, vulkan
+from . import android, baselines, desktop, desktop_recovery, eligibility, vulkan
 from .features import avd_lab
 from .graphics import checks as graphics
 from .port import sources
@@ -96,13 +96,23 @@ def saved():
     graphics.verify(read_json(folder / "graphics.json"))
     reims.verify(read_json(folder / "reims.json"))
     avd_lab.verify(read_json(avd_lab.SAVED))
-    verify_policies(read_json(HERE / "route/result.json"), read_json(HERE / "heap/evidence.json"))
+    heaps = read_json(HERE / "heap/evidence.json")
+    verify_policies(read_json(HERE / "route/result.json"), heaps)
+    baselines.check(heaps)
     print("已离线核对实验记录。未连接平板或启动虚拟机。")
     print("Linux · 两组桌面能在唤醒后继续编辑。图形服务退出时，tmux 保住了编辑进程。")
     print("安卓 · 熄屏和导出文件被改动时，返回检查都没有通过。")
     print("图形 · 6 组环境能单独回放 Vulkan。原版 gpud 仍在首次绘图前停止。")
     print("Reims · 实验连接在 4 组环境完成整屏读回，另外 2 组因图形功能不足被拒绝。")
     print("iDroid · 官方版显示路径默认为自动。平板优先用 Reader 和纹理分配改动分属两份提案。")
+    print("合成 · 自写 Metal 图案经两条 Android 缓冲区路径交付，核对了 64 帧及保留的上一帧。")
+    print("安卓窗口 · 独立检查了 78 个状态，包括单像素故障、保留前景和重建窗口。")
+    print("窗口交付 · 3.4K 横竖屏分别通过。清空图层时，额外监听已提交的对照组未收到回收通知。")
+    print("尺寸 · 18 组模拟面板中，v0.15.2 的 10 组尺寸不一致。合并 #6278 后均一致。")
+    print("显存 · 复用了模拟的临时图像内存。两版的一项原地读取测试都在回读前停止。")
+    print("时序 · 单独移动光标可使画面编号跳号，不能据此计算丢帧。")
+    print("米粒 · 软件渲染下两版 Blender 的四种预览组合通过。Portal 与米粒的缓冲区清单格式有别。")
+    print("Portal · GNOME 窗口宽高互换时，7 个模拟笔点中有 1 个越界。候选修正后全部在画布内。")
     print("没有启动 Apple 系统。实机的笔、画面、休眠与切换仍待检验。")
 
 

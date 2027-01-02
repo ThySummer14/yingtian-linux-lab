@@ -15,6 +15,22 @@ python3 -B -m unittest discover -s tests -p 'test_deploy*.py'
 
 The [verifier](verify.py) compares each record with explicit expectations including failures. Changing the portable code changes its digest. To repeat the underlying work, use a separate checkout and run one guest at a time as a normal host user. Keep `.work/` private. Each launcher creates a new folder under `.work/results/`, prints the path and validates the result before returning. Never run the guest payloads or `init.sh` on your computer or tablet.
 
+## Display companion
+
+Use a repository checkout with Python 3.9 or newer. The [generator](display.py) checks the underlying records and renders one offline HTML file. A standalone page has no links to adjacent kit files.
+
+```sh
+python3 -B -m continuity
+python3 -B -m deploy.lab.display --output .work/display.html
+python3 -B -m deploy.lab.display --output .work/display.html --check
+```
+
+For an existing kit, use `--kit Yingtian-0.2.0` in place of `--output .work/display.html`. That mode checks the original kit manifest, links back to its preview and places the companion at `画面实验.html`. The companion has a separate check because its data includes newer experiments. Neither command overwrites an existing page. A check compares the full file against the version generated from the current checkout.
+
+- [Android window](../../continuity/window/README.zh-CN.md) tests compare Metal output with the app's window and confirm buffer release. The visual is reconstructed from the reference formula. No screenshots or buffers are bundled.
+- [Panel size](../../continuity/panel_size/README.zh-CN.md) compares the v0.15.2 macOS settings with the change merged in #6278. [Timing](../../continuity/timing/README.zh-CN.md) uses a mock service. [Transient image tests](../../continuity/transient/README.zh-CN.md) keep a failed upstream assertion visible alongside a separate readback.
+- [Portal orientation](../../continuity/portal_orientation/README.zh-CN.md) compares GNOME window changes and the local patch using the same seven synthetic points. The drawing is a coordinate diagram. No desktop or pen hardware is required.
+
 ## Android
 
 Follow the [SDK setup](../../idroid/phase2/REPRODUCE.md). The tested layout uses `idroid/.work/phase2/tools/android` with its emulator, platform-tools and `system-images/android-37.2/default/arm64-v8a`. Use the matching SDK binaries. The harness imports the earlier lab's AVD launcher. Install the optional [16 KB ARM64 system image](https://developer.android.com/guide/practices/page-sizes) for the second pass. The lab used Android 37.2 revision 8, Google APIs, `arm64-v8a-ps16k-37.2_r08.zip` (SHA-256 `11e1683cfdbe119a4a191da1749e044050dca4bfc67b12c4d0b0263f6ef88d9f`). Its location is passed to the emulator with `-sysdir` for a single session. Both the lab and the portable scan must observe the expected page size.

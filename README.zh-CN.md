@@ -4,7 +4,7 @@
 
 我们想保留 HyperOS 和日常画稿，需要时进入 Linux 写代码，再安全地回到安卓。另一路用 iDroid 尝试 iPadOS 和 macOS。这里记录小米平板 9 Pro Max（`yingtian`）的部署准备和实验结果。
 
-**当前版本 v0.1.1，尚未在零售平板上验证。** 助手能检查设备、备份已导出的作品、核对安装文件。明确确认后，它可以首次安装 iDroid 或 OmarchySwitch 这两个安卓应用。工具不会获取 root、解锁、刷分区或替换已有应用。仓库不含完整系统镜像。
+**当前版本 v0.2.0，尚未在零售平板上验证。** 助手能检查设备、备份已导出的作品、核对安装文件。明确确认后，它可以首次安装 iDroid 或 OmarchySwitch 这两个安卓应用。工具不会获取 root、解锁、刷分区或替换已有应用。仓库不含完整系统镜像。
 
 ## 先试用多系统部署助手
 
@@ -13,8 +13,10 @@
 ```sh
 git clone https://github.com/ThySummer14/yingtian-linux-lab.git
 cd yingtian-linux-lab
-python3 -m deploy make-kit --dest Yingtian-0.1.1
-python3 -m deploy check-kit Yingtian-0.1.1
+python3 -m deploy make-kit --dest Yingtian-0.2.0
+python3 -m deploy check-kit Yingtian-0.2.0
+python3 -B -m deploy.lab.display --kit Yingtian-0.2.0
+python3 -B -m deploy.lab.display --kit Yingtian-0.2.0 --check
 ```
 
 打开新目录中的 **`预览.html`**，切换 Linux、macOS 和 iPadOS 标签。预览使用示例数据，复制命令不会操作设备。Mac 上双击 **`启动.command`**，在向导中选 `1` 体验流程。也可以从仓库根目录执行 `python3 -m deploy guide`。
@@ -22,11 +24,29 @@ python3 -m deploy check-kit Yingtian-0.1.1
 <details>
 <summary>查看离线预览截图（示例设备）</summary>
 
-![Yingtian 示例报告。左侧列出设备和应用信息，右侧显示 Linux 的准备命令、空间要求和待确认的启动条件。](deploy/preview.png)
+![Yingtian 示例报告。左侧列出示例设备信息，右侧已选米粒 KDE，显示所需空间、文件核对和启动条件。](deploy/preview.png)
 
 </details>
 
-默认生成约 **300 KB** 的工具包。按需准备三份上游文件会增加约 70 MB。包含 Linux 依赖快照的完整包约 2.59 GB。下载前请先看[缓存和版本说明](deploy/README.zh-CN.md#可选的-linux-快照和便携包)。
+基础工具包约 **425 KB**，画面实验页另计。按需准备三份上游文件会增加约 70 MB。包含 Linux 依赖快照的完整包约 2.59 GB。下载前请先看[缓存和版本说明](deploy/README.zh-CN.md#可选的-linux-快照和便携包)。
+
+## 没有平板也能先试画
+
+在向导里选 `18`，打开样例目录里的 `screen.html`，试着把半透明卡片拖过圆环，再切换到触笔轨迹。用 Krita 打开 `layers.ora`，隐藏一层再导出。用 Blender 导入 `studio.obj`，让同目录里的 `studio.mtl` 提供材质。这些文件都由助手本地生成，不读取个人画稿。
+
+```sh
+python3 -m deploy samples --dest Yingtian-Demo
+python3 -m deploy gpu-check --example
+python3 -m deploy display windows
+python3 -m deploy milin
+```
+
+<details>
+<summary>查看画面和触笔测试页</summary>
+
+![拖动半透明卡片穿过橙色圆环，检查残影。第二个标签用于试画和检查输入。](deploy/sample-preview.png)
+
+</details>
 
 ## 目前验证到哪一步
 
@@ -34,17 +54,35 @@ python3 -m deploy check-kit Yingtian-0.1.1
 | --- | --- | --- |
 | 保留安卓和作品 | 用测试文件演练导出、备份、恢复到新目录和回读。被修改的副本会被拒绝 | 用原绘画应用打开作品，检查图层、笔刷、压感和快捷键 |
 | [Linux / Omarchy](comparison/README.zh-CN.md) | 核验 613 个软件包的签名，在 ARM64 环境用 Neovim 修改 Python 程序、运行并加入 Git。[两组桌面](continuity/desktop.zh-CN.md)共完成 14 次休眠唤醒，图形连接中断后可从 foot 接回 tmux 里的 Vim | 沿用安卓内核启动 Linux、使用玄戒 O3 图形硬件、合盖唤醒，再返回功能正常的安卓 |
+| [米粒 KDE](docs/milin-and-omarchy.zh-CN.md) | 核对控制台和桌面四份文件。隔离的 ARM64 环境里，两份 Krita 画稿逐像素相符，两版 Blender 通过 OpenGL 和 Vulkan 共 16 次材质预览检查，应用和虚拟桌面都能看到更新 | 真实的玄戒驱动、KWin 与安卓之间的传帧、压感、发热和帧率 |
 | [iPadOS 和 macOS](deploy/lab/README.md#android) | iDroid v0.15.2 在 4 KiB 和 16 KiB 内存页环境共做 12 次应用自检。两种系统选项都能通过宿主图形绘图检查，也能识别软件渲染受限和低内存 | 在应用内完成系统安装，验证桌面、输入、图形和持续使用体验。macOS 仍属实验功能 |
 
 **自检止于下载固件之前。** 这些结果不能证明 Apple 系统已启动，也没有平板实测帧率。Linux 使用 [BoomJY v1.1.4](https://github.com/BoomJY/MiPad9_PM_Omarchy_InBLLock/releases/tag/v1.1.4) 和 [Omarchy 的 Android 适配](https://github.com/omacom/omarchy/pull/22206) 做对照。切换器和软件包缓存本身不能启动桌面。
 
 拿到设备后，先按[只读扫描步骤](deploy/README.zh-CN.md#1-只读扫描)连接已经授权的平板，导出作品并试恢复。备份只包含你选中的导出文件，按明文保存。请保留原件，避免把使用过的工具目录、私人备份或原始日志上传到公开仓库。
 
+## 画面对了，旧图就能收回吗？
+
+打开同一目录下的 **`画面实验.html`**，切换横竖屏，查看原图交接、复制和局部混色。图案由浏览器按参考公式重画。数字来自[合成与回收实验](continuity/window/README.zh-CN.md)，未采集平板画面。该页单独生成和核验，便携程序及其原清单保持不变。
+
+<details>
+<summary>预览局部混色和回收计数</summary>
+
+![离线画面实验。左上角的矩形正好改动 6,633 个像素，与参考图一致。右侧显示已回收第一帧。](deploy/lab/display-preview.png)
+
+</details>
+
+- **安卓**　4 组可运行的模拟器环境共交付并收回 512 帧，另观察了 128 个持有原图的转屏状态。窗口清空后仍要等释放回调。48 组单图对照中，有 12 组在清空时额外监听了「事务已提交」，窗口都恢复底色，5 秒内都没收到旧图的回收通知。没有证据表明这是平板黑屏的原因。
+- **macOS**　[尺寸实验](continuity/panel_size/README.zh-CN.md)复现了手动指定 3408 × 2272 后 v0.15.2 图形服务仍收到 2560 × 1706 的情况。合并 #6278 后两边一致。另测了[光标更新和帧编号](continuity/timing/README.zh-CN.md)及[临时图像内存复用](continuity/transient/README.zh-CN.md)。仍需实机确认帧率。
+- **Linux**　[Portal 与 GNOME 的转屏对照](continuity/portal_orientation/README.zh-CN.md)出现 1 个模拟笔点越界。实验室的候选补丁使 7 个点都回到画布内。米粒 KDE 和 Omarchy 需要分别验证。
+
 ## HXNU 对这台平板有什么用
 
 我们用 HXNU 的图形代码验证了[圆角、静止画面和局部更新](continuity/graphics/README.zh-CN.md)。还让[实验版图形服务接入 iDroid v0.15.2 的库](continuity/reims/README.zh-CN.md)，在 4 组模拟器环境完成横竖屏整屏读回和重连。另 2 组因 Vulkan 功能不足被拒绝。原版 HXNU 预发布要求已解锁的 Bootloader，尚无这台平板的可用刷机包。
 
-[拿到平板的第一天](continuity/README.zh-CN.md#拿到平板的第一天)涵盖作品备份、GPU 核对和返回安卓后的检查。[公开 O3 样本](continuity/vulkan.zh-CN.md)里有 3 项读数互相矛盾，已准备[独立查询工具](continuity/features/README.zh-CN.md)。这些研究工具单独放在仓库里，便携包仍为 v0.1.1。
+[拿到平板的第一天](continuity/README.zh-CN.md#拿到平板的第一天)涵盖作品备份、GPU 核对和返回安卓后的检查。[公开 O3 样本](continuity/vulkan.zh-CN.md)里有 3 项读数互相矛盾，已准备[独立查询工具](continuity/features/README.zh-CN.md)。便携包已加入 GPU 检查、显示症状复测、两份 iDroid 日志对照、米粒文件核验和返回安卓的检查。独立原生探针及实验环境仍留在仓库。
+
+[画面合成实验](continuity/reims/composition.zh-CN.md)让自行编写的 Metal 程序画像素，经两条 Android 路径交付 64 帧。实验还检查了保留的上一帧、圆角、半透明区域和局部重绘。它与 Apple 账户能否登录是两个独立的问题。[虚拟机演示逐段核对](docs/avm-video.zh-CN.md)说明了桌面、商店登录及下载应用各自需要的证据。
 
 ## 先用普通电脑试试
 
@@ -157,3 +195,5 @@ python3 -B idroid/phase2/replay_matrix.py
 [开源对照文档](docs/references.md)解释了为什么要研究小米公开内核、Omarchy 安装器和软件包，以及 Omdroid、Andromarchy、Droidian、Hyprgrass 等项目。使用骁龙和 Adreno 的项目能提供实现思路，无法直接证明玄戒 O3 的兼容性。
 
 随仓库提供的 Omarchy 代码保留[原许可](third_party/omarchy/LICENSE)。[来源清单](third_party/omarchy/README.md)列出了具体版本和补丁。
+
+[米粒协议实验](continuity/milin_wire/)中标注的文件保留 `GPL-3.0-only` 声明，[Reims 实验](continuity/reims/)和[安卓窗口实验](continuity/window/)中标注的文件保留 `GPL-3.0-or-later` 声明。参见 [GPL 第三版全文](idroid/phase2/LICENSE)及各文件头。上游图形库、系统镜像和签名材料不随仓库分发。

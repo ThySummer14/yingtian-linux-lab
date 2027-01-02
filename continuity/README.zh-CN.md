@@ -2,7 +2,7 @@
 
 [English](README.md) · [部署助手](../deploy/README.zh-CN.md) · [真机验收手册](../docs/retail-runbook.zh-CN.md)
 
-**先保留 HyperOS。** 目标是在同一台小米平板 9 Pro Max 上画画、写代码，按需体验 iPadOS 或 macOS，并且能从中断中恢复。这里放了独立于便携包 v0.1.1 的实验工具。我们用 ARM64 虚拟机和安卓模拟器测试了若干环节，没有操作零售平板，也没有启动 Apple 系统。
+**先保留 HyperOS。** 目标是在同一台小米平板 9 Pro Max 上画画、写代码，按需体验 iPadOS 或 macOS，并且能从中断中恢复。便携包 v0.2.0 已集成 GPU、米粒文件、画面日志和返回安卓检查。此目录保留原生探针和复现实验。参见[米粒和 Omarchy 对照](../docs/milin-and-omarchy.zh-CN.md)与[合成实验](reims/composition.zh-CN.md)。我们用 ARM64 虚拟机和安卓模拟器测试了若干环节，没有操作零售平板，也没有启动 Apple 系统。
 
 ## 没有平板也可以试
 
@@ -12,6 +12,17 @@
 python3 -B -m continuity
 python3 -B -m continuity --demo
 ```
+
+## 看画面在哪里出错
+
+从仓库运行 `python3 -B -m deploy.lab.display --output .work/display.html` 生成单个离线页面。打开后可以逐步查看小块重绘、清屏和笔迹。所有图都由参考数据重画，不含设备截图。
+
+| 现象 | 可复现实验 | 仍缺的证据 |
+| --- | --- | --- |
+| 画面静止或消失 | [从自写 Metal 到安卓窗口](window/README.zh-CN.md)逐像素检查横竖屏，分别等清屏和释放通知 | 真实 Apple 窗口、实机系统驱动和显示面板 |
+| 手动改分辨率后不够清晰 | [#6278 前后](panel_size/README.zh-CN.md)分别运行 18 组输入。正式版有 10 组参数不一致，合并版均一致 | 实机清晰度、缩放和耗电 |
+| 移动光标出现编号跳跃 | [TeslaZY S12](timing/README.zh-CN.md)区分客体编号和主机提交记录。[临时图像复用](transient/README.zh-CN.md)测了分配次数和读回 | 系统实际掉帧、温度和 GPU 占用 |
+| 转屏后第一笔错位 | [Portal 的 GNOME 对照](portal_orientation/README.zh-CN.md)保留了失配和本地候选修正的两份记录 | 实机窗口重建后第一笔的位置，其他桌面需单独验证 |
 
 ## 哪条路线值得先试
 
@@ -56,6 +67,14 @@ Linux 常规编辑实验每组 6 次休眠，两组共 12 次。故障恢复后�
 [我们复现了 #5409 的内存选择逻辑](heap/README.md)。当一张 Private 纹理需要独占一份内存，或者无法使用原内存池的类型时，v0.15.2 的尺寸查询被拒绝。提案可以选择独立分配，但当模拟输入没有任何可用的内存类型时，它也会选这条路。因此还必须观察真机是否真的分到了显存、画面是否恢复。
 
 iPadOS 的图标丢失、静止时钟消失和卡片黑角要分别复测。[官方的图标缓存处理](https://github.com/tiann/iDroid/blob/416b5ad430f1c04372f9f898c2e93a744d14bb53/app/src/dev/idroid/panel/IconCache.java#L37-L59)能让图标生成进程在重建时使用 CPU。[社区记录](https://github.com/tiann/iDroid/issues/5241)中调整部分 Vulkan 扩展后，侧栏改善的同时也出现过新的按钮错误。保留默认设置和原图，先记录问题发生在移动、静止还是重新显示后，再一次改变一个条件。
+
+[后续实验](allocation/README.md)在软件 Vulkan 上实际分配、绘制和回读。36 次里有 12 次被尺寸检查拦住，其余 24 次共检查 2,457,600 个像素，旧图、半透明边缘和混色都符合预期。其中部分条件由实验注入。另做的 [IOSurface 同步实验](order/README.md)说明，即便两份图都能分配，如果读取早于写回，另一份仍可能显示旧画面。
+
+## Linux 出图失败时从哪查
+
+- **程序刚上传数据就停了**　[MaliBridge 的内存类型表](memory_types/README.zh-CN.md)来自另一台 O3 手机。平板要另查[每种资源允许的内存类型](maskprobe/README.zh-CN.md)。在六组模拟器中，满足设备本地属性的类型有两个，但七种资源都只允许其中一个。
+- **图已交到桌面却导入失败**　[米粒 KWin 备用路径的参数对照](native_buffer/README.zh-CN.md)固定同一个有效缓冲区，传扩展标志的 168 次都失败，改传原生缓冲区目标的 168 次都能读回。真机还要检查句柄转换和是否走到这条路径。
+- **转屏才错位**　先竖屏打开空白练习画布，再横屏打开同尺寸画布并转到竖屏。两次都点四角、中心和两侧中点，记录第一笔是否偏移。固定应用、缩放和输入方式。这个对照能区分初始布局和转屏时的变化，不能证明哪个组件出错。
 
 ## 怎么判断 macOS 拖窗是否流畅
 

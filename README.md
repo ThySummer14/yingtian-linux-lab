@@ -4,7 +4,7 @@
 
 Yingtian is an independent lab for the Xiaomi Pad 9 Pro Max. The goal is to keep HyperOS and existing artwork, use Linux for development, and return to Android with work intact. A separate path explores iPadOS and macOS through iDroid.
 
-**Assistant v0.1.1 · No retail tablet tested.** The assistant can inspect a device, back up exported work and verify pinned software. With explicit confirmation it can perform a first install of either iDroid or OmarchySwitch on Android. It does not obtain root, unlock the bootloader, flash partitions or replace installed apps. This repository contains no complete operating system image.
+**Assistant v0.2.0 · No retail tablet tested.** The assistant can inspect a device, back up exported work and verify pinned software. With explicit confirmation it can perform a first install of either iDroid or OmarchySwitch on Android. It does not obtain root, unlock the bootloader, flash partitions or replace installed apps. This repository contains no complete operating system image.
 
 ## Try the deployment assistant
 
@@ -13,8 +13,10 @@ Use Git and Python 3.9 or later on macOS or Linux. Once the repository is on dis
 ```sh
 git clone https://github.com/ThySummer14/yingtian-linux-lab.git
 cd yingtian-linux-lab
-python3 -m deploy make-kit --dest Yingtian-0.1.1
-python3 -m deploy check-kit Yingtian-0.1.1
+python3 -m deploy make-kit --dest Yingtian-0.2.0
+python3 -m deploy check-kit Yingtian-0.2.0
+python3 -B -m deploy.lab.display --kit Yingtian-0.2.0
+python3 -B -m deploy.lab.display --kit Yingtian-0.2.0 --check
 ```
 
 Open **`预览.html`** in the new folder to switch between the Linux, macOS and iPadOS tabs. The Chinese preview uses sample data. Copying a command leaves the device untouched. On macOS, double-click **`启动.command`** and select `1` for a walkthrough, or run `python3 -m deploy guide` from the repository root.
@@ -22,11 +24,29 @@ Open **`预览.html`** in the new folder to switch between the Linux, macOS and 
 <details>
 <summary>View a screenshot of the offline preview with sample data</summary>
 
-![Yingtian sample report in Chinese. The left column lists device details. The Linux tab shows preparation commands, storage requirements and unresolved startup conditions.](deploy/preview.png)
+![Yingtian sample report in Chinese. The left column lists device details. The Linux tab shows the MilinOS KDE file checks, storage and startup conditions.](deploy/preview.png)
 
 </details>
 
-The default kit is about **300 KB**. Three optional upstream files add about 70 MB. A full kit with the pinned Linux package cache takes about 2.59 GB. Read the [cache and version notes](deploy/README.md#optional-linux-cache) before downloading the larger inputs.
+The base kit is about **425 KB** before adding the companion. Three optional upstream files add about 70 MB. A full kit with the pinned Linux package cache takes about 2.59 GB. Read the [cache and version notes](deploy/README.md#optional-linux-cache) before downloading the larger inputs.
+
+## Try a drawing or a model
+
+Select `18` in the guide or generate the six files below. Open `screen.html` to drag the translucent card across a ring or test pen input. Open `layers.ora` in Krita and import `studio.obj` with the adjacent `studio.mtl` in Blender. No personal artwork is read.
+
+```sh
+python3 -m deploy samples --dest Yingtian-Demo
+python3 -m deploy gpu-check --example
+python3 -m deploy display windows
+python3 -m deploy milin
+```
+
+<details>
+<summary>View the interactive test page</summary>
+
+![A translucent card moves across the orange ring. A second tab checks pen input.](deploy/sample-preview.png)
+
+</details>
 
 ## What has been tested?
 
@@ -34,17 +54,35 @@ The default kit is about **300 KB**. Three optional upstream files add about 70 
 | --- | --- | --- |
 | Keep Android and artwork | Exported test files were copied, restored to a fresh folder and read back. The assistant rejected a changed copy. | Reopen real projects in their original apps and check layers, brushes, pen pressure and shortcuts. |
 | [Linux and Omarchy](comparison/README.md) | The lab verified 613 package signatures, edited Python in Neovim, ran the program and staged it in Git on ARM64. [Two software-rendered desktops](continuity/desktop.md) completed 14 suspend and resume cycles in total. A second terminal could reattach to Vim in tmux after a graphics disconnect. | Start Linux on the Android kernel, exercise XRING O3 graphics and lid wake, then return to a working Android session. |
+| [MilinOS KDE](docs/milin-and-omarchy.zh-CN.md) | Checked the four release files. In an isolated ARM64 userspace, two Krita exports matched pixel for pixel. Two Blender builds rendered 16 expected material previews over OpenGL and Vulkan. The software desktop independently showed all 16 changes. | XRING drivers, KWin handoff, pressure, thermals and sustained frame pacing |
 | [iPadOS and macOS](deploy/lab/README.md#android) | Twelve iDroid v0.15.2 setup checks across 4 KiB and 16 KiB Android guests. Both options passed the host graphics drawing check and identified limited software graphics and low RAM. | Complete the in-app setup and test windows, input, graphics and sustained performance. macOS support is experimental. |
 
 **The setup checks stopped before any Apple firmware download.** No Apple desktop boot or tablet frame rate was measured. The Linux work compares [BoomJY v1.1.4](https://github.com/BoomJY/MiPad9_PM_Omarchy_InBLLock/releases/tag/v1.1.4) with the [Omarchy Android work](https://github.com/omacom/omarchy/pull/22206). The Android switcher and package cache alone cannot start a Linux desktop.
 
 With an authorized tablet, [scan first](deploy/README.md#on-a-tablet), export your work and test a restore. Backups are plaintext copies of selected exports. Keep originals and leave used kits, private backups and raw logs out of public repositories.
 
+## Inspect a frame
+
+Open **`画面实验.html`** in the kit to inspect the [window trials](continuity/window/README.zh-CN.md). The page redraws the reference pattern in your browser and reads the measured counts from verified records. It has its own check. The original kit manifest and portable program stay unchanged.
+
+<details>
+<summary>Preview the partial update and the release counter</summary>
+
+![Offline display companion. The green update changes exactly 6,633 pixels. The reference matches and the first frame is free.](deploy/lab/display-preview.png)
+
+</details>
+
+- **Android** · Four supported emulator configurations delivered and retired 512 frames. The tests separately checked 128 orientations of retained frames. Clearing the layer and reclaiming its previous buffer are separate events. In 12 of 48 single-image controls, adding a transaction-committed listener to the clear coincided with no release callback in five seconds. All 48 windows returned to their background color. The tablet symptom remains unconfirmed.
+- **macOS** · Our [panel argument replay](continuity/panel_size/README.zh-CN.md) reproduced a 3408 × 2272 request reaching the graphics service as 2560 × 1706 on v0.15.2. The code merged in #6278 passed matching sizes. We also checked [cursor-only updates](continuity/timing/README.zh-CN.md) and [transient allocations](continuity/transient/README.zh-CN.md) without inferring physical frame rates.
+- **Linux** · The [Portal and GNOME rotation trial](continuity/portal_orientation/README.zh-CN.md) placed one of seven synthetic pen samples outside the canvas. An experimental patch kept all seven inside. MilinOS KDE and Omarchy still need their own hardware tests.
+
 ## What HXNU contributed
 
 [Standalone graphics experiments](continuity/README.md) cover rounded corners, static images and partial updates. An adapted ARM64 test service using the iDroid v0.15.2 Reims library completed full-size portrait and landscape readbacks and reconnected in four emulator configurations. Two others lacked required Vulkan features. The HXNU prerelease requires an unlocked bootloader. We have no bootable image for this tablet.
 
-The new [device checks](continuity/README.md#on-a-tablet) cover contradictory GPU readings and the return to Android. They live in the repository, separate from portable assistant v0.1.1.
+The new [device checks](continuity/README.md#on-a-tablet) cover contradictory GPU readings and the return to Android. The assistant now includes these checks, a MilinOS file check and a comparison of two iDroid logs. Native probes and lab environments stay in the repository.
+
+[Composition tests](continuity/reims/composition.zh-CN.md) used original Metal shaders and checked 64 frames across two Android buffer paths. These cover rounded corners, retained textures and partial redraws. [A separate look at the VM demo](docs/avm-video.zh-CN.md) explains the evidence needed for Apple Account and App Store access.
 
 ## Try it offline
 
@@ -155,3 +193,5 @@ Already have a Linux session on the tablet? The optional [read-only session chec
 Bundled Omarchy material retains its [original license](third_party/omarchy/LICENSE). [Fixture provenance](third_party/omarchy/README.md) lists exact revisions. The large downloads, local test logs and VM disks stay in `.work/` and are excluded from Git.
 
 The [Hyprland lock notification XML](third_party/hyprland-protocols/hyprland-lock-notify-v1.xml) retains its BSD 3-Clause notice. Its [source revision and digest](third_party/hyprland-protocols/source.json) are pinned separately.
+
+Files in [milin_wire](continuity/milin_wire/) carry `GPL-3.0-only` notices. The marked files in [reims](continuity/reims/) and [window](continuity/window/) carry `GPL-3.0-or-later` notices. See the [GPL version 3 text](idroid/phase2/LICENSE) and the individual file headers. Upstream graphics libraries, OS images and signing material stay outside the repository.

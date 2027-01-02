@@ -2,9 +2,13 @@
 
 [中文说明](README.zh-CN.md) · [Deployment assistant](../deploy/README.md) · [Retail checklist](../docs/retail-runbook.md)
 
-The goal is to keep HyperOS and existing artwork, use Linux for development and explore iPadOS or macOS through iDroid. This directory contains research tools separate from portable assistant v0.1.1. All local device experiments used virtual machines and emulators. No retail tablet or Apple OS boot was tested.
+The goal is to keep HyperOS and existing artwork, use Linux for development and explore iPadOS or macOS through iDroid. The v0.2.0 assistant includes the GPU, MilinOS, log and Android return checks. This directory retains the native probes and the [graphics experiments](reims/composition.zh-CN.md). All local device experiments used virtual machines and emulators. No retail tablet or Apple OS boot was tested.
 
 From the repository root, run `python3 -B -m continuity` to verify saved observations or `python3 -B -m continuity --demo` to review an example. Both work offline on Python 3.9 or later.
+
+## Inspect the display
+
+Run `python3 -B -m deploy.lab.display --output .work/display.html` to create a standalone page, then open the file in a browser. It visualizes [Metal to Android window delivery](window/README.zh-CN.md), [panel size selection](panel_size/README.zh-CN.md) and a [Portal GNOME pen trace](portal_orientation/README.zh-CN.md). The page redraws the reference shapes and point positions. The [cursor timing](timing/README.zh-CN.md) and [transient memory](transient/README.zh-CN.md) experiments use synthetic inputs and software drivers.
 
 ## Findings
 
@@ -20,7 +24,13 @@ The [HXNU GSI](https://github.com/oosexgang/hxnu-mainline-kernel/blob/63930c348c
 
 The [display selection study](route/README.zh-CN.md) checks 336 combinations of real Java and C++ option logic. Official v0.15.2 defaults to automatic selection. [Proposal #6338](https://github.com/tiann/iDroid/pull/6338) and the pinned tablet fork prefer AImageReader for macOS on the matching tablet with a full native system-driver result. Actual frame delivery still needs device testing.
 
-A [separate memory experiment](heap/README.md) compares the official release with the proposed Private texture handling in [#5409](https://github.com/tiann/iDroid/pull/5409). The proposed code selected separate backing in two cases where the official size query refused the texture. The test stops at that decision. It does not allocate real GPU memory or verify an improvement in the UI.
+A [separate memory experiment](heap/README.md) compares the official release with the proposed Private texture handling in [#5409](https://github.com/tiann/iDroid/pull/5409). The proposed code selected separate backing in two cases where the official size query refused the texture. That test stops at the decision. A [follow-up using software Vulkan](allocation/README.md) also allocated images and read back 2,457,600 pixels across 24 completed runs. Twelve other runs stopped at the size check. The injected conditions do not establish a tablet UI fix. In a [separate IOSurface test](order/README.md), reading before the producer wrote back still returned the previous frame.
+
+### Linux display checks
+
+- For upload failures, check the [per-resource memory masks](maskprobe/README.zh-CN.md). Two types had the desired property but only one was allowed in all seven simulated resource cases. [MaliBridge](memory_types/README.zh-CN.md) exposes a different table to its clients.
+- For import failures, confirm the fallback is active and the handle valid. All 168 calls using an extension flag as the EGL target failed. The [paired native buffer calls](native_buffer/README.zh-CN.md) passed with a known valid object.
+- For pen drift, compare a blank canvas opened in portrait with the same canvas rotated from landscape. Tap four corners, the center and the midpoints of two edges. Keep the application, scale and input method fixed and record the first mark separately.
 
 ## On a tablet
 

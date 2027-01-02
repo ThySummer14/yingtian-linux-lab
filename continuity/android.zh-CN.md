@@ -6,7 +6,7 @@
 
 ## 用自己的平板
 
-在仓库根目录运行，使用 Python 3.9 以上版本与已获授权的本机 ADB。真机入口只接受 ARM64 的 Xiaomi `yingtian`。这组命令独立于 v0.1.1 轻量包，未经过零售平板验证。它们不会唤醒或解锁屏幕、点击、重启、安装应用、改设置或写入画稿。
+在仓库根目录运行，使用 Python 3.9 以上版本与已获授权的本机 ADB。真机入口只接受 ARM64 的 Xiaomi `yingtian`。便携版 v0.2.0 也可执行 `python3 yingtian.pyz return-check`，参数与下面的只读检查一致。两种入口都未经过零售平板验证。它们不会唤醒或解锁屏幕、点击、重启、安装应用、改设置或写入画稿。
 
 ```sh
 python3 -m continuity.android
